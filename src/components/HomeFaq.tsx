@@ -14,7 +14,7 @@ export function HomeFaq({ questions }: { questions: HomeQuestion[] }) {
     >
       <div>
         <p className="text-xs text-muted-foreground mb-4">PRE KUPOVINE</p>
-        <h2 id="home-faq-title" className="text-3xl md:text-5xl leading-tight">
+        <h2 id="home-faq-title" className="text-2xl leading-[1.2]">
           Česta pitanja.
         </h2>
         <Button asChild variant="link" className="mt-5 h-auto p-0 text-foreground">
