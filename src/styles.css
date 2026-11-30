@@ -505,6 +505,8 @@
   --accent-foreground: oklch(1 0 0);
   --font-sans: Arial, Helvetica, sans-serif;
   font-family: var(--font-sans);
+  /* The body's stylistic sets belong to Space Grotesk; Arial on Windows turns them into unicase-looking letters. */
+  font-feature-settings: normal;
   background: var(--background);
   color: var(--foreground);
 }
@@ -607,9 +609,9 @@
 .exit-cart-page h1 { font-size: 24px; }
 .exit-cart-page .serif { font-family: var(--font-sans); font-weight: 400; font-size: 18px; }
 .exit-cart-page > div:has(> svg) { border: 0; padding: 40px 12px; margin-top: 24px; }
-.exit-cookie-banner { --background: oklch(.985 0 0); --primary: oklch(.22 0 0); --primary-foreground: oklch(1 0 0); --foreground: oklch(.17 0 0); --border: oklch(.88 0 0); font-family: Arial, Helvetica, sans-serif; }
+.exit-cookie-banner { --background: oklch(.985 0 0); --primary: oklch(.22 0 0); --primary-foreground: oklch(1 0 0); --foreground: oklch(.17 0 0); --border: oklch(.88 0 0); font-family: Arial, Helvetica, sans-serif; font-feature-settings: normal; }
 .exit-cookie-banner p { font-size: 12px; line-height: 1.5; }
-.exit-cart-drawer { --background: oklch(.975 0 0); --foreground: oklch(.17 0 0); --primary: oklch(.22 0 0); --primary-foreground: oklch(1 0 0); --border: oklch(.88 0 0); --muted-foreground: oklch(.46 0 0); font-family: Arial, Helvetica, sans-serif; }
+.exit-cart-drawer { --background: oklch(.975 0 0); --foreground: oklch(.17 0 0); --primary: oklch(.22 0 0); --primary-foreground: oklch(1 0 0); --border: oklch(.88 0 0); --muted-foreground: oklch(.46 0 0); font-family: Arial, Helvetica, sans-serif; font-feature-settings: normal; }
 .exit-cart-drawer :is(button,a,span,div) { letter-spacing: 0; }
 .exit-cart-drawer .btn-primary { background: var(--primary); color: var(--primary-foreground); border: 0; border-radius: 8px; text-transform: none; }
 .exit-cart-drawer .btn-outline { border-radius: 8px; text-transform: none; }
