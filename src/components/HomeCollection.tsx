@@ -6,6 +6,7 @@ import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
+import { soldOut } from "@/lib/home-content";
 
 const FILTERS = [
   { label: "Svi krojevi", fits: [] },
@@ -22,7 +23,11 @@ export function HomeCollection() {
   const catalogDown = catalogState === "down" && products.length === 0;
   const [active, setActive] = useState(0);
   const filter = FILTERS[active] ?? FILTERS[0];
-  const visible = products.filter((p) => !filter.fits.length || filter.fits.includes(p.fit)).slice(0, 4);
+  // Modeli sa veličinama na stanju idu prvi; redosled unutar grupe ostaje kao u katalogu.
+  const visible = products
+    .filter((p) => !filter.fits.length || filter.fits.includes(p.fit))
+    .sort((a, b) => Number(soldOut(a)) - Number(soldOut(b)))
+    .slice(0, 4);
   return (
     <section className="exit-collection px-4 md:px-8 py-9 md:py-14" aria-labelledby="models-heading">
       <div className="flex items-end justify-between gap-4">

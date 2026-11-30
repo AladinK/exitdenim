@@ -2,16 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ecommerce } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
-import editorial from "@/assets/exit-seated-cover.webp.asset.json";
-import editorialMobile from "@/assets/exit-portrait-cover-mobile.webp.asset.json";
+// Prvi slajd: kampanja na betonu (decembar 2026). Telefon dobija uži isečak sa sedećim modelom.
+import campaign from "@/assets/exit-concrete-trio.webp.asset.json";
+import campaignPhone from "@/assets/exit-concrete-duo-phone.webp.asset.json";
 import city from "@/assets/exit-city-denim.webp.asset.json";
 import original from "@/assets/exit-original-cover.webp.asset.json";
 
 const SLIDES = [
-  { image: editorial.url, mobile: editorialMobile.url, title: "Muške farmerke.", caption: "Originalan karakter.", alt: "Originalna EXIT kolekcija: muške plave farmerke na modelu u studiju", to: "/jeans" },
+  { image: campaign.url, mobile: campaignPhone.url, title: "Muške farmerke.", caption: "Originalan karakter.", alt: "EXIT kampanja: muške farmerke, chino i cargo pantalone na modelima ispred betonskog zida", to: "/jeans" },
   { image: city.url, mobile: city.url, title: "Teksas, izbliza.", caption: "Denim za svaki dan.", alt: "EXIT teksas u gradu, plave farmerke i košulja na modelu", to: "/katalog" },
   { image: original.url, mobile: original.url, title: "Vaš kroj.", caption: "Proizvedeno u Srbiji.", alt: "EXIT originalna studijska kolekcija farmerki", to: "/wide-flare" },
 ] as const;
+
+/** Adrese prvog slajda, za preload u zaglavlju početne. */
+export const HERO_FIRST = { wide: campaign.url, phone: campaignPhone.url } as const;
 
 export function Hero() {
   const [active, setActive] = useState(0);

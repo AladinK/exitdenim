@@ -1,52 +1,70 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { Hero } from "@/components/hero/Hero";
+import { HERO_FIRST, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";
 import { DenimEditorial } from "@/components/DenimEditorial";
 import { CategorySlider } from "@/components/CategorySlider";
+import { HomeFaq } from "@/components/HomeFaq";
 import { Button } from "@/components/ui/button";
 import { BRAND, BRAND_HISTORY_TEXT, EXPORT_TEXT, organizationSchema } from "@/lib/brand";
 import { loadHome } from "@/lib/catalog-loader";
-import editorial from "@/assets/exit-seated-cover.webp.asset.json";
-import editorialMobile from "@/assets/exit-portrait-cover-mobile.webp.asset.json";
+import { din, fitSummary, homeFaqSchema, homeQuestions, minPrice } from "@/lib/home-content";
+import { productsQuery } from "@/lib/product-queries";
+import { PLACE_COUNT } from "@/lib/prodajna-mesta";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import share from "@/assets/exit-concrete-trio-share.jpg.asset.json";
 import cargoStudio from "@/assets/exit-studio-cargo.webp.asset.json";
 
 // Slika za deljenje mora imati punu adresu, inače je WhatsApp, Viber i Facebook ne prikažu.
-const SHARE_IMAGE = `${BRAND.url}${editorial.url}`;
+const SHARE_IMAGE = `${BRAND.url}${share.url}`;
+// Ključna reč na početku naslova: domen je nov, a ime EXIT deli rezultate sa festivalom.
+const TITLE = "Muške farmerke proizvedene u Srbiji | EXIT Denim";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await loadHome(context.queryClient);
+    const catalog = await loadHome(context.queryClient);
+    // Cena i odgovori dolaze iz istog kataloga koji stranica prikazuje (i za FAQPage oznake).
+    return { from: minPrice(catalog.products), questions: homeQuestions(catalog.products) };
   },
-  head: () => ({
-    meta: [
-      { title: "EXIT Denim — Muške farmerke proizvedene u Srbiji" },
-      { name: "description", content: "Muške farmerke, muški jeans i teksas pantalone domaće proizvodnje — slim, regular, relaxed, bootcut i flare. Od 5.990 din, besplatna dostava, plaćanje pouzećem, dostava po celoj Srbiji." },
-      { property: "og:title", content: "EXIT Denim — Muške farmerke proizvedene u Srbiji" },
-      { property: "og:description", content: "Muške farmerke, muški jeans i teksas pantalone domaće proizvodnje — slim, regular, relaxed, bootcut i flare. Od 5.990 din, besplatna dostava, plaćanje pouzećem, dostava po celoj Srbiji." },
-      { property: "og:url", content: "https://www.exit.fashion/" },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: SHARE_IMAGE },
-      { name: "twitter:image", content: SHARE_IMAGE },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://www.exit.fashion/" },
-      { rel: "preload", as: "image", href: editorial.url, media: "(min-width: 768px)", fetchPriority: "high" },
-      { rel: "preload", as: "image", href: editorialMobile.url, media: "(max-width: 767px)", fetchPriority: "high" },
-    ],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
-      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "EXIT Denim", url: "https://www.exit.fashion/" }) },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const from = loaderData?.from;
+    const description = `Muške farmerke domaće proizvodnje iz Novog Pazara: slim, regular slim, relaxed i bootcut.${from ? ` Od ${din(from)},` : ""} besplatna dostava i plaćanje pouzećem.`;
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: description },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: description },
+        { property: "og:url", content: "https://www.exit.fashion/" },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: SHARE_IMAGE },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { name: "twitter:image", content: SHARE_IMAGE },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "canonical", href: "https://www.exit.fashion/" },
+        { rel: "preload", as: "image", href: HERO_FIRST.wide, media: "(min-width: 768px)", fetchPriority: "high" },
+        { rel: "preload", as: "image", href: HERO_FIRST.phone, media: "(max-width: 767px)", fetchPriority: "high" },
+      ],
+      scripts: [
+        { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "EXIT Denim", url: "https://www.exit.fashion/", inLanguage: "sr-Latn" }) },
+        ...(loaderData?.questions.length ? [{ type: "application/ld+json", children: JSON.stringify(homeFaqSchema(loaderData.questions)) }] : []),
+      ],
+    };
+  },
   component: HomePage,
 });
 
 
 function HomePage() {
+  const { questions } = Route.useLoaderData();
+  const { data: products } = useSuspenseQuery(productsQuery());
+  const fits = fitSummary(products);
   return (
     <Layout>
       <div className="exit-home bg-background">
@@ -70,6 +88,7 @@ function HomePage() {
             <div className="mt-5 flex flex-wrap gap-5">
               <Button asChild variant="link" className="h-auto p-0"><Link to="/proizvodnja">O brendu i proizvodnji <ArrowRight /></Link></Button>
               <Button asChild variant="link" className="h-auto p-0"><Link to="/private-label">Izrada za vaš brend <ArrowRight /></Link></Button>
+              <Button asChild variant="link" className="h-auto p-0"><Link to="/prodajna-mesta">Prodajna mesta u {PLACE_COUNT} gradova <ArrowRight /></Link></Button>
             </div>
           </div>
         </section>
@@ -88,10 +107,16 @@ function HomePage() {
           </div>
           <div className="max-w-md md:justify-self-end">
             <p className="text-base leading-relaxed text-muted-foreground">Uzak ili opušten? Ravna ili šira nogavica? Pronađite razliku između krojeva i izaberite veličinu koja vam odgovara.</p>
+            {fits.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Krojevi muških farmerki">
+                {fits.map((f) => <li key={f.to}><Link to={f.to} className="underline underline-offset-4">{f.label}</Link></li>)}
+              </ul>
+            )}
             <Button asChild variant="link" className="mt-5 h-auto p-0 text-foreground"><Link to="/vodic-za-farmerke">Vodič za kroj i veličinu <ArrowRight /></Link></Button>
             <Link to="/kontakt" className="block mt-4 text-sm underline underline-offset-4 text-muted-foreground">Pitajte nas za savet</Link>
           </div>
         </section>
+        <HomeFaq questions={questions} />
       </div>
     </Layout>
   );
