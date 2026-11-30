@@ -94,25 +94,25 @@
       "bytes": 6898
     },
     {
-      "file": "exit-concrete-duo-mobile.webp",
-      "url": "https://www.exit.fashion/media/exit-concrete-duo-mobile.webp",
-      "bytes": 61106,
-      "type": "image/webp",
-      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
-    },
-    {
       "file": "exit-concrete-trio.webp",
       "url": "https://www.exit.fashion/media/exit-concrete-trio.webp",
       "bytes": 92106,
       "type": "image/webp",
-      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
+      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne i slika za deljenje linka; fajl je u repou"
     },
     {
       "file": "exit-concrete-trio-share.jpg",
       "url": "https://www.exit.fashion/media/exit-concrete-trio-share.jpg",
       "bytes": 114621,
       "type": "image/jpeg",
-      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
+      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne i slika za deljenje linka; fajl je u repou"
+    },
+    {
+      "file": "exit-concrete-duo-phone.webp",
+      "url": "https://www.exit.fashion/media/exit-concrete-duo-phone.webp",
+      "bytes": 65864,
+      "type": "image/webp",
+      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne na telefonu (isečak sa sedećim modelom, produžen pod); fajl je u repou"
     }
   ]
 }

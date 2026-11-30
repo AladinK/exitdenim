@@ -61,3 +61,11 @@
 - Photos are the stable `/img/p/...` addresses as absolute URLs. Most catalog photos are WebP, which classic Outlook for Windows does not show (the alt text shows instead); every other client shows them.
 - Item photos, links and recommendations come from `format.ts` (`emailItems`, `emailRecommendations`, the same rule as the cart upsell) and `catalog.server.ts` (`orderEmailExtras`). Missing catalog data never blocks an e-mail; it goes without photos or recommendations. Dates (today, estimated delivery 2–5 business days, 1–3 once shipped) follow Belgrade time.
 - Preview data is in `preview-data.ts` (real models and prices, invented customer); `email.test.ts` renders every template. To look at them, render with `renderEmail` and open the HTML in a browser.
+
+## Homepage
+
+- The owner chose to keep the existing homepage layout (30 Nov 2026, after comparing it with a full redesign): slider, category slides, four models, Jeanologia, photo grid, brand text, cargo story, size note. Add to it in the same type and spacing; do not restyle it.
+- The first slide is the concrete campaign (Dec 2026): tablets and computers get `exit-concrete-trio.webp`, phones `exit-concrete-duo-phone.webp` (the owner's poster without its baked-in lettering, cropped to the seated model, with the floor continued downward so he fits the tall phone frame). Both are preloaded per media query. Link previews use `exit-concrete-trio-share.jpg` (1200 × 630).
+- Search additions: the title starts with the keyword („Muške farmerke proizvedene u Srbiji | EXIT Denim“); the size note links the fit pages that have models on sale; the brand text links the stores map; the last section is six questions (`HomeFaq`) whose text is also the page's FAQPage JSON-LD. Prices, counts and answers come from `src/lib/home-content.ts` (live catalog plus `brand.ts`, `discounts.ts`, `prodajna-mesta.ts`); never type prices or counts into the page. Google stopped showing FAQ rich results on 7 May 2026 but still reads the markup.
+- The homepage speaks with „vi“, as it always did.
+- Preview deployments have no Supabase secret key: `/img/...` answers 503 and the site assets are empty there. For before/after screenshots of a preview, point those images at `https://www.exit.fashion`.

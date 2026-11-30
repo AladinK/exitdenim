@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  categorySummary,
-  fitSummary,
-  homeFaqSchema,
-  homeQuestions,
-  minPrice,
-  models,
-  soldOut,
-} from "./home-content";
+import { fitSummary, homeFaqSchema, homeQuestions, minPrice, soldOut } from "./home-content";
 import { PLACE_COUNT } from "./prodajna-mesta";
 
 type Item = {
@@ -26,14 +18,6 @@ const catalog: Item[] = [
 ];
 
 describe("home content", () => {
-  it("counts models in Serbian", () => {
-    expect(models(1)).toBe("1 model");
-    expect(models(3)).toBe("3 modela");
-    expect(models(11)).toBe("11 modela");
-    expect(models(16)).toBe("16 modela");
-    expect(models(21)).toBe("21 model");
-  });
-
   it("reads prices per kind from the catalog", () => {
     expect(minPrice(catalog)).toBe(5990);
     expect(minPrice(catalog, "cargo")).toBe(7500);
@@ -46,18 +30,11 @@ describe("home content", () => {
     expect(soldOut(catalog[2])).toBe(false);
   });
 
-  it("summarises categories and only the fits on sale", () => {
-    expect(categorySummary(catalog).map((c) => [c.name, c.count, c.from])).toEqual([
-      ["Farmerke", 3, 5990],
-      ["Chino", 1, 5990],
-      ["Džeparke", 1, 7500],
+  it("links only the jeans fits on sale, with the landing page labels", () => {
+    expect(fitSummary(catalog).map((f) => [f.label, f.to, f.count])).toEqual([
+      ["Slim farmerke", "/slim-farmerke", 2],
+      ["Relaxed farmerke", "/relaxed-farmerke", 1],
     ]);
-    const fits = fitSummary(catalog);
-    expect(fits.map((f) => [f.fit, f.to, f.count])).toEqual([
-      ["Slim", "/slim-farmerke", 2],
-      ["Relaxed", "/relaxed-farmerke", 1],
-    ]);
-    expect(fits[0].text.endsWith(".")).toBe(true);
   });
 
   it("answers with live prices and the confirmed facts, and marks the same questions up", () => {
