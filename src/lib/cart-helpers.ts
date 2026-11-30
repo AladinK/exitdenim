@@ -1,3 +1,5 @@
+import { bestDiscount } from "@/lib/discounts";
+
 // Pomoćne funkcije korpe i kase: količine, stanje artikala prema katalogu,
 // provera telefona i okvirni datum isporuke. Bez zavisnosti od Reacta, da se lako testiraju.
 
@@ -18,6 +20,7 @@ export type CatalogProduct = {
   slug?: string | null;
   name?: string | null;
   category?: string | null;
+  fit?: string | null;
   retail?: number | string | null;
   sizes?: string[] | null;
   active?: boolean | null;
@@ -106,10 +109,14 @@ export type UpsellPick = {
   sizes: { size: string; inStock: boolean | null }[];
 };
 
+const isJeans = (p: CatalogProduct) =>
+  ["jeans", "farmerke"].includes(String(p.category ?? "").toLowerCase()) && p.fit !== "Cargo";
+
 /**
- * Preporuke za korpu: modeli koji nisu u korpi i imaju bar jednu veličinu na stanju.
- * Prednost imaju modeli sa veličinom koju kupac već uzima, pa modeli iz druge kategorije
- * (uz farmerke chino ili džeparke); inače ostaje redosled iz kataloga.
+ * Preporuke za korpu (i e-mailove): modeli koji nisu u korpi i imaju bar jednu veličinu na stanju.
+ * Farmerke uvek idu prve, jer na njima je najbolja marža (vlasnik, 30.11.2026). Unutar toga prednost
+ * imaju modeli sa veličinom koju kupac već uzima (jedan dodir), pa isti kroj kao u korpi; inače
+ * ostaje redosled iz kataloga.
  */
 export function pickUpsell(
   products: CatalogProduct[],
@@ -120,12 +127,13 @@ export function pickUpsell(
   const sizeWeight = new Map<string, number>();
   for (const i of items) sizeWeight.set(i.size, (sizeWeight.get(i.size) ?? 0) + (i.quantity ?? 1));
   const preferred = [...sizeWeight.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  const cartCategories = new Set(
-    products.filter((p) => p.id && inCart.has(p.id)).map((p) => p.category ?? ""),
+  const cartFits = new Set(
+    products.filter((p) => p.id && inCart.has(p.id) && p.fit).map((p) => p.fit as string),
   );
   const scored: (UpsellPick & { score: number; order: number })[] = [];
   products.forEach((p, order) => {
-    if (!p.id || inCart.has(p.id) || p.active === false || !(Number(p.retail) > 0) || !p.slug) return;
+    if (!p.id || inCart.has(p.id) || p.active === false || !(Number(p.retail) > 0) || !p.slug)
+      return;
     const stockKnown = !!p.stock && Object.keys(p.stock).length > 0;
     const sizes = (p.sizes ?? []).map((size) => ({
       size,
@@ -133,15 +141,32 @@ export function pickUpsell(
     }));
     if (!sizes.some((s) => s.inStock !== false)) return;
     const sameSize = !!preferred && sizes.some((s) => s.size === preferred && s.inStock !== false);
-    const otherCategory = !cartCategories.has(p.category ?? "");
+    const sameFit = !!p.fit && cartFits.has(p.fit);
     scored.push({
       product: p,
       size: sameSize ? preferred : null,
       sizes,
-      score: (sameSize ? 2 : 0) + (otherCategory ? 1 : 0),
+      score: (isJeans(p) ? 4 : 0) + (sameSize ? 2 : 0) + (sameFit ? 1 : 0),
       order,
     });
   });
   scored.sort((a, b) => b.score - a.score || a.order - b.order);
   return scored.slice(0, n).map(({ product, size, sizes }) => ({ product, size, sizes }));
+}
+
+/**
+ * Šta jedan komad po ceni `price` radi porudžbini, po istom pravilu popusta kao korpa i server:
+ * za koliko raste ukupan iznos i koliko popust na celu porudžbinu tada štedi.
+ * Primer: 1 par od 5.990 din u korpi, dodaje se drugi od 5.990 → popust 10% na 11.980 = 1.200 din,
+ * ukupno raste za 4.790 din.
+ */
+export function addOneEffect(subtotal: number, count: number, wheelPct: number, price: number) {
+  const before = bestDiscount(subtotal, count, wheelPct);
+  const after = bestDiscount(subtotal + price, count + 1, wheelPct);
+  const saving = Math.max(0, after.amount - before.amount);
+  return {
+    saving,
+    totalIncrease: price - saving,
+    unlocksBundle: before.source !== "bundle" && after.source === "bundle",
+  };
 }

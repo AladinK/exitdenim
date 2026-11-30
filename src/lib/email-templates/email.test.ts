@@ -91,8 +91,9 @@ describe("pomoćne funkcije za e-mail", () => {
       [{ product_id: "a", size: "32", quantity: 1 }],
       "test",
     );
-    expect(picks.map((p) => p.name)).toEqual(["Chino", "Farmerke"]);
-    expect(picks[0].image).toBe("https://www.exit.fashion/img/p/d.webp");
+    // Farmerke prve (marža), pa ostalo.
+    expect(picks.map((p) => p.name)).toEqual(["Farmerke", "Chino"]);
+    expect(picks[1].image).toBe("https://www.exit.fashion/img/p/d.webp");
   });
 
   it("probna porudžbina ima isti popust koji računa server", () => {

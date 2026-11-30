@@ -9,6 +9,7 @@ import {
   lineInfo,
   nationalPhone,
   pickUpsell,
+  addOneEffect,
   samePhone,
 } from "./cart-helpers";
 
@@ -50,12 +51,19 @@ describe("lineInfo", () => {
 
 describe("telefon", () => {
   it("prihvata uobičajene zapise", () => {
-    for (const v of ["064 123 4567", "+381 64 1234567", "064/123-45-67", "00387 61 234 567", "020 314 434"]) {
+    for (const v of [
+      "064 123 4567",
+      "+381 64 1234567",
+      "064/123-45-67",
+      "00387 61 234 567",
+      "020 314 434",
+    ]) {
       expect(isValidPhone(v)).toBe(true);
     }
   });
   it("odbija prekratke i brojeve sa slovima", () => {
-    for (const v of ["123", "064 12", "pozovi me", "064abc4567"]) expect(isValidPhone(v)).toBe(false);
+    for (const v of ["123", "064 12", "pozovi me", "064abc4567"])
+      expect(isValidPhone(v)).toBe(false);
   });
   it("isti broj u različitim zapisima je isti", () => {
     expect(nationalPhone("+381 64 123 4567")).toBe("0641234567");
@@ -80,8 +88,22 @@ describe("rok isporuke", () => {
 
 describe("pickUpsell", () => {
   const products: CatalogProduct[] = [
-    { id: "j1", slug: "j1", category: "farmerke", retail: 5990, sizes: ["32", "34"], stock: { "32": 1, "34": 1 } },
-    { id: "j2", slug: "j2", category: "farmerke", retail: 5990, sizes: ["32", "34"], stock: { "32": 0, "34": 1 } },
+    {
+      id: "j1",
+      slug: "j1",
+      category: "farmerke",
+      retail: 5990,
+      sizes: ["32", "34"],
+      stock: { "32": 1, "34": 1 },
+    },
+    {
+      id: "j2",
+      slug: "j2",
+      category: "farmerke",
+      retail: 5990,
+      sizes: ["32", "34"],
+      stock: { "32": 0, "34": 1 },
+    },
     { id: "c1", slug: "c1", category: "chino", retail: 5990, sizes: ["32"], stock: { "32": 1 } },
     { id: "k1", slug: "k1", category: "cargo", retail: 7500, sizes: ["34"], stock: { "34": 1 } },
     { id: "x1", slug: "x1", category: "chino", retail: 5990, sizes: ["32"], stock: { "32": 0 } },
@@ -92,14 +114,87 @@ describe("pickUpsell", () => {
     expect(ids).not.toContain("j1");
     expect(ids).not.toContain("x1");
   });
-  it("prvo modeli sa istom veličinom iz druge kategorije", () => {
+  it("farmerke uvek prve, pa ista veličina; chino i džeparke posle njih", () => {
     const picks = pickUpsell(products, [{ productId: "j1", size: "32", quantity: 1 }], 10);
-    expect(picks[0].product.id).toBe("c1");
-    expect(picks[0].size).toBe("32");
-    const j2 = picks.find((p) => p.product.id === "j2");
-    expect(j2?.size).toBeNull();
+    expect(picks.map((p) => p.product.id)).toEqual(["j2", "c1", "k1"]);
+    // j2 nema 32 na stanju: kupac bira veličinu sam; c1 ima 32, pa je dodavanje jednim dodirom.
+    expect(picks[0].size).toBeNull();
+    expect(picks[1].size).toBe("32");
+  });
+  it("među farmerkama prednost ima ista veličina, pa isti kroj", () => {
+    const jeans: CatalogProduct[] = [
+      {
+        id: "a",
+        slug: "a",
+        category: "jeans",
+        fit: "Slim",
+        retail: 5990,
+        sizes: ["32"],
+        stock: { "32": 1 },
+      },
+      {
+        id: "b",
+        slug: "b",
+        category: "jeans",
+        fit: "Relaxed",
+        retail: 5990,
+        sizes: ["34"],
+        stock: { "34": 1 },
+      },
+      {
+        id: "c",
+        slug: "c",
+        category: "jeans",
+        fit: "Relaxed",
+        retail: 5990,
+        sizes: ["32"],
+        stock: { "32": 1 },
+      },
+      {
+        id: "d",
+        slug: "d",
+        category: "jeans",
+        fit: "Slim",
+        retail: 5990,
+        sizes: ["32"],
+        stock: { "32": 1 },
+      },
+      {
+        id: "e",
+        slug: "e",
+        category: "cargo",
+        fit: "Cargo",
+        retail: 7500,
+        sizes: ["32"],
+        stock: { "32": 1 },
+      },
+    ];
+    const picks = pickUpsell(jeans, [{ productId: "a", size: "32", quantity: 1 }], 10);
+    expect(picks.map((p) => p.product.id)).toEqual(["d", "c", "b", "e"]);
   });
   it("vraća najviše n preporuka", () => {
     expect(pickUpsell(products, [{ productId: "j1", size: "32" }], 2)).toHaveLength(2);
+  });
+});
+
+describe("addOneEffect", () => {
+  it("drugi par otključava 10% na celu porudžbinu", () => {
+    expect(addOneEffect(5990, 1, 0, 5990)).toEqual({
+      saving: 1200,
+      totalIncrease: 4790,
+      unlocksBundle: true,
+    });
+  });
+  it("posle drugog para popust važi i za svaki sledeći", () => {
+    expect(addOneEffect(11980, 2, 0, 5990)).toEqual({
+      saving: 600,
+      totalIncrease: 5390,
+      unlocksBundle: false,
+    });
+  });
+  it("točak od 15% je već veći: dodatni par dobija tih 15%, bez otključavanja", () => {
+    const r = addOneEffect(5990, 1, 15, 5990);
+    expect(r.unlocksBundle).toBe(false);
+    expect(r.saving).toBe(900);
   });
 });
