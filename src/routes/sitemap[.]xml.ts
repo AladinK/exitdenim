@@ -1,8 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
+import heroCollection from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
+import heroOriginal from "@/assets/exit-original-cover.webp.asset.json";
+import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
+import studioDenim from "@/assets/exit-studio-denim.webp.asset.json";
+import straightDenim from "@/assets/exit-straight-denim.webp.asset.json";
+import studioCargo from "@/assets/exit-studio-cargo.webp.asset.json";
 
 const BASE_URL = "https://www.exit.fashion";
+
+/** Prave fotografije brenda na početnoj (naslovna, uređivački deo, džeparke), za Google slike. */
+const HOME_IMAGES = [
+  heroCollection,
+  heroOriginal,
+  cityDenim,
+  studioDenim,
+  straightDenim,
+  studioCargo,
+].map((asset) => `${BASE_URL}${asset.url}`);
 
 interface SitemapEntry {
   path: string;
@@ -21,7 +37,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/", changefreq: "weekly", priority: "1.0", images: HOME_IMAGES },
           { path: "/katalog", changefreq: "weekly", priority: "0.9" },
           ...[
             "/jeans",

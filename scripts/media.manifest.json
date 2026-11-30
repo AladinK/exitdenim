@@ -94,25 +94,25 @@
       "bytes": 6898
     },
     {
-      "file": "exit-concrete-trio.webp",
-      "url": "https://www.exit.fashion/media/exit-concrete-trio.webp",
-      "bytes": 92106,
+      "file": "exit-muske-farmerke-kolekcija.webp",
+      "url": "https://www.exit.fashion/media/exit-muske-farmerke-kolekcija.webp",
+      "bytes": 60332,
       "type": "image/webp",
-      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne i slika za deljenje linka; fajl je u repou"
+      "note": "Kolekcija 2021 (prava studijska fotografija): prvi slajd naslovne na tabletu i računaru; fajl je u repou"
     },
     {
-      "file": "exit-concrete-trio-share.jpg",
-      "url": "https://www.exit.fashion/media/exit-concrete-trio-share.jpg",
-      "bytes": 114621,
+      "file": "exit-muske-farmerke-kolekcija-telefon.webp",
+      "url": "https://www.exit.fashion/media/exit-muske-farmerke-kolekcija-telefon.webp",
+      "bytes": 57960,
+      "type": "image/webp",
+      "note": "Ista fotografija, isečak oko modela za telefon; fajl je u repou"
+    },
+    {
+      "file": "exit-muske-farmerke-kolekcija-share.jpg",
+      "url": "https://www.exit.fashion/media/exit-muske-farmerke-kolekcija-share.jpg",
+      "bytes": 62427,
       "type": "image/jpeg",
-      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne i slika za deljenje linka; fajl je u repou"
-    },
-    {
-      "file": "exit-concrete-duo-phone.webp",
-      "url": "https://www.exit.fashion/media/exit-concrete-duo-phone.webp",
-      "bytes": 65864,
-      "type": "image/webp",
-      "note": "Kampanja na betonu (decembar 2026): prvi slajd naslovne na telefonu (isečak sa sedećim modelom, produžen pod); fajl je u repou"
+      "note": "Ista fotografija, 1200 × 630 za deljenje linka početne; fajl je u repou"
     }
   ]
 }

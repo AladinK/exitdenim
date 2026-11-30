@@ -2,20 +2,21 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ecommerce } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
-// Prvi slajd: kampanja na betonu (decembar 2026). Telefon dobija uži isečak sa sedećim modelom.
-import campaign from "@/assets/exit-concrete-trio.webp.asset.json";
-import campaignPhone from "@/assets/exit-concrete-duo-phone.webp.asset.json";
+// Prvi slajd: prava studijska fotografija kolekcije (2021). Telefon dobija isečak oko modela.
+import collection from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
+import collectionPhone from "@/assets/exit-muske-farmerke-kolekcija-telefon.webp.asset.json";
 import city from "@/assets/exit-city-denim.webp.asset.json";
 import original from "@/assets/exit-original-cover.webp.asset.json";
 
 const SLIDES = [
-  { image: campaign.url, mobile: campaignPhone.url, title: "Muške farmerke.", caption: "Originalan karakter.", alt: "EXIT kampanja: muške farmerke, chino i cargo pantalone na modelima ispred betonskog zida", to: "/jeans" },
+  // position: model je desno od sredine i glava je pri vrhu fotografije, pa isečak ide od vrha i malo udesno.
+  { image: collection.url, mobile: collectionPhone.url, title: "Muške farmerke.", caption: "Proizvedene u Novom Pazaru.", alt: "EXIT Denim kolekcija: muškarac u tamnoplavoj teksas košulji i pocepanim muškim farmerkama", to: "/jeans", position: "60% 12%" },
   { image: city.url, mobile: city.url, title: "Teksas, izbliza.", caption: "Denim za svaki dan.", alt: "EXIT teksas u gradu, plave farmerke i košulja na modelu", to: "/katalog" },
   { image: original.url, mobile: original.url, title: "Vaš kroj.", caption: "Proizvedeno u Srbiji.", alt: "EXIT originalna studijska kolekcija farmerki", to: "/wide-flare" },
-] as const;
+] as const satisfies readonly { image: string; mobile: string; title: string; caption: string; alt: string; to: string; position?: string }[];
 
-/** Adrese prvog slajda, za preload u zaglavlju početne. */
-export const HERO_FIRST = { wide: campaign.url, phone: campaignPhone.url } as const;
+/** Prvi slajd, za preload i strukturirane podatke početne. */
+export const HERO_FIRST = { wide: collection.url, phone: collectionPhone.url, width: 1400, height: 933, alt: SLIDES[0].alt } as const;
 
 export function Hero() {
   const [active, setActive] = useState(0);
@@ -57,13 +58,13 @@ export function Hero() {
       <div className="exit-campaign-photo relative isolate overflow-hidden" data-active={active} data-playing={!paused && visible && !reduced}>
       {SLIDES.map((slide, index) => loaded.includes(index) && <picture key={slide.title} className="exit-campaign-frame absolute inset-0 -z-20" data-active={active === index} aria-hidden={active !== index}>
         <source media="(max-width: 767px)" srcSet={slide.mobile} />
-        <img src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "low"} loading="eager" width={1400} height={933} className="h-full w-full object-cover" />
+        <img src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "low"} loading="eager" width={1400} height={933} className="h-full w-full object-cover" style={"position" in slide ? { objectPosition: slide.position } : undefined} />
       </picture>)}
       <div className="exit-campaign-copy">
         <div className="exit-campaign-text-window"><div className="exit-campaign-text-track">
           {SLIDES.map((slide, index) => <div key={slide.title} className="exit-campaign-text" aria-hidden={active !== index} inert={active !== index}>
-            {index === 0 ? <h1 className="text-cover-foreground">{slide.title}</h1> : <h2 className="text-cover-foreground">{slide.title}</h2>}
-            <p className="text-cover-foreground text-sm">{slide.caption}</p>
+            {/* Naslov prvog slajda je H1 stranice: podnaslov ide u njega (isti izgled), da naslov kaže i odakle su farmerke. */}
+            {index === 0 ? <h1 className="text-cover-foreground">{slide.title} <span className="block mt-1.5 text-sm font-normal">{slide.caption}</span></h1> : <><h2 className="text-cover-foreground">{slide.title}</h2><p className="text-cover-foreground text-sm">{slide.caption}</p></>}
             <Button asChild variant="fashion" className="mt-3 h-9 px-5"><Link to={slide.to} onClick={() => ecommerce.cta("shop_all", "hero")}>Izaberite model</Link></Button>
           </div>)}
         </div></div>
