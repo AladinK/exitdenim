@@ -92,6 +92,27 @@
       "type": "image/webp",
       "note": "Slika za deljenje linka (WhatsApp, Viber, Facebook) iz Lovable podešavanja projekta",
       "bytes": 6898
+    },
+    {
+      "file": "exit-concrete-duo-mobile.webp",
+      "url": "https://www.exit.fashion/media/exit-concrete-duo-mobile.webp",
+      "bytes": 61106,
+      "type": "image/webp",
+      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
+    },
+    {
+      "file": "exit-concrete-trio.webp",
+      "url": "https://www.exit.fashion/media/exit-concrete-trio.webp",
+      "bytes": 92106,
+      "type": "image/webp",
+      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
+    },
+    {
+      "file": "exit-concrete-trio-share.jpg",
+      "url": "https://www.exit.fashion/media/exit-concrete-trio-share.jpg",
+      "bytes": 114621,
+      "type": "image/jpeg",
+      "note": "Kampanja na betonu (decembar 2026): naslovna slika početne i slika za deljenje linka; fajl je u repou"
     }
   ]
 }
