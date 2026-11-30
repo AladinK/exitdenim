@@ -14,13 +14,48 @@ import { din, fitSummary, homeFaqSchema, homeQuestions, minPrice } from "@/lib/h
 import { productsQuery } from "@/lib/product-queries";
 import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import share from "@/assets/exit-concrete-trio-share.jpg.asset.json";
+import share from "@/assets/exit-muske-farmerke-kolekcija-share.jpg.asset.json";
 import cargoStudio from "@/assets/exit-studio-cargo.webp.asset.json";
 
 // Slika za deljenje mora imati punu adresu, inače je WhatsApp, Viber i Facebook ne prikažu.
 const SHARE_IMAGE = `${BRAND.url}${share.url}`;
 // Ključna reč na početku naslova: domen je nov, a ime EXIT deli rezultate sa festivalom.
 const TITLE = "Muške farmerke proizvedene u Srbiji | EXIT Denim";
+
+/** Sajt i početna kao povezani entiteti (WebSite → WebPage → Organization), sa naslovnom fotografijom. */
+function homeWebsiteSchema(description: string) {
+  const home = `${BRAND.url}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${BRAND.url}/#website`,
+        name: BRAND.name,
+        url: home,
+        inLanguage: "sr-Latn",
+        publisher: { "@id": organizationSchema["@id"] },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${BRAND.url}/#webpage`,
+        url: home,
+        name: TITLE,
+        description,
+        inLanguage: "sr-Latn",
+        isPartOf: { "@id": `${BRAND.url}/#website` },
+        about: { "@id": organizationSchema["@id"] },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${BRAND.url}${HERO_FIRST.wide}`,
+          width: HERO_FIRST.width,
+          height: HERO_FIRST.height,
+          caption: HERO_FIRST.alt,
+        },
+      },
+    ],
+  };
+}
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -52,7 +87,7 @@ export const Route = createFileRoute("/")({
       ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "EXIT Denim", url: "https://www.exit.fashion/", inLanguage: "sr-Latn" }) },
+        { type: "application/ld+json", children: JSON.stringify(homeWebsiteSchema(description)) },
         ...(loaderData?.questions.length ? [{ type: "application/ld+json", children: JSON.stringify(homeFaqSchema(loaderData.questions)) }] : []),
       ],
     };

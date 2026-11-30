@@ -33,6 +33,19 @@ it("records the confirmed employee count", () => {
   expect(MANUFACTURING.employees).toBe(35);
 });
 it("records EU and former Yugoslav export markets without changing retail delivery scope", () => {
-  expect(MANUFACTURING.exportMarkets).toEqual(["Sve zemlje Evropske unije", "Zemlje bivše Jugoslavije"]);
+  expect(MANUFACTURING.exportMarkets).toEqual([
+    "Sve zemlje Evropske unije",
+    "Zemlje bivše Jugoslavije",
+  ]);
   expect(organizationSchema.areaServed.name).toBe("Srbija");
+});
+it("describes the brand for search and answer engines without new legal claims", () => {
+  expect(organizationSchema.logo.url).toBe("https://www.exit.fashion/media/exit-logo.png");
+  expect(organizationSchema.numberOfEmployees.value).toBe(35);
+  expect(organizationSchema).not.toHaveProperty("foundingLocation");
+  expect(organizationSchema.hasOfferCatalog.itemListElement.map((c) => c.url)).toEqual([
+    "https://www.exit.fashion/jeans",
+    "https://www.exit.fashion/chino",
+    "https://www.exit.fashion/cargo",
+  ]);
 });
