@@ -304,7 +304,6 @@ function Admin() {
                       </tbody>
                     </table>
                     {o.note && <div className="mt-3 text-sm italic text-muted-foreground border-l-2 border-border pl-3">{o.note}</div>}
-                    <PaketomatControl order={o} onChange={reload} />
                     <div className="mt-4 flex gap-2 flex-wrap">
                       {(["submitted", "confirmed", "shipped", "cancelled"] as const).map((s) => (
                         <button
@@ -325,7 +324,8 @@ function Admin() {
             <div className="space-y-3">
               {customerOrders.length === 0 && <div className="text-muted-foreground">Još nema retail porudžbina.</div>}
               {customerOrders.map((o) => (
-                <details key={o.id} className="border border-border rounded-sm bg-card">
+                <div key={o.id} className="border border-border rounded-sm bg-card">
+                <details>
                   <summary className="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 flex-wrap">
                     <div>
                       <div className="font-semibold">{o.order_number} · {o.customer_name}</div>
@@ -386,6 +386,8 @@ function Admin() {
                     </div>
                   </div>
                 </details>
+                <PaketomatControl order={o} onChange={reload} />
+                </div>
               ))}
             </div>
           )}
@@ -475,7 +477,7 @@ function PaketomatControl({ order, onChange }: { order: any; onChange: () => voi
   );
 
   return (
-    <div className="mt-4 border border-border rounded-sm px-4 py-3 text-sm">
+    <div className="border-t border-border px-5 py-3 text-sm">
       {on ? (
         <>
           <div className="flex items-start justify-between gap-3 flex-wrap">
