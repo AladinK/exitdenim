@@ -107,7 +107,9 @@ export type Database = {
           id: string
           note: string | null
           order_number: string
+          paketomat_reminder_at: string | null
           payment_method: string
+          pickup_point: string | null
           promo_code: string | null
           promo_pct: number
           shipping_address: string
@@ -131,7 +133,9 @@ export type Database = {
           id?: string
           note?: string | null
           order_number?: string
+          paketomat_reminder_at?: string | null
           payment_method?: string
+          pickup_point?: string | null
           promo_code?: string | null
           promo_pct?: number
           shipping_address: string
@@ -155,7 +159,9 @@ export type Database = {
           id?: string
           note?: string | null
           order_number?: string
+          paketomat_reminder_at?: string | null
           payment_method?: string
+          pickup_point?: string | null
           promo_code?: string | null
           promo_pct?: number
           shipping_address?: string

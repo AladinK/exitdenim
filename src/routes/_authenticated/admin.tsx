@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   listPartners, setPartnerStatus, listAllOrders, updateOrderStatus, adminStats,
   adminListProducts, upsertProduct, deleteProduct, upsertStock,
-  listAllCustomerOrders, updateCustomerOrderStatus, aiFillProduct,
+  listAllCustomerOrders, updateCustomerOrderStatus, setCustomerOrderPaketomat, aiFillProduct,
 } from "@/lib/admin.functions";
 import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS, type HomeAssetKey } from "@/lib/site-assets.functions";
 import { getMyProfile } from "@/lib/orders.functions";
@@ -304,6 +304,7 @@ function Admin() {
                       </tbody>
                     </table>
                     {o.note && <div className="mt-3 text-sm italic text-muted-foreground border-l-2 border-border pl-3">{o.note}</div>}
+                    <PaketomatControl order={o} onChange={reload} />
                     <div className="mt-4 flex gap-2 flex-wrap">
                       {(["submitted", "confirmed", "shipped", "cancelled"] as const).map((s) => (
                         <button
@@ -329,13 +330,14 @@ function Admin() {
                     <div>
                       <div className="font-semibold">{o.order_number} · {o.customer_name}</div>
                       <div className="text-xs text-muted-foreground">
-                        {o.email} · {o.phone} · {o.city}, {o.postal_code} · {new Date(o.created_at).toLocaleString("sr-RS")}
+                        {o.customer_email || "bez e-maila"} · {o.customer_phone} · {o.shipping_city}, {o.shipping_postal} · {new Date(o.created_at).toLocaleString("sr-RS")}
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <span className="text-sm tabular-nums">
                         {(o.customer_order_items || []).reduce((s: number, i: any) => s + i.quantity, 0)} kom · {Number(o.total).toLocaleString("sr-RS")} din
                       </span>
+                      {o.shipping_method === "paketomat" && <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded-sm font-semibold border border-foreground">Paketomat</span>}
                       <CustomerOrderStatusPill status={o.status} />
                     </div>
                   </summary>
@@ -344,14 +346,14 @@ function Admin() {
                       <div>
                         <div className="text-xs uppercase text-muted-foreground mb-1">Adresa isporuke</div>
                         <div>{o.customer_name}</div>
-                        <div>{o.address}</div>
-                        <div>{o.postal_code} {o.city}</div>
-                        <div>{o.country || "Srbija"}</div>
+                        <div>{o.shipping_address}</div>
+                        <div>{o.shipping_postal} {o.shipping_city}</div>
+                        <div>{o.customer_phone}</div>
                       </div>
                       <div>
                         <div className="text-xs uppercase text-muted-foreground mb-1">Plaćanje</div>
                         <div className="uppercase">{o.payment_method === "cod" ? "Pouzećem" : o.payment_method}</div>
-                        <div className="text-xs text-muted-foreground mt-2">Dostava: {Number(o.shipping).toLocaleString("sr-RS")} din</div>
+                        <div className="text-xs text-muted-foreground mt-2">Dostava: {Number(o.shipping_cost).toLocaleString("sr-RS")} din</div>
                         <div className="text-xs text-muted-foreground">Ukupno: <b className="text-foreground">{Number(o.total).toLocaleString("sr-RS")} din</b></div>
                       </div>
                     </div>
@@ -408,6 +410,110 @@ function Admin() {
         </div>
       </section>
     </Layout>
+  );
+}
+
+const PAKETOMAT_MESSAGES: Record<string, string> = {
+  sent: "Podsetnik je poslat kupcu na e-mail.",
+  already: "Podsetnik je već poslat ranije, nije poslat ponovo.",
+  "no-email": "Kupac nije ostavio e-mail, pa podsetnik nije poslat. Pošalji mu poruku na telefon.",
+  "not-configured": "Slanje e-maila nije podešeno na hostingu (RESEND_API_KEY), podsetnik nije poslat.",
+  error: "Slanje podsetnika nije uspelo. Pokušaj ponovo.",
+  none: "Porudžbina ide kurirom na adresu.",
+};
+
+/** Oznaka „ide na paketomat“ i e-mail podsetnik kupcu (rok 48 sati, plaćanje na kasi pumpe). */
+function PaketomatControl({ order, onChange }: { order: any; onChange: () => void | Promise<void> }) {
+  const setPaketomat = useServerFn(setCustomerOrderPaketomat);
+  const on = order.shipping_method === "paketomat";
+  const [editing, setEditing] = useState(false);
+  const [point, setPoint] = useState<string>(order.pickup_point || "");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const run = async (paketomat: boolean, resend = false) => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await setPaketomat({ data: { orderId: order.id, paketomat, pickupPoint: point, resend } });
+      setMsg(PAKETOMAT_MESSAGES[r.reminder] ?? null);
+      setEditing(false);
+      await onChange();
+    } catch (e) {
+      setMsg(`Greška: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const form = (
+    <div className="mt-3 space-y-2">
+      <input
+        value={point}
+        onChange={(e) => setPoint(e.target.value)}
+        maxLength={200}
+        placeholder="Koji paketomat, npr. NIS Petrol, Novi Pazar, Ul. …"
+        className="w-full border border-border rounded-sm px-3 py-2 text-sm bg-background"
+      />
+      <p className="text-xs text-muted-foreground">
+        Pouzeće može da se plati samo na Poštinim paketomatima na NIS Petrol i Gazprom pumpama (na kasi pumpe).
+        {!on && (order.customer_email
+          ? " Kupcu odmah ide e-mail: preuzmi u roku od 48 sati, plati na kasi pumpe, šta biva ako ne stigne."
+          : " Kupac nije ostavio e-mail, pa mu podsetnik pošalji porukom na telefon.")}
+      </p>
+      <div className="flex gap-2 flex-wrap">
+        <button disabled={busy} onClick={() => run(true)} className="px-3 py-1.5 text-xs border rounded-sm bg-foreground text-background border-foreground disabled:opacity-50">
+          {on
+            ? order.paketomat_reminder_at || !order.customer_email ? "Sačuvaj paketomat" : "Sačuvaj i pošalji podsetnik"
+            : order.customer_email ? "Označi i pošalji podsetnik" : "Označi"}
+        </button>
+        <button disabled={busy} onClick={() => { setEditing(false); setPoint(order.pickup_point || ""); }} className="px-3 py-1.5 text-xs border border-border rounded-sm">
+          Odustani
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="mt-4 border border-border rounded-sm px-4 py-3 text-sm">
+      {on ? (
+        <>
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <div className="text-xs uppercase text-muted-foreground mb-1">Ide na paketomat</div>
+              <div>{order.pickup_point || "Paketomat nije upisan"}</div>
+              <div className="text-xs text-muted-foreground mt-1">
+                {order.paketomat_reminder_at
+                  ? `Podsetnik poslat ${new Date(order.paketomat_reminder_at).toLocaleString("sr-RS")}`
+                  : order.customer_email ? "Podsetnik još nije poslat" : "Kupac nema e-mail, podsetnik ide samo porukom na telefon"}
+              </div>
+            </div>
+            {!editing && (
+              <div className="flex gap-2 flex-wrap">
+                {order.customer_email && (
+                  <button disabled={busy} onClick={() => run(true, Boolean(order.paketomat_reminder_at))} className="px-3 py-1.5 text-xs border border-border rounded-sm disabled:opacity-50">
+                    {order.paketomat_reminder_at ? "Pošalji podsetnik ponovo" : "Pošalji podsetnik"}
+                  </button>
+                )}
+                <button disabled={busy} onClick={() => setEditing(true)} className="px-3 py-1.5 text-xs border border-border rounded-sm">Promeni paketomat</button>
+                <button disabled={busy} onClick={() => run(false)} className="px-3 py-1.5 text-xs border border-border rounded-sm disabled:opacity-50">Vrati na kurira</button>
+              </div>
+            )}
+          </div>
+          {editing && form}
+        </>
+      ) : editing ? (
+        <>
+          <div className="text-xs uppercase text-muted-foreground">Ide na paketomat</div>
+          {form}
+        </>
+      ) : (
+        <button onClick={() => setEditing(true)} className="px-3 py-1.5 text-xs border border-border rounded-sm">
+          Ide na paketomat
+        </button>
+      )}
+      {msg && <p className="mt-2 text-xs">{msg}</p>}
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { SIZE_EXCHANGE } from "@/lib/brand";
+import { isPaketomat, PAKETOMAT } from "@/lib/paketomat";
 import type { TemplateEntry } from "./registry";
 import {
   allJeans,
@@ -45,6 +46,10 @@ interface Props {
   /** Okvirna isporuka; bez nje se računa od trenutka slanja. */
   eta?: string;
   recommendations?: EmailProduct[];
+  /** "paketomat" kad je vlasnik označio da paket ide na Poštin paketomat. */
+  shippingMethod?: string | null;
+  /** Koji paketomat, ako ga je vlasnik upisao. */
+  pickupPoint?: string | null;
 }
 
 type Copy = {
@@ -136,11 +141,26 @@ const FALLBACK: Copy = {
   recTitle: "Možda ti se dopadne",
 };
 
-const copyFor = (status?: string) => COPY[status ?? ""] ?? FALLBACK;
+// Paket ide na Poštin paketomat: pouzeće se plaća na kasi pumpe, ne kuriru.
+const SHIPPED_PAKETOMAT: Copy = {
+  ...COPY.shipped,
+  lead: (p) =>
+    `Paket smo poslali na Poštin paketomat. Kad stigne, Pošta Srbije ti šalje poruku sa kodom i paket te čeka ${PAKETOMAT.hours} sati.${p.total ? ` Na kasi pumpe plaćaš ${din(p.total)}.` : ""}`,
+  preview: (p) =>
+    `Preuzmi ga u roku od ${PAKETOMAT.hours} sati od poruke Pošte.${p.total ? ` Na kasi pumpe plaćaš ${din(p.total)}.` : ""}`,
+  help: {
+    title: "Nije stigla poruka ili ne stižeš?",
+    text: "Javi nam se i proverićemo pošiljku sa Poštom.",
+  },
+};
+
+const copyFor = (status?: string, method?: string | null) =>
+  status === "shipped" && isPaketomat(method) ? SHIPPED_PAKETOMAT : (COPY[status ?? ""] ?? FALLBACK);
 
 function OrderStatus(props: Props) {
   const { name, orderNumber, status, items = [], recommendations, address, phone } = props;
-  const c = copyFor(status);
+  const paketomat = isPaketomat(props.shippingMethod);
+  const c = copyFor(status, props.shippingMethod);
   const campaign = `status-${status || "promena"}`;
   const eta = c.eta ? props.eta || etaFor(c.eta.stage) : "";
   return (
@@ -162,10 +182,17 @@ function OrderStatus(props: Props) {
           promoCode={props.promoCode}
           shipping={props.shipping}
           total={props.total}
-          note="Plaćaš pouzećem, kuriru pri preuzimanju paketa."
+          totalLabel={paketomat ? "Za plaćanje" : undefined}
+          note={
+            paketomat
+              ? "Plaćaš na kasi benzinske pumpe, gotovinom ili karticom."
+              : "Plaćaš pouzećem, kuriru pri preuzimanju paketa."
+          }
         />
       ) : null}
-      {status === "confirmed" || status === "shipped" ? (
+      {(status === "confirmed" || status === "shipped") && paketomat ? (
+        <Info title="Paketomat" lines={[props.pickupPoint || "Poštin paketomat", name, phone]} />
+      ) : status === "confirmed" || status === "shipped" ? (
         <Info title="Adresa za dostavu" lines={[name, address, phone]} />
       ) : null}
       <HelpCard
@@ -184,7 +211,7 @@ function OrderStatus(props: Props) {
 export const template = {
   component: OrderStatus,
   subject: (d: Record<string, any>) =>
-    `Porudžbina #${d.orderNumber ?? ""} je ${copyFor(d.status).subject} — EXIT Denim`,
+    `Porudžbina #${d.orderNumber ?? ""} je ${copyFor(d.status, d.shippingMethod).subject} — EXIT Denim`,
   displayName: "Promena statusa porudžbine",
   previewData: { ...PREVIEW_ORDER, status: "shipped", orderedAt: "2026-11-27T19:41:00Z" },
 } satisfies TemplateEntry;

@@ -729,6 +729,103 @@ export function Info({ title, lines }: { title: string; lines: React.ReactNode[]
   );
 }
 
+/** Istaknut rok ili upozorenje: krupan red i kratko objašnjenje ispod. */
+export function Notice({ title, text }: { title: React.ReactNode; text?: React.ReactNode }) {
+  return (
+    <Section pad="28px 32px 0">
+      <table
+        {...TABLE}
+        width="100%"
+        className="x-card"
+        style={{
+          backgroundColor: C.card,
+          border: `2px solid ${C.ink}`,
+          borderRadius: "10px",
+          borderCollapse: "separate",
+        }}
+      >
+        <tbody>
+          <tr>
+            <td className="x-pad" style={{ padding: "20px" }}>
+              <Text style={{ fontSize: "20px", lineHeight: "26px", fontWeight: 700 }}>{title}</Text>
+              {text ? (
+                <Text
+                  className="x-soft"
+                  style={{ marginTop: "6px", fontSize: "14px", lineHeight: "21px", color: C.soft }}
+                >
+                  {text}
+                </Text>
+              ) : null}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </Section>
+  );
+}
+
+/** Numerisani koraci (npr. kako se preuzima paket). */
+export function Steps({
+  title,
+  steps,
+}: {
+  title: React.ReactNode;
+  steps: { title: React.ReactNode; text: React.ReactNode }[];
+}) {
+  return (
+    <Section pad="28px 32px 0">
+      <Text className="x-mute" style={{ fontSize: "13px", lineHeight: "18px", color: C.mute }}>
+        {title}
+      </Text>
+      <table {...TABLE} width="100%" style={{ marginTop: "4px" }}>
+        <tbody>
+          {steps.map((s, i) => (
+            <tr key={i}>
+              <td valign="top" width="36" style={{ width: "36px", paddingTop: "12px" }}>
+                <table {...TABLE}>
+                  <tbody>
+                    <tr>
+                      <td
+                        align="center"
+                        valign="middle"
+                        className="x-btn"
+                        {...legacy({ bgcolor: C.ink })}
+                        style={{
+                          width: "24px",
+                          height: "24px",
+                          backgroundColor: C.ink,
+                          borderRadius: "12px",
+                          fontFamily: FONT,
+                          fontSize: "13px",
+                          lineHeight: "24px",
+                          fontWeight: 700,
+                        }}
+                      >
+                        <span className="x-btn-t" style={{ color: "#FFFFFF" }}>
+                          {i + 1}
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+              <td valign="top" style={{ paddingTop: "12px" }}>
+                <Text style={{ fontWeight: 700 }}>{s.title}</Text>
+                <Text
+                  className="x-soft"
+                  style={{ marginTop: "2px", fontSize: "14px", lineHeight: "21px", color: C.soft }}
+                >
+                  {s.text}
+                </Text>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+  );
+}
+
 /** Dugme koje radi i u Outlooku (pozadina u ćeliji, razmak preko mso-padding-alt). */
 export function Button({
   href,

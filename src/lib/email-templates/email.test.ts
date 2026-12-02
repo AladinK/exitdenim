@@ -196,6 +196,52 @@ describe("izgled e-mailova", () => {
     expect(cancelled.html).not.toContain("Za kurira");
   });
 
+  it("paketomat: rok 48 sati, plaćanje na kasi pumpe, šta biva posle roka, bez reči o kuriru", async () => {
+    const { html, text, subject } = await renderTemplate(
+      "order-paketomat",
+      TEMPLATES["order-paketomat"].previewData!,
+    );
+    expect(subject).toBe(
+      "Porudžbina #EXR-261127-0042 ide u paketomat: preuzmi je u roku od 48 sati — EXIT Denim",
+    );
+    expect(html).toContain("Tvoj paket ide u paketomat");
+    expect(html).toContain("Preuzmi ga u roku od 48 sati");
+    expect(html).toContain("Paketomat na NIS Petrol pumpi, Novi Pazar");
+    expect(html).toContain("Stiže preko Vibera ili SMS-a na broj 064 123 4567");
+    expect(html).toContain("Pokaži kasiru kod iz poruke i plati 10.780 din, gotovinom ili karticom.");
+    expect(html).toContain("radno vreme pumpe");
+    expect(html).toContain("roka čuvanja od 5 radnih dana. Posle toga se vraća nama.");
+    expect(html).toContain("Za plaćanje");
+    expect(html).toContain("Piši nam na WhatsApp");
+    expect(html).not.toContain("kurir");
+    expect(text).toContain("48 sati");
+
+    // Bez upisanog paketomata i bez telefona rečenice ostaju cele.
+    const bare = await renderTemplate("order-paketomat", {
+      ...PREVIEW_ORDER,
+      phone: "",
+      pickupPoint: null,
+    });
+    expect(bare.html).toContain("Stiže preko Vibera ili SMS-a. U njoj je kod");
+    expect(bare.html).not.toContain(">Paketomat<");
+  });
+
+  it("status Na putu za paketomat: plaća se na kasi pumpe, ne kuriru", async () => {
+    const { html, subject } = await renderTemplate("order-status", {
+      ...STATUS_DATA,
+      status: "shipped",
+      shippingMethod: "paketomat",
+      pickupPoint: "Paketomat na NIS Petrol pumpi, Novi Pazar",
+    });
+    expect(subject).toBe("Porudžbina #EXR-261127-0042 je na putu — EXIT Denim");
+    expect(html).toContain("Paket smo poslali na Poštin paketomat.");
+    expect(html).toContain("paket te čeka 48 sati. Na kasi pumpe plaćaš 10.780 din.");
+    expect(html).toContain("Plaćaš na kasi benzinske pumpe, gotovinom ili karticom.");
+    expect(html).toContain("Paketomat na NIS Petrol pumpi, Novi Pazar");
+    expect(html).not.toContain("kurir");
+    expect(html).not.toContain("Adresa za dostavu");
+  });
+
   it("status bez artikala (stari poziv) i dalje ima naslov, broj i WhatsApp", async () => {
     const { html } = await renderTemplate("order-status", {
       name: "Marko",

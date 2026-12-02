@@ -253,7 +253,7 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
         const { data: o } = await context.supabase
           .from("customer_orders")
           .select(
-            "order_number, customer_email, customer_name, customer_phone, shipping_address, shipping_city, shipping_postal, subtotal, discount, promo_code, shipping_cost, total, created_at, customer_order_items(product_id, product_name, product_sku, size, quantity, unit_price)",
+            "order_number, customer_email, customer_name, customer_phone, shipping_address, shipping_city, shipping_postal, shipping_method, pickup_point, subtotal, discount, promo_code, shipping_cost, total, created_at, customer_order_items(product_id, product_name, product_sku, size, quantity, unit_price)",
           )
           .eq("id", data.orderId)
           .single();
@@ -288,6 +288,8 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
                 .join(", "),
               phone: o.customer_phone,
               orderedAt: o.created_at,
+              shippingMethod: o.shipping_method,
+              pickupPoint: o.pickup_point,
             },
             idempotencyKey: `order-status-${data.orderId}-${data.status}`,
           });
@@ -301,6 +303,81 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
 
 
 // ===== AI autofill for product form =====
+// Porudžbina ide na Poštin paketomat (ili se vraća na kurira).
+// Kad je vlasnik označi, kupcu odmah ide e-mail podsetnik da paket preuzme na vreme.
+// Podsetnik ide jednom; ponovo samo kad vlasnik izričito traži (resend).
+export const setCustomerOrderPaketomat = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        orderId: z.string().uuid(),
+        paketomat: z.boolean(),
+        pickupPoint: z.string().trim().max(200).optional(),
+        resend: z.boolean().optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const pickupPoint = data.pickupPoint?.trim() || null;
+    const { data: o, error } = await context.supabase
+      .from("customer_orders")
+      .update({
+        shipping_method: data.paketomat ? "paketomat" : "courier",
+        pickup_point: data.paketomat ? pickupPoint : null,
+      })
+      .eq("id", data.orderId)
+      .select(
+        "id, order_number, customer_email, customer_name, customer_phone, pickup_point, paketomat_reminder_at, subtotal, discount, promo_code, shipping_cost, total, customer_order_items(product_id, product_name, product_sku, size, quantity, unit_price)",
+      )
+      .single();
+    if (error) throw new Error(error.message);
+    if (!data.paketomat) return { reminder: "none" as const };
+    if (!o.customer_email) return { reminder: "no-email" as const };
+    if (o.paketomat_reminder_at && !data.resend) {
+      return { reminder: "already" as const, at: o.paketomat_reminder_at as string };
+    }
+
+    try {
+      const [{ sendTemplateEmail }, { orderEmailExtras }] = await Promise.all([
+        import("@/lib/email-templates/send-email"),
+        import("@/lib/email-templates/catalog.server"),
+      ]);
+      const { items } = await orderEmailExtras(
+        context.supabase,
+        o.customer_order_items ?? [],
+        "paketomat",
+      );
+      const sentAt = new Date().toISOString();
+      const result = await sendTemplateEmail("order-paketomat", o.customer_email, {
+        templateData: {
+          name: o.customer_name,
+          orderNumber: o.order_number,
+          phone: o.customer_phone,
+          pickupPoint: o.pickup_point,
+          items,
+          subtotal: Number(o.subtotal),
+          discount: Number(o.discount),
+          promoCode: o.promo_code,
+          shipping: Number(o.shipping_cost),
+          total: Number(o.total),
+        },
+        // Novi ključ za svako izričito ponovno slanje, isti za slučajni dupli klik.
+        idempotencyKey: `order-paketomat-${o.id}-${data.resend ? sentAt.slice(0, 16) : "prvi"}`,
+      });
+      if (!result.sent) return { reminder: "not-configured" as const };
+      await context.supabase
+        .from("customer_orders")
+        .update({ paketomat_reminder_at: sentAt })
+        .eq("id", o.id);
+      return { reminder: "sent" as const, at: sentAt };
+    } catch (e) {
+      console.error("Paketomat reminder email error", e);
+      return { reminder: "error" as const };
+    }
+  });
+
 export const aiFillProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
