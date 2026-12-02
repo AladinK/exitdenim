@@ -197,7 +197,7 @@ function ProdajnaMesta() {
               <p className="mt-4 serif text-2xl leading-tight">
                 Pišite nam na Viber ili WhatsApp i javićemo vam gde u vašem gradu možete da kupite EXIT.
               </p>
-              <a href="https://wa.me/381653176716" className="btn-outline mt-6 tabular-nums">+381 65 317 6716</a>
+              <a href="https://wa.me/381653716716" className="btn-outline mt-6 tabular-nums">+381 65 371 6716</a>
             </div>
             <div>
               <div className="eyebrow">Nema nas u vašem gradu?</div>

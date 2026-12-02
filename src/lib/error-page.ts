@@ -27,8 +27,8 @@ export function renderErrorPage(): string {
       <p>Greška je na našoj strani. Pokušajte ponovo za koji trenutak. Ako želite da poručite odmah, pišite nam ili pozovite.</p>
       <div class="actions">
         <button class="primary" onclick="location.reload()">Pokušajte ponovo</button>
-        <a class="secondary" href="https://wa.me/381653176716">Poručite preko WhatsApp-a</a>
-        <a class="secondary" href="tel:+381653176716">Pozovite +381 65 317 6716</a>
+        <a class="secondary" href="https://wa.me/381653716716">Poručite preko WhatsApp-a</a>
+        <a class="secondary" href="tel:+381653716716">Pozovite +381 65 371 6716</a>
         <a class="secondary" href="/">Nazad na početnu</a>
       </div>
     </main>

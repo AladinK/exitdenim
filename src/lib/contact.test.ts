@@ -31,9 +31,9 @@ describe("porudžbina porukom (rezervni put kada kasa ne radi)", () => {
 
   it("pravi ispravnu WhatsApp vezu sa kodiranim tekstom", () => {
     const href = whatsappHref("Zdravo, šaljem porudžbinu & pitanje");
-    expect(href.startsWith("https://wa.me/381653176716?text=")).toBe(true);
+    expect(href.startsWith("https://wa.me/381653716716?text=")).toBe(true);
     expect(decodeURIComponent(href.split("?text=")[1])).toBe("Zdravo, šaljem porudžbinu & pitanje");
-    expect(whatsappHref()).toBe("https://wa.me/381653176716");
+    expect(whatsappHref()).toBe("https://wa.me/381653716716");
   });
 
   it("pitanje o modelu navodi veličinu samo kada je izabrana", () => {

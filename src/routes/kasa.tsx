@@ -451,7 +451,7 @@ function CheckoutPage() {
                   "Dostava kurirskom službom za 2–5 radnih dana",
                   "Potvrdu porudžbine dobijate na email, ako ga upišete",
                   "98% pamuk, 2% elastin — proizvedeno u Srbiji",
-                  "Pomoć oko broja: 065 317 6716 (poziv, Viber, WhatsApp)",
+                  "Pomoć oko broja: 065 371 6716 (poziv, Viber, WhatsApp)",
                 ].map((t) => (
                   <li key={t} className="flex gap-2"><span className="text-primary">✓</span>{t}</li>
                 ))}

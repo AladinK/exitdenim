@@ -10,8 +10,8 @@ const url = "https://www.exit.fashion/proizvod/test";
 
 describe("public product facts", () => {
   it("uses the confirmed customer contact without the extra digit", () => {
-    expect(BRAND.phone).toBe("+381653176716");
-    expect(BRAND.whatsapp).toBe("https://wa.me/381653176716");
+    expect(BRAND.phone).toBe("+381653716716");
+    expect(BRAND.whatsapp).toBe("https://wa.me/381653716716");
   });
   it("preserves the standard 5990 RSD price", () => {
     expect(productSchema(product, url).offers.price).toBe(5990);

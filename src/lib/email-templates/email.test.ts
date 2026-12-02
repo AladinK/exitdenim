@@ -128,7 +128,7 @@ describe("izgled e-mailova", () => {
     expect(html).toMatch(/Primljena[\s\S]*Poslata[\s\S]*Isporučena/);
     expect(html).toContain("Piši nam na WhatsApp");
     expect(html).toContain(
-      "https://wa.me/381653176716?text=Zdravo%2C%20pi%C5%A1em%20u%20vezi%20porud%C5%BEbine%20EXR-261127-0042.",
+      "https://wa.me/381653716716?text=Zdravo%2C%20pi%C5%A1em%20u%20vezi%20porud%C5%BEbine%20EXR-261127-0042.",
     );
     expect(html).toContain("10% popusta na celu porudžbinu kad uzmeš 2 ili više komada");
     expect(html).toContain("Besplatna zamena veličine u roku od 7 dana");

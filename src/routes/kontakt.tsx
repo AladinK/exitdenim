@@ -40,8 +40,8 @@ function Kontakt() {
         <div className="container-x grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-px">
             {[
-              { icon: Phone, label: "Ahmed Kurtanović · Telefon", value: "+381 65 317 6716", href: "tel:+381653176716" },
-              { icon: MessageCircle, label: "WhatsApp · Viber", value: "+381 65 317 6716", href: "https://wa.me/381653176716" },
+              { icon: Phone, label: "Ahmed Kurtanović · Telefon", value: "+381 65 371 6716", href: "tel:+381653716716" },
+              { icon: MessageCircle, label: "WhatsApp · Viber", value: "+381 65 371 6716", href: "https://wa.me/381653716716" },
               { icon: Instagram, label: "Instagram", value: "@exit.denim", href: "https://instagram.com/exit.denim" },
               { icon: Mail, label: "Poslovni e-mail", value: BRAND.email, href: `mailto:${BRAND.email}` },
               { icon: MapPin, label: "Adresa · TRI-B DOO", value: `${BRAND.streetAddress}, ${BRAND.city}`, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND.streetAddress}, ${BRAND.city}, Srbija`)}` },

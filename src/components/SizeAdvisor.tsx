@@ -35,12 +35,12 @@ export function SizeAdvisor({ sizes, onPick }: { sizes: string[]; onPick: (s: st
                 <p className="font-medium">Preporučujemo broj {size}.</p>
                 <Button type="button" variant="outline" className="mt-2 w-full py-2.5" onClick={() => onPick(size)}>Izaberi broj {size}</Button>
               </>
-            ) : <p className="text-muted-foreground">Taj broj trenutno nemamo — pozovite 065 317 6716.</p>}
+            ) : <p className="text-muted-foreground">Taj broj trenutno nemamo — pozovite 065 371 6716.</p>}
           </div>
         )}
         <p className="mt-3 text-[12px] text-muted-foreground">
           Niste sigurni? Pišite na Viber/WhatsApp{" "}
-          <a href="tel:+381653176716" className="text-foreground underline underline-offset-4">065 317 6716</a> — pomoći ćemo da izaberete broj.
+          <a href="tel:+381653716716" className="text-foreground underline underline-offset-4">065 371 6716</a> — pomoći ćemo da izaberete broj.
         </p>
       </div>
     </details>
