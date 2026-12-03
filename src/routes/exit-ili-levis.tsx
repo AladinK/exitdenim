@@ -4,6 +4,8 @@ import { BRAND } from "@/lib/brand";
 import { loadCatalog } from "@/lib/catalog-loader";
 import { din } from "@/lib/home-content";
 import {
+  BETWEEN_SIZES,
+  EXIT_SIZES,
   LEVIS_CHECKED,
   LEVIS_CHECKED_LABEL,
   LEVIS_LOWEST_SALE,
@@ -17,7 +19,7 @@ import {
   exitJeansRange,
 } from "@/lib/levis-comparison";
 
-// Uporedna stranica EXIT i Levi's. Podaci i pravila su u src/lib/levis-comparison.ts.
+// Uporedna stranica EXIT i Levi's. Podaci, izvori i pravila poređenja su u src/lib/levis-comparison.ts.
 const URL = `${BRAND.url}/exit-ili-levis`;
 const TITLE = "EXIT ili Levi's farmerke: veličine, krojevi i cene | EXIT Denim";
 const DESC =
@@ -91,6 +93,8 @@ export const Route = createFileRoute("/exit-ili-levis")({
 });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+const small = "block text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
+const link = "underline underline-offset-4 hover:text-foreground";
 
 function Comparison() {
   const { rows, questions, fits, exit } = Route.useLoaderData();
@@ -103,8 +107,11 @@ function Comparison() {
         </nav>
         <h1 className="mt-4 text-[clamp(2rem,5.5vw,4rem)] leading-none">EXIT ili Levi's: koje farmerke da izaberete</h1>
         <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-          Ako ste do sada nosili Levi's, ovde je sve što vam treba da izaberete EXIT broj i kroj, i iskreno poređenje cena i
-          uslova. Stranicu je napisao EXIT Denim.
+          Ako ste do sada nosili Levi's, ovde je sve što vam treba da izaberete EXIT broj i kroj, uz iskreno poređenje cena i
+          uslova. Poređenje je napisao EXIT Denim.
+        </p>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Ažurirano <time dateTime={LEVIS_CHECKED}>{LEVIS_CHECKED_LABEL}</time>
         </p>
 
         <div className="mt-8 border border-border p-6 md:p-8">
@@ -137,32 +144,38 @@ function Comparison() {
       <div className="container-x pb-16 max-w-4xl space-y-14">
         <section id="poredjenje" className="scroll-mt-28">
           <h2 className="text-2xl md:text-3xl">Poređenje u tabeli</h2>
-          <div className="mt-5 overflow-x-auto border border-border">
-            <table className="w-full min-w-[560px] text-sm">
-              <thead>
-                <tr className="border-b border-border text-left">
-                  <th scope="col" className="p-3 w-[22%] font-semibold text-muted-foreground"><span className="sr-only">Svojstvo</span></th>
-                  <th scope="col" className="p-3 font-semibold">EXIT</th>
-                  <th scope="col" className="p-3 font-semibold">Levi's</th>
+          {/* Na telefonu svaki red ima naslov preko cele širine, a EXIT i Levi's stoje jedan pored drugog. */}
+          <table className="mt-5 block md:table w-full border border-border text-sm">
+            <thead className="hidden md:table-header-group">
+              <tr className="border-b border-border text-left">
+                <th scope="col" className="p-3 w-[22%] font-semibold"><span className="sr-only">Svojstvo</span></th>
+                <th scope="col" className="p-3 font-semibold">EXIT</th>
+                <th scope="col" className="p-3 font-semibold">Levi's</th>
+              </tr>
+            </thead>
+            <tbody className="block md:table-row-group">
+              {rows.map((r) => (
+                <tr key={r.label} className="grid grid-cols-2 md:table-row border-b border-border last:border-0 align-top">
+                  <th scope="row" className="col-span-2 px-3 pt-3 md:p-3 text-left font-semibold md:font-medium md:text-muted-foreground">
+                    {r.label}
+                  </th>
+                  <td className="p-3">
+                    <span aria-hidden="true" className={`${small} mb-1 md:hidden`}>EXIT</span>
+                    {r.exit}
+                  </td>
+                  <td className="p-3 border-l border-border md:border-l-0">
+                    <span aria-hidden="true" className={`${small} mb-1 md:hidden`}>Levi's</span>
+                    {r.levis}
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.label} className="border-b border-border last:border-0 align-top">
-                    <th scope="row" className="p-3 text-left font-medium text-muted-foreground">{r.label}</th>
-                    <td className="p-3">{r.exit}</td>
-                    <td className="p-3">{r.levis}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
           <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
             Levi's cene, sastav i poreklo prepisali smo {LEVIS_CHECKED_LABEL} sa javnih stranica prodavnice{" "}
-            <a href={LEVIS_SOURCE.url} {...ext} className="underline underline-offset-4 hover:text-foreground">{LEVIS_SOURCE.name}</a>{" "}
-            (sastav i poreklo za model{" "}
-            <a href={LEVIS_SAMPLE.url} {...ext} className="underline underline-offset-4 hover:text-foreground">{LEVIS_SAMPLE.model}, {LEVIS_SAMPLE.sku}</a>).
-            Cene se menjaju, pa aktuelnu cenu proverite u prodavnici.
+            <a href={LEVIS_SOURCE.url} {...ext} className={link}>{LEVIS_SOURCE.name}</a> (sastav i poreklo za model{" "}
+            <a href={LEVIS_SAMPLE.url} {...ext} className={link}>{LEVIS_SAMPLE.model}, {LEVIS_SAMPLE.sku}</a>). Cene se menjaju, pa
+            aktuelnu cenu proverite u prodavnici.
           </p>
         </section>
 
@@ -170,23 +183,55 @@ function Comparison() {
           <h2 className="text-2xl md:text-3xl">Nosite Levi's? Ovo je najbliži EXIT kroj</h2>
           <p className="mt-3 text-muted-foreground leading-relaxed">
             Krojeve smo uparili po opisu: koliko je kroj uzak u butini i kakva je nogavica. To nisu iste mere, jer svaki proizvođač
-            ima svoj kalup. Broj uzmite isti kao na Levi's, a ako ne pogodite, veličinu menjamo o našem trošku.
+            ima svoj kalup. Ako ne pogodite, veličinu menjamo o našem trošku.
           </p>
           <div className="mt-5 divide-y divide-border border-y border-border">
             {fits.map((f) => (
-              <div key={f.exit} className="py-4 grid gap-2 md:grid-cols-[1fr_1fr] md:gap-6">
+              <div key={f.exit} className="py-4 grid gap-3 md:grid-cols-2 md:gap-6">
                 <div>
-                  <div className="text-xs uppercase tracking-[0.14em] text-muted-foreground">Levi's</div>
+                  <span className={small}>Levi's</span>
                   <div className="mt-1 font-medium">{f.levis.join(", ")}</div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.14em] text-muted-foreground">EXIT</div>
-                  <Link to={f.to} className="mt-1 inline-block font-medium underline underline-offset-4 hover:text-accent">{f.exit}</Link>
+                  <span className={small}>EXIT</span>
+                  <Link to={f.to} className="mt-1 inline-block font-medium underline underline-offset-4 hover:text-accent">
+                    {f.exit}
+                  </Link>
                   <p className="mt-1 text-sm text-muted-foreground">{f.why}</p>
                 </div>
               </div>
             ))}
           </div>
+        </section>
+
+        <section id="brojevi" className="scroll-mt-28">
+          <h2 className="text-2xl md:text-3xl">Levi's broj, EXIT broj</h2>
+          <p className="mt-3 text-muted-foreground leading-relaxed">
+            Brojevi {EXIT_SIZES.slice(0, -1).join(", ")} i {EXIT_SIZES.at(-1)} isti su kao Levi's W brojevi: uzmite svoj broj. Za
+            Levi's brojeve koje ne šijemo:
+          </p>
+          <table className="mt-5 w-full border border-border text-sm">
+            <thead>
+              <tr className="border-b border-border text-left align-bottom">
+                <th scope="col" className="p-3 font-semibold">Levi's</th>
+                <th scope="col" className="p-3 font-semibold">Slim i Regular Slim</th>
+                <th scope="col" className="p-3 font-semibold">Relaxed i Bootcut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BETWEEN_SIZES.map((s) => (
+                <tr key={s.levis} className="border-b border-border last:border-0">
+                  <th scope="row" className="p-3 text-left font-medium">{s.levis}</th>
+                  <td className="p-3 tabular-nums">{s.narrow}</td>
+                  <td className="p-3 tabular-nums">{s.wide}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+            Uži kroj traži prvi veći broj, a komotniji može i manji. Brojeve manje od {EXIT_SIZES.at(0)} i veće od {EXIT_SIZES.at(-1)}{" "}
+            ne šijemo.
+          </p>
         </section>
 
         <section id="cene" className="scroll-mt-28">
@@ -195,32 +240,31 @@ function Comparison() {
             Redovne cene muških modela u prodavnici {LEVIS_SOURCE.name}, {LEVIS_CHECKED_LABEL} Na sniženju su neki modeli bili i
             jeftiniji: {LEVIS_LOWEST_SALE.model} smo videli za {din(LEVIS_LOWEST_SALE.price)}.
           </p>
-          <div className="mt-5 overflow-x-auto border border-border">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-left">
-                  <th scope="col" className="p-3 font-semibold">Model</th>
-                  <th scope="col" className="p-3 font-semibold text-right">Redovna cena</th>
+          <table className="mt-5 w-full border border-border text-sm">
+            <thead>
+              <tr className="border-b border-border text-left">
+                <th scope="col" className="p-3 font-semibold">Model</th>
+                <th scope="col" className="p-3 font-semibold text-right">Redovna cena</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LEVIS_PRICES.map((p) => (
+                <tr key={p.model} className="border-b border-border last:border-0">
+                  <th scope="row" className="p-3 text-left font-normal">{p.name}</th>
+                  <td className="p-3 text-right tabular-nums whitespace-nowrap">
+                    {p.min === p.max ? din(p.min) : `${din(p.min).replace(" din", "")} – ${din(p.max)}`}
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {LEVIS_PRICES.map((p) => (
-                  <tr key={p.model} className="border-b border-border last:border-0">
-                    <td className="p-3">{p.name}</td>
-                    <td className="p-3 text-right tabular-nums whitespace-nowrap">
-                      {p.min === p.max ? din(p.min) : `${din(p.min)} – ${din(p.max)}`}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </section>
 
         <section id="kada" className="scroll-mt-28 grid gap-6 md:grid-cols-2">
           <div className="border border-border p-6">
             <h2 className="text-xl md:text-2xl">Kada je Levi's bolji izbor</h2>
             <ul className="mt-4 space-y-2 text-muted-foreground leading-relaxed list-disc pl-5">
+              <li>Kad vam je važan poznat svetski brend.</li>
               <li>Kad vam treba tačna dužina nogavice (L) bez skraćivanja.</li>
               <li>Kad tražite kroj koji mi ne šijemo, na primer baggy ili barrel.</li>
               <li>Kad uhvatite veliko sniženje.</li>

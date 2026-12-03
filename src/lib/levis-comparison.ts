@@ -13,7 +13,8 @@ import { din, minPrice, soldOut } from "@/lib/home-content";
 import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 
 export const LEVIS_CHECKED = "2026-12-03";
-export const LEVIS_CHECKED_LABEL = "3. 12. 2026.";
+/** Sa tvrdim razmacima, da se datum ne lomi u dva reda. */
+export const LEVIS_CHECKED_LABEL = "3.\u00a012.\u00a02026.";
 
 export const LEVIS_SOURCE = {
   name: "Fashion&Friends",
@@ -77,6 +78,19 @@ export const FIT_MAP: { levis: string[]; exit: string; to: string; why: string }
     to: "/bootcut-farmerke",
     why: "Uži do kolena, pa se nogavica blago širi.",
   },
+];
+
+/** EXIT brojevi (isti kao Levi's W). */
+export const EXIT_SIZES = ["31", "32", "33", "34", "36", "38", "40"] as const;
+
+/**
+ * Levi's brojevi koje EXIT ne šije: koji EXIT broj uzeti. Pravilo je isto kao u vodiču
+ * („Šta ako sam između dve veličine?“): uži kroj veći broj, širi kroj može manji.
+ */
+export const BETWEEN_SIZES: { levis: string; narrow: string; wide: string }[] = [
+  { levis: "W35", narrow: "36", wide: "34 ili 36" },
+  { levis: "W37", narrow: "38", wide: "36 ili 38" },
+  { levis: "W39", narrow: "40", wide: "38 ili 40" },
 ];
 
 type Item = Parameters<typeof minPrice>[0][number] & { fit?: string | null };
@@ -172,7 +186,11 @@ export function comparisonQuestions(products: Item[]): Question[] {
   return [
     {
       q: "Da li su EXIT veličine iste kao Levi's?",
-      a: "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. Šijemo brojeve 31, 32, 33, 34, 36, 38 i 40. Dužinu nogavice ne birate posebno; ako vam je nogavica duga, krojač je skraćuje uz originalni porub.",
+      a: "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. Šijemo brojeve 31, 32, 33, 34, 36, 38 i 40. Dužinu nogavice ne birate posebno; ako vam je duga, krojač je može skratiti uz originalni porub.",
+    },
+    {
+      q: "Nosim Levi's W35, W37 ili W39. Koji EXIT broj da uzmem?",
+      a: "Te brojeve ne šijemo. Za Slim i Regular Slim uzmite prvi veći broj: za W35 36, za W37 38, za W39 40. Za Relaxed i Bootcut, koji su komotniji, možete uzeti i prvi manji broj. Ako ne pogodite, veličinu menjamo o našem trošku.",
     },
     {
       q: "Koliko koštaju Levi's farmerke u Srbiji?",
@@ -190,7 +208,7 @@ export function comparisonQuestions(products: Item[]): Question[] {
     },
     {
       q: "Koji EXIT kroj je najbliži Levi's 502?",
-      a: "Regular Slim: ima više mesta u butini i sedištu, a nogavica se blago sužava ka dnu, kao kod 502 Taper.",
+      a: "Regular Slim: ima više mesta u butini i sedištu, a nogavica se blago sužava ka dnu. Po opisu kroja to je najbliže modelu 502 Taper.",
     },
     {
       q: "Da li je EXIT kopija Levi's farmerki?",

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { LANDING_PAGES } from "@/lib/landing-pages";
 import {
+  BETWEEN_SIZES,
+  EXIT_SIZES,
   FIT_MAP,
   LEVIS_CHECKED,
   LEVIS_CHECKED_LABEL,
@@ -14,7 +16,7 @@ import {
   exitJeansRange,
 } from "./levis-comparison";
 
-const products = [
+const products: { category: string; fit: string; retail: string; stock: Record<string, number> }[] = [
   { category: "jeans", fit: "Slim", retail: "5990.00", stock: { "32": 3 } },
   { category: "jeans", fit: "Slim", retail: "6990.00", stock: { "32": 1 } },
   { category: "jeans", fit: "Regular Slim", retail: "5990.00", stock: { "33": 2 } },
@@ -26,7 +28,7 @@ const products = [
 describe("Levi's podaci", () => {
   it("datum provere je isti u oba oblika", () => {
     const [y, m, d] = LEVIS_CHECKED.split("-").map(Number);
-    expect(LEVIS_CHECKED_LABEL).toBe(`${d}. ${m}. ${y}.`);
+    expect(LEVIS_CHECKED_LABEL).toBe(`${d}.\u00a0${m}.\u00a0${y}.`);
   });
 
   it("cene su opsezi unutar ukupnog opsega koji smo videli", () => {
@@ -36,6 +38,17 @@ describe("Levi's podaci", () => {
       expect(p.max).toBeLessThanOrEqual(LEVIS_SEEN_RANGE.max);
     }
     expect(LEVIS_LOWEST_SALE.price).toBeLessThan(LEVIS_SEEN_RANGE.min);
+  });
+
+  it("brojevi između EXIT brojeva vode samo na brojeve koje šijemo", () => {
+    const sizes = new Set<string>(EXIT_SIZES);
+    for (const row of BETWEEN_SIZES) {
+      expect(sizes.has(row.levis.replace("W", ""))).toBe(false);
+      expect(sizes.has(row.narrow)).toBe(true);
+      for (const n of row.wide.split(" ili ")) expect(sizes.has(n)).toBe(true);
+      // Uži kroj: prvi veći broj od Levi's broja.
+      expect(Number(row.narrow)).toBe(Number(row.levis.slice(1)) + 1);
+    }
   });
 
   it("svaki EXIT kroj iz mape vodi na postojeću stranicu kroja", () => {

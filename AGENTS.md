@@ -64,6 +64,12 @@
 - Preview data is in `preview-data.ts` (real models and prices, invented customer); `email.test.ts` renders every template. To look at them, render with `renderEmail` and open the HTML in a browser.
 - Paketomat (owner's choice, 2 Dec 2026): checkout has no parcel-locker option; the owner marks an order „Ide na paketomat“ in the admin (optional locker name in `pickup_point`, `shipping_method = 'paketomat'`). That sends `order-paketomat` to the customer once (`paketomat_reminder_at`; again only with „Pošalji podsetnik ponovo“): pick up within 48 hours of Pošta's Viber/SMS, pay at the petrol station's cash desk in cash or by card, otherwise the parcel goes to the post office for the rest of the 5-working-day storage and then back to us. The „na putu“ status e-mail for such orders says the same instead of „Za kurira“. Pošta's rules live in `src/lib/paketomat.ts` with their sources; cash on delivery works only at Pošta's lockers at NIS Petrol and Gazprom stations (payment at standalone lockers was still only planned on 24 Nov 2026).
 
+## EXIT ili Levi's
+
+- `/exit-ili-levis` compares EXIT with Levi's for people who already wear Levi's (owner approved publishing on 3 Dec 2026): same waist number, the closest EXIT fit for each Levi's model, which EXIT number to take for W35/W37/W39, Levi's prices with date and source, when each is the better choice, and seven questions (FAQPage). Linked from the footer, the jeans guide, the homepage size answer, the sitemap and llms.txt.
+- Levi's facts (prices seen at Fashion&Friends, the 501 sample's material and origin, the check date `LEVIS_CHECKED`) live only in `src/lib/levis-comparison.ts`, each traceable to a public page. Refresh them every 3 months; if they cannot be refreshed, remove the prices rather than show stale ones. EXIT prices and fits always come from the live catalog.
+- The Serbian Advertising Act (art. 14, comparative advertising) applies: compare only verifiable properties, never present EXIT as a copy, replica or "the same as Levi's", never disparage the brand, and keep the authorship and trademark note. Fit pairs are by description, not by measurement; say so on the page. `levis-comparison.test.ts` guards the wording.
+
 ## Homepage
 
 - The owner chose to keep the existing homepage layout (30 Nov 2026, after comparing it with a full redesign): slider, category slides, four models, Jeanologia, photo grid, brand text, cargo story, size note. Add to it in the same type and spacing; do not restyle it.

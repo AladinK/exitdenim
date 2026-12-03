@@ -81,6 +81,7 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
     {
       q: "Koju veličinu da uzmem?",
       a: "Šijemo veličine 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, uzmite isti broj. Na strani svakog modela kalkulator preporučuje broj po visini i težini.",
+      link: { to: "/exit-ili-levis", label: "Levi's broj i kroj u EXIT-u" },
     },
     {
       q: "Kako se plaća i kada stiže paket?",
