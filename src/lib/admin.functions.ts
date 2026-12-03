@@ -24,6 +24,9 @@ const productSchema = z.object({
   active: z.boolean(),
   on_sale: z.boolean().optional(),
   sort_order: z.number().int(),
+  // Dužina nogavice po broju, cm (unutrašnji šav); null kad nije upisana.
+  inseam_cm: z.record(z.string().min(1).max(8), z.number().min(50).max(120)).nullable().optional(),
+  model_height_cm: z.number().int().min(140).max(220).nullable().optional(),
 });
 
 const stockSchema = z.object({

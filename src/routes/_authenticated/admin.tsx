@@ -11,6 +11,7 @@ import {
 } from "@/lib/admin.functions";
 import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS, type HomeAssetKey } from "@/lib/site-assets.functions";
 import { getMyProfile } from "@/lib/orders.functions";
+import { parseInseamDraft } from "@/lib/inseam";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
 
@@ -86,6 +87,10 @@ type AdminProduct = {
   gallery?: string[];
   active: boolean; sort_order: number;
   on_sale?: boolean;
+  /** Dužina nogavice po broju, cm (unutrašnji šav); null dok vlasnik ne upiše. */
+  inseam_cm?: Record<string, number> | null;
+  /** Visina modela sa fotografija, cm (natpis ispod galerije). */
+  model_height_cm?: number | null;
   stock: Record<string, number>;
 };
 
@@ -103,6 +108,9 @@ const EMPTY: AdminProduct = {
   description: "",
   image_url: null,
   active: true, sort_order: 0,
+  inseam_cm: null,
+  // Vlasnik: model koji nosi farmerke na fotografijama je visok 195 cm.
+  model_height_cm: 195,
   stock: Object.fromEntries(STD_SIZES.map((s) => [s, 100])),
 };
 
@@ -644,6 +652,11 @@ function ProductForm({
 }) {
   const [p, setP] = useState<AdminProduct>({ ...initial, sizes: [...(initial.sizes || [])] });
   const [stockDraft, setStockDraft] = useState<Record<string, number>>({ ...(initial.stock || {}) });
+  const [inseamDraft, setInseamDraft] = useState<Record<string, string>>(() =>
+    Object.fromEntries(Object.entries(initial.inseam_cm || {}).map(([size, cm]) => [size, String(cm).replace(".", ",")])),
+  );
+  const [inseamAll, setInseamAll] = useState("");
+  const [heightDraft, setHeightDraft] = useState(initial.model_height_cm ? String(initial.model_height_cm) : "");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -703,10 +716,18 @@ function ProductForm({
   };
 
   const submit = async () => {
-    setErr(null); setSaving(true);
+    setErr(null);
+    const inseam = parseInseamDraft(inseamDraft, p.sizes);
+    if (inseam.error) { setErr(inseam.error); return; }
+    const height = heightDraft.trim() ? Number(heightDraft.trim()) : null;
+    if (height != null && !(Number.isInteger(height) && height >= 140 && height <= 220)) {
+      setErr("Visina modela: upiši cm između 140 i 220, ili ostavi prazno.");
+      return;
+    }
+    setSaving(true);
     try {
       const entries = Object.entries(stockDraft).map(([size, quantity]) => ({ size, quantity: Number(quantity) || 0 }));
-      await onSave(p, entries);
+      await onSave({ ...p, inseam_cm: inseam.value, model_height_cm: height }, entries);
     } catch (e: any) {
       setErr(e.message || "Greška pri snimanju");
     } finally {
@@ -829,6 +850,60 @@ function ProductForm({
                   />
                 </div>
               ))}
+            </div>
+          </div>
+
+          <div>
+            <Label>Dužina nogavice po broju (cm)</Label>
+            <p className="text-[11px] text-muted-foreground mt-1">
+              Meri se po unutrašnjem šavu, od međunožja do dna nogavice. Prikazuje se na strani modela ispod izbora broja; prazno polje se ne prikazuje.
+            </p>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2">
+              {p.sizes.map((s) => (
+                <div key={s} className="border border-border p-2 text-center">
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{s}</div>
+                  <input
+                    inputMode="decimal"
+                    placeholder="—"
+                    aria-label={`Dužina nogavice za broj ${s}, cm`}
+                    value={inseamDraft[s] ?? ""}
+                    onChange={(e) => setInseamDraft({ ...inseamDraft, [s]: e.target.value })}
+                    className="w-full text-center bg-transparent tabular-nums font-semibold mt-1 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <input
+                className="input w-28"
+                inputMode="decimal"
+                placeholder="npr. 84"
+                aria-label="Ista dužina za sve brojeve, cm"
+                value={inseamAll}
+                onChange={(e) => setInseamAll(e.target.value)}
+              />
+              <button
+                type="button"
+                className="btn-outline text-xs px-3 py-2"
+                disabled={!inseamAll.trim()}
+                onClick={() => setInseamDraft(Object.fromEntries(p.sizes.map((s) => [s, inseamAll.trim()])))}
+              >
+                Ista za sve brojeve
+              </button>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <Label>Visina modela na fotografijama (cm)</Label>
+              <input
+                className="input mt-1 w-full"
+                inputMode="numeric"
+                placeholder="prazno = bez natpisa"
+                value={heightDraft}
+                onChange={(e) => setHeightDraft(e.target.value.replace(/\D/g, "").slice(0, 3))}
+              />
+              <p className="text-[11px] text-muted-foreground mt-1">Ispod fotografija piše: „Model na fotografijama je visok … cm.“</p>
             </div>
           </div>
 

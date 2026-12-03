@@ -70,6 +70,12 @@
 - Levi's facts (prices seen at Fashion&Friends, the 501 sample's material and origin, the check date `LEVIS_CHECKED`) live only in `src/lib/levis-comparison.ts`, each traceable to a public page. Refresh them every 3 months; if they cannot be refreshed, remove the prices rather than show stale ones. EXIT prices and fits always come from the live catalog.
 - The Serbian Advertising Act (art. 14, comparative advertising) applies: compare only verifiable properties, never present EXIT as a copy, replica or "the same as Levi's", never disparage the brand, and keep the authorship and trademark note. Fit pairs are by description, not by measurement; say so on the page. `levis-comparison.test.ts` guards the wording.
 
+## Leg length and model height
+
+- The owner wants fewer returns over length (3 Dec 2026). `products.inseam_cm` holds the leg length per size in cm, measured along the inside seam from crotch to hem (`{"32": 84}`); the admin product form has a field per size plus „Ista za sve brojeve“. The product page shows it right under the size picker with „Izmerite farmerke koje vam najbolje stoje: po unutrašnjem šavu, od međunožja do dna nogavice, i uporedite.“ (`src/components/InseamInfo.tsx`, rules in `src/lib/inseam.ts`) and as „Dužina nogavice“ in the details. Nothing about length shows until the owner enters it; never invent or estimate lengths.
+- `products.model_height_cm` is the caption under the gallery („Model na fotografijama je visok 195 cm.“; 195 for all jeans, owner 3 Dec 2026). The owner did not give the size the model wears or whether the hems are rolled; do not add them without him.
+- The owner decided the same day not to offer shortening (no hemming field, fee or no-return exception at checkout); do not add one without him.
+
 ## Homepage
 
 - The owner chose to keep the existing homepage layout (30 Nov 2026, after comparing it with a full redesign): slider, category slides, four models, Jeanologia, photo grid, brand text, cargo story, size note. Add to it in the same type and spacing; do not restyle it.

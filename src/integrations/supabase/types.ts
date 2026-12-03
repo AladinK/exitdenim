@@ -284,6 +284,8 @@ export type Database = {
           gallery: string[]
           id: string
           image_url: string | null
+          inseam_cm: Json | null
+          model_height_cm: number | null
           moq: number
           name: string
           on_sale: boolean
@@ -312,6 +314,8 @@ export type Database = {
           gallery?: string[]
           id?: string
           image_url?: string | null
+          inseam_cm?: Json | null
+          model_height_cm?: number | null
           moq?: number
           name: string
           on_sale?: boolean
@@ -340,6 +344,8 @@ export type Database = {
           gallery?: string[]
           id?: string
           image_url?: string | null
+          inseam_cm?: Json | null
+          model_height_cm?: number | null
           moq?: number
           name?: string
           on_sale?: boolean
@@ -557,6 +563,8 @@ export type Database = {
           gallery: string[] | null
           id: string | null
           image_url: string | null
+          inseam_cm: Json | null
+          model_height_cm: number | null
           moq: number | null
           name: string | null
           retail: number | null

@@ -1,7 +1,20 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function Gallery({ images, alt, sku, fit }: { images: string[]; alt: string; sku: string; fit: string }) {
+export function Gallery({
+  images,
+  alt,
+  sku,
+  fit,
+  caption,
+}: {
+  images: string[];
+  alt: string;
+  sku: string;
+  fit: string;
+  /** Natpis ispod fotografija (npr. visina modela). */
+  caption?: string | null;
+}) {
   const [active, setActive] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
   const go = (i: number) => {
@@ -66,6 +79,7 @@ export function Gallery({ images, alt, sku, fit }: { images: string[]; alt: stri
           ))}
         </div>
       )}
+      {caption && <p className="mt-2 px-5 md:px-0 text-[12px] text-muted-foreground">{caption}</p>}
     </div>
   );
 }

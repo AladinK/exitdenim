@@ -25,6 +25,7 @@ import { absoluteUrl } from "@/lib/image-urls";
 import { BRAND } from "@/lib/brand";
 import { fitGuidance } from "@/lib/fit-guidance";
 import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
+import { inseamSummary, inseamTable, modelCaption } from "@/lib/inseam";
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -147,6 +148,8 @@ function ProductDetail() {
     throw notFound();
   }
 
+  const inseamText = inseamSummary(inseamTable(product.inseam_cm, product.sizes));
+
   return (
     <Layout>
       <div className="container-x pt-10">
@@ -164,6 +167,7 @@ function ProductDetail() {
             alt={productAlt(product)}
             sku={product.sku}
             fit={product.fit}
+            caption={modelCaption(product.model_height_cm)}
           />
         </div>
 
@@ -209,6 +213,7 @@ function ProductDetail() {
                 <Spec label="Sastav" value={product.fabric} />
                 <Spec label="Težina" value={product.weight} />
                 <Spec label="Šifra" value={product.sku} />
+                {inseamText && <Spec label="Dužina nogavice" value={inseamText} />}
               </dl>
             </Section>
             <Section title="Ekološki pristup proizvodnji">

@@ -7,6 +7,7 @@ import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { Button } from "@/components/ui/button";
 import { SizeAdvisor } from "@/components/SizeAdvisor";
+import { InseamInfo } from "@/components/InseamInfo";
 import { BUNDLE } from "@/lib/discounts";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 
@@ -112,6 +113,8 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         }
         return null;
       })()}
+
+      <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
 
       <SizeAdvisor
         sizes={product.sizes.filter((s) => (product.stock?.[s] ?? 0) > 0)}
