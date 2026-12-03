@@ -45,6 +45,9 @@ function Guide() {
         <p className="mt-4 text-muted-foreground max-w-2xl">
           Jednostavni odgovori na {GUIDE_COUNT} pitanja: kako izabrati kroj, veličinu i dužinu, kako prati farmerke i kako ih nositi.
         </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Nosite Levi's? <Link to="/exit-ili-levis" className="underline underline-offset-4 hover:text-foreground">Pogledajte koji EXIT broj i kroj vam odgovara</Link>.
+        </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {GUIDE.map((s) => (
             <li key={s.id}>

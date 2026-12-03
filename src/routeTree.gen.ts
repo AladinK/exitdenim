@@ -16,6 +16,7 @@ import { Route as BootcutFarmerkeRouteImport } from './routes/bootcut-farmerke'
 import { Route as CargoRouteImport } from './routes/cargo'
 import { Route as ChinoRouteImport } from './routes/chino'
 import { Route as CroppedFarmerkeRouteImport } from './routes/cropped-farmerke'
+import { Route as ExitIliLevisRouteImport } from './routes/exit-ili-levis'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FlareFarmerkeRouteImport } from './routes/flare-farmerke'
 import { Route as JeansRouteImport } from './routes/jeans'
@@ -83,6 +84,11 @@ const ChinoRoute = ChinoRouteImport.update({
 const CroppedFarmerkeRoute = CroppedFarmerkeRouteImport.update({
   id: '/cropped-farmerke',
   path: '/cropped-farmerke',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExitIliLevisRoute = ExitIliLevisRouteImport.update({
+  id: '/exit-ili-levis',
+  path: '/exit-ili-levis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
+  '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
@@ -306,6 +313,7 @@ export interface FileRoutesByTo {
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
+  '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
@@ -350,6 +358,7 @@ export interface FileRoutesById {
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
+  '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
@@ -394,6 +403,7 @@ export interface FileRouteTypes {
     | '/cargo'
     | '/chino'
     | '/cropped-farmerke'
+    | '/exit-ili-levis'
     | '/faq'
     | '/flare-farmerke'
     | '/jeans'
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/cargo'
     | '/chino'
     | '/cropped-farmerke'
+    | '/exit-ili-levis'
     | '/faq'
     | '/flare-farmerke'
     | '/jeans'
@@ -479,6 +490,7 @@ export interface FileRouteTypes {
     | '/cargo'
     | '/chino'
     | '/cropped-farmerke'
+    | '/exit-ili-levis'
     | '/faq'
     | '/flare-farmerke'
     | '/jeans'
@@ -523,6 +535,7 @@ export interface RootRouteChildren {
   CargoRoute: typeof CargoRoute
   ChinoRoute: typeof ChinoRoute
   CroppedFarmerkeRoute: typeof CroppedFarmerkeRoute
+  ExitIliLevisRoute: typeof ExitIliLevisRoute
   FaqRoute: typeof FaqRoute
   FlareFarmerkeRoute: typeof FlareFarmerkeRoute
   JeansRoute: typeof JeansRoute
@@ -604,6 +617,13 @@ declare module '@tanstack/react-router' {
       path: '/cropped-farmerke'
       fullPath: '/cropped-farmerke'
       preLoaderRoute: typeof CroppedFarmerkeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exit-ili-levis': {
+      id: '/exit-ili-levis'
+      path: '/exit-ili-levis'
+      fullPath: '/exit-ili-levis'
+      preLoaderRoute: typeof ExitIliLevisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -872,6 +892,7 @@ const rootRouteChildren: RootRouteChildren = {
   CargoRoute: CargoRoute,
   ChinoRoute: ChinoRoute,
   CroppedFarmerkeRoute: CroppedFarmerkeRoute,
+  ExitIliLevisRoute: ExitIliLevisRoute,
   FaqRoute: FaqRoute,
   FlareFarmerkeRoute: FlareFarmerkeRoute,
   JeansRoute: JeansRoute,

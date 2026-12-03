@@ -60,6 +60,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
           { path: "/uslovi-kupovine", changefreq: "yearly", priority: "0.4" },
           { path: "/vodic-za-farmerke", changefreq: "monthly", priority: "0.8" },
+          { path: "/exit-ili-levis", changefreq: "monthly", priority: "0.7" },
           { path: "/prodajna-mesta", changefreq: "monthly", priority: "0.7" },
           { path: "/kontakt", changefreq: "monthly", priority: "0.5" },
         ];
