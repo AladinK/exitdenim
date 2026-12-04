@@ -1,0 +1,473 @@
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FitFigure } from "@/components/FitFigure";
+import { productsQuery } from "@/lib/product-queries";
+import type { ProductWithStock } from "@/lib/products.functions";
+import { fitPath } from "@/lib/seo-labels";
+import { formatCm, inseamFor } from "@/lib/inseam";
+import {
+  FIT_ADVISOR,
+  FIT_STORAGE_KEY,
+  PREFS,
+  THIGHS,
+  TUMMY,
+  adviseFits,
+  adviseSize,
+  hemOffsetForDrawing,
+  parseStoredBody,
+  verdictFor,
+  type Body,
+} from "@/lib/fit-advisor";
+
+const START: Body = {
+  height: FIT_ADVISOR.height.start,
+  weight: FIT_ADVISOR.weight.start,
+  tummy: "prosecan",
+  thighs: "prosecne",
+  pref: "usko",
+  waistCm: null,
+};
+
+const inStock = (p: ProductWithStock, size?: string | null) =>
+  size ? (p.stock?.[size] ?? 0) > 0 : Object.values(p.stock ?? {}).some((n) => n > 0);
+
+/**
+ * Savetnik za broj i kroj (vlasnik, 4. 12. 2026): uvek vidljiv ispod izbora broja. Kupac
+ * klizačima podesi visinu i težinu (po želji i obim struka), izabere građu i kako voli da
+ * farmerke sede, a figura u farmerkama ovog modela se menja uživo pored modela od 195 cm.
+ * Preporučuje broj (dugme ga bira) i kroj; ispod 185 cm prvo Cropped. Unos se pamti na uređaju.
+ */
+export function FitAdvisor({
+  product,
+  picked,
+  onPick,
+}: {
+  product: ProductWithStock;
+  picked: string | null;
+  onPick: (size: string) => void;
+}) {
+  const [body, setBody] = useState<Body>(START);
+  const [touched, setTouched] = useState(false);
+  const [useWaist, setUseWaist] = useState(false);
+  /** Kroj koji kupac gleda na figuri (dodir na kroj u listi); null = kroj ovog modela. */
+  const [previewFit, setPreviewFit] = useState<string | null>(null);
+  const { data: all = [] } = useQuery(productsQuery());
+
+  useEffect(() => {
+    try {
+      const saved = parseStoredBody(localStorage.getItem(FIT_STORAGE_KEY));
+      if (saved) {
+        setBody(saved);
+        setTouched(true);
+        setUseWaist(saved.waistCm != null);
+      }
+    } catch {
+      /* bez pamćenja (privatni režim) */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!touched) return;
+    try {
+      localStorage.setItem(FIT_STORAGE_KEY, JSON.stringify(body));
+    } catch {
+      /* bez pamćenja */
+    }
+  }, [body, touched]);
+
+  // Nova strana modela: figura opet nosi kroj tog modela.
+  useEffect(() => setPreviewFit(null), [product.id]);
+
+  const update = (patch: Partial<Body>) => {
+    setBody((b) => ({ ...b, ...patch }));
+    setTouched(true);
+  };
+
+  const isJeans = product.category === "jeans";
+  const available = product.sizes.filter((s) => (product.stock?.[s] ?? 0) > 0);
+  const size = adviseSize(useWaist ? body : { ...body, waistCm: null }, available);
+
+  const jeansInStock = useMemo(
+    () => all.filter((p) => p.category === "jeans" && p.active !== false && inStock(p)),
+    [all],
+  );
+  const fitsInStock = useMemo(
+    () => [...new Set(jeansInStock.map((p) => p.fit).filter(Boolean) as string[])],
+    [jeansInStock],
+  );
+  // Dok se katalog ne učita, računamo sa krojem ovog modela i Cropped-om ako je ovo Cropped.
+  const fitsKnown = fitsInStock.length ? fitsInStock : [product.fit].filter(Boolean);
+  const fits = isJeans ? adviseFits(body, fitsKnown) : [];
+  const verdict = verdictFor(body, product, fitsKnown.includes("Cropped"));
+
+  // Drugi modeli samo kad savetnik predlaže drugi kroj umesto ovog, u preporučenom broju.
+  const suggestFit = verdict?.suggest ?? null;
+  const suggestions = useMemo(() => {
+    if (!suggestFit || !isJeans) return [];
+    return jeansInStock
+      .filter((p) => p.fit === suggestFit && p.id !== product.id && inStock(p, size.ideal))
+      .slice(0, 2);
+  }, [jeansInStock, suggestFit, isJeans, product.id, size.ideal]);
+
+  const inseam = size.size ? inseamFor(product.inseam_cm, size.size) : null;
+  const shownFit = previewFit ?? product.fit ?? "Regular Slim";
+  const hemOffset = isJeans ? hemOffsetForDrawing(body.height, shownFit) : 0;
+  // Model sa fotografija (visina iz baze; 195 za farmerke). Bez visine nema ni poređenja.
+  const modelHeight = product.model_height_cm ?? null;
+  const figureLabel = `Ilustracija: figura visine ${body.height} cm u ovom modelu${modelHeight ? `, pored modela sa fotografija visokog ${modelHeight} cm` : ""}.`;
+
+  return (
+    <section className="exit-fit mt-5 border border-border p-4" aria-labelledby="exit-fit-title">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="exit-fit-title" className="text-[11px] font-semibold uppercase tracking-[0.16em]">
+          Pronađite svoj broj i kroj
+        </h2>
+      </div>
+
+      <div className="mt-3 grid grid-cols-[104px_1fr] gap-4 sm:grid-cols-[124px_1fr]">
+        <div>
+          <FitFigure
+            user={{ ...body, fit: shownFit, hemOffset }}
+            ghostHeight={modelHeight}
+            fit={shownFit}
+            color={product.color}
+            active={touched}
+            label={figureLabel}
+          />
+          <div className="mt-1.5 space-y-0.5 text-[10px] leading-tight text-muted-foreground">
+            <div className="flex items-center gap-1.5">
+              <span aria-hidden className="inline-block h-px w-3 bg-foreground" /> Vi ·{" "}
+              {body.height} cm
+            </div>
+            {previewFit && (
+              <button
+                type="button"
+                onClick={() => setPreviewFit(null)}
+                className="text-left text-foreground underline underline-offset-2"
+              >
+                Na figuri: {previewFit}. Vrati ovaj model
+              </button>
+            )}
+            {modelHeight && (
+              <div className="flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="inline-block w-3 border-t border-dashed border-muted-foreground"
+                />{" "}
+                Model · {modelHeight} cm
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="min-w-0 space-y-3">
+          <Range
+            id="fit-visina"
+            label="Visina"
+            unit="cm"
+            value={body.height}
+            min={FIT_ADVISOR.height.min}
+            max={FIT_ADVISOR.height.max}
+            onChange={(height) => update({ height })}
+          />
+          <Range
+            id="fit-tezina"
+            label="Težina"
+            unit="kg"
+            value={body.weight}
+            min={FIT_ADVISOR.weight.min}
+            max={FIT_ADVISOR.weight.max}
+            onChange={(weight) => update({ weight })}
+          />
+          {useWaist && (
+            <Range
+              id="fit-struk"
+              label="Obim struka"
+              unit="cm"
+              value={body.waistCm ?? FIT_ADVISOR.waist.start}
+              min={FIT_ADVISOR.waist.min}
+              max={FIT_ADVISOR.waist.max}
+              onChange={(waistCm) => update({ waistCm })}
+              hint="Izmerite tamo gde nosite farmerke."
+            />
+          )}
+          <button
+            type="button"
+            className="text-[11px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            onClick={() => {
+              const next = !useWaist;
+              setUseWaist(next);
+              update({ waistCm: next ? (body.waistCm ?? FIT_ADVISOR.waist.start) : null });
+            }}
+            aria-expanded={useWaist}
+          >
+            {useWaist ? "Ne znam obim struka" : "Znam obim struka (tačniji broj)"}
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-4 space-y-2">
+        {!useWaist && (
+          <Choice
+            label="Stomak"
+            options={TUMMY}
+            value={body.tummy}
+            onChange={(tummy) => update({ tummy })}
+          />
+        )}
+        {isJeans && (
+          <Choice
+            label="Butine"
+            options={THIGHS}
+            value={body.thighs}
+            onChange={(thighs) => update({ thighs })}
+          />
+        )}
+        <Choice
+          label="Da sede"
+          options={PREFS}
+          value={body.pref}
+          onChange={(pref) => update({ pref })}
+        />
+      </div>
+
+      <div className="mt-4 border-t border-border pt-4" aria-live="polite">
+        {!touched ? (
+          <p className="text-[13px] text-muted-foreground">
+            Pomerite klizače na svoju visinu i težinu: preporučićemo broj{isJeans ? " i kroj" : ""},
+            a figura će obući {isJeans ? "ove farmerke" : "ovaj model"}.
+          </p>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Vaš broj
+                </div>
+                <div
+                  key={size.ideal}
+                  className="text-3xl font-semibold tabular-nums animate-in fade-in duration-300"
+                >
+                  {size.ideal}
+                </div>
+              </div>
+              {size.size ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  aria-pressed={picked === size.size}
+                  onClick={() => onPick(size.size!)}
+                  className="px-4 py-2.5 text-[13px]"
+                >
+                  {picked === size.size ? `Izabran broj ${size.size}` : `Izaberi broj ${size.size}`}
+                </Button>
+              ) : (
+                <span className="max-w-[55%] text-right text-[12px] text-muted-foreground">
+                  Ovaj model u tom broju trenutno nemamo.
+                </span>
+              )}
+            </div>
+            {size.size && size.size !== size.ideal && (
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Broj {size.ideal} ovde nemamo na stanju; najbliži veći je {size.size}.
+              </p>
+            )}
+            {inseam != null && (
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Dužina nogavice u broju {size.size}: {formatCm(inseam)}.
+              </p>
+            )}
+
+            {verdict && (
+              <p
+                className={`mt-3 border-l-2 pl-3 text-[13px] leading-relaxed ${verdict.tone === "ok" ? "border-[var(--action)]" : "border-foreground"}`}
+              >
+                {verdict.text}
+                {verdict.suggest && fitPath(verdict.suggest) && (
+                  <>
+                    {" "}
+                    <Link
+                      to={fitPath(verdict.suggest)!}
+                      className="font-semibold underline underline-offset-4"
+                    >
+                      {verdict.suggest} modeli
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
+
+            {fits.length > 0 && (
+              <div className="mt-3">
+                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Krojevi za vas
+                </div>
+                <ol className="mt-1.5 space-y-1">
+                  {fits.map((f, i) => {
+                    const own = f.fit === product.fit;
+                    const shown = shownFit === f.fit;
+                    return (
+                      <li key={f.fit} className="flex items-stretch gap-1.5">
+                        <button
+                          type="button"
+                          aria-pressed={shown}
+                          onClick={() => setPreviewFit(own ? null : f.fit)}
+                          className={`flex min-w-0 flex-1 items-baseline gap-2 border px-2 py-1.5 text-left text-[13px] transition-colors ${shown ? "border-[var(--action)] bg-[var(--action-soft)]" : "border-transparent hover:border-border"}`}
+                        >
+                          <span className="w-4 shrink-0 tabular-nums text-muted-foreground">
+                            {i + 1}.
+                          </span>
+                          <span className="min-w-0">
+                            <span className="font-semibold">{f.fit}</span>
+                            {own && <span className="text-muted-foreground"> (ovaj model)</span>}
+                            <span className="text-muted-foreground"> · {f.why}</span>
+                          </span>
+                        </button>
+                        {!own && fitPath(f.fit) && (
+                          <Link
+                            to={fitPath(f.fit)!}
+                            className="flex shrink-0 items-center gap-1 px-1.5 text-[12px] font-semibold underline underline-offset-4"
+                            aria-label={`${f.fit} modeli`}
+                          >
+                            Modeli <ArrowRight className="h-3 w-3" aria-hidden />
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  Dodirnite kroj da ga vidite na figuri.
+                </p>
+              </div>
+            )}
+
+            {suggestions.length > 0 && (
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {suggestions.map((p) => (
+                  <Link
+                    key={p.id}
+                    to="/proizvod/$slug"
+                    params={{ slug: p.slug }}
+                    className="group flex items-center gap-2 border border-border p-2 hover:border-foreground"
+                  >
+                    {p.image_url && (
+                      <img
+                        src={p.image_url}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-14 w-11 shrink-0 bg-secondary object-cover"
+                      />
+                    )}
+                    <span className="min-w-0 text-[12px] leading-tight">
+                      <span className="line-clamp-2">{p.name}</span>
+                      <span className="mt-0.5 flex items-center gap-1 font-semibold tabular-nums">
+                        {Number(p.retail).toLocaleString("sr-RS")} RSD
+                        <ArrowRight
+                          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden
+                        />
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      <p className="mt-4 text-[12px] text-muted-foreground">
+        Naši brojevi prate Levi's: ako nosite Levi's farmerke, uzmite isti broj. Niste sigurni?
+        Pišite na Viber/WhatsApp{" "}
+        <a href="tel:+381653716716" className="text-foreground underline underline-offset-4">
+          065 371 6716
+        </a>
+        .
+      </p>
+    </section>
+  );
+}
+
+function Range({
+  id,
+  label,
+  unit,
+  value,
+  min,
+  max,
+  onChange,
+  hint,
+}: {
+  id: string;
+  label: string;
+  unit: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (v: number) => void;
+  hint?: string;
+}) {
+  const fill = ((value - min) / (max - min)) * 100;
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-[12px]">
+        <label htmlFor={id} className="text-muted-foreground">
+          {label}
+        </label>
+        <output htmlFor={id} className="font-semibold tabular-nums">
+          {value} {unit}
+        </output>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="exit-fit-range"
+        style={{ "--fill": `${fill}%` } as CSSProperties}
+        aria-valuetext={`${value} ${unit}`}
+      />
+      {hint && <div className="text-[10px] text-muted-foreground">{hint}</div>}
+    </div>
+  );
+}
+
+function Choice<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="grid grid-cols-[56px_1fr] items-center gap-2" role="group" aria-label={label}>
+      <span className="text-[12px] text-muted-foreground">{label}</span>
+      <div className="flex gap-1.5">
+        {options.map((o) => (
+          <Button
+            key={o.value}
+            type="button"
+            variant="outline"
+            aria-pressed={value === o.value}
+            onClick={() => onChange(o.value)}
+            className="min-w-0 flex-1 px-1.5 py-1.5 text-[12px]"
+          >
+            {o.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}

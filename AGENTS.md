@@ -76,6 +76,12 @@
 - `products.model_height_cm` is the caption under the gallery („Model na fotografijama je visok 195 cm.“; 195 for all jeans, owner 3 Dec 2026). The owner did not give the size the model wears or whether the hems are rolled; do not add them without him.
 - The owner decided the same day not to offer shortening (no hemming field, fee or no-return exception at checkout); do not add one without him.
 
+## Size and fit advisor
+
+- The owner wanted the height/weight size helper turned into an always-visible, interactive advisor (4 Dec 2026): `src/components/FitAdvisor.tsx` sits under the size picker on every product page (it replaced `SizeAdvisor`). Sliders for height and weight (optionally waist circumference), choices for tummy, thighs and how the jeans should sit, and a figure (`FitFigure.tsx`, plain SVG, no libraries) that changes live and wears the model's fit in its colour, standing in front of a dashed outline of the photo model (`products.model_height_cm`). Tapping a recommended fit previews it on the figure. „Izaberi broj“ picks the size; the inputs are remembered on the device (`exit_fit_v1`).
+- Rules live in `src/lib/fit-advisor.ts`. Owner's length rule: below 185 cm Cropped first (best length); 185–189 cm all fits, the leg is a little long; from 190 cm all fits. The size comes from the owner's height/weight rule in `size-calc.ts` (a more pronounced tummy adds one step; a known waist uses Levi's W = waist in inches; „komotnije“ adds one step), the next larger size in stock when that one is sold out. Thighs choose among fits (stronger thighs: Regular Slim, Relaxed, Bootcut). Only jeans get length and fit advice; chino and cargo get the size.
+- The hem on the drawing (folds when the leg is long, ankle showing when it is short) illustrates the owner's rule; it is never printed as centimetres. The only lengths shown are the owner's `inseam_cm`. When the owner adds his full size chart, base the advice on it instead of the estimate.
+
 ## Homepage
 
 - The owner chose to keep the existing homepage layout (30 Nov 2026, after comparing it with a full redesign): slider, category slides, four models, Jeanologia, photo grid, brand text, cargo story, size note. Add to it in the same type and spacing; do not restyle it.
