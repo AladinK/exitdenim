@@ -106,34 +106,38 @@ export function GalleryLightbox({
             {images.map((src, i) => {
               const zoomed = zoom && i === index;
               return (
+                // Slajd ne zavisi od veličine fotografije (ona je apsolutno u okviru), pa ga
+                // Safari ne može raširiti preko ekrana.
                 <div
                   key={src}
-                  className="flex h-full w-full shrink-0 snap-center items-center justify-center overflow-hidden px-2 pb-3"
+                  className="relative h-full min-w-0 shrink-0 grow-0 basis-full snap-center overflow-hidden"
                 >
-                  <img
-                    src={src}
-                    alt={i === 0 ? alt : `${alt} — pogled ${i + 1}`}
-                    loading={Math.abs(i - (start ?? 0)) <= 1 ? "eager" : "lazy"}
-                    decoding="async"
-                    draggable={false}
-                    onClick={(e) => {
-                      if (i !== index) return;
-                      setZoom(zoom ? null : point(e));
-                    }}
-                    onPointerMove={(e) => {
-                      if (zoomed) setZoom(point(e));
-                    }}
-                    style={
-                      zoomed
-                        ? {
-                            transform: `scale(${ZOOM})`,
-                            transformOrigin: `${zoom.x}% ${zoom.y}%`,
-                            touchAction: "none",
-                          }
-                        : undefined
-                    }
-                    className={`max-h-full max-w-full select-none object-contain transition-transform duration-200 motion-reduce:transition-none ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
-                  />
+                  <div className="absolute inset-x-2 top-0 bottom-3">
+                    <img
+                      src={src}
+                      alt={i === 0 ? alt : `${alt} — pogled ${i + 1}`}
+                      loading={Math.abs(i - (start ?? 0)) <= 1 ? "eager" : "lazy"}
+                      decoding="async"
+                      draggable={false}
+                      onClick={(e) => {
+                        if (i !== index) return;
+                        setZoom(zoom ? null : point(e));
+                      }}
+                      onPointerMove={(e) => {
+                        if (zoomed) setZoom(point(e));
+                      }}
+                      style={
+                        zoomed
+                          ? {
+                              transform: `scale(${ZOOM})`,
+                              transformOrigin: `${zoom.x}% ${zoom.y}%`,
+                              touchAction: "none",
+                            }
+                          : undefined
+                      }
+                      className={`absolute inset-0 h-full w-full select-none object-contain transition-transform duration-200 motion-reduce:transition-none ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+                    />
+                  </div>
                 </div>
               );
             })}

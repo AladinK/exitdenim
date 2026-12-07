@@ -173,9 +173,12 @@ function ProductDetail() {
 
       </div>
 
-      <section className="exit-product-detail md:container-x pt-3 md:py-8 pb-10 grid lg:grid-cols-12 gap-6 lg:gap-16">
+      {/* Kolona na telefonu je minmax(0, 1fr), a obe kolone imaju min-w-0: sadržaj (npr. traka
+          sa 11 sličica) više ne može da raširi stranu preko ekrana, što je na telefonu uvećavalo
+          i pomeralo glavnu fotografiju udesno. */}
+      <section className="exit-product-detail md:container-x pt-3 md:py-8 pb-10 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-6 lg:gap-16">
         {/* Gallery */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <Gallery
             images={[product.image_url, ...(((product as any).gallery as string[]) || [])].filter(Boolean) as string[]}
             alt={productAlt(product)}
@@ -186,7 +189,7 @@ function ProductDetail() {
         </div>
 
         {/* Info Panel */}
-        <div className="px-5 md:px-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0 px-5 md:px-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
           <div className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
             {product.category} · {product.fit} fit
           </div>

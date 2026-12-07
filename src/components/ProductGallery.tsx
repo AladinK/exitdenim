@@ -112,8 +112,8 @@ function Thumbs({
           onClick={() => onPick(i)}
           aria-label={`Prikaži fotografiju ${i + 1}`}
           aria-current={i === active ? "true" : undefined}
-          className={`relative aspect-[4/5] shrink-0 overflow-hidden border-2 bg-secondary transition-opacity ${
-            vertical ? "w-full" : "w-14 md:w-16"
+          className={`relative block shrink-0 appearance-none overflow-hidden border-2 bg-secondary p-0 transition-opacity ${
+            vertical ? "h-[90px] w-full" : "h-[70px] w-14 md:h-20 md:w-16"
           } ${i === active ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"}`}
         >
           <GalleryImg
@@ -122,7 +122,7 @@ function Thumbs({
             sizes="72px"
             quality={70}
             alt=""
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </button>
       ))}
@@ -180,37 +180,42 @@ export function Gallery({
               const el = e.currentTarget;
               setActive(Math.round(el.scrollLeft / el.clientWidth));
             }}
-            className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none bg-secondary"
+            className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-none bg-secondary"
           >
             {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setZoomFrom(i)}
-                aria-label={`Uvećaj fotografiju ${i + 1}${many ? ` od ${images.length}` : ""}`}
-                className="relative block aspect-[4/5] w-full shrink-0 snap-center overflow-hidden cursor-zoom-in"
-              >
-                {/* Podloga: ista fotografija, sitna i zamućena, popunjava okvir oko cele fotografije. */}
-                <img
-                  src={resizedImageUrl(src, 32, 50)}
-                  alt=""
-                  aria-hidden
-                  loading={i === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  draggable={false}
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-2xl"
-                />
-                <GalleryImg
-                  src={src}
-                  widths={GALLERY_WIDTHS}
-                  sizes={GALLERY_SIZES}
-                  priority={i === 0}
-                  alt={i === 0 ? alt : `${alt} — pogled ${i + 1}`}
-                  width={1440}
-                  height={1800}
-                  className="relative h-full w-full object-contain"
-                />
-              </button>
+              // Slajd i okvir su div-ovi, a fotografije su apsolutno postavljene: ništa u
+              // slajdu ne utiče na njegovu širinu. Safari na iPhone-u je ranije, zbog prirodne
+              // širine fotografije, širio slajd preko ekrana (slika uvećana i pomerena udesno).
+              <div key={src} className="relative min-w-0 shrink-0 grow-0 basis-full snap-center">
+                <div className="relative w-full overflow-hidden pt-[125%]">
+                  {/* Podloga: ista fotografija, sitna i zamućena, popunjava okvir oko cele fotografije. */}
+                  <img
+                    src={resizedImageUrl(src, 32, 50)}
+                    alt=""
+                    aria-hidden
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-2xl"
+                  />
+                  <GalleryImg
+                    src={src}
+                    widths={GALLERY_WIDTHS}
+                    sizes={GALLERY_SIZES}
+                    priority={i === 0}
+                    alt={i === 0 ? alt : `${alt} — pogled ${i + 1}`}
+                    width={1440}
+                    height={1800}
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setZoomFrom(i)}
+                    aria-label={`Uvećaj fotografiju ${i + 1}${many ? ` od ${images.length}` : ""}`}
+                    className="absolute inset-0 h-full w-full cursor-zoom-in appearance-none bg-transparent"
+                  />
+                </div>
+              </div>
             ))}
           </div>
 
