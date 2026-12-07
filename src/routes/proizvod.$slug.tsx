@@ -21,7 +21,7 @@ import { oldPrice, DISCOUNT_PCT } from "@/lib/pricing";
 import { productAlt, productKind, fitPath, categoryLink } from "@/lib/seo-labels";
 import { B2BSpecs } from "@/components/B2BSpecs";
 import { productBreadcrumbSchema, productSchema } from "@/lib/product-schema";
-import { absoluteUrl } from "@/lib/image-urls";
+import { absoluteUrl, GALLERY_SIZES, GALLERY_WIDTHS, imageSrcSet } from "@/lib/image-urls";
 import { BRAND } from "@/lib/brand";
 import { fitGuidance } from "@/lib/fit-guidance";
 import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
@@ -72,7 +72,21 @@ export const Route = createFileRoute("/proizvod/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        ...(img && p?.image_url ? [{ rel: "preload", as: "image", href: p.image_url, fetchPriority: "high" } as const] : []),
+        // Ista adresa koju galerija učitava prvu (sa srcset-om kad postoje smanjene verzije),
+        // da se fotografija ne preuzima dvaput.
+        ...(img && p?.image_url
+          ? [
+              {
+                rel: "preload",
+                as: "image",
+                href: p.image_url,
+                fetchPriority: "high",
+                ...(imageSrcSet(p.image_url, GALLERY_WIDTHS)
+                  ? { imageSrcSet: imageSrcSet(p.image_url, GALLERY_WIDTHS), imageSizes: GALLERY_SIZES }
+                  : {}),
+              } as const,
+            ]
+          : []),
       ],
       scripts: p
         ? [

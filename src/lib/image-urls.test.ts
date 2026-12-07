@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { absoluteUrl, parseImageRequest, publicImageUrl } from "./image-urls";
+import {
+  absoluteUrl,
+  canResize,
+  GALLERY_WIDTHS,
+  IMAGE_WIDTHS,
+  imageSrcSet,
+  parseImageRequest,
+  publicImageUrl,
+  resizedImageUrl,
+} from "./image-urls";
 
 describe("stalne adrese fotografija", () => {
   it("putanju iz skladišta pretvara u adresu sajta", () => {
@@ -51,5 +60,30 @@ describe("stalne adrese fotografija", () => {
     expect(parseImageRequest("p/products/a%5Cb.webp")).toBeNull();
     expect(parseImageRequest("p")).toBeNull();
     expect(parseImageRequest("p/%E0%A4%A.webp")).toBeNull();
+  });
+});
+
+describe("smanjene verzije fotografija", () => {
+  it("prave se samo za naše slike i samo kad je smanjivanje uključeno", () => {
+    expect(resizedImageUrl("/img/p/products/a.webp", 640, 75, true)).toBe(
+      "/_vercel/image?url=%2Fimg%2Fp%2Fproducts%2Fa.webp&w=640&q=75",
+    );
+    expect(resizedImageUrl("/img/p/products/a.webp", 640, 75, false)).toBe("/img/p/products/a.webp");
+    expect(resizedImageUrl("https://example.com/a.jpg", 640, 75, true)).toBe("https://example.com/a.jpg");
+    expect(resizedImageUrl("/media/exit.webp", 96, 60, true)).toBe("/_vercel/image?url=%2Fmedia%2Fexit.webp&w=96&q=60");
+    expect(canResize("/kasa", true)).toBe(false);
+    expect(canResize("/img/p/a.webp?x=1", true)).toBe(false);
+  });
+
+  it("srcset nabraja širine, a bez smanjivanja ga nema", () => {
+    expect(imageSrcSet("/img/p/a.webp", [640, 1080], 75, true)).toBe(
+      "/_vercel/image?url=%2Fimg%2Fp%2Fa.webp&w=640&q=75 640w, /_vercel/image?url=%2Fimg%2Fp%2Fa.webp&w=1080&q=75 1080w",
+    );
+    expect(imageSrcSet("/img/p/a.webp", [640], 75, false)).toBeUndefined();
+    expect(imageSrcSet(null, [640], 75, true)).toBeUndefined();
+  });
+
+  it("širine galerije su među dozvoljenima", () => {
+    for (const w of GALLERY_WIDTHS) expect(IMAGE_WIDTHS).toContain(w);
   });
 });

@@ -71,3 +71,44 @@ export function parseImageRequest(
   if (!contentType) return null;
   return { bucket: IMAGE_BUCKETS[code as ImageBucketCode], path, contentType };
 }
+
+// ---------------------------------------------------------------------------------------
+// Smanjene verzije fotografija za telefon i sličice (Vercel Image Optimization).
+//
+// Na Vercel-u vite.config.ts upisuje `images` u config.json, pa /_vercel/image?url=…&w=…
+// vraća fotografiju smanjenu na traženu širinu (WebP). Original na /img/... ostaje stalna
+// adresa (za pretraživače, deljenje i uvećanje). Lokalno i na drugim hostinzima smanjivanja
+// nema: srcset izostaje i sve ide u originalu, kao i ranije.
+
+/** Dozvoljene širine; moraju biti iste kao `images.sizes` u vite.config.ts. */
+export const IMAGE_WIDTHS = [32, 96, 192, 384, 640, 828, 1080, 1440, 1920] as const;
+export type ImageWidth = (typeof IMAGE_WIDTHS)[number];
+
+const RESIZE_ON = import.meta.env.VITE_IMAGE_OPTIMIZER === "vercel";
+/** Samo naše slike (/img/p, /img/s, /media) idu kroz smanjivanje. */
+const RESIZABLE = /^\/(img\/[ps]|media)\/[^?#]+$/;
+
+export function canResize(src: string | null | undefined, on = RESIZE_ON): src is string {
+  return on && !!src && RESIZABLE.test(src);
+}
+
+/** Smanjena verzija (ili original, kad smanjivanja nema). */
+export function resizedImageUrl(src: string, width: ImageWidth, quality = 75, on = RESIZE_ON): string {
+  if (!canResize(src, on)) return src;
+  return `/_vercel/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
+}
+
+/** srcset sa smanjenim verzijama; undefined kad smanjivanja nema (tada ide samo src). */
+export function imageSrcSet(
+  src: string | null | undefined,
+  widths: readonly ImageWidth[],
+  quality = 75,
+  on = RESIZE_ON,
+): string | undefined {
+  if (!canResize(src, on)) return undefined;
+  return widths.map((w) => `${resizedImageUrl(src, w, quality, on)} ${w}w`).join(", ");
+}
+
+/** Glavna fotografija na strani modela: širine i `sizes` (i za preload u <head>). */
+export const GALLERY_WIDTHS: readonly ImageWidth[] = [640, 828, 1080, 1440, 1920];
+export const GALLERY_SIZES = "(min-width: 1024px) 720px, 100vw";

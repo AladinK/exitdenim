@@ -37,6 +37,9 @@ export default defineConfig(({ mode }) => {
   const publicKey = firstOf(process.env, SUPABASE_PUBLISHABLE_KEY_NAMES);
   if (publicUrl) process.env.VITE_SUPABASE_URL = publicUrl;
   if (publicKey) process.env.VITE_SUPABASE_PUBLISHABLE_KEY = publicKey;
+  // Smanjene verzije fotografija postoje samo na Vercel-u (images ispod); kod ih tada koristi
+  // za srcset (src/lib/image-urls.ts). Lokalno i na drugim hostinzima ide original.
+  process.env.VITE_IMAGE_OPTIMIZER = process.env.VERCEL ? "vercel" : "";
 
   return {
     envDir: IGNORE_ENV_FILES ? false : undefined,
@@ -59,7 +62,27 @@ export default defineConfig(({ mode }) => {
       nitro({
         // Na Vercel-u server radi u Frankfurtu: blizu kupaca u Srbiji i blizu baze
         // (Supabase, eu-central-1). Ostali hostinzi ovo zanemaruju.
-        vercel: { functions: { regions: ["fra1"] } },
+        vercel: {
+          functions: { regions: ["fra1"] },
+          // Vercel Image Optimization (/_vercel/image): manje fotografije za telefon i
+          // sličice. Samo naše slike (/img/p, /img/s, /media), bez upita u adresi; širine
+          // moraju biti iste kao IMAGE_WIDTHS u src/lib/image-urls.ts. Imena fajlova se menjaju
+          // sa svakom novom fotografijom, pa smanjena verzija sme da se čuva 30 dana.
+          config: {
+            images: {
+              sizes: [32, 96, 192, 384, 640, 828, 1080, 1440, 1920],
+              domains: [],
+              // Vercel to podržava (Build Output API v3), a tip u Nitro-u ga još nema.
+              // @ts-expect-error localPatterns nedostaje u Nitro tipu za Vercel config
+              localPatterns: [
+                { pathname: "^/img/[ps]/.+$", search: "" },
+                { pathname: "^/media/.+$", search: "" },
+              ],
+              formats: ["image/webp"],
+              minimumCacheTTL: 2592000,
+            },
+          },
+        },
         // Fotografije u /media/ imaju stalna imena: pregledač ih čuva nedelju dana,
         // a u pozadini proverava da li ima novije verzije.
         routeRules: {
