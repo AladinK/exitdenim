@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readPromo, clearStoredPromo, type Promo } from "@/lib/promo";
 import { bestDiscount, type DiscountSource } from "@/lib/discounts";
-import { clampQty, type CatalogProduct } from "@/lib/cart-helpers";
+import { clampQty, lineKey, type CatalogProduct } from "@/lib/cart-helpers";
 import { track } from "@/lib/analytics";
 
 export type CartItem = {
@@ -16,6 +16,8 @@ export type CartItem = {
 };
 
 export type RemovedLine = { item: CartItem; index: number };
+/** Poslednja dodata stavka (ključ stavke i trenutak), da fioka može da potvrdi dodavanje. */
+export type AddedLine = { key: string; at: number };
 
 type CartCtx = {
   items: CartItem[];
@@ -39,6 +41,7 @@ type CartCtx = {
   remove: (productId: string, size: string) => void;
   /** Poslednja uklonjena stavka, dok se još može vratiti. */
   lastRemoved: RemovedLine | null;
+  lastAdded: AddedLine | null;
   undoRemove: () => void;
   /** Usklađuje cene, slike i nazive sa katalogom (server naplaćuje cenu iz kataloga). */
   syncWithCatalog: (products: CatalogProduct[]) => void;
@@ -75,6 +78,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [promo, setPromo] = useState<Promo | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [lastRemoved, setLastRemoved] = useState<RemovedLine | null>(null);
+  const [lastAdded, setLastAdded] = useState<AddedLine | null>(null);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -128,6 +132,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           }
           return [...cur, { ...item, quantity: Math.max(1, clampQty(qty)) }];
         });
+        setLastAdded({ key: lineKey(item), at: Date.now() });
       },
       update: (productId, size, qty) => {
         setItems((cur) =>
@@ -172,6 +177,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         });
       },
       lastRemoved,
+      lastAdded,
       undoRemove: () => {
         if (!lastRemoved) return;
         const { item, index } = lastRemoved;
@@ -209,7 +215,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         clearStoredPromo();
       },
     };
-  }, [items, open, promo, hydrated, lastRemoved]);
+  }, [items, open, promo, hydrated, lastRemoved, lastAdded]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

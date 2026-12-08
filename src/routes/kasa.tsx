@@ -2,25 +2,37 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { Check, ChevronDown, Loader2, Plus, RefreshCcw } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { useCart, CART_CONSTANTS } from "@/hooks/useCart";
+import { useCart, type CartItem } from "@/hooks/useCart";
 import { useCartCatalog } from "@/hooks/useCartCatalog";
+import { useInView } from "@/hooks/useInView";
 import { createCustomerOrder } from "@/lib/customer-orders.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { ecommerce } from "@/lib/analytics";
 import { reportPurchaseConversion } from "@/lib/google-ads";
-import { Button } from "@/components/ui/button";
 import { orderMessage, phoneHref, whatsappHref } from "@/lib/contact";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
-import { deliveryWindow, isValidPhone, lineKey } from "@/lib/cart-helpers";
-import { DiscountRow } from "@/components/CartPerks";
-import { BUNDLE } from "@/lib/discounts";
+import {
+  deliveryWindow,
+  din,
+  isValidPhone,
+  itemsLabel,
+  lineKey,
+  prettyPhone,
+  type LineInfo,
+} from "@/lib/cart-helpers";
+import { CartTotals, CheckoutSteps, DeliveryRoute, HelpLine } from "@/components/CartPerks";
+import { CartThumb } from "@/components/CartLine";
 
 export const Route = createFileRoute("/kasa")({
   head: () => ({
     meta: [
       { property: "og:title", content: "Kasa — EXIT Denim" },
-      { property: "og:description", content: "Završite narudžbinu. Plaćanje pouzećem, brza dostava." },
+      {
+        property: "og:description",
+        content: "Završite narudžbinu. Plaćanje pouzećem, brza dostava.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
@@ -37,14 +49,17 @@ const schema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Telefon je obavezan")
+    .min(1, "Upišite broj telefona")
     .max(40)
     .refine(isValidPhone, "Proverite broj, na primer 064 123 4567"),
   email: z
     .string()
     .trim()
     .max(255)
-    .refine((v) => v === "" || z.string().email().safeParse(v).success, "Proverite email ili ostavite polje prazno"),
+    .refine(
+      (v) => v === "" || z.string().email().safeParse(v).success,
+      "Proverite email ili ostavite polje prazno",
+    ),
   address: z.string().trim().min(3, "Upišite ulicu i broj").max(200),
   city: z.string().trim().min(2, "Upišite grad ili mesto").max(80),
   postal: z.string().trim().max(12),
@@ -72,6 +87,7 @@ function readSaved(): Saved | null {
   }
 }
 
+// prettier-ignore
 const POSTAL: Record<string, string> = {
   beograd: "11000", "novi sad": "21000", nis: "18000", kragujevac: "34000", subotica: "24000",
   zrenjanin: "23000", pancevo: "26000", cacak: "32000", "novi pazar": "36300", kraljevo: "36000",
@@ -92,13 +108,26 @@ const POSTAL: Record<string, string> = {
   zlatibor: "31315", cajetina: "31310", lucani: "32240", ljig: "14240", ub: "14210", lajkovac: "14224",
 };
 const norm = (s: string) =>
-  s.toLowerCase().trim().replace(/đ/g, "dj").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
+  s
+    .toLowerCase()
+    .trim()
+    .replace(/đ/g, "dj")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/\s+/g, " ");
 function postalFor(city: string): string | undefined {
   return POSTAL[norm(city)];
 }
 
+/**
+ * Kasa (vlasnik, 8.12.2026: korpa i kasa ne smeju da plaše novog kupca). Jedna kolona na telefonu:
+ * šta poručuje (sažeto, otvara se), kontakt, adresa, kako stiže i kako se plaća, pa pregled sa
+ * jednim dugmetom. Dugme i rečenica iznad njega jasno kažu da porudžbina znači plaćanje kuriru
+ * (Zakon o zaštiti potrošača, „Sl. glasnik RS“ 35/2026, čl. 32), a kupac neposredno pre slanja
+ * vidi modele, veličine, količine i ukupan iznos.
+ */
 function CheckoutPage() {
-  const { items, ready, subtotal, shipping, promo, total, clear, clearPromo } = useCart();
+  const { items, ready, count, total, shipping, promo, clear, clearPromo } = useCart();
   const { info, blocking } = useCartCatalog(true);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -115,29 +144,45 @@ function CheckoutPage() {
     note: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   // Tehnički neuspeh upisa (ne greška kupca): nudi se slanje iste porudžbine porukom.
   const [orderFailed, setOrderFailed] = useState(false);
   const [remember, setRemember] = useState(true);
   const [eta, setEta] = useState<string | null>(null);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  // Dok kupac kuca, lepljivo dugme se skloni: ne pokriva polja i ne skače iznad tastature.
+  const [typing, setTyping] = useState(false);
+  const typingTimer = useRef<number | undefined>(undefined);
   const refs = useRef<Partial<Record<FieldKey, HTMLInputElement | null>>>({});
   const restored = useRef(false);
+  const submitRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const submitVisible = useInView(submitRef, items.length > 0);
 
   // Podaci sa prošle kupovine (samo na ovom uređaju) popunjavaju prazna polja.
   useEffect(() => {
     setEta(deliveryWindow());
-    try { if (localStorage.getItem(NO_SAVE_KEY) === "1") setRemember(false); } catch {}
+    try {
+      if (localStorage.getItem(NO_SAVE_KEY) === "1") setRemember(false);
+    } catch {
+      /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
+    }
     const saved = readSaved();
     if (saved) {
       setForm((f) => {
         const next = { ...f };
         for (const k of FIELD_ORDER) {
           const v = saved[k];
-          if (typeof v === "string" && v && (!f[k] || (k === "country" && f[k] === "Srbija"))) next[k] = v;
+          if (typeof v === "string" && v && (!f[k] || (k === "country" && f[k] === "Srbija")))
+            next[k] = v;
         }
         return next;
       });
+      if (saved.country && norm(saved.country) !== "srbija") setCountryOpen(true);
     }
     restored.current = true;
   }, []);
@@ -153,14 +198,21 @@ function CheckoutPage() {
       try {
         if (remember) {
           const saved: Saved = {
-            name: form.name, phone: form.phone, email: form.email, address: form.address,
-            city: form.city, postal: form.postal, country: form.country,
+            name: form.name,
+            phone: form.phone,
+            email: form.email,
+            address: form.address,
+            city: form.city,
+            postal: form.postal,
+            country: form.country,
           };
           localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
         } else {
           localStorage.removeItem(SAVED_KEY);
         }
-      } catch {}
+      } catch {
+        /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
+      }
     }, 400);
     return () => clearTimeout(t);
   }, [form, remember]);
@@ -174,20 +226,31 @@ function CheckoutPage() {
   }, [ready, items.length, submitting]); // eslint-disable-line
 
   const gaItems = () =>
-    items.map((i) => ({ item_id: i.sku, item_name: i.name, item_variant: i.size, price: i.unitPrice, quantity: i.quantity }));
+    items.map((i) => ({
+      item_id: i.sku,
+      item_name: i.name,
+      item_variant: i.size,
+      price: i.unitPrice,
+      quantity: i.quantity,
+    }));
 
   useEffect(() => {
     if (ready && items.length > 0) ecommerce.beginCheckout(gaItems(), total);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
+  // Greška pri slanju se vidi odmah, i na telefonu gde je dugme na dnu ekrana.
+  useEffect(() => {
+    if (serverError) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [serverError]);
+
   const set = (k: keyof Form, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const validateField = (k: FieldKey) => {
-    const r = schema.shape[k].safeParse(form[k]);
+  const validateField = (k: FieldKey, value: string = form[k]) => {
+    const r = schema.shape[k].safeParse(value);
     setErrors((e) => ({ ...e, [k]: r.success ? undefined : r.error.issues[0]?.message }));
   };
 
@@ -196,17 +259,24 @@ function CheckoutPage() {
       const code = postalFor(v);
       const prevAuto = postalFor(f.city);
       const keep = f.postal && f.postal !== prevAuto;
-      return { ...f, city: v, postal: keep ? f.postal : code ?? (f.postal === prevAuto ? "" : f.postal) };
+      return {
+        ...f,
+        city: v,
+        postal: keep ? f.postal : (code ?? (f.postal === prevAuto ? "" : f.postal)),
+      };
     });
     if (errors.city) setErrors((e) => ({ ...e, city: undefined }));
   };
 
   const focusFirstError = (fe: Partial<Record<keyof Form, string>>) => {
     const first = FIELD_ORDER.find((k) => fe[k]);
-    const el = first ? refs.current[first] : null;
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    el.focus({ preventScroll: true });
+    if (first === "country") setCountryOpen(true);
+    window.setTimeout(() => {
+      const el = first ? refs.current[first] : null;
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+    }, 0);
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -215,7 +285,9 @@ function CheckoutPage() {
     setServerError(null);
     setOrderFailed(false);
     if (blocking) {
-      setServerError("U korpi je veličina koje više nema. Promenite je ili uklonite artikal u korpi, pa potvrdite porudžbinu.");
+      setServerError(
+        "U korpi je veličina koje više nema. Promenite je ili uklonite model u korpi, pa pošaljite porudžbinu.",
+      );
       return;
     }
     const parsed = schema.safeParse(form);
@@ -226,6 +298,7 @@ function CheckoutPage() {
         if (k && !fe[k]) fe[k] = iss.message;
       });
       setErrors(fe);
+      setTouched(Object.fromEntries(FIELD_ORDER.map((k) => [k, true])));
       focusFirstError(fe);
       return;
     }
@@ -239,7 +312,12 @@ function CheckoutPage() {
         data: {
           items: items.map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity })),
           contact: { email, name: parsed.data.name, phone: parsed.data.phone },
-          shipping: { address: parsed.data.address, city: parsed.data.city, postal: parsed.data.postal, country: parsed.data.country },
+          shipping: {
+            address: parsed.data.address,
+            city: parsed.data.city,
+            postal: parsed.data.postal,
+            country: parsed.data.country,
+          },
           note: parsed.data.note || null,
           // Server bira veći popust (2+ komada ili točak sreće), isto kao korpa.
           promo: promo ? { code: promo.code, pct: promo.pct } : null,
@@ -253,12 +331,15 @@ function CheckoutPage() {
           "exit_last_order",
           JSON.stringify({ number: res.orderNumber, email, phone: parsed.data.phone }),
         );
-      } catch {}
+      } catch {
+        /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
+      }
       clear();
       clearPromo();
       navigate({ to: "/porudzbina/$number", params: { number: res.orderNumber } });
-    } catch (err: any) {
-      const message = typeof err?.message === "string" ? err.message : "";
+    } catch (err: unknown) {
+      const raw = (err as { message?: unknown } | null)?.message;
+      const message = typeof raw === "string" ? raw : "";
       // Poruke o artiklu i podacima su namenjene kupcu; tehničke greške se ne prikazuju doslovno.
       const forCustomer = /^(Veličina|Artikal|Telefon|Email)/.test(message);
       setServerError(
@@ -277,56 +358,202 @@ function CheckoutPage() {
     name: k,
     value: form[k],
     error: errors[k],
-    inputRef: (el: HTMLInputElement | null) => { refs.current[k] = el; },
-    onBlur: () => { if (form[k]) validateField(k); },
+    valid:
+      !!touched[k] &&
+      !errors[k] &&
+      form[k].trim() !== "" &&
+      schema.shape[k].safeParse(form[k]).success,
+    inputRef: (el: HTMLInputElement | null) => {
+      refs.current[k] = el;
+    },
+    onBlur: () => {
+      let value = form[k];
+      if (k === "phone") {
+        value = prettyPhone(value);
+        if (value !== form.phone) setForm((f) => ({ ...f, phone: value }));
+      }
+      if (value.trim()) {
+        setTouched((t) => ({ ...t, [k]: true }));
+        validateField(k, value);
+      }
+    },
   });
 
-  return (
-    <Layout>
-      <section className="container-x py-12 md:py-16 pb-32 lg:pb-16">
-        <div className="eyebrow">Kasa</div>
-        <h1 className="mt-4 text-4xl md:text-5xl">Završite porudžbinu</h1>
+  const payLabel = "Poruči — plaćam pouzećem";
+  const isField = (el: EventTarget) =>
+    el instanceof HTMLElement &&
+    /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) &&
+    (el as HTMLInputElement).type !== "checkbox";
+  const onFocusIn = (e: React.FocusEvent) => {
+    if (!isField(e.target)) return;
+    window.clearTimeout(typingTimer.current);
+    setTyping(true);
+  };
+  const onFocusOut = (e: React.FocusEvent) => {
+    if (!isField(e.target)) return;
+    window.clearTimeout(typingTimer.current);
+    typingTimer.current = window.setTimeout(() => setTyping(false), 150);
+  };
 
-        <form onSubmit={onSubmit} noValidate className="mt-10 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-10">
-          {/* LEFT: form */}
-          <div className="lg:col-span-8 space-y-8 min-w-0">
-            <fieldset className="border border-border p-6 min-w-0">
-              <legend className="px-2 text-[11px] uppercase tracking-[0.22em] font-medium">Kontakt</legend>
-              <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4 mt-2">
-                <Field label="Ime i prezime" {...fieldProps("name")} onChange={(v) => set("name", v)} autoComplete="name" placeholder="Marko Marković" required />
-                <Field label="Telefon" {...fieldProps("phone")} onChange={(v) => set("phone", v)} type="tel" inputMode="tel" autoComplete="tel" placeholder="064 123 4567" required />
-                <div className="md:col-span-2">
-                  <Field
-                    label="Email (opciono, za potvrdu porudžbine)"
-                    {...fieldProps("email")}
-                    onChange={(v) => set("email", v)}
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="ime@primer.com"
-                  />
-                </div>
+  return (
+    <Layout footer="compact">
+      <section className="exit-checkout container-x">
+        <CheckoutSteps current={2} />
+        <header className="exit-checkout-head">
+          <h1>Podaci za dostavu</h1>
+          <p>Bez naloga i bez kartice. Plaćate kuriru kad stigne paket.</p>
+        </header>
+
+        <form
+          id="kasa-form"
+          onSubmit={onSubmit}
+          onFocus={onFocusIn}
+          onBlur={onFocusOut}
+          noValidate
+          className="exit-checkout-grid"
+        >
+          {/* Telefon: šta se poručuje, sažeto; dodir otvara stavke i zbir. */}
+          <div className="exit-co-mobile-summary lg:hidden">
+            <button
+              type="button"
+              className="exit-co-summary-toggle"
+              aria-expanded={summaryOpen}
+              aria-controls="kasa-stavke"
+              onClick={() => setSummaryOpen((o) => !o)}
+            >
+              <span className="exit-co-thumbs" aria-hidden="true">
+                {items.slice(0, 3).map((it) => (
+                  <span key={lineKey(it)}>
+                    <CartThumb src={it.image} sizes="40px" />
+                  </span>
+                ))}
+              </span>
+              <span className="exit-co-summary-label">
+                <b>Vaša porudžbina</b>
+                <span>
+                  {itemsLabel(count)} · {summaryOpen ? "sakrij" : "prikaži"}
+                </span>
+              </span>
+              <span className="exit-co-summary-total">{din(total)}</span>
+              <ChevronDown aria-hidden="true" data-open={summaryOpen || undefined} />
+            </button>
+            {summaryOpen && (
+              <div id="kasa-stavke" className="exit-co-summary-body">
+                <SummaryLines items={items} info={info} />
+                <CartTotals detailed showCode={false} />
+                <Link to="/korpa" className="exit-text-link mt-3">
+                  Izmeni korpu
+                </Link>
               </div>
-              {!user && (
-                <p className="mt-4 text-[12px] text-muted-foreground">
-                  Kupovina bez naloga. <Link to="/auth" className="link-underline">Prijavite se</Link> da sačuvate porudžbine.
+            )}
+          </div>
+
+          <div className="exit-co-form">
+            <section aria-labelledby="kasa-kontakt" className="exit-co-section">
+              <div className="exit-co-section-head">
+                <h2 id="kasa-kontakt">Kontakt</h2>
+                {!user && (
+                  <Link to="/auth" className="exit-co-login">
+                    Imate nalog? Prijavite se
+                  </Link>
+                )}
+              </div>
+              <Field
+                label="Ime i prezime"
+                {...fieldProps("name")}
+                onChange={(v) => set("name", v)}
+                autoComplete="name"
+              />
+              <Field
+                label="Telefon"
+                hint="Za isporuku i pitanja o porudžbini"
+                {...fieldProps("phone")}
+                onChange={(v) => set("phone", v)}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="064 123 4567"
+              />
+              <Field
+                label="Email"
+                optional
+                hint="Šaljemo potvrdu i javljamo kad paket krene"
+                {...fieldProps("email")}
+                onChange={(v) => set("email", v)}
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+              />
+            </section>
+
+            <section aria-labelledby="kasa-adresa" className="exit-co-section">
+              <div className="exit-co-section-head">
+                <h2 id="kasa-adresa">Adresa za dostavu</h2>
+              </div>
+              <Field
+                label="Ulica i broj"
+                {...fieldProps("address")}
+                onChange={(v) => set("address", v)}
+                autoComplete="street-address"
+                placeholder="npr. Njegoševa 12, stan 4"
+              />
+              <div className="exit-co-row">
+                <Field
+                  label="Grad ili mesto"
+                  {...fieldProps("city")}
+                  onChange={onCity}
+                  autoComplete="address-level2"
+                />
+                <Field
+                  label="Poštanski broj"
+                  required={false}
+                  {...fieldProps("postal")}
+                  onChange={(v) => set("postal", v)}
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                />
+              </div>
+              {countryOpen ? (
+                <Field
+                  label="Država"
+                  {...fieldProps("country")}
+                  onChange={(v) => set("country", v)}
+                  autoComplete="country-name"
+                />
+              ) : (
+                <p className="exit-co-country">
+                  Država: {form.country}
+                  <button type="button" onClick={() => setCountryOpen(true)}>
+                    Promeni
+                  </button>
                 </p>
               )}
-            </fieldset>
-
-            <fieldset className="border border-border p-6 min-w-0">
-              <legend className="px-2 text-[11px] uppercase tracking-[0.22em] font-medium">Adresa za isporuku</legend>
-              <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4 mt-2">
-                <div className="md:col-span-2">
-                  <Field label="Ulica i broj" {...fieldProps("address")} onChange={(v) => set("address", v)} autoComplete="street-address" placeholder="Ulica i broj, sprat i stan" required />
+              {noteOpen ? (
+                <div className="exit-field">
+                  <label htmlFor="note">
+                    Napomena za kurira <span className="exit-field-optional">(nije obavezno)</span>
+                  </label>
+                  <textarea
+                    id="note"
+                    value={form.note}
+                    onChange={(e) => set("note", e.target.value)}
+                    rows={3}
+                    maxLength={500}
+                    className="exit-input exit-textarea"
+                    placeholder="Sprat, interfon, kada ste kod kuće…"
+                    autoFocus
+                  />
                 </div>
-                <Field label="Grad" {...fieldProps("city")} onChange={onCity} autoComplete="address-level2" placeholder="npr. Novi Pazar" required />
-                <Field label="Poštanski broj (popunjava se automatski)" {...fieldProps("postal")} onChange={(v) => set("postal", v)} inputMode="numeric" autoComplete="postal-code" />
-                <div className="md:col-span-2">
-                  <Field label="Država" {...fieldProps("country")} onChange={(v) => set("country", v)} autoComplete="country-name" required />
-                </div>
-              </div>
-              <label className="mt-5 flex items-start gap-2.5 text-[12px] text-muted-foreground cursor-pointer">
+              ) : (
+                <button
+                  type="button"
+                  className="exit-co-add-note"
+                  onClick={() => setNoteOpen(true)}
+                >
+                  <Plus aria-hidden="true" /> Napomena za kurira
+                </button>
+              )}
+              <label className="exit-co-remember">
                 <input
                   type="checkbox"
                   checked={remember}
@@ -335,149 +562,149 @@ function CheckoutPage() {
                     try {
                       if (e.target.checked) localStorage.removeItem(NO_SAVE_KEY);
                       else localStorage.setItem(NO_SAVE_KEY, "1");
-                    } catch {}
+                    } catch {
+                      /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
+                    }
                   }}
-                  className="mt-0.5"
                 />
-                <span>Zapamti moje podatke na ovom uređaju za sledeću kupovinu</span>
+                <span>Zapamti moje podatke na ovom uređaju</span>
               </label>
-            </fieldset>
+            </section>
 
-            <fieldset className="border border-border p-6 min-w-0">
-              <legend className="px-2 text-[11px] uppercase tracking-[0.22em] font-medium">Način plaćanja</legend>
-              <label className="flex items-start gap-3 mt-2 p-4 border border-foreground bg-secondary/40 cursor-pointer">
-                <input type="radio" checked readOnly className="mt-1" />
-                <div>
-                  <div className="font-medium">Plaćanje pouzećem (COD)</div>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Plaćate gotovinom kurir pri isporuci. Dostava 2–5 radnih dana{eta ? `, okvirno ${eta}` : "."}
-                  </p>
-                </div>
-              </label>
-            </fieldset>
-
-            <div>
-              <label htmlFor="note" className="block text-[11px] uppercase tracking-[0.22em] font-medium mb-2">Napomena (opciono)</label>
-              <textarea
-                id="note"
-                value={form.note}
-                onChange={(e) => set("note", e.target.value)}
-                rows={3}
-                maxLength={500}
-                className="w-full border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:border-foreground"
-                placeholder="Instrukcije za kurira, sprat, interfon..."
-              />
-            </div>
-
-            {serverError && <div role="alert" className="border border-destructive bg-destructive/10 text-destructive p-4 text-sm">{serverError}</div>}
-            {orderFailed && (
-              <div className="border border-border bg-secondary/40 p-4 text-sm">
-                <p className="font-semibold">Pošaljite porudžbinu porukom</p>
-                <p className="mt-1 text-muted-foreground">
-                  Poruka je već popunjena artiklima i vašim podacima. Potvrdićemo je čim je vidimo.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    className="btn-primary"
-                    href={whatsappHref(
-                      orderMessage(
-                        items.map((i) => ({ name: i.name, sku: i.sku, size: i.size, quantity: i.quantity, unitPrice: i.unitPrice })),
-                        total,
-                        { name: form.name, phone: form.phone, address: form.address, city: form.city, postal: form.postal, note: form.note },
-                      ),
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Pošalji na WhatsApp
-                  </a>
-                  <a className="btn-outline" href={phoneHref}>
-                    {BRAND.phoneLabel}
-                  </a>
-                </div>
+            <section aria-labelledby="kasa-placanje" className="exit-co-section">
+              <div className="exit-co-section-head">
+                <h2 id="kasa-placanje">Dostava i plaćanje</h2>
               </div>
-            )}
+              <DeliveryRoute eta={eta} />
+              <p className="exit-co-exchange">
+                <RefreshCcw aria-hidden="true" />
+                Veličina ne odgovara? Zamena je besplatna {SIZE_EXCHANGE.days} dana.
+              </p>
+            </section>
           </div>
 
-          {/* RIGHT: summary */}
-          <aside className="lg:col-span-4">
-            <div className="border border-border p-6 lg:sticky lg:top-24 space-y-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="eyebrow">Vaša porudžbina</div>
-                <Link to="/korpa" className="text-[11px] text-muted-foreground underline underline-offset-4 hover:text-foreground">Izmeni korpu</Link>
+          <aside className="exit-co-aside" aria-label="Pregled porudžbine">
+            <div className="exit-co-summary hidden lg:block">
+              <div className="exit-co-summary-head">
+                <h2>Vaša porudžbina</h2>
+                <Link to="/korpa" className="exit-text-link">
+                  Izmeni
+                </Link>
               </div>
-              <ul className="space-y-3 max-h-72 overflow-y-auto">
-                {items.map((it) => {
-                  const status = info.get(lineKey(it))?.status;
-                  return (
-                    <li key={lineKey(it)} className="flex gap-3 text-sm">
-                      <div className="w-14 h-16 bg-secondary shrink-0 overflow-hidden">
-                        {it.image ? <img src={it.image} alt={it.name} className="w-full h-full object-cover" /> : null}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="truncate">{it.name}</div>
-                        <div className="text-[11px] text-muted-foreground">Vel. {it.size} · {it.quantity}×</div>
-                        {status === "soldOut" && <div className="text-[11px] font-semibold text-destructive">Veličina je rasprodata</div>}
-                        {status === "unavailable" && <div className="text-[11px] font-semibold text-destructive">Model više nije u ponudi</div>}
-                      </div>
-                      <div className="tabular-nums text-sm">{(it.unitPrice * it.quantity).toLocaleString("sr-RS")}</div>
-                    </li>
-                  );
-                })}
-              </ul>
-              {blocking && (
-                <p role="alert" className="text-[12px] font-semibold text-destructive">
-                  Promenite veličinu ili uklonite označene artikle u <Link to="/korpa" className="underline">korpi</Link>.
-                </p>
-              )}
-              <div className="pt-4 border-t border-border space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-muted-foreground">Međuzbir</span><span className="tabular-nums">{subtotal.toLocaleString("sr-RS")} din</span></div>
-                <div className="flex justify-between"><span className="text-muted-foreground">Dostava</span><span className="tabular-nums">{shipping === 0 ? "Besplatna" : `${shipping.toLocaleString("sr-RS")} din`}</span></div>
-                <DiscountRow showCode={false} />
-                {subtotal < CART_CONSTANTS.FREE_SHIPPING_OVER && (
-                  <div className="text-[11px] text-muted-foreground">Do besplatne dostave: {(CART_CONSTANTS.FREE_SHIPPING_OVER - subtotal).toLocaleString("sr-RS")} din</div>
-                )}
-                <div className="flex justify-between pt-3 mt-2 border-t border-border font-semibold text-base"><span>Ukupno</span><span className="tabular-nums">{total.toLocaleString("sr-RS")} din</span></div>
-              </div>
-              <Button type="submit" disabled={submitting || blocking} className="w-full min-h-12 hidden lg:inline-flex">
-                {submitting ? "Slanje..." : "Potvrdi porudžbinu"}
-              </Button>
-              <ul className="space-y-2 text-[12px] text-muted-foreground">
-                {[
-                  "Besplatna dostava na sve porudžbine",
-                  "Plaćate tek kad preuzmete paket — bez kartice",
-                  `Besplatna zamena veličine u roku od ${SIZE_EXCHANGE.days} dana`,
-                  `${BUNDLE.pct}% popusta za ${BUNDLE.minQty} ili više komada (ne sabira se sa točkom sreće)`,
-                  "Dostava kurirskom službom za 2–5 radnih dana",
-                  "Potvrdu porudžbine dobijate na email, ako ga upišete",
-                  "98% pamuk, 2% elastin — proizvedeno u Srbiji",
-                  "Pomoć oko broja: 065 371 6716 (poziv, Viber, WhatsApp)",
-                ].map((t) => (
-                  <li key={t} className="flex gap-2"><span className="text-primary">✓</span>{t}</li>
+              <SummaryLines items={items} info={info} />
+            </div>
+
+            <div className="exit-co-review">
+              <h2 className="exit-co-review-title lg:hidden">Pregled porudžbine</h2>
+              <ul className="exit-co-review-lines lg:hidden">
+                {items.map((it) => (
+                  <li key={lineKey(it)}>
+                    <span>
+                      {it.quantity} × {it.name}, veličina {it.size}
+                    </span>
+                    <span className="tabular-nums">{din(it.unitPrice * it.quantity)}</span>
+                  </li>
                 ))}
               </ul>
-              <p className="text-[11px] text-center text-muted-foreground">
-                Slanjem porudžbine prihvatate <Link to="/uslovi-kupovine" className="underline underline-offset-2">uslove kupovine</Link>.
+              <CartTotals detailed showCode={false} />
+              {blocking && (
+                <p role="alert" className="exit-cart-problem mt-4">
+                  Promenite veličinu ili uklonite označeni model u{" "}
+                  <Link to="/korpa" className="underline">
+                    korpi
+                  </Link>
+                  .
+                </p>
+              )}
+              {serverError && (
+                <div ref={errorRef} role="alert" className="exit-co-error">
+                  {serverError}
+                </div>
+              )}
+              {orderFailed && (
+                <div className="exit-co-fallback">
+                  <p className="font-medium">Pošaljite porudžbinu porukom</p>
+                  <p>
+                    Poruka je već popunjena modelima i vašim podacima. Potvrdićemo je čim je vidimo.
+                  </p>
+                  <div className="exit-co-fallback-actions">
+                    <a
+                      className="btn-primary"
+                      href={whatsappHref(
+                        orderMessage(
+                          items.map((i) => ({
+                            name: i.name,
+                            sku: i.sku,
+                            size: i.size,
+                            quantity: i.quantity,
+                            unitPrice: i.unitPrice,
+                          })),
+                          total,
+                          {
+                            name: form.name,
+                            phone: form.phone,
+                            address: form.address,
+                            city: form.city,
+                            postal: form.postal,
+                            note: form.note,
+                          },
+                        ),
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Pošalji na WhatsApp
+                    </a>
+                    <a className="btn-outline" href={phoneHref}>
+                      {BRAND.phoneLabel}
+                    </a>
+                  </div>
+                </div>
+              )}
+              <p className="exit-co-pay-note">
+                Plaćate <b>{din(total)}</b> kuriru kad preuzmete paket.
               </p>
+              <div ref={submitRef}>
+                <button
+                  type="submit"
+                  disabled={submitting || blocking}
+                  className="exit-cta"
+                  aria-busy={submitting || undefined}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="exit-spin" aria-hidden="true" /> Šaljemo porudžbinu…
+                    </>
+                  ) : (
+                    payLabel
+                  )}
+                </button>
+              </div>
+              <p className="exit-co-legal">
+                Slanjem porudžbine prihvatate <Link to="/uslovi-kupovine">uslove kupovine</Link>.
+              </p>
+              <HelpLine label="Pitanja" className="mt-4" />
             </div>
           </aside>
 
-          {/* Mobile sticky confirm */}
+          {/* Telefon: dugme ostaje pri ruci dok se popunjava obrazac, a skloni se kad se vidi pravo. */}
           <div
-            className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/97 backdrop-blur-xl px-4 pt-3 flex items-center gap-3"
-            style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+            className="exit-sticky-cta lg:hidden"
+            data-show={(!submitVisible && !typing) || undefined}
+            aria-hidden={submitVisible || typing}
           >
-            <div className="shrink-0">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Ukupno</div>
-              <div className="text-[15px] font-semibold tabular-nums leading-tight">{total.toLocaleString("sr-RS")} din</div>
+            <div className="exit-sticky-total">
+              <span>Ukupno</span>
+              <b>{din(total)}</b>
             </div>
-            <Button
+            <button
               type="submit"
               disabled={submitting || blocking}
-              className="flex-1 min-h-12 text-sm"
+              className="exit-cta"
+              tabIndex={submitVisible || typing ? -1 : undefined}
             >
-              {submitting ? "Slanje…" : "Potvrdi porudžbinu"}
-            </Button>
+              {submitting ? "Šaljemo…" : payLabel}
+            </button>
           </div>
         </form>
       </section>
@@ -485,48 +712,110 @@ function CheckoutPage() {
   );
 }
 
+/** Stavke porudžbine u kasi: fotografija, naziv, veličina i količina, iznos. */
+function SummaryLines({ items, info }: { items: CartItem[]; info: Map<string, LineInfo | null> }) {
+  return (
+    <ul className="exit-co-lines">
+      {items.map((it) => {
+        const status = info.get(lineKey(it))?.status;
+        return (
+          <li key={lineKey(it)}>
+            <span className="exit-co-line-photo">
+              <CartThumb src={it.image} sizes="56px" />
+              {it.quantity > 1 && <span className="exit-co-line-qty">{it.quantity}</span>}
+            </span>
+            <span className="exit-co-line-text">
+              <span className="exit-co-line-name">{it.name}</span>
+              <span className="exit-co-line-meta">
+                Veličina {it.size} · {it.quantity} kom
+              </span>
+              {status === "soldOut" && (
+                <span className="exit-co-line-problem">Veličina je rasprodata</span>
+              )}
+              {status === "unavailable" && (
+                <span className="exit-co-line-problem">Model više nije u ponudi</span>
+              )}
+            </span>
+            <span className="exit-co-line-price">{din(it.unitPrice * it.quantity)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Field({
-  label, name, value, onChange, onBlur, error, type = "text", required, autoComplete, inputMode, placeholder, inputRef,
+  label,
+  optional,
+  required = !optional,
+  hint,
+  name,
+  value,
+  onChange,
+  onBlur,
+  error,
+  valid,
+  type = "text",
+  autoComplete,
+  inputMode,
+  placeholder,
+  inputRef,
 }: {
   label: string;
+  /** Pored naziva piše „(nije obavezno)“. */
+  optional?: boolean;
+  required?: boolean;
+  hint?: string;
   name: string;
   value: string;
   onChange: (v: string) => void;
   onBlur?: () => void;
   error?: string;
+  valid?: boolean;
   type?: string;
-  required?: boolean;
   autoComplete?: string;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
   placeholder?: string;
   inputRef?: (el: HTMLInputElement | null) => void;
 }) {
   const errorId = `${name}-error`;
+  const hintId = `${name}-hint`;
+  const describedBy = error ? errorId : hint ? hintId : undefined;
   return (
-    <div>
-      <label htmlFor={name} className="block text-[11px] uppercase tracking-[0.22em] font-medium mb-1.5">
-        {label}{required && <span className="text-accent"> *</span>}
+    <div className="exit-field" data-invalid={error ? true : undefined}>
+      <label htmlFor={name}>
+        {label}
+        {optional && <span className="exit-field-optional"> (nije obavezno)</span>}
       </label>
-      <input
-        ref={inputRef}
-        id={name}
-        name={name}
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={onBlur}
-        autoComplete={autoComplete}
-        inputMode={inputMode}
-        placeholder={placeholder}
-        enterKeyHint="next"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        aria-required={required || undefined}
-        className={`w-full border bg-background px-3 py-2.5 text-sm focus:outline-none focus:border-foreground placeholder:text-muted-foreground/60 ${
-          error ? "border-destructive" : "border-border"
-        }`}
-      />
-      {error && <p id={errorId} className="mt-1 text-[11px] text-destructive">{error}</p>}
+      <div className="exit-field-control">
+        <input
+          ref={inputRef}
+          id={name}
+          name={name}
+          type={type}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
+          placeholder={placeholder}
+          enterKeyHint="next"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          aria-required={required || undefined}
+          className="exit-input"
+        />
+        {valid && !error && <Check className="exit-field-ok" aria-hidden="true" />}
+      </div>
+      {error ? (
+        <p id={errorId} className="exit-field-error">
+          {error}
+        </p>
+      ) : hint ? (
+        <p id={hintId} className="exit-field-hint">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { lookupCustomerOrder } from "@/lib/customer-orders.functions";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { phoneHref, whatsappHref } from "@/lib/contact";
 import { discountLabel } from "@/lib/discounts";
+import { CheckoutSteps } from "@/components/CartPerks";
 
 // Stari linkovi su nosili email u adresi; i dalje rade, ali kasa ga više tu ne stavlja.
 const search = z.object({ email: z.string().email().optional() });
@@ -95,28 +96,29 @@ function OrderPage() {
   const discount = Number(order?.discount ?? 0);
 
   return (
-    <Layout>
-      <section className="container-x py-12 md:py-16 max-w-3xl">
+    <Layout footer={order ? "compact" : "full"}>
+      <section className={`container-x max-w-3xl ${order ? "exit-order-done" : "py-12 md:py-16"}`}>
         {order ? (
           <>
+            <CheckoutSteps current={3} />
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-accent/15 text-accent inline-flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
+              <div className="exit-order-check">
+                <CheckCircle2 aria-hidden="true" />
               </div>
               <div>
-                <div className="eyebrow">Hvala na poverenju</div>
-                <h1 className="mt-3 text-3xl md:text-4xl">Porudžbina je primljena</h1>
+                <p className="exit-order-kicker">Hvala na poverenju</p>
+                <h1 className="exit-order-title">Porudžbina je primljena</h1>
                 <p className="mt-3 text-muted-foreground">
                   Broj porudžbine: <span className="mono font-semibold text-foreground">{order.order_number}</span> · Status:{" "}
                   <span className="font-semibold text-foreground">{STATUS_LABEL[order.status] || order.status}</span>
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">Porudžbina je odmah spremna za pakovanje i šalje se u roku od 1–2 radna dana. Plaćaš kuriru kad stigne.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Porudžbina je odmah spremna za pakovanje i šalje se u roku od 1–2 radna dana. Plaćate kuriru kad stigne.</p>
               </div>
             </div>
 
             <div className="mt-10 grid md:grid-cols-2 gap-6">
-              <div className="border border-border p-5">
-                <div className="flex items-center gap-2 eyebrow"><MapPin className="w-3.5 h-3.5" /> Isporuka</div>
+              <div className="exit-order-card">
+                <h2 className="exit-order-label"><MapPin aria-hidden="true" /> Isporuka</h2>
                 <div className="mt-4 text-sm space-y-0.5">
                   <div className="font-medium">{order.customer_name}</div>
                   <div>{order.shipping_address}</div>
@@ -124,13 +126,13 @@ function OrderPage() {
                   <div className="text-muted-foreground">{order.shipping_country}</div>
                 </div>
               </div>
-              <div className="border border-border p-5">
-                <div className="flex items-center gap-2 eyebrow"><Package className="w-3.5 h-3.5" /> Rezime</div>
+              <div className="exit-order-card">
+                <h2 className="exit-order-label"><Package aria-hidden="true" /> Rezime</h2>
                 <div className="mt-4 space-y-1.5 text-sm">
                   <div className="flex justify-between"><span className="text-muted-foreground">Međuzbir</span><span className="tabular-nums">{Number(order.subtotal).toLocaleString("sr-RS")} din</span></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Dostava</span><span className="tabular-nums">{Number(order.shipping_cost) === 0 ? "Besplatna" : `${Number(order.shipping_cost).toLocaleString("sr-RS")} din`}</span></div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-accent font-medium">
+                    <div className="flex justify-between text-[var(--action-text)]">
                       <span>{discountLabel(order.promo_code)}</span>
                       <span className="tabular-nums">−{discount.toLocaleString("sr-RS")} din</span>
                     </div>
@@ -140,22 +142,22 @@ function OrderPage() {
               </div>
             </div>
 
-            <div className="mt-6 border border-border">
-              <div className="px-5 py-3 border-b border-border eyebrow">Artikli</div>
+            <div className="mt-6 exit-order-card exit-order-items">
+              <h2 className="exit-order-label">Artikli</h2>
               <ul className="divide-y divide-border">
                 {order.customer_order_items?.map((it: any) => (
-                  <li key={it.id} className="px-5 py-3 flex justify-between text-sm">
+                  <li key={it.id} className="py-3 flex justify-between gap-4 text-sm">
                     <div>
                       <div className="font-medium">{it.product_name}</div>
-                      <div className="text-[11px] text-muted-foreground">{it.product_sku} · Vel. {it.size} · {it.quantity}×</div>
+                      <div className="text-[13px] text-muted-foreground">Veličina {it.size} · {it.quantity} kom</div>
                     </div>
-                    <div className="tabular-nums">{(Number(it.unit_price) * it.quantity).toLocaleString("sr-RS")} din</div>
+                    <div className="tabular-nums whitespace-nowrap">{(Number(it.unit_price) * it.quantity).toLocaleString("sr-RS")} din</div>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 border border-border bg-secondary/40 p-5 text-sm">
+            <div className="mt-6 exit-order-card exit-order-help text-sm">
               <div className="font-semibold">Treba da promenite veličinu ili adresu?</div>
               <p className="mt-1 text-muted-foreground">
                 Javite se što pre, dok paket nije poslat. Zamena veličine je moguća u roku od {SIZE_EXCHANGE.days} dana, a troškove zamene snosi EXIT.

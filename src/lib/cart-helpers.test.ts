@@ -10,6 +10,10 @@ import {
   nationalPhone,
   pickUpsell,
   addOneEffect,
+  din,
+  itemsLabel,
+  plural,
+  prettyPhone,
   samePhone,
 } from "./cart-helpers";
 
@@ -196,5 +200,41 @@ describe("addOneEffect", () => {
     const r = addOneEffect(5990, 1, 15, 5990);
     expect(r.unlocksBundle).toBe(false);
     expect(r.saving).toBe(900);
+  });
+});
+
+describe("prikaz u korpi", () => {
+  it("piše iznos sa tačkom za hiljade i oznakom dinara", () => {
+    expect(din(5990)).toBe("5.990 din");
+    expect(din(11980.4)).toBe("11.980 din");
+    expect(din(0)).toBe("0 din");
+  });
+  it("bira srpski oblik imenice uz broj", () => {
+    expect(itemsLabel(1)).toBe("1 artikal");
+    expect(itemsLabel(2)).toBe("2 artikla");
+    expect(itemsLabel(4)).toBe("4 artikla");
+    expect(itemsLabel(5)).toBe("5 artikala");
+    expect(itemsLabel(11)).toBe("11 artikala");
+    expect(itemsLabel(12)).toBe("12 artikala");
+    expect(itemsLabel(21)).toBe("21 artikal");
+    expect(itemsLabel(22)).toBe("22 artikla");
+    expect(plural(1, "komad", "komada", "komada")).toBe("komad");
+    expect(plural(3, "komad", "komada", "komada")).toBe("komada");
+  });
+});
+
+describe("prettyPhone", () => {
+  it("srpski mobilni piše u čitljivom obliku", () => {
+    expect(prettyPhone("0641234567")).toBe("064 123 4567");
+    expect(prettyPhone("064/123-45-67")).toBe("064 123 4567");
+    expect(prettyPhone("065371671")).toBe("065 371 671");
+    expect(prettyPhone("+381 64 1234567")).toBe("064 123 4567");
+    expect(prettyPhone("00381641234567")).toBe("064 123 4567");
+  });
+  it("ostavlja strane, fiksne i nepotpune brojeve kako su upisani", () => {
+    expect(prettyPhone("+387 61 123 456")).toBe("+387 61 123 456");
+    expect(prettyPhone("011 123 4567")).toBe("011 123 4567");
+    expect(prettyPhone("064 12")).toBe("064 12");
+    expect(prettyPhone("")).toBe("");
   });
 });

@@ -83,3 +83,22 @@ export function Footer() {
     </footer>
   );
 }
+
+/** Sažeto podnožje korpe i kase: ko prodaje, uslovi, privatnost i kontakt, bez ostalih linkova. */
+export function CheckoutFooter() {
+  return (
+    <footer className="exit-footer-compact">
+      <div className="container-x">
+        <p>
+          © {new Date().getFullYear()} EXIT Denim · {BRAND.legalName} · PIB {BRAND.taxId} · MB {BRAND.registrationId}
+        </p>
+        <nav aria-label="Pravne informacije i kontakt">
+          <Link to="/uslovi-kupovine">Uslovi kupovine</Link>
+          <Link to="/privatnost">Privatnost</Link>
+          <a href={`tel:${BRAND.phone}`} className="tabular-nums">{BRAND.phoneLabel}</a>
+        </nav>
+      </div>
+    </footer>
+  );
+}
+

@@ -13,6 +13,24 @@ export function clampQty(n: number): number {
 
 export const lineKey = (i: { productId: string; size: string }) => `${i.productId}:${i.size}`;
 
+/** Iznos u dinarima kako ga prikazuju korpa i kasa: "5.990 din". */
+export const din = (n: number) => `${Math.round(Number(n) || 0).toLocaleString("sr-RS")} din`;
+
+/**
+ * Oblik imenice uz broj, po srpskom pravilu: 1 artikal, 2–4 artikla, 5 i više artikala;
+ * 11–14 uvek kao "mnogo" (11 artikala), a 21, 31… kao jedan (21 artikal).
+ */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const m10 = Math.abs(n) % 10;
+  const m100 = Math.abs(n) % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+/** "1 artikal", "3 artikla", "5 artikala". */
+export const itemsLabel = (n: number) => `${n} ${plural(n, "artikal", "artikla", "artikala")}`;
+
 /** Deo proizvoda iz kataloga koji korpi treba. */
 export type CatalogProduct = {
   id: string | null;
@@ -72,6 +90,21 @@ export function nationalPhone(value: string): string {
   const cc = COUNTRY_CODES.find((c) => d.startsWith(c) && d.length > c.length + 6);
   if (cc) d = "0" + d.slice(cc.length);
   return d;
+}
+
+/**
+ * Srpski mobilni broj zapisan u čitljivom obliku, "064 123 4567", kad kupac napusti polje.
+ * Menja samo brojeve koji su sigurno srpski mobilni (06…, +3816…, 003816…); sve ostalo
+ * (fiksni, strani) ostaje kako je upisano, da se pozivni broj druge zemlje ne izgubi.
+ */
+export function prettyPhone(value: string): string {
+  const compact = value.trim().replace(/[\s()./-]/g, "");
+  let national: string | null = null;
+  if (/^06\d{7,8}$/.test(compact)) national = compact;
+  else if (/^\+3816\d{7,8}$/.test(compact)) national = "0" + compact.slice(4);
+  else if (/^003816\d{7,8}$/.test(compact)) national = "0" + compact.slice(5);
+  if (!national) return value;
+  return `${national.slice(0, 3)} ${national.slice(3, 6)} ${national.slice(6)}`;
 }
 
 export function samePhone(a: string, b: string): boolean {
