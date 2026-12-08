@@ -781,8 +781,8 @@
    Mirno i jasno: neutralne površine, jedan zeleni taster po ekranu, svaka pogodnost rečena jednom.
    Jedini ukras je isprekidani „šav“ (koraci kupovine i put paketa). Kontrole 8px, kartice 12px,
    polja 16px slova da iPhone ne uvećava stranu pri kucanju. */
-/* Fioka je izvan .storefront: iste neutralne površine kao prodavnica, ne bež iz starog šablona. */
-.exit-cart-drawer { --secondary: oklch(.935 0 0); --muted: oklch(.935 0 0); --card: oklch(1 0 0); --input: oklch(.82 0 0); }
+/* Fioka je izvan .storefront: isto pismo (i u naslovima) i iste neutralne površine kao prodavnica. */
+.exit-cart-drawer { --font-sans: Arial, Helvetica, sans-serif; --secondary: oklch(.935 0 0); --muted: oklch(.935 0 0); --card: oklch(1 0 0); --input: oklch(.82 0 0); }
 .exit-cart-drawer, .exit-cart-page, .exit-checkout, .exit-order-done, .exit-sticky-cta {
   --co-seam: color-mix(in oklab, var(--foreground) 30%, transparent);
   --co-surface: var(--card, oklch(1 0 0));
