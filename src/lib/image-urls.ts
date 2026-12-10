@@ -81,7 +81,7 @@ export function parseImageRequest(
 // nema: srcset izostaje i sve ide u originalu, kao i ranije.
 
 /** Dozvoljene širine; moraju biti iste kao `images.sizes` u vite.config.ts. */
-export const IMAGE_WIDTHS = [32, 96, 192, 384, 640, 828, 1080, 1440, 1920] as const;
+export const IMAGE_WIDTHS = [32, 96, 192, 384, 828, 1080, 1440] as const;
 export type ImageWidth = (typeof IMAGE_WIDTHS)[number];
 
 const RESIZE_ON = import.meta.env.VITE_IMAGE_OPTIMIZER === "vercel";
@@ -109,6 +109,10 @@ export function imageSrcSet(
   return widths.map((w) => `${resizedImageUrl(src, w, quality, on)} ${w}w`).join(", ");
 }
 
-/** Glavna fotografija na strani modela: širine i `sizes` (i za preload u <head>). */
-export const GALLERY_WIDTHS: readonly ImageWidth[] = [640, 828, 1080, 1440, 1920];
+/**
+ * Glavna fotografija na strani modela: širine i `sizes` (i za preload u <head>).
+ * 828 pokriva telefone (DPR 2), 1080 Android (DPR oko 2,6), 1440 iPhone (DPR 3) i računar
+ * (720 px × 2); 640 i 1920 su samo pravile dodatne kopije iste fotografije.
+ */
+export const GALLERY_WIDTHS: readonly ImageWidth[] = [828, 1080, 1440];
 export const GALLERY_SIZES = "(min-width: 1024px) 720px, 100vw";

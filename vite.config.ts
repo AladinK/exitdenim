@@ -67,10 +67,12 @@ export default defineConfig(({ mode }) => {
           // Vercel Image Optimization (/_vercel/image): manje fotografije za telefon i
           // sličice. Samo naše slike (/img/p, /img/s, /media), bez upita u adresi; širine
           // moraju biti iste kao IMAGE_WIDTHS u src/lib/image-urls.ts. Imena fajlova se menjaju
-          // sa svakom novom fotografijom, pa smanjena verzija sme da se čuva 30 dana.
+          // sa svakom novom fotografijom, pa smanjena verzija sme da se čuva godinu dana. Vercel
+          // broji novu transformaciju i kad istekne keš, pa bi se sa 30 dana iste fotografije
+          // ponovo obrađivale svakog meseca (Hobby: 5.000 transformacija mesečno).
           config: {
             images: {
-              sizes: [32, 96, 192, 384, 640, 828, 1080, 1440, 1920],
+              sizes: [32, 96, 192, 384, 828, 1080, 1440],
               domains: [],
               // Vercel to podržava (Build Output API v3), a tip u Nitro-u ga još nema.
               // @ts-expect-error localPatterns nedostaje u Nitro tipu za Vercel config
@@ -79,7 +81,7 @@ export default defineConfig(({ mode }) => {
                 { pathname: "^/media/.+$", search: "" },
               ],
               formats: ["image/webp"],
-              minimumCacheTTL: 2592000,
+              minimumCacheTTL: 31536000,
             },
           },
         },
