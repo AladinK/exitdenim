@@ -12,6 +12,7 @@ import {
 import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS, type HomeAssetKey } from "@/lib/site-assets.functions";
 import { getMyProfile } from "@/lib/orders.functions";
 import { parseInseamDraft } from "@/lib/inseam";
+import { warmImageVariants } from "@/lib/image-warm";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
 
@@ -693,6 +694,7 @@ function ProductForm({
         });
         if (error) throw error;
         paths.push(path);
+        warmImageVariants(path, "p");
       }
       setP((s) => {
         const all = [...(s.image_url ? [s.image_url] : []), ...(s.gallery || []), ...paths];
@@ -1013,6 +1015,7 @@ function HomeAssetCard({
         cacheControl: "31536000", upsert: true, contentType: type,
       });
       if (error) throw error;
+      warmImageVariants(path, "s");
       await onSave(path, altText || null);
     } catch (e: any) {
       setErr(e.message || "Upload nije uspio");

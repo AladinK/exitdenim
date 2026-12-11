@@ -6,6 +6,8 @@ import { useCart } from "@/hooks/useCart";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { BUNDLE } from "@/lib/discounts";
+import { THUMB_WIDTHS } from "@/lib/image-urls";
+import { SmartImg } from "@/components/SmartImg";
 
 /**
  * Premium minimalist quick-buy for listing cards.
@@ -112,7 +114,7 @@ export function QuickBuy({ product }: { product: ProductWithStock }) {
                 <div className="flex items-start gap-4">
                   {product.image_url && (
                     <div className="w-20 h-24 overflow-hidden bg-secondary shrink-0">
-                      <img src={product.image_url} alt={product.name!} className="w-full h-full object-cover" />
+                      <SmartImg src={product.image_url} widths={THUMB_WIDTHS} sizes="80px" alt={product.name!} className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="min-w-0 flex-1">

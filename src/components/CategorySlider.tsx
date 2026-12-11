@@ -4,6 +4,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { homeAssetsQuery } from "@/lib/product-queries";
 import { Button } from "@/components/ui/button";
+import { SmartImg } from "@/components/SmartImg";
+import { WIDE_WIDTHS } from "@/lib/image-urls";
 
 const categories = [
   { to: "/jeans", name: "Farmerke", key: "category_jeans", alt: "Muške plave farmerke EXIT na modelu" },
@@ -41,7 +43,7 @@ export function CategorySlider() {
         {categories.map((category) => (
           <Link key={category.key} to={category.to} className="exit-category-entry group block relative overflow-hidden rounded-lg">
             <div className="exit-category-image overflow-hidden bg-secondary">
-              {assets[category.key]?.url && <img src={assets[category.key].url} alt={assets[category.key].alt || category.alt} width={1000} height={1500} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
+              {assets[category.key]?.url && <SmartImg src={assets[category.key].url} widths={WIDE_WIDTHS} sizes="(min-width: 768px) 44vw, 86vw" alt={assets[category.key].alt || category.alt} width={1000} height={1500} className="h-full w-full object-cover" />}
             </div>
             <div className="exit-category-label px-4 py-2"><h3 className="text-base font-normal">{category.name}</h3></div>
           </Link>

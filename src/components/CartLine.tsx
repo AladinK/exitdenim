@@ -1,28 +1,13 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import { useCart, type CartItem } from "@/hooks/useCart";
 import { MAX_QTY_PER_LINE, din, type LineInfo } from "@/lib/cart-helpers";
-import { imageSrcSet } from "@/lib/image-urls";
+import { THUMB_WIDTHS } from "@/lib/image-urls";
+import { SmartImg } from "@/components/SmartImg";
 
 /** Mala fotografija stavke: umanjena kopija kad postoji, a original ako ona ne uspe. */
 export function CartThumb({ src, sizes = "88px" }: { src?: string | null; sizes?: string }) {
-  const [original, setOriginal] = useState(false);
-  if (!src) return null;
-  const srcSet = original ? undefined : imageSrcSet(src, [96, 192, 384], 70);
-  return (
-    <img
-      src={src}
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      onError={() => {
-        if (srcSet) setOriginal(true);
-      }}
-    />
-  );
+  return <SmartImg src={src} widths={THUMB_WIDTHS} sizes={sizes} alt="" />;
 }
 
 /** Veličina u stavki: mali padajući izbor kad je katalog poznat, inače samo broj. */

@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { SmartImg } from "@/components/SmartImg";
+import { WIDE_WIDTHS } from "@/lib/image-urls";
 import { Button } from "@/components/ui/button";
 import { useSiteAssets } from "@/hooks/useSiteAsset";
 import { EcoProduction } from "@/components/EcoProduction";
@@ -69,7 +71,7 @@ function PrivateLabelPage() {
           ))}
         </dl>
 
-        {workshop?.url && <figure className="mt-12 aspect-[16/9] md:aspect-[2/1] overflow-hidden bg-muted"><img src={workshop.url} alt={workshop.alt || "EXIT Denim proizvodnja u Srbiji"} className="h-full w-full object-cover" loading="lazy" decoding="async" /></figure>}
+        {workshop?.url && <figure className="mt-12 aspect-[16/9] md:aspect-[2/1] overflow-hidden bg-muted"><SmartImg src={workshop.url} widths={WIDE_WIDTHS} sizes="100vw" alt={workshop.alt || "EXIT Denim proizvodnja u Srbiji"} className="h-full w-full object-cover" /></figure>}
 
         <div className="mt-14 grid gap-12 md:grid-cols-2">
           <section>

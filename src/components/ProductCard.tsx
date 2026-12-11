@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { oldPrice, DISCOUNT_PCT } from "@/lib/pricing";
 import { productAlt } from "@/lib/seo-labels";
+import { CARD_SIZES, CARD_WIDTHS } from "@/lib/image-urls";
+import { SmartImg } from "@/components/SmartImg";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { useState } from "react";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
@@ -28,17 +30,17 @@ export function ProductCard({ product, showB2B }: { product: ProductWithStock; s
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary ring-0 ring-foreground/0 transition-[box-shadow] duration-500 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
         {product.image_url ? (
-          <img
+          <SmartImg
             src={product.image_url}
+            widths={CARD_WIDTHS}
+            sizes={CARD_SIZES}
             alt={productAlt(product)}
-            loading="lazy"
-            decoding="async"
             className={`exit-product-primary absolute inset-0 h-full w-full object-cover ${soldOut ? "opacity-60 grayscale" : ""}`}
           />
         ) : (
           <div className="absolute inset-0 bg-foreground/5" />
         )}
-        {hovered && alternate && <img src={alternate} alt="" aria-hidden="true" decoding="async" onLoad={() => setAlternateReady(true)} className="exit-product-alternate absolute inset-0 h-full w-full object-cover" />}
+        {hovered && alternate && <SmartImg src={alternate} widths={CARD_WIDTHS} sizes={CARD_SIZES} alt="" aria-hidden="true" loading="eager" onLoad={() => setAlternateReady(true)} className="exit-product-alternate absolute inset-0 h-full w-full object-cover" />}
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3 md:p-4">
           <span className="bg-background/85 backdrop-blur-sm px-2 py-1 text-[9.5px] md:text-[10px] font-medium uppercase tracking-[0.22em] text-foreground">

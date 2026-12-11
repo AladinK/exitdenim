@@ -1,13 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
-import {
-  GALLERY_SIZES,
-  GALLERY_WIDTHS,
-  imageSrcSet,
-  resizedImageUrl,
-  type ImageWidth,
-} from "@/lib/image-urls";
+import { SmartImg } from "@/components/SmartImg";
+import { GALLERY_SIZES, GALLERY_WIDTHS, resizedImageUrl } from "@/lib/image-urls";
 
 // Galerija na strani modela (vlasnik, 7. 12. 2026: „perfektan prikaz bez obzira na dimenziju
 // slike“). Okvir je uvek 4:5, ali se fotografija nikad ne seče: prikazuje se cela, a prazan
@@ -15,42 +10,16 @@ import {
 // vide trake. Na računaru je okvir visok najviše koliko ekran, sa trakom sličica levo; na
 // telefonu se prevlači, a sličice su ispod. Dodir otvara fotografije preko celog ekrana.
 
-/** Fotografija sa srcset-om; ako smanjena verzija ne stigne, prelazi na original. */
+/** Fotografija galerije: smanjene kopije, a original ako kopija ne stigne (SmartImg). */
 function GalleryImg({
-  src,
-  widths,
-  sizes,
-  quality = 75,
   priority = false,
   ...rest
-}: {
-  src: string;
-  widths: readonly ImageWidth[];
-  sizes: string;
-  quality?: number;
-  priority?: boolean;
-} & Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet" | "sizes">) {
-  const ref = useRef<HTMLImageElement>(null);
-  const [original, setOriginal] = useState(false);
-  const srcSet = original ? undefined : imageSrcSet(src, widths, quality);
-
-  // Prva fotografija može da ne uspe pre nego što React preuzme stranu (onError tada ne stigne).
-  useEffect(() => {
-    const img = ref.current;
-    if (priority && srcSet && img?.complete && img.naturalWidth === 0) setOriginal(true);
-  }, [priority, srcSet]);
-
+}: { priority?: boolean } & Omit<Parameters<typeof SmartImg>[0], "loading" | "fetchPriority">) {
   return (
-    <img
-      ref={ref}
-      src={src}
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
+    <SmartImg
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
       draggable={false}
-      onError={() => srcSet && setOriginal(true)}
       {...rest}
     />
   );
@@ -120,7 +89,6 @@ function Thumbs({
             src={src}
             widths={[96, 192]}
             sizes="72px"
-            quality={70}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -190,7 +158,7 @@ export function Gallery({
                 <div className="relative w-full overflow-hidden pt-[125%]">
                   {/* Podloga: ista fotografija, sitna i zamućena, popunjava okvir oko cele fotografije. */}
                   <img
-                    src={resizedImageUrl(src, 32, 50)}
+                    src={resizedImageUrl(src, 32)}
                     alt=""
                     aria-hidden
                     loading={i === 0 ? "eager" : "lazy"}

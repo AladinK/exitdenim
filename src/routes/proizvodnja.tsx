@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
+import { SmartImg } from "@/components/SmartImg";
+import { WIDE_WIDTHS } from "@/lib/image-urls";
 import { Factory, ShieldCheck, Scissors, Truck } from "lucide-react";
 import { useSiteAssets } from "@/hooks/useSiteAsset";
 import { EcoProduction } from "@/components/EcoProduction";
@@ -44,7 +46,7 @@ function Proizvodnja() {
       <section className="section-pad">
         <div className="container-x grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           <div className="lg:col-span-7 aspect-[4/3] overflow-hidden bg-secondary">
-            {workshopSrc && <img src={workshopSrc} alt="EXIT Denim atelje" decoding="async" className="w-full h-full object-cover" />}
+            {workshopSrc && <SmartImg src={workshopSrc} widths={WIDE_WIDTHS} sizes="(min-width: 1024px) 58vw, 100vw" alt="EXIT Denim atelje" className="w-full h-full object-cover" />}
           </div>
           <div className="lg:col-span-5">
             <div className="eyebrow">Čime se kvalitet drži</div>

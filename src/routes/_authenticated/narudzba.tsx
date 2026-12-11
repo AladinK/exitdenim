@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Trash2, Send } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { SmartImg } from "@/components/SmartImg";
 import { getMyDraftOrder, removeOrderItem, submitOrder, getMyProfile } from "@/lib/orders.functions";
 
 export const Route = createFileRoute("/_authenticated/narudzba")({
@@ -115,7 +116,7 @@ function Narudzba() {
               <div key={grp.product?.sku} className="border border-border rounded-sm p-5 bg-card">
                 <div className="flex items-center gap-4">
                   {grp.product?.image_url && (
-                    <img src={grp.product.image_url} alt={grp.product.name} className="w-16 h-16 object-cover rounded-sm" />
+                    <SmartImg src={grp.product.image_url} widths={[96, 192]} sizes="64px" alt={grp.product.name} className="w-16 h-16 object-cover rounded-sm" />
                   )}
                   <div className="flex-1">
                     <div className="text-xs text-muted-foreground">{grp.product?.sku}</div>

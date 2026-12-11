@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FitFigure } from "@/components/FitFigure";
+import { SmartImg } from "@/components/SmartImg";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { fitPath } from "@/lib/seo-labels";
@@ -355,11 +356,11 @@ export function FitAdvisor({
                     className="group flex items-center gap-2 border border-border p-2 hover:border-foreground"
                   >
                     {p.image_url && (
-                      <img
+                      <SmartImg
                         src={p.image_url}
+                        widths={[96, 192]}
+                        sizes="44px"
                         alt=""
-                        loading="lazy"
-                        decoding="async"
                         className="h-14 w-11 shrink-0 bg-secondary object-cover"
                       />
                     )}
