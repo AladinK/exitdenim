@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { BRAND } from "@/lib/brand";
 import { isValidPhone, samePhone } from "@/lib/cart-helpers";
 import { BUNDLE, bestDiscount } from "@/lib/discounts";
+import { STORE_CREDIT, creditEarned, normalizeCreditCode } from "@/lib/store-credit";
 
 const itemSchema = z.object({
   productId: z.string().uuid(),
@@ -45,7 +46,19 @@ const orderInput = z.object({
     .object({ code: z.string().trim().min(4).max(40), pct: z.number().int() })
     .optional()
     .nullable(),
+  // Store kredit koji kupac koristi: kod novčanika sa uređaja i iznos koji je video u kasi.
+  credit: z
+    .object({
+      code: z.string().trim().min(8).max(30),
+      amount: z.number().int().min(1).max(10_000_000),
+    })
+    .optional()
+    .nullable(),
 });
+
+/** Greška koju kasa prikazuje kupcu kad kredit ne može da se iskoristi. */
+export const CREDIT_CHANGED =
+  "Stanje vašeg kredita se u međuvremenu promenilo. Proverite novi iznos i pošaljite porudžbinu ponovo.";
 
 const FREE_SHIPPING_OVER = 0; // free shipping on all orders
 const SHIPPING_FLAT = 0;
@@ -137,7 +150,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     const discount = best.amount;
     const promoCode =
       best.source === "wheel" ? data.promo!.code : best.source === "bundle" ? BUNDLE.code : null;
-    const total = subtotal - discount + shipping_cost;
+    let total = subtotal - discount + shipping_cost;
 
     // Use admin client for the write path: everything is validated & priced server-side.
     // This avoids RLS EXISTS-subquery blocking guests from inserting order items.
@@ -169,10 +182,71 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
       .single();
     if (oErr || !order) throw new Error(oErr?.message || "Greška pri kreiranju porudžbine");
 
+    // Store kredit: troši se tačno iznos koji je kupac video u kasi, sve ili ništa. Ako to
+    // ne uspe (kod ne važi, kredit je u međuvremenu potrošen ili istekao), porudžbina se
+    // briše i kupac dobija poruku, jer bi inače platio više nego što je video pre slanja.
+    let creditUsed = 0;
+    const creditCode = data.credit ? normalizeCreditCode(data.credit.code) : null;
+    if (data.credit) {
+      const amount = Math.min(data.credit.amount, Math.floor(total));
+      const spend = creditCode
+        ? await insertClient.rpc("credit_spend", {
+            p_order: order.id,
+            p_code: creditCode,
+            p_amount: amount,
+          })
+        : { data: null, error: { message: "KREDIT_NEMA_KODA" } };
+      if (spend.error || Number(spend.data) !== amount) {
+        console.error(
+          `[porudžbina ${order.order_number}] kredit nije iskorišćen:`,
+          spend.error?.message,
+        );
+        await insertClient.from("customer_orders").delete().eq("id", order.id);
+        throw new Error(CREDIT_CHANGED);
+      }
+      creditUsed = amount;
+      total -= amount;
+    }
+
     const { error: iErr } = await insertClient
       .from("customer_order_items")
       .insert(items.map((it) => ({ ...it, order_id: order.id })));
     if (iErr) throw new Error(iErr.message);
+
+    // Nagrada za kupovinu: 10% od plaćenog za robu, na novčanik broja telefona. Čeka
+    // preuzimanje paketa (status "Isporučena"), tada počinje da važi 30 dana. Greška ovde
+    // nikad ne obara porudžbinu: vlasnik vidi upozorenje u logu i može da upiše kredit ručno.
+    const earned = creditEarned(subtotal, discount, creditUsed);
+    let wallet: { code: string; created: boolean } | null = null;
+    try {
+      const [{ randomInt }, { nationalPhone }] = await Promise.all([
+        import("node:crypto"),
+        import("@/lib/cart-helpers"),
+      ]);
+      const { makeCreditCode } = await import("@/lib/store-credit");
+      for (let attempt = 0; attempt < 3 && !wallet; attempt++) {
+        const { data: rows, error } = await insertClient.rpc("credit_reward", {
+          p_order: order.id,
+          p_phone_key: nationalPhone(data.contact.phone),
+          p_name: data.contact.name,
+          p_email: data.contact.email,
+          p_amount: earned,
+          p_new_code: makeCreditCode(randomInt),
+          p_valid_days: STORE_CREDIT.validDays,
+        });
+        // Isti nasumični kod već postoji (praktično nemoguće): pokušaj sa novim.
+        if (error && /credit_wallets_code_key/.test(error.message)) continue;
+        if (error) throw new Error(error.message);
+        if (rows?.[0]) wallet = { code: rows[0].wallet_code, created: rows[0].wallet_created };
+      }
+    } catch (error) {
+      console.error(`[porudžbina ${order.order_number}] kredit nije upisan:`, error);
+    }
+    // Kod novčanika ide u pregledač samo kad je novčanik upravo napravljen ili kad je kupac
+    // već poslao isti kod: neko ko upiše tuđi broj telefona ne sme da dobije tuđi kredit.
+    const revealCode =
+      wallet && (wallet.created || wallet.code === creditCode) ? wallet.code : null;
+    const creditEarnedNow = wallet ? earned : 0;
 
     // Obaveštenja idu paralelno i nikad ne obaraju porudžbinu: ona je već upisana.
     // Vlasnik dobija Telegram poruku i e-mail (dva kanala, da nijedna ne promakne),
@@ -216,6 +290,8 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
         shipping: shipping_cost,
         discount,
         promoCode,
+        creditUsed,
+        creditEarned: creditEarnedNow,
         total,
         note: data.note,
       }),
@@ -231,6 +307,8 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
           shipping: shipping_cost,
           discount,
           promoCode,
+          creditUsed,
+          creditEarned: creditEarnedNow,
           total,
           note: data.note,
           createdAt: new Date().toISOString(),
@@ -250,6 +328,9 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
               shipping: shipping_cost,
               discount,
               promoCode,
+              creditUsed,
+              creditEarned: creditEarnedNow,
+              creditCode: revealCode,
               total,
               address: fullAddress,
               phone: data.contact.phone,
@@ -275,7 +356,16 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
       );
     }
 
-    return { orderNumber: order.order_number, id: order.id, subtotal, shipping_cost, total };
+    return {
+      orderNumber: order.order_number,
+      id: order.id,
+      subtotal,
+      shipping_cost,
+      total,
+      creditUsed,
+      creditEarned: creditEarnedNow,
+      creditCode: revealCode,
+    };
   });
 
 /** Authenticated user's own retail order history */
@@ -312,7 +402,7 @@ export const lookupCustomerOrder = createServerFn({ method: "POST" })
     const { data: rows, error } = await supabaseAdmin
       .from("customer_orders")
       .select(
-        "id, order_number, status, total, subtotal, discount, promo_code, shipping_cost, shipping_address, shipping_city, shipping_postal, shipping_country, customer_name, customer_email, customer_phone, created_at, customer_order_items(id, product_name, product_sku, size, quantity, unit_price)",
+        "id, order_number, status, total, subtotal, discount, promo_code, credit_used, credit_earned, shipping_cost, shipping_address, shipping_city, shipping_postal, shipping_country, customer_name, customer_email, customer_phone, created_at, customer_order_items(id, product_name, product_sku, size, quantity, unit_price)",
       )
       .eq("order_number", data.orderNumber)
       .limit(5);

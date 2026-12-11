@@ -24,6 +24,7 @@ import {
   Recommendations,
   Shell,
   Totals,
+  CreditGift,
   Tracker,
 } from "./ui";
 
@@ -38,6 +39,8 @@ interface Props {
   shipping?: number;
   discount?: number;
   promoCode?: string | null;
+  /** Iskorišćen store kredit. */
+  creditUsed?: number;
   total?: number;
   address?: string;
   phone?: string;
@@ -50,6 +53,8 @@ interface Props {
   shippingMethod?: string | null;
   /** Koji paketomat, ako ga je vlasnik upisao. */
   pickupPoint?: string | null;
+  /** Store kredit koji je upravo aktiviran preuzimanjem paketa (status "delivered"). */
+  creditReady?: { amount: number; expiresOn?: string | null; href?: string | null } | null;
 }
 
 type Copy = {
@@ -155,7 +160,9 @@ const SHIPPED_PAKETOMAT: Copy = {
 };
 
 const copyFor = (status?: string, method?: string | null) =>
-  status === "shipped" && isPaketomat(method) ? SHIPPED_PAKETOMAT : (COPY[status ?? ""] ?? FALLBACK);
+  status === "shipped" && isPaketomat(method)
+    ? SHIPPED_PAKETOMAT
+    : (COPY[status ?? ""] ?? FALLBACK);
 
 function OrderStatus(props: Props) {
   const { name, orderNumber, status, items = [], recommendations, address, phone } = props;
@@ -174,12 +181,21 @@ function OrderStatus(props: Props) {
       {c.step && c.notes ? (
         <Tracker step={c.step} notes={c.notes(props)} etaLabel={c.eta?.label} eta={eta || null} />
       ) : null}
+      {status === "delivered" && props.creditReady ? (
+        <CreditGift
+          amount={props.creditReady.amount}
+          state="ready"
+          expiresOn={props.creditReady.expiresOn}
+          href={props.creditReady.href}
+        />
+      ) : null}
       <Items items={items} />
       {c.showTotals && props.total != null ? (
         <Totals
           subtotal={props.subtotal}
           discount={props.discount}
           promoCode={props.promoCode}
+          credit={props.creditUsed}
           shipping={props.shipping}
           total={props.total}
           totalLabel={paketomat ? "Za plaćanje" : undefined}
@@ -211,7 +227,9 @@ function OrderStatus(props: Props) {
 export const template = {
   component: OrderStatus,
   subject: (d: Record<string, any>) =>
-    `Porudžbina #${d.orderNumber ?? ""} je ${copyFor(d.status, d.shippingMethod).subject} — EXIT Denim`,
+    d.status === "delivered" && d.creditReady?.amount > 0
+      ? `Paket je stigao, a tebe čeka ${din(Number(d.creditReady.amount))} — EXIT Denim`
+      : `Porudžbina #${d.orderNumber ?? ""} je ${copyFor(d.status, d.shippingMethod).subject} — EXIT Denim`,
   displayName: "Promena statusa porudžbine",
   previewData: { ...PREVIEW_ORDER, status: "shipped", orderedAt: "2026-11-27T19:41:00Z" },
 } satisfies TemplateEntry;

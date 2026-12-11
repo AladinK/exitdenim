@@ -256,10 +256,47 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
         const { data: o } = await context.supabase
           .from("customer_orders")
           .select(
-            "order_number, customer_email, customer_name, customer_phone, shipping_address, shipping_city, shipping_postal, shipping_method, pickup_point, subtotal, discount, promo_code, shipping_cost, total, created_at, customer_order_items(product_id, product_name, product_sku, size, quantity, unit_price)",
+            "order_number, customer_email, customer_name, customer_phone, shipping_address, shipping_city, shipping_postal, shipping_method, pickup_point, subtotal, discount, promo_code, credit_used, shipping_cost, total, created_at, customer_order_items(product_id, product_name, product_sku, size, quantity, unit_price)",
           )
           .eq("id", data.orderId)
           .single();
+        // Store kredit: okidač u bazi ga aktivira čim je porudžbina isporučena; kupac to
+        // saznaje u istom e-mailu ("paket je stigao, a tebe čeka X din").
+        let creditReady: {
+          id: string;
+          amount: number;
+          expiresOn: string | null;
+          href: string;
+        } | null = null;
+        if (data.status === "delivered") {
+          const [{ supabaseAdmin }, credit] = await Promise.all([
+            import("@/integrations/supabase/client.server"),
+            import("@/lib/store-credit"),
+          ]);
+          const { data: g } = await supabaseAdmin
+            .from("credit_grants")
+            .select("id, remaining, expires_at, credit_wallets(code)")
+            .eq("order_id", data.orderId)
+            .eq("status", "active")
+            .is("ready_notified_at", null)
+            .gt("remaining", 0)
+            .maybeSingle();
+          const code = (g?.credit_wallets as { code?: string } | null)?.code;
+          if (g && code) {
+            creditReady = {
+              id: g.id,
+              amount: Number(g.remaining),
+              expiresOn: g.expires_at ? credit.creditDate(g.expires_at) : null,
+              href: credit.creditUrl(code),
+            };
+          }
+          // Kupac bez e-maila: vlasnik dobija WhatsApp link u Telegramu.
+          if (creditReady && !o?.customer_email) {
+            const { runCreditMessages } = await import("@/lib/store-credit.server");
+            await runCreditMessages({ orderId: data.orderId, readyOnly: true });
+            creditReady = null;
+          }
+        }
         if (o?.customer_email) {
           const [{ sendTemplateEmail }, { orderEmailExtras }] = await Promise.all([
             import("@/lib/email-templates/send-email"),
@@ -271,7 +308,7 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
             o.customer_order_items ?? [],
             `status-${data.status}`,
           );
-          await sendTemplateEmail("order-status", o.customer_email, {
+          const mail = await sendTemplateEmail("order-status", o.customer_email, {
             templateData: {
               name: o.customer_name,
               orderNumber: o.order_number,
@@ -281,6 +318,8 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
               subtotal: Number(o.subtotal),
               discount: Number(o.discount),
               promoCode: o.promo_code,
+              creditUsed: Number(o.credit_used ?? 0),
+              creditReady,
               shipping: Number(o.shipping_cost),
               total: Number(o.total),
               address: [
@@ -296,6 +335,13 @@ export const updateCustomerOrderStatus = createServerFn({ method: "POST" })
             },
             idempotencyKey: `order-status-${data.orderId}-${data.status}`,
           });
+          if (creditReady && mail.sent) {
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            await supabaseAdmin
+              .from("credit_grants")
+              .update({ ready_notified_at: new Date().toISOString() })
+              .eq("id", creditReady.id);
+          }
         }
       } catch (e) {
         console.error("Order status email error", e);

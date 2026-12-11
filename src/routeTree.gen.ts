@@ -45,10 +45,12 @@ import { Route as AuthenticatedCekanjeRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMojePorudzbineRouteImport } from './routes/_authenticated/moje-porudzbine'
 import { Route as AuthenticatedNarudzbaRouteImport } from './routes/_authenticated/narudzba'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
+import { Route as ApiKreditPodsetnikRouteImport } from './routes/api/kredit-podsetnik'
 import { Route as ApiStatusObavestenjaRouteImport } from './routes/api/status-obavestenja'
 import { Route as EnManufacturingRouteImport } from './routes/en.manufacturing'
 import { Route as EnPrivateLabelRouteImport } from './routes/en.private-label'
 import { Route as ImgSplatRouteImport } from './routes/img.$'
+import { Route as KreditCodeRouteImport } from './routes/kredit.$code'
 import { Route as PorudzbinaNumberRouteImport } from './routes/porudzbina.$number'
 import { Route as ProizvodSlugRouteImport } from './routes/proizvod.$slug'
 
@@ -232,6 +234,11 @@ const ApiGeoRoute = ApiGeoRouteImport.update({
   path: '/api/geo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiKreditPodsetnikRoute = ApiKreditPodsetnikRouteImport.update({
+  id: '/api/kredit-podsetnik',
+  path: '/api/kredit-podsetnik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStatusObavestenjaRoute = ApiStatusObavestenjaRouteImport.update({
   id: '/api/status-obavestenja',
   path: '/api/status-obavestenja',
@@ -250,6 +257,11 @@ const EnPrivateLabelRoute = EnPrivateLabelRouteImport.update({
 const ImgSplatRoute = ImgSplatRouteImport.update({
   id: '/img/$',
   path: '/img/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KreditCodeRoute = KreditCodeRouteImport.update({
+  id: '/kredit/$code',
+  path: '/kredit/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PorudzbinaNumberRoute = PorudzbinaNumberRouteImport.update({
@@ -299,10 +311,12 @@ export interface FileRoutesByFullPath {
   '/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/kredit-podsetnik': typeof ApiKreditPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
   '/img/$': typeof ImgSplatRoute
+  '/kredit/$code': typeof KreditCodeRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
 }
@@ -342,10 +356,12 @@ export interface FileRoutesByTo {
   '/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/kredit-podsetnik': typeof ApiKreditPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
   '/img/$': typeof ImgSplatRoute
+  '/kredit/$code': typeof KreditCodeRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
 }
@@ -387,10 +403,12 @@ export interface FileRoutesById {
   '/_authenticated/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/_authenticated/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/kredit-podsetnik': typeof ApiKreditPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
   '/img/$': typeof ImgSplatRoute
+  '/kredit/$code': typeof KreditCodeRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
 }
@@ -432,10 +450,12 @@ export interface FileRouteTypes {
     | '/moje-porudzbine'
     | '/narudzba'
     | '/api/geo'
+    | '/api/kredit-podsetnik'
     | '/api/status-obavestenja'
     | '/en/manufacturing'
     | '/en/private-label'
     | '/img/$'
+    | '/kredit/$code'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -475,10 +495,12 @@ export interface FileRouteTypes {
     | '/moje-porudzbine'
     | '/narudzba'
     | '/api/geo'
+    | '/api/kredit-podsetnik'
     | '/api/status-obavestenja'
     | '/en/manufacturing'
     | '/en/private-label'
     | '/img/$'
+    | '/kredit/$code'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
   id:
@@ -519,10 +541,12 @@ export interface FileRouteTypes {
     | '/_authenticated/moje-porudzbine'
     | '/_authenticated/narudzba'
     | '/api/geo'
+    | '/api/kredit-podsetnik'
     | '/api/status-obavestenja'
     | '/en/manufacturing'
     | '/en/private-label'
     | '/img/$'
+    | '/kredit/$code'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
   fileRoutesById: FileRoutesById
@@ -560,10 +584,12 @@ export interface RootRouteChildren {
   VodicZaFarmerkeRoute: typeof VodicZaFarmerkeRoute
   WideFlareRoute: typeof WideFlareRoute
   ApiGeoRoute: typeof ApiGeoRoute
+  ApiKreditPodsetnikRoute: typeof ApiKreditPodsetnikRoute
   ApiStatusObavestenjaRoute: typeof ApiStatusObavestenjaRoute
   EnManufacturingRoute: typeof EnManufacturingRoute
   EnPrivateLabelRoute: typeof EnPrivateLabelRoute
   ImgSplatRoute: typeof ImgSplatRoute
+  KreditCodeRoute: typeof KreditCodeRoute
   PorudzbinaNumberRoute: typeof PorudzbinaNumberRoute
   ProizvodSlugRoute: typeof ProizvodSlugRoute
 }
@@ -822,6 +848,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/kredit-podsetnik': {
+      id: '/api/kredit-podsetnik'
+      path: '/api/kredit-podsetnik'
+      fullPath: '/api/kredit-podsetnik'
+      preLoaderRoute: typeof ApiKreditPodsetnikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/status-obavestenja': {
       id: '/api/status-obavestenja'
       path: '/api/status-obavestenja'
@@ -848,6 +881,13 @@ declare module '@tanstack/react-router' {
       path: '/img/$'
       fullPath: '/img/$'
       preLoaderRoute: typeof ImgSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kredit/$code': {
+      id: '/kredit/$code'
+      path: '/kredit/$code'
+      fullPath: '/kredit/$code'
+      preLoaderRoute: typeof KreditCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/porudzbina/$number': {
@@ -917,10 +957,12 @@ const rootRouteChildren: RootRouteChildren = {
   VodicZaFarmerkeRoute: VodicZaFarmerkeRoute,
   WideFlareRoute: WideFlareRoute,
   ApiGeoRoute: ApiGeoRoute,
+  ApiKreditPodsetnikRoute: ApiKreditPodsetnikRoute,
   ApiStatusObavestenjaRoute: ApiStatusObavestenjaRoute,
   EnManufacturingRoute: EnManufacturingRoute,
   EnPrivateLabelRoute: EnPrivateLabelRoute,
   ImgSplatRoute: ImgSplatRoute,
+  KreditCodeRoute: KreditCodeRoute,
   PorudzbinaNumberRoute: PorudzbinaNumberRoute,
   ProizvodSlugRoute: ProizvodSlugRoute,
 }

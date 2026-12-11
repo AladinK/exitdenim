@@ -15,7 +15,9 @@ import {
   Shell,
   Totals,
   Tracker,
+  CreditGift,
 } from "./ui";
+import { creditUrl } from "@/lib/store-credit";
 
 // Potvrda kupcu odmah posle porudžbine (šalje se samo ako je kupac upisao e-mail).
 
@@ -27,6 +29,11 @@ interface Props {
   shipping?: number;
   discount?: number;
   promoCode?: string | null;
+  /** Iskorišćen store kredit i kredit zarađen ovom porudžbinom. */
+  creditUsed?: number;
+  creditEarned?: number;
+  /** Kod novčanika, samo kad sme da ide kupcu (novi novčanik ili kod koji je kupac poslao). */
+  creditCode?: string | null;
   total?: number;
   address?: string;
   phone?: string;
@@ -45,6 +52,9 @@ function OrderConfirmation({
   shipping = 0,
   discount = 0,
   promoCode,
+  creditUsed = 0,
+  creditEarned = 0,
+  creditCode,
   total = 0,
   address,
   phone,
@@ -61,12 +71,18 @@ function OrderConfirmation({
         lead={`${first ? `Hvala, ${first}. ` : "Hvala. "}Pakujemo je i šaljemo u roku od 1–2 radna dana. Plaćaš kuriru kad paket stigne.`}
         meta={<OrderNo value={orderNumber} />}
       />
+      <CreditGift
+        amount={creditEarned}
+        state="pending"
+        href={creditCode ? creditUrl(creditCode) : null}
+      />
       <Tracker step={1} notes={["danas", "1–2 radna dana", "2–5 radnih dana"]} eta={when} />
       <Items items={items} />
       <Totals
         subtotal={subtotal ?? items.reduce((s, i) => s + i.unit_price * i.quantity, 0)}
         discount={discount}
         promoCode={promoCode}
+        credit={creditUsed}
         shipping={shipping}
         total={total}
         note="Plaćaš pouzećem, kuriru pri preuzimanju paketa."

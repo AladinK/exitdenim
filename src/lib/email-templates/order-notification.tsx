@@ -31,6 +31,10 @@ interface Props {
   shipping?: number;
   discount?: number;
   promoCode?: string | null;
+  /** Iskorišćen store kredit. */
+  creditUsed?: number;
+  /** Kredit koji kupac dobija kad porudžbina bude isporučena. */
+  creditEarned?: number;
   total?: number;
   note?: string | null;
   /** Kada je porudžbina primljena (ISO); podrazumevano trenutak slanja. */
@@ -50,6 +54,8 @@ function OrderNotification({
   shipping = 0,
   discount = 0,
   promoCode,
+  creditUsed = 0,
+  creditEarned = 0,
   total = 0,
   note,
   createdAt,
@@ -128,10 +134,15 @@ function OrderNotification({
         subtotal={subtotal ?? items.reduce((s, i) => s + i.unit_price * i.quantity, 0)}
         discount={discount}
         promoCode={promoCode}
+        credit={creditUsed}
         shipping={shipping}
         total={total}
         totalLabel="Za naplatu pouzećem"
-        note="Porudžbina je upisana u administraciju sajta, kartica Kupci (retail)."
+        note={
+          creditEarned > 0
+            ? `Porudžbina je upisana u administraciju sajta, kartica Kupci (retail). Kupac dobija ${din(creditEarned)} kredita kad je označiš kao isporučenu.`
+            : "Porudžbina je upisana u administraciju sajta, kartica Kupci (retail)."
+        }
       />
       <Footer audience="owner" />
     </Shell>

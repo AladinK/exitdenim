@@ -29,7 +29,8 @@ export function telegramConfigured(): boolean {
 export async function sendOwnerTelegram(text: string): Promise<boolean> {
   const token = telegramToken();
   if (!token) {
-    if (process.env.TELEGRAM_BOT_TOKEN) console.error("[telegram] TELEGRAM_BOT_TOKEN nije ispravan token.");
+    if (process.env.TELEGRAM_BOT_TOKEN)
+      console.error("[telegram] TELEGRAM_BOT_TOKEN nije ispravan token.");
     return false;
   }
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim() || OWNER_CHAT_ID;
@@ -68,6 +69,9 @@ export type OrderNotice = {
   shipping: number;
   discount?: number;
   promoCode?: string | null;
+  /** Store kredit iskorišćen na ovoj porudžbini i kredit koji je kupac njome zaradio. */
+  creditUsed?: number;
+  creditEarned?: number;
   total: number;
   note?: string | null;
 };
@@ -84,7 +88,12 @@ export function formatOrderNotice(o: OrderNotice): string {
     (o.discount && o.discount > 0
       ? `${o.promoCode?.startsWith("TOCAK-") ? "🎡" : "🏷️"} ${esc(discountLabel(o.promoCode))}: −${o.discount} din\n`
       : "") +
-    `<b>Ukupno: ${o.total} din</b> (pouzećem)\n\n` +
+    (o.creditUsed && o.creditUsed > 0 ? `🎁 Iskorišćen kredit: −${o.creditUsed} din\n` : "") +
+    `<b>Ukupno: ${o.total} din</b> (pouzećem)\n` +
+    (o.creditEarned && o.creditEarned > 0
+      ? `Kupac dobija ${o.creditEarned} din kredita kad paket označiš kao isporučen.\n`
+      : "") +
+    `\n` +
     `👤 ${esc(o.name)}\n📞 ${esc(o.phone)}\n` +
     (o.email ? `✉️ ${esc(o.email)}\n` : "✉️ bez emaila\n") +
     `📍 ${esc(o.address)}, ${esc(o.postal)} ${esc(o.city)}` +

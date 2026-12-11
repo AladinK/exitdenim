@@ -61,6 +61,9 @@ export default defineConfig(({ mode }) => {
         // (Supabase, eu-central-1). Ostali hostinzi ovo zanemaruju.
         vercel: {
           functions: { regions: ["fra1"] },
+          // Store kredit: jednom dnevno, oko 9 ujutru po beogradskom vremenu (Vercel Hobby
+          // dozvoljava jedan poziv dnevno, sa odstupanjem do sat vremena).
+          config: { version: 3, crons: [{ path: "/api/kredit-podsetnik", schedule: "0 8 * * *" }] },
           // Smanjene kopije fotografija pravi naša ruta /img/w<širina>/... (sharp) i čuva ih u
           // skladištu, pa Vercel Image Optimization i njegov mesečni limit nisu potrebni.
         },

@@ -24,6 +24,9 @@ import {
 } from "@/lib/cart-helpers";
 import { CartTotals, CheckoutSteps, DeliveryRoute, HelpLine } from "@/components/CartPerks";
 import { CartThumb } from "@/components/CartLine";
+import { rememberCreditCode, useStoreCredit } from "@/hooks/useStoreCredit";
+import { getCreditState } from "@/lib/store-credit.functions";
+import { creditDate, creditToApply, normalizeCreditCode } from "@/lib/store-credit";
 
 export const Route = createFileRoute("/kasa")({
   head: () => ({
@@ -132,6 +135,11 @@ function CheckoutPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const submit = useServerFn(createCustomerOrder);
+  // Store kredit sa ovog uređaja: oduzima se sam, kupac može da ga sačuva za kasnije.
+  const credit = useStoreCredit();
+  const [useCredit, setUseCredit] = useState(true);
+  const creditApplied = useCredit && credit.state ? creditToApply(credit.state.balance, total) : 0;
+  const payable = total - creditApplied;
 
   const [form, setForm] = useState<Form>({
     name: "",
@@ -321,15 +329,32 @@ function CheckoutPage() {
           note: parsed.data.note || null,
           // Server bira veći popust (2+ komada ili točak sreće), isto kao korpa.
           promo: promo ? { code: promo.code, pct: promo.pct } : null,
+          // Tačno iznos koji kupac vidi; server ga skida sve ili ništa.
+          credit:
+            creditApplied > 0 && credit.code ? { code: credit.code, amount: creditApplied } : null,
         },
       });
+      // Novi novčanik (prva kupovina sa ovim brojem): uređaj ga pamti, pa je sledeći put
+      // kredit odmah u kasi. Postojeći kod na uređaju se ne zamenjuje tuđim.
+      if (res.creditCode)
+        rememberCreditCode(res.creditCode, {
+          replace: res.creditCode === credit.code || !credit.state?.balance,
+        });
+      void credit.refresh();
       ecommerce.purchase(res.orderNumber, gaItems(), res.total ?? total, shipping);
       void reportPurchaseConversion(res.orderNumber, res.total ?? total);
       // Stranica potvrde čita porudžbinu sa ovim podacima; email i telefon ne idu u adresu stranice.
       try {
         sessionStorage.setItem(
           "exit_last_order",
-          JSON.stringify({ number: res.orderNumber, email, phone: parsed.data.phone }),
+          JSON.stringify({
+            number: res.orderNumber,
+            email,
+            phone: parsed.data.phone,
+            creditEarned: res.creditEarned,
+            creditUsed: res.creditUsed,
+            creditCode: res.creditCode,
+          }),
         );
       } catch {
         /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
@@ -341,7 +366,8 @@ function CheckoutPage() {
       const raw = (err as { message?: unknown } | null)?.message;
       const message = typeof raw === "string" ? raw : "";
       // Poruke o artiklu i podacima su namenjene kupcu; tehničke greške se ne prikazuju doslovno.
-      const forCustomer = /^(Veličina|Artikal|Telefon|Email)/.test(message);
+      const forCustomer = /^(Veličina|Artikal|Telefon|Email|Stanje vašeg kredita)/.test(message);
+      if (message.startsWith("Stanje vašeg kredita")) void credit.refresh();
       setServerError(
         forCustomer
           ? message
@@ -434,13 +460,13 @@ function CheckoutPage() {
                   {itemsLabel(count)} · {summaryOpen ? "sakrij" : "prikaži"}
                 </span>
               </span>
-              <span className="exit-co-summary-total">{din(total)}</span>
+              <span className="exit-co-summary-total">{din(payable)}</span>
               <ChevronDown aria-hidden="true" data-open={summaryOpen || undefined} />
             </button>
             {summaryOpen && (
               <div id="kasa-stavke" className="exit-co-summary-body">
                 <SummaryLines items={items} info={info} />
-                <CartTotals detailed showCode={false} />
+                <CartTotals detailed showCode={false} credit={creditApplied} />
                 <Link to="/korpa" className="exit-text-link mt-3">
                   Izmeni korpu
                 </Link>
@@ -606,7 +632,13 @@ function CheckoutPage() {
                   </li>
                 ))}
               </ul>
-              <CartTotals detailed showCode={false} />
+              <CreditBox
+                credit={credit}
+                applied={creditApplied}
+                use={useCredit}
+                onUse={setUseCredit}
+              />
+              <CartTotals detailed showCode={false} credit={creditApplied} />
               {blocking && (
                 <p role="alert" className="exit-cart-problem mt-4">
                   Promenite veličinu ili uklonite označeni model u{" "}
@@ -662,7 +694,7 @@ function CheckoutPage() {
                 </div>
               )}
               <p className="exit-co-pay-note">
-                Plaćate <b>{din(total)}</b> kuriru kad preuzmete paket.
+                Plaćate <b>{din(payable)}</b> kuriru kad preuzmete paket.
               </p>
               <div ref={submitRef}>
                 <button
@@ -695,7 +727,7 @@ function CheckoutPage() {
           >
             <div className="exit-sticky-total">
               <span>Ukupno</span>
-              <b>{din(total)}</b>
+              <b>{din(payable)}</b>
             </div>
             <button
               type="submit"
@@ -817,5 +849,108 @@ function Field({
         </p>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Store kredit u kasi. Kod sa ovog uređaja se oduzima sam (kupac može da ga sačuva za
+ * kasnije); bez koda se nudi polje za kod iz e-maila ili poklon kartice.
+ */
+function CreditBox({
+  credit,
+  applied,
+  use,
+  onUse,
+}: {
+  credit: ReturnType<typeof useStoreCredit>;
+  applied: number;
+  use: boolean;
+  onUse: (v: boolean) => void;
+}) {
+  const check = useServerFn(getCreditState);
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const st = credit.state;
+
+  if (st && st.balance > 0) {
+    return (
+      <div className="exit-credit" data-on={use || undefined}>
+        <label className="exit-credit-row">
+          <input type="checkbox" checked={use} onChange={(e) => onUse(e.target.checked)} />
+          <span>
+            <b>Imate {din(st.balance)} kredita</b>
+            <small>
+              {use && applied > 0
+                ? `Oduzimamo ${din(applied)} od ove porudžbine.`
+                : "Čuvate ga za sledeću kupovinu."}
+              {st.nextExpiry ? ` Važi do ${creditDate(st.nextExpiry)}.` : ""}
+            </small>
+          </span>
+        </label>
+      </div>
+    );
+  }
+  if (st && st.pending > 0) {
+    return (
+      <p className="exit-credit-note">
+        Na računu vas čeka {din(st.pending)} kredita. Možete da ga koristite kad preuzmete paket
+        prethodne porudžbine.
+      </p>
+    );
+  }
+  if (credit.loading) return null;
+
+  const apply = async () => {
+    const code = normalizeCreditCode(value);
+    if (!code) {
+      setError("Kod ima oblik EXIT-XXXX-XXXX.");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const found = await check({ data: { code } });
+      if (!found) setError("Ne nalazimo taj kod. Proverite ga u e-mailu.");
+      else {
+        rememberCreditCode(code);
+        onUse(true);
+        if (found.balance <= 0) setError("Na ovom kodu trenutno nema raspoloživog kredita.");
+      }
+    } catch {
+      setError("Provera koda trenutno ne radi. Pokušajte ponovo za minut.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return open ? (
+    <div className="exit-credit">
+      <div className="exit-credit-code">
+        <input
+          aria-label="Kod za kredit"
+          placeholder="EXIT-XXXX-XXXX"
+          autoCapitalize="characters"
+          autoComplete="off"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              void apply();
+            }
+          }}
+        />
+        <button type="button" className="btn-outline" onClick={apply} disabled={busy}>
+          {busy ? "Proveravam…" : "Primeni"}
+        </button>
+      </div>
+      {error && <p className="exit-credit-error">{error}</p>}
+    </div>
+  ) : (
+    <button type="button" className="exit-text-link exit-credit-open" onClick={() => setOpen(true)}>
+      Imate kod za kredit?
+    </button>
   );
 }

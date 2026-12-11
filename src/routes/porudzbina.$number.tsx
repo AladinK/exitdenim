@@ -9,6 +9,8 @@ import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { phoneHref, whatsappHref } from "@/lib/contact";
 import { discountLabel } from "@/lib/discounts";
 import { CheckoutSteps } from "@/components/CartPerks";
+import { CreditGiftCard } from "@/components/CreditGift";
+import { rememberCreditCode } from "@/hooks/useStoreCredit";
 
 // Stari linkovi su nosili email u adresi; i dalje rade, ali kasa ga više tu ne stavlja.
 const search = z.object({ email: z.string().email().optional() });
@@ -47,6 +49,8 @@ function readHandoff(number: string): Who | null {
     if (!raw) return null;
     const h = JSON.parse(raw);
     if (h?.number !== number) return null;
+    // Kod novog novčanika (prva kupovina sa ovim brojem) uređaj pamti za sledeću kasu.
+    if (typeof h.creditCode === "string") rememberCreditCode(h.creditCode, { replace: false });
     if (h.email) return { email: h.email };
     if (h.phone) return { phone: h.phone };
     return null;
@@ -94,6 +98,8 @@ function OrderPage() {
   };
 
   const discount = Number(order?.discount ?? 0);
+  const creditUsed = Number(order?.credit_used ?? 0);
+  const creditEarned = Number(order?.credit_earned ?? 0);
 
   return (
     <Layout footer={order ? "compact" : "full"}>
@@ -116,6 +122,14 @@ function OrderPage() {
               </div>
             </div>
 
+            {creditEarned > 0 && order.status !== "cancelled" && (
+              <CreditGiftCard
+                amount={creditEarned}
+                state={order.status === "delivered" ? "ready" : "pending"}
+                cta={false}
+              />
+            )}
+
             <div className="mt-10 grid md:grid-cols-2 gap-6">
               <div className="exit-order-card">
                 <h2 className="exit-order-label"><MapPin aria-hidden="true" /> Isporuka</h2>
@@ -135,6 +149,12 @@ function OrderPage() {
                     <div className="flex justify-between text-[var(--action-text)]">
                       <span>{discountLabel(order.promo_code)}</span>
                       <span className="tabular-nums">−{discount.toLocaleString("sr-RS")} din</span>
+                    </div>
+                  )}
+                  {creditUsed > 0 && (
+                    <div className="flex justify-between text-[var(--action-text)]">
+                      <span>Vaš kredit</span>
+                      <span className="tabular-nums">−{creditUsed.toLocaleString("sr-RS")} din</span>
                     </div>
                   )}
                   <div className="flex justify-between pt-2 mt-2 border-t border-border font-semibold"><span>Ukupno pouzećem</span><span className="tabular-nums">{Number(order.total).toLocaleString("sr-RS")} din</span></div>

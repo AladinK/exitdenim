@@ -613,6 +613,7 @@ export function Totals({
   subtotal,
   discount = 0,
   promoCode,
+  credit = 0,
   shipping = 0,
   total,
   totalLabel = "Za kurira",
@@ -621,6 +622,8 @@ export function Totals({
   subtotal?: number;
   discount?: number;
   promoCode?: string | null;
+  /** Iskorišćen store kredit. */
+  credit?: number;
   shipping?: number;
   total: number;
   totalLabel?: string;
@@ -640,6 +643,14 @@ export function Totals({
             <TotalRow
               label={discountLabel(promoCode)}
               value={`−${din(discount)}`}
+              valueClass="x-green"
+              valueColor={C.greenText}
+            />
+          ) : null}
+          {credit > 0 ? (
+            <TotalRow
+              label="Tvoj kredit"
+              value={`−${din(credit)}`}
               valueClass="x-green"
               valueColor={C.greenText}
             />
@@ -1137,6 +1148,97 @@ export function Footer({
                 <Text className="x-mute" style={{ ...small, marginTop: "8px" }}>
                   Poruka je poslata povodom tvoje porudžbine na exit.fashion.
                 </Text>
+              ) : null}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </Section>
+  );
+}
+
+/**
+ * Store kredit kao poklon: krupan iznos u dinarima, rok i dugme ka novčaniku.
+ * `state` "pending" = upisan uz porudžbinu, važi od preuzimanja paketa; "ready" = može da
+ * se troši; "reminder" = ističe uskoro.
+ */
+export function CreditGift({
+  amount,
+  state,
+  expiresOn,
+  href,
+}: {
+  amount: number;
+  state: "pending" | "ready" | "reminder";
+  /** Datum isteka, već napisan za kupca ("10. januara"). */
+  expiresOn?: string | null;
+  /** Link ka novčaniku (/kredit/<kod>); bez njega nema dugmeta. */
+  href?: string | null;
+}) {
+  if (!(amount > 0)) return null;
+  const eyebrow =
+    state === "pending"
+      ? "Poklon za sledeću kupovinu"
+      : state === "ready"
+        ? "Tvoj kredit je spreman"
+        : "Kredit uskoro ističe";
+  const text =
+    state === "pending"
+      ? `Upisali smo ti ${din(amount)} na račun. Kad preuzmeš paket, možeš da ih potrošiš na bilo koji model u narednih 30 dana, kao prave pare.`
+      : state === "ready"
+        ? `Imaš ${din(amount)} za bilo koji model${expiresOn ? `, do ${expiresOn}` : ""}. Na uređaju na kom je poručeno kasa ih sama oduzima, a na drugom otvori dugme ispod.`
+        : `Tvojih ${din(amount)} važi još samo do ${expiresOn ?? "uskoro"}. Posle toga nestaju.`;
+  return (
+    <Section pad="28px 32px 0">
+      <table
+        {...TABLE}
+        width="100%"
+        className="x-card"
+        style={{
+          backgroundColor: C.card,
+          border: `2px solid ${C.green}`,
+          borderRadius: "10px",
+          borderCollapse: "separate",
+        }}
+      >
+        <tbody>
+          <tr>
+            <td className="x-pad" align="center" style={{ padding: "24px 20px" }}>
+              <Text
+                className="x-green"
+                style={{
+                  fontSize: "13px",
+                  lineHeight: "18px",
+                  fontWeight: 700,
+                  color: C.greenText,
+                }}
+              >
+                {eyebrow}
+              </Text>
+              <Text
+                className="x-ink x-big"
+                style={{ marginTop: "6px", fontSize: "40px", lineHeight: "46px", fontWeight: 700 }}
+              >
+                {din(amount)}
+              </Text>
+              <Text
+                className="x-soft"
+                style={{ marginTop: "8px", fontSize: "15px", lineHeight: "22px", color: C.soft }}
+              >
+                {text}
+              </Text>
+              {href ? (
+                <table {...TABLE} width="100%" style={{ marginTop: "18px" }}>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <Button href={href}>
+                          {state === "pending" ? "Pogledaj svoj kredit" : "Iskoristi kredit"}
+                        </Button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               ) : null}
             </td>
           </tr>

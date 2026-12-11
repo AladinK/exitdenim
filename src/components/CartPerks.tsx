@@ -47,10 +47,13 @@ export function CartTotals({
   detailed = false,
   removable = false,
   showCode = true,
+  credit = 0,
 }: {
   detailed?: boolean;
   removable?: boolean;
   showCode?: boolean;
+  /** Store kredit koji se oduzima u kasi. */
+  credit?: number;
 }) {
   const { subtotal, shipping, discount, total } = useCart();
   return (
@@ -68,9 +71,15 @@ export function CartTotals({
           <dd>{shipping === 0 ? "Besplatna" : din(shipping)}</dd>
         </div>
       )}
+      {credit > 0 && (
+        <div className="exit-sum-row exit-sum-discount">
+          <dt>Vaš kredit</dt>
+          <dd>−{din(credit)}</dd>
+        </div>
+      )}
       <div className="exit-sum-total">
         <dt>Ukupno</dt>
-        <dd>{din(total)}</dd>
+        <dd>{din(total - credit)}</dd>
       </div>
     </dl>
   );

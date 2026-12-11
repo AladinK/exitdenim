@@ -97,9 +97,119 @@ export type Database = {
           },
         ]
       }
+      credit_grants: {
+        Row: {
+          activated_at: string | null
+          amount: number
+          created_at: string
+          expires_at: string | null
+          id: string
+          order_id: string | null
+          ready_notified_at: string | null
+          remaining: number
+          reminded_at: string | null
+          source: string
+          status: string
+          valid_days: number
+          wallet_id: string
+        }
+        Insert: {
+          activated_at?: string | null
+          amount: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          order_id?: string | null
+          ready_notified_at?: string | null
+          remaining: number
+          reminded_at?: string | null
+          source: string
+          status?: string
+          valid_days?: number
+          wallet_id: string
+        }
+        Update: {
+          activated_at?: string | null
+          amount?: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          order_id?: string | null
+          ready_notified_at?: string | null
+          remaining?: number
+          reminded_at?: string | null
+          source?: string
+          status?: string
+          valid_days?: number
+          wallet_id?: string
+        }
+        Relationships: []
+      }
+      credit_spends: {
+        Row: {
+          amount: number
+          created_at: string
+          grant_id: string
+          id: string
+          order_id: string | null
+          reversed_at: string | null
+          wallet_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          grant_id: string
+          id?: string
+          order_id?: string | null
+          reversed_at?: string | null
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          grant_id?: string
+          id?: string
+          order_id?: string | null
+          reversed_at?: string | null
+          wallet_id?: string
+        }
+        Relationships: []
+      }
+      credit_wallets: {
+        Row: {
+          code: string
+          created_at: string
+          email: string | null
+          id: string
+          kind: string
+          name: string | null
+          phone_key: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          name?: string | null
+          phone_key?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          name?: string | null
+          phone_key?: string | null
+        }
+        Relationships: []
+      }
       customer_orders: {
         Row: {
           created_at: string
+          credit_earned: number
+          credit_used: number
           customer_email: string
           customer_name: string
           customer_phone: string
@@ -126,6 +236,8 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          credit_earned?: number
+          credit_used?: number
           customer_email: string
           customer_name: string
           customer_phone: string
@@ -152,6 +264,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          credit_earned?: number
+          credit_used?: number
           customer_email?: string
           customer_name?: string
           customer_phone?: string
@@ -623,6 +737,35 @@ export type Database = {
       }
     }
     Functions: {
+      credit_reward: {
+        Args: {
+          p_amount: number
+          p_email: string
+          p_name: string
+          p_new_code: string
+          p_order: string
+          p_phone_key: string
+          p_valid_days?: number
+        }
+        Returns: {
+          wallet_code: string
+          wallet_created: boolean
+        }[]
+      }
+      credit_spend: {
+        Args: { p_amount: number; p_code: string; p_order: string }
+        Returns: number
+      }
+      credit_wallet_state: {
+        Args: { p_code: string }
+        Returns: {
+          balance: number
+          next_expiry: string | null
+          next_expiry_amount: number
+          pending: number
+          wallet_id: string
+        }[]
+      }
       get_stock_availability: {
         Args: never
         Returns: {

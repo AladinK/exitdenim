@@ -31,6 +31,8 @@ interface Props {
   shipping?: number;
   discount?: number;
   promoCode?: string | null;
+  /** Iskorišćen store kredit. */
+  creditUsed?: number;
   total?: number;
 }
 
@@ -90,6 +92,7 @@ function OrderPaketomat(props: Props) {
           subtotal={props.subtotal}
           discount={props.discount}
           promoCode={props.promoCode}
+          credit={props.creditUsed}
           shipping={props.shipping}
           total={total}
           totalLabel="Za plaćanje"
