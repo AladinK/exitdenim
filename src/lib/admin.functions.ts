@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { MIN_PRICE } from "@/lib/sale";
 
 // ===== Product schemas =====
 const productSchema = z.object({
@@ -14,7 +15,8 @@ const productSchema = z.object({
   weight: z.string().min(1).max(40),
   sizes: z.array(z.string().min(1).max(8)).min(1),
   wholesale: z.number().nonnegative(),
-  retail: z.number().nonnegative(),
+  // Vlasnik, 15. 12. 2026: nijedna cena ispod 5.990 din, ni na sniženju (baza čuva isto).
+  retail: z.number().min(MIN_PRICE, `MPC ne sme biti niža od ${MIN_PRICE} din.`),
   moq: z.number().int().nonnegative(),
   delivery: z.string().min(1).max(80),
   description: z.string().max(2000).nullable().optional(),

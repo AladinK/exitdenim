@@ -13,7 +13,7 @@ import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS,
 import { getMyProfile } from "@/lib/orders.functions";
 import { parseInseamDraft } from "@/lib/inseam";
 import { warmImageVariants } from "@/lib/image-warm";
-import { SALE_MAX_DAYS, saleInfo } from "@/lib/sale";
+import { MIN_PRICE, SALE_MAX_DAYS, priceFloorError, saleInfo } from "@/lib/sale";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
 
@@ -653,9 +653,11 @@ function SaleStatus({ p }: { p: AdminProduct }) {
   } else if (started) {
     status = `Sniženje je počelo ${date(p.sale_started_at!)} (prethodna cena ${din(Number(p.sale_reference_price))}), ali se znak sada ne vidi: MPC nije niža od prethodne cene ili je prošlo ${SALE_MAX_DAYS} dana.`;
   } else if (p.on_sale) {
-    status = "Znak se još ne vidi: upiši nižu MPC i sačuvaj. Ako je model kraće od 15 dana u ponudi ili je u poslednjih 30 dana već prodavan po toj ili nižoj ceni, sniženje ne može da se prikaže.";
+    status = `Znak se još ne vidi: upiši nižu MPC (najniže ${din(MIN_PRICE)}) i sačuvaj. Ako je model kraće od 15 dana u ponudi ili je u poslednjih 30 dana već prodavan po toj ili nižoj ceni, sniženje ne može da se prikaže.`;
+  } else if (Number(p.retail) <= MIN_PRICE) {
+    status = `Ovaj model ne može na sniženje: MPC je već najniža dozvoljena (${din(MIN_PRICE)}).`;
   } else {
-    status = "Za sniženje: štikliraj i u istom čuvanju upiši nižu MPC. Sajt sam upisuje prethodnu cenu (najnižu po kojoj je model prodavan u poslednjih 30 dana) i procenat. Znak se gasi posle 60 dana ili kad vratiš cenu.";
+    status = `Za sniženje: štikliraj i u istom čuvanju upiši nižu MPC, najniže ${din(MIN_PRICE)}. Sajt sam upisuje prethodnu cenu (najnižu po kojoj je model prodavan u poslednjih 30 dana) i procenat. Znak se gasi posle 60 dana ili kad vratiš cenu.`;
   }
   return <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{status}</p>;
 }
@@ -755,6 +757,8 @@ function ProductForm({
 
   const submit = async () => {
     setErr(null);
+    const floor = priceFloorError(Number(p.retail));
+    if (floor) { setErr(floor); return; }
     const inseam = parseInseamDraft(inseamDraft, p.sizes);
     if (inseam.error) { setErr(inseam.error); return; }
     const height = heightDraft.trim() ? Number(heightDraft.trim()) : null;

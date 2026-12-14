@@ -8,6 +8,19 @@
 
 import { BUNDLE, bestDiscount } from "@/lib/discounts";
 
+/**
+ * Vlasnik, 15. 12. 2026: „ni jedna cena ne sme da bude niža od 5.990 din“ — maloprodajna cena
+ * svakog modela, i na sniženju. Isto čuva baza (products_retail_najmanje_5990).
+ */
+export const MIN_PRICE = 5990;
+
+/** Poruka za admin kad je MPC ispod najniže dozvoljene, inače null. */
+export function priceFloorError(retail: number): string | null {
+  return Number(retail) >= MIN_PRICE
+    ? null
+    : `MPC ne sme biti niža od ${din(MIN_PRICE)}, ni na sniženju (odluka vlasnika 15. 12. 2026).`;
+}
+
 /** Znak sniženja se gasi sam posle 60 dana od početka. */
 export const SALE_MAX_DAYS = 60;
 /** Koliko dana od dodavanja u katalog model nosi znak „Novo“. */

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  MIN_PRICE,
+  priceFloorError,
   BUNDLE_BADGE,
   bundleExample,
   fewSizesLeft,
@@ -130,5 +132,15 @@ describe("fewSizesLeft", () => {
     expect(fewSizesLeft({ "31": 1, "32": 1, "33": 1 })).toBeNull();
     expect(fewSizesLeft({ "31": 0, "32": 0 })).toBeNull();
     expect(fewSizesLeft({ "31": 0, "32": 0, "33": 0 })).toBeNull();
+  });
+});
+
+describe("najniža cena", () => {
+  it("nijedna MPC ispod 5.990 din, ni na sniženju", () => {
+    expect(MIN_PRICE).toBe(5990);
+    expect(priceFloorError(5990)).toBeNull();
+    expect(priceFloorError(7500)).toBeNull();
+    expect(priceFloorError(5989)).toContain("5.990 din");
+    expect(priceFloorError(0)).not.toBeNull();
   });
 });
