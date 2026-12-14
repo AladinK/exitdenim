@@ -13,6 +13,7 @@ import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS,
 import { getMyProfile } from "@/lib/orders.functions";
 import { parseInseamDraft } from "@/lib/inseam";
 import { warmImageVariants } from "@/lib/image-warm";
+import { SALE_MAX_DAYS, saleInfo } from "@/lib/sale";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
 
@@ -88,6 +89,9 @@ type AdminProduct = {
   gallery?: string[];
   active: boolean; sort_order: number;
   on_sale?: boolean;
+  /** Upisuje baza kad počne sniženje (najniža cena u 30 dana pre toga); admin ih ne šalje. */
+  sale_reference_price?: number | null;
+  sale_started_at?: string | null;
   /** Dužina nogavice po broju, cm (unutrašnji šav); null dok vlasnik ne upiše. */
   inseam_cm?: Record<string, number> | null;
   /** Visina modela sa fotografija, cm (natpis ispod galerije). */
@@ -612,6 +616,15 @@ function ProductsTab({
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{p.category} · {p.fit}</div>
               <div className="font-semibold mt-1">{p.name}</div>
               <div className="text-xs text-muted-foreground mt-0.5">{p.sku} · €{Number(p.wholesale).toFixed(2)} · MOQ {p.moq}</div>
+              <div className="text-xs mt-1 tabular-nums">
+                {Number(p.retail).toLocaleString("sr-RS")} din
+                {(() => {
+                  const sale = saleInfo(p);
+                  if (sale) return <span className="ml-2 font-semibold" style={{ color: "var(--exit-sale)" }}>−{sale.pct}% (prethodna {Number(sale.reference).toLocaleString("sr-RS")} din)</span>;
+                  if (p.on_sale) return <span className="ml-2 text-muted-foreground">sniženje čeka nižu cenu</span>;
+                  return null;
+                })()}
+              </div>
               <div className="flex gap-2 mt-3">
                 <button onClick={() => setEditing(p)} className="btn-outline text-xs px-3 py-1.5 inline-flex items-center gap-1"><Pencil className="w-3 h-3" /> Uredi</button>
                 <button onClick={() => onDelete(p.id)} className="btn-outline text-xs px-3 py-1.5 inline-flex items-center gap-1 text-destructive border-destructive/40"><Trash2 className="w-3 h-3" /> Obriši</button>
@@ -622,6 +635,29 @@ function ProductsTab({
       </div>
     </div>
   );
+}
+
+/**
+ * Sniženje po zakonu (Zakon o trgovini, čl. 37): prethodnu cenu i početak upisuje baza, ovde se
+ * samo objašnjava šta će se videti na sajtu. Vidi supabase/migrations/20261215090000_snizenje_po_zakonu.sql.
+ */
+function SaleStatus({ p }: { p: AdminProduct }) {
+  const date = (iso: string) => new Date(iso).toLocaleDateString("sr-RS", { day: "numeric", month: "numeric", year: "numeric" });
+  const din = (n: number) => `${Math.round(Number(n)).toLocaleString("sr-RS")} din`;
+  const sale = saleInfo(p);
+  const started = p.on_sale && p.sale_started_at && p.sale_reference_price;
+  let status: string;
+  if (sale && p.sale_started_at) {
+    const ends = new Date(Date.parse(p.sale_started_at) + SALE_MAX_DAYS * 86_400_000).toISOString();
+    status = `Na sajtu: −${sale.pct}%, precrtana prethodna cena ${din(sale.reference)}. Počelo ${date(p.sale_started_at)}, znak se gasi najkasnije ${date(ends)}.`;
+  } else if (started) {
+    status = `Sniženje je počelo ${date(p.sale_started_at!)} (prethodna cena ${din(Number(p.sale_reference_price))}), ali se znak sada ne vidi: MPC nije niža od prethodne cene ili je prošlo ${SALE_MAX_DAYS} dana.`;
+  } else if (p.on_sale) {
+    status = "Znak se još ne vidi: upiši nižu MPC i sačuvaj. Ako je model kraće od 15 dana u ponudi ili je u poslednjih 30 dana već prodavan po toj ili nižoj ceni, sniženje ne može da se prikaže.";
+  } else {
+    status = "Za sniženje: štikliraj i u istom čuvanju upiši nižu MPC. Sajt sam upisuje prethodnu cenu (najnižu po kojoj je model prodavan u poslednjih 30 dana) i procenat. Znak se gasi posle 60 dana ili kad vratiš cenu.";
+  }
+  return <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{status}</p>;
 }
 
 function ProductThumb({ path, alt }: { path: string; alt: string }) {
@@ -804,7 +840,7 @@ function ProductForm({
             <Field label="Rok isporuke" v={p.delivery} onChange={(v) => set("delivery", v)} />
             <Field label="Sort order" v={String(p.sort_order)} onChange={(v) => set("sort_order", Number(v) || 0)} />
             <Field label="Veleprodaja (€)" v={String(p.wholesale)} onChange={(v) => set("wholesale", Number(v) || 0)} />
-            <Field label="MPC (€)" v={String(p.retail)} onChange={(v) => set("retail", Number(v) || 0)} />
+            <Field label="MPC (din)" v={String(p.retail)} onChange={(v) => set("retail", Number(v) || 0)} />
             <Field label="MOQ (kom)" v={String(p.moq)} onChange={(v) => set("moq", Number(v) || 0)} />
             <div className="flex items-end">
               <label className="inline-flex items-center gap-2 text-sm">
@@ -812,11 +848,12 @@ function ProductForm({
                 Vidljivo u katalogu
               </label>
             </div>
-            <div className="flex items-end">
-              <label className="inline-flex items-center gap-2 text-sm">
+            <div className="sm:col-span-2 border border-border p-3">
+              <label className="inline-flex items-center gap-2 text-sm font-medium">
                 <input type="checkbox" checked={!!p.on_sale} onChange={(e) => set("on_sale", e.target.checked)} />
-                Na popustu (prikaži staru cenu)
+                Na sniženju
               </label>
+              <SaleStatus p={p} />
             </div>
           </div>
 

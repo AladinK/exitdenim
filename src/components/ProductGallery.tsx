@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import { SmartImg } from "@/components/SmartImg";
+import { ProductBadge } from "@/components/ProductBadge";
+import type { Badge } from "@/lib/sale";
 import { GALLERY_SIZES, GALLERY_WIDTHS, resizedImageUrl } from "@/lib/image-urls";
 
 // Galerija na strani modela (vlasnik, 7. 12. 2026: „perfektan prikaz bez obzira na dimenziju
@@ -103,12 +105,15 @@ export function Gallery({
   alt,
   sku,
   fit,
+  badge,
   caption,
 }: {
   images: string[];
   alt: string;
   sku: string;
   fit: string;
+  /** Znak u gornjem desnom uglu (isti kao na kartici u katalogu). */
+  badge?: Badge;
   /** Natpis ispod fotografija (npr. visina modela). */
   caption?: string | null;
 }) {
@@ -190,6 +195,7 @@ export function Gallery({
           <span className="pointer-events-none absolute left-3 top-3 bg-background text-foreground px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
             {fit} fit
           </span>
+          {badge && <ProductBadge badge={badge} className="exit-gallery-badge" />}
           <button
             type="button"
             onClick={() => setZoomFrom(active)}

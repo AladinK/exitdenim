@@ -291,6 +291,8 @@ export type Database = {
           on_sale: boolean
           pack_distribution: Json | null
           retail: number
+          sale_reference_price: number | null
+          sale_started_at: string | null
           sizes: string[]
           sku: string
           slug: string
@@ -321,6 +323,8 @@ export type Database = {
           on_sale?: boolean
           pack_distribution?: Json | null
           retail: number
+          sale_reference_price?: number | null
+          sale_started_at?: string | null
           sizes?: string[]
           sku: string
           slug: string
@@ -351,6 +355,8 @@ export type Database = {
           on_sale?: boolean
           pack_distribution?: Json | null
           retail?: number
+          sale_reference_price?: number | null
+          sale_started_at?: string | null
           sizes?: string[]
           sku?: string
           slug?: string
@@ -565,9 +571,12 @@ export type Database = {
           image_url: string | null
           inseam_cm: Json | null
           model_height_cm: number | null
+          on_sale: boolean | null
           moq: number | null
           name: string | null
           retail: number | null
+          sale_reference_price: number | null
+          sale_started_at: string | null
           sizes: string[] | null
           sku: string | null
           slug: string | null
@@ -590,6 +599,8 @@ export type Database = {
           moq?: number | null
           name?: string | null
           retail?: number | null
+          sale_reference_price?: number | null
+          sale_started_at?: string | null
           sizes?: string[] | null
           sku?: string | null
           slug?: string | null
@@ -612,6 +623,8 @@ export type Database = {
           moq?: number | null
           name?: string | null
           retail?: number | null
+          sale_reference_price?: number | null
+          sale_started_at?: string | null
           sizes?: string[] | null
           sku?: string | null
           slug?: string | null

@@ -17,7 +17,8 @@ import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import { useAuth } from "@/hooks/useAuth";
-import { oldPrice, DISCOUNT_PCT } from "@/lib/pricing";
+import { productBadge } from "@/lib/sale";
+import { BundleLine, ProductPriceBlock, ValueBox } from "@/components/ProductValue";
 import { productAlt, productKind, fitPath, categoryLink } from "@/lib/seo-labels";
 import { B2BSpecs } from "@/components/B2BSpecs";
 import { productBreadcrumbSchema, productSchema } from "@/lib/product-schema";
@@ -163,6 +164,8 @@ function ProductDetail() {
   }
 
   const inseamText = inseamSummary(inseamTable(product.inseam_cm, product.sizes));
+  const stockValues = Object.values((product.stock || {}) as Record<string, number>);
+  const badge = productBadge(product, stockValues.length > 0 && !stockValues.some((n) => n > 0));
 
   return (
     <Layout>
@@ -184,6 +187,7 @@ function ProductDetail() {
             alt={productAlt(product)}
             sku={product.sku}
             fit={product.fit}
+            badge={badge}
             caption={modelCaption(product.model_height_cm)}
           />
         </div>
@@ -196,23 +200,22 @@ function ProductDetail() {
           <h1 className="mt-2 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05]">{product.name}</h1>
           <div className="mt-1.5 text-sm text-muted-foreground">{product.color}</div>
 
-          <div className="mt-4 flex items-end justify-between gap-6">
-            <div className="text-3xl font-semibold tabular-nums">
-              {Number(product.retail).toLocaleString("sr-RS")} <span className="text-base font-normal text-muted-foreground">RSD</span>{product.on_sale && (<><span className="ml-2 text-[0.6em] text-muted-foreground line-through">{oldPrice(Number(product.retail)).toLocaleString("sr-RS")}</span> <span className="ml-2 text-xs font-semibold text-primary">−{DISCOUNT_PCT}%</span></>)}
-            </div>
-            {approved && (
+          <ProductPriceBlock
+            product={product}
+            aside={approved && (
               <div className="text-right">
                 <div className="eyebrow">B2B</div>
                 <div className="text-2xl mt-1 tabular-nums text-accent">{euro(wholesale)}</div>
               </div>
             )}
-          </div>
-
-          <FreeShippingBanner />
+          />
+          <BundleLine price={Number(product.retail)} />
 
           <div className="mt-5">
             <AddToCart product={product} />
           </div>
+
+          <ValueBox product={product} />
 
           <div className="mt-6 border-t border-border">
             <Section title="Opis" open>
@@ -350,31 +353,5 @@ function LineSheetButton({ sku }: { sku: string }) {
     <button type="button" onClick={download} disabled={busy} className="btn-outline">
       <Download className="w-3.5 h-3.5" /> {busy ? "Generisanje…" : "Preuzmi Line Sheet"}
     </button>
-  );
-}
-
-
-function FreeShippingBanner() {
-  const [left, setLeft] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      const ms = end.getTime() - now.getTime();
-      const d = Math.floor(ms / 86400000);
-      const h = Math.floor((ms % 86400000) / 3600000);
-      const m = Math.floor((ms % 3600000) / 60000);
-      setLeft(d > 0 ? `${d}d ${h}h ${m}m` : `${h}h ${m}m`);
-    };
-    tick();
-    const id = setInterval(tick, 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="mt-4 flex items-center gap-2 text-[13px]">
-      <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-      <span className="font-medium">Besplatna dostava do kraja meseca</span>
-      <span className="text-muted-foreground tabular-nums">· još {left ?? "—"}</span>
-    </div>
   );
 }

@@ -46,6 +46,14 @@ export const LEVIS_PRICES: { model: string; name: string; min: number; max: numb
 ];
 /** Najniža i najviša redovna cena svih Levi's muških farmerki koje smo videli (i modela van tabele). */
 export const LEVIS_SEEN_RANGE = { min: 9690, max: 18990 } as const;
+/**
+ * Levi's cene se osvežavaju na 3 meseca; posle toga ih kratki prikazi (stranica proizvoda)
+ * sami skrivaju, da se ne vide zastarele cene.
+ */
+export function levisPricesFresh(now: Date = new Date()): boolean {
+  const age = now.getTime() - Date.parse(`${LEVIS_CHECKED}T00:00:00Z`);
+  return age >= 0 && age <= 92 * 86_400_000;
+}
 /** Najniža snižena cena koju smo videli (512, −60%): Levi's na sniženju može biti jeftiniji od EXIT-a. */
 export const LEVIS_LOWEST_SALE = { model: "512", price: 5796 } as const;
 

@@ -8,6 +8,7 @@ import type { ProductWithStock } from "@/lib/products.functions";
 import { BUNDLE } from "@/lib/discounts";
 import { THUMB_WIDTHS } from "@/lib/image-urls";
 import { SmartImg } from "@/components/SmartImg";
+import { PriceTag } from "@/components/PriceTag";
 
 /**
  * Premium minimalist quick-buy for listing cards.
@@ -122,10 +123,7 @@ export function QuickBuy({ product }: { product: ProductWithStock }) {
                       {product.sku} · {product.fit}
                     </div>
                     <div className="serif text-lg leading-tight mt-1 truncate">{product.name}</div>
-                    <div className="serif text-lg tabular-nums mt-1">
-                      {Number(product.retail).toLocaleString("sr-RS")}
-                      <span className="text-xs text-muted-foreground ml-1">din</span>
-                    </div>
+                    <PriceTag product={product} size="bar" className="mt-1" />
                   </div>
                 </div>
 

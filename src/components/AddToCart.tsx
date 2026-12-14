@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "@tanstack/react-router";
-import { ShoppingBag, Check, Truck, BadgeCheck, Percent, RefreshCcw } from "lucide-react";
+import { ShoppingBag, Check } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { Button } from "@/components/ui/button";
 import { FitAdvisor } from "@/components/FitAdvisor";
 import { InseamInfo } from "@/components/InseamInfo";
-import { BUNDLE } from "@/lib/discounts";
-import { SIZE_EXCHANGE } from "@/lib/brand";
+import { PriceTag } from "@/components/PriceTag";
+import { TrustRow } from "@/components/ProductValue";
+import { fewSizesLeft } from "@/lib/sale";
 
 export function AddToCart({ product }: { product: ProductWithStock }) {
   const { add, setOpen } = useCart();
@@ -103,15 +104,14 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         <p role="alert" className="mt-3 text-[12px] font-semibold text-primary">Izaberite broj da biste nastavili.</p>
       )}
       {(() => {
-        const available = product.sizes.filter((s) => (product.stock?.[s] ?? 0) > 0).length;
-        if (available > 0 && available <= 2 && product.sizes.length >= 3) {
-          return (
-            <p className="mt-3 text-[12px] font-semibold text-accent">
-              Brzo nestaje — {available === 1 ? "ostala je još 1 veličina" : `ostale su još ${available} veličine`}
-            </p>
-          );
-        }
-        return null;
+        // Samo iz stvarnog stanja: koje veličine su ostale, bez tvrdnji o brzini prodaje.
+        const left = fewSizesLeft(Object.fromEntries(product.sizes.map((s) => [s, product.stock?.[s] ?? 0])));
+        if (!left) return null;
+        return (
+          <p className="mt-3 text-[12px] font-semibold text-accent">
+            {left.length === 1 ? `Na stanju je još samo broj ${left[0]}.` : `Na stanju su još samo brojevi ${left.join(" i ")}.`}
+          </p>
+        );
       })()}
 
       <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
@@ -141,23 +141,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         )}
       </Button>
 
-      <ul className="mt-5 space-y-2 text-[12px] text-muted-foreground">
-        <li className="flex items-center gap-2 font-semibold text-foreground">
-          <Percent className="w-3.5 h-3.5 shrink-0 text-accent" /> {BUNDLE.pct}% popusta na celu porudžbinu kad uzmete {BUNDLE.minQty} ili više komada
-        </li>
-        <li className="flex items-center gap-2">
-          <BadgeCheck className="w-3.5 h-3.5 shrink-0" /> Plaćanje pouzećem — plaćate tek kad preuzmete paket
-        </li>
-        <li className="flex items-center gap-2">
-          <Truck className="w-3.5 h-3.5 shrink-0" /> Besplatna dostava · 2–5 radnih dana
-        </li>
-        <li className="flex items-center gap-2">
-          <RefreshCcw className="w-3.5 h-3.5 shrink-0" /> Besplatna zamena veličine u roku od {SIZE_EXCHANGE.days} dana
-        </li>
-        <li className="flex items-center gap-2">
-          <Check className="w-3.5 h-3.5 shrink-0" /> Proizvedeno u Srbiji, u našoj radionici
-        </li>
-      </ul>
+      <TrustRow />
 
       {/* Mobile sticky add-to-cart */}
       {mounted &&
@@ -173,9 +157,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
               <div className="flex items-center gap-3">
                 <div className="shrink-0">
                   <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Cena</div>
-                  <div className="text-[15px] font-semibold tabular-nums leading-tight">
-                    {Number(product.retail).toLocaleString("sr-RS")} din
-                  </div>
+                  <PriceTag product={product} size="bar" />
                 </div>
                 <Button
                   onClick={() => onAdd()}

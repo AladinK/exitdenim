@@ -367,7 +367,7 @@ export function FitAdvisor({
                     <span className="min-w-0 text-[12px] leading-tight">
                       <span className="line-clamp-2">{p.name}</span>
                       <span className="mt-0.5 flex items-center gap-1 font-semibold tabular-nums">
-                        {Number(p.retail).toLocaleString("sr-RS")} RSD
+                        {Number(p.retail).toLocaleString("sr-RS")} din
                         <ArrowRight
                           className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
                           aria-hidden

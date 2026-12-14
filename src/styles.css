@@ -569,15 +569,17 @@
 .exit-category-entry .exit-category-image { aspect-ratio: 3/4; }
 .exit-category-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); white-space: nowrap; }
 .exit-product-card > div:first-child { border-radius: 8px; aspect-ratio: 5/7; }
-.exit-product-card > div:first-child > div:nth-of-type(1) { padding: 8px; }
-.exit-product-card > div:first-child > div:nth-of-type(1) > span { font-size: 9px; padding: 3px 5px; border-radius: 4px; }
+.exit-card-flags { padding: 8px; }
+/* Kroj: na telefonu dole levo (gore desno je znak ponude, a uska kartica nema mesta za oba). */
+.exit-fit-chip { left: 8px; bottom: 8px; font-size: 9px; letter-spacing: .14em; padding: 3px 5px; border-radius: 4px; line-height: 1.3; white-space: nowrap; }
+@media (min-width: 1024px) { .exit-fit-chip { bottom: auto; top: 8px; } }
 .exit-product-card img { transition: opacity 200ms ease; }
 .exit-product-card:hover img { transform: none; }
-.exit-product-card > div:last-child { padding: 10px 4px 0; }
-.exit-product-card h3 { font-size: 11px; font-weight: 400; text-transform: none; }
-.exit-product-card > div:last-child > div:first-child > div { font-size: 11px; }
-.exit-product-card > div:last-child > span { display: none; }
-.exit-product-card > div:last-child > div:last-of-type { font-size: 10px; }
+.exit-card-info { padding: 10px 4px 0; }
+.exit-product-card .exit-card-name { font-size: 12px; font-weight: 400; line-height: 1.35; text-transform: none; color: var(--foreground); }
+.exit-card-info .exit-price { margin-top: 4px; }
+.exit-card-meta { margin-top: 3px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted-foreground); }
+.exit-card-few { margin-top: 2px; font-size: 11px; color: var(--foreground); }
 .exit-category-heading h1 { font-size: 24px; line-height: 1.2; }
 .exit-category-heading p { font-size: 13px; }
 .exit-product-detail { gap: 32px; }
@@ -1067,3 +1069,53 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 @media (prefers-reduced-motion: reduce) {
   .exit-cart-drawer *, .exit-cart-page *, .exit-checkout *, .exit-sticky-cta { animation: none !important; transition: none !important; }
 }
+
+/* Cene i znakovi (vlasnik, 15. 12. 2026: cene „se utapaju“ u opis, treba upečatljiv znak u uglu).
+   Cena je najjači tekst na kartici i na stranici proizvoda. Znak u uglu fotografije uvek nosi
+   istinit sadržaj (src/lib/sale.ts): stvarno sniženje, „Novo“ ili popust na 2 komada.
+   Crvena je samo za stvarno sniženje. Kao i blok „Korpa i kasa“, ovo nije u Tailwind sloju:
+   ovde se ne postavljaju margin, padding ni display elementima koji nose i utility klase. */
+:root { --exit-sale: #B42318; }
+.exit-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.exit-price-now { color: var(--foreground); white-space: nowrap; }
+.exit-price-amount { font-weight: 700; }
+.exit-price-currency { font-weight: 700; font-size: .7em; }
+.exit-price.is-sale .exit-price-now { color: var(--exit-sale); }
+.exit-price-was { color: var(--muted-foreground); }
+.exit-price-was s { text-decoration-thickness: 1px; }
+.exit-price-card .exit-price-amount { font-size: 16px; }
+.exit-price-card .exit-price-was { font-size: 12px; }
+.exit-price-page .exit-price-amount { font-size: 34px; line-height: 1; }
+.exit-price-page .exit-price-currency { font-size: 18px; }
+.exit-price-page .exit-price-was { font-size: 17px; }
+.exit-price-bar .exit-price-amount { font-size: 17px; }
+.exit-price-bar .exit-price-was { font-size: 12px; }
+@media (min-width: 768px) { .exit-price-card .exit-price-amount { font-size: 17px; } }
+
+.exit-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; background: oklch(.17 0 0); box-shadow: 0 1px 2px oklch(0 0 0 / .14); }
+.exit-badge-sale { background: var(--exit-sale); font-size: 13px; padding: 0 8px; }
+.exit-badge-soldout { background: oklch(.17 0 0 / .8); font-weight: 600; }
+@media (min-width: 768px) {
+  .exit-badge { height: 24px; padding: 0 8px; font-size: 12px; }
+  .exit-badge-sale { font-size: 14px; }
+}
+.exit-gallery-badge { position: absolute; top: 12px; right: 52px; z-index: 1; pointer-events: none; }
+
+/* Stranica proizvoda: cena, ponuda za 2 komada, sigurnost kupovine i šta kupac dobija. */
+.exit-price-block { margin-top: 16px; }
+.exit-sale-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
+.exit-bundle-line { margin-top: 14px; display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 8px; background: var(--secondary); font-size: 13px; line-height: 1.45; }
+.exit-bundle-line .exit-badge { flex-shrink: 0; margin-top: 1px; }
+.exit-bundle-line strong { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exit-bundle-line p + p { margin-top: 2px; font-size: 12px; color: var(--muted-foreground); }
+.exit-trust-row { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.exit-trust-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; }
+.exit-trust-item svg { width: 18px; height: 18px; }
+.exit-trust-item small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted-foreground); }
+.exit-value { margin-top: 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.exit-value h2 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.exit-value ul { margin-top: 12px; display: grid; gap: 10px; }
+.exit-value li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; }
+.exit-value li > svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+.exit-value small { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--muted-foreground); }
+.exit-value a { text-decoration: underline; text-underline-offset: 3px; }
