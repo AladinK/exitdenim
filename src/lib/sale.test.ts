@@ -141,7 +141,7 @@ describe("productBadge", () => {
       bestseller: 1,
     };
     const b = productBadge(intro, false, now);
-    expect(b).toMatchObject({ kind: "intro", label: "Uvodna cena" });
+    expect(b).toMatchObject({ kind: "intro", label: "Uvodna cena −29%" });
     expect(b?.title).toContain("8.450 din");
     expect(b?.title).toContain("31. 1. 2027.");
   });
@@ -154,6 +154,7 @@ describe("introInfo", () => {
       price: 5990,
       regular: 8450,
       saved: 2460,
+      pct: 29,
       until: "2026-12-20",
       untilLabel: "20. 12. 2026.",
     });

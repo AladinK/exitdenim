@@ -99,6 +99,8 @@ export type Intro = {
   regular: number;
   /** Koliko je uvodna cena niža od redovne. */
   saved: number;
+  /** Koliko je procenata uvodna cena niža od redovne, zaokruženo na niže. */
+  pct: number;
   /** Poslednji dan uvodne cene, „2027-02-12“. */
   until: string;
   untilLabel: string;
@@ -113,7 +115,14 @@ export function introInfo(p: IntroFields, now: Date = new Date()): Intro | null 
   if (!(price > 0) || !(regular > price)) return null;
   if (until < belgradeDate(now)) return null;
   if (saleInfo(p, now)) return null;
-  return { price, regular, saved: regular - price, until, untilLabel: dateLabel(until) };
+  return {
+    price,
+    regular,
+    saved: regular - price,
+    pct: Math.floor(((regular - price) / regular) * 100),
+    until,
+    untilLabel: dateLabel(until),
+  };
 }
 
 /** Model je u katalogu kraće od NEW_DAYS dana. */
@@ -170,8 +179,10 @@ export function productBadge(
   if (intro) {
     return {
       kind: "intro",
-      label: "Uvodna cena",
-      title: `Uvodna cena do ${intro.untilLabel} Posle toga redovna cena: ${din(intro.regular)}`,
+      // Procenat je razlika prema redovnoj ceni koja sledi, i tako je i imenovan: ovo nije
+      // sniženje sa prethodne cene (vlasnik, 15. 12. 2026: da se vide 8.450, 5.990 i −29%).
+      label: intro.pct >= 1 ? `Uvodna cena −${intro.pct}%` : "Uvodna cena",
+      title: `Uvodna cena do ${intro.untilLabel} Posle toga redovna cena: ${din(intro.regular)} (uvodna je ${din(intro.saved)} niža)`,
     };
   }
   if (p.bestseller) {

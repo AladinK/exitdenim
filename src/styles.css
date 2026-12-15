@@ -1095,6 +1095,7 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 .exit-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; background: oklch(.17 0 0); box-shadow: 0 1px 2px oklch(0 0 0 / .14); }
 .exit-badge-sale { background: var(--exit-sale); font-size: 13px; padding: 0 8px; }
 .exit-badge-soldout { background: oklch(.17 0 0 / .8); font-weight: 600; }
+.exit-badge-intro { background: var(--action); color: var(--action-foreground); box-shadow: 0 1px 2px oklch(0 0 0 / .18); }
 @media (min-width: 768px) {
   .exit-badge { height: 24px; padding: 0 8px; font-size: 12px; }
   .exit-badge-sale { font-size: 14px; }

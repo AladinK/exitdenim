@@ -32,11 +32,11 @@ export function PricingDisplay({ product, aside }: { product: IntroFields; aside
             chip
             amount={promo.intro.saved}
             label="Uvodna cena:"
-            note="manje od redovne"
+            note={`manje od redovne (−${promo.intro.pct}%)`}
           />
           <p className="exit-sale-note">
             Uvodna cena novog modela važi do {promo.intro.untilLabel} Posle toga redovna cena je{" "}
-            {din(promo.intro.regular)}.
+            {din(promo.intro.regular)}. Procenat je razlika prema toj redovnoj ceni.
           </p>
         </>
       )}
