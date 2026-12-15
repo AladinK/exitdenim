@@ -24,7 +24,7 @@ export function ProductCard({ product, showB2B }: { product: ProductWithStock; s
   const label = [
     product.name,
     sale ? `${din(sale.price)}, sniženo sa ${din(sale.reference)}` : din(Number(product.retail)),
-    badge.kind === "sale" ? null : badge.label,
+    !badge || badge.kind === "sale" ? null : badge.label,
   ]
     .filter(Boolean)
     .join(", ");
@@ -56,7 +56,7 @@ export function ProductCard({ product, showB2B }: { product: ProductWithStock; s
           {product.fit}
         </span>
         <div className="exit-card-flags absolute right-0 top-0 flex justify-end">
-          <ProductBadge badge={badge} />
+          {badge && <ProductBadge badge={badge} />}
         </div>
 
         {!soldOut && sizes.length > 0 && (

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { bundleSentence } from "@/lib/bundle-pricing";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -46,7 +47,7 @@ const QA: Array<[string, string]> = [
   ["Koliko košta dostava?", "Dostava je besplatna za sve porudžbine po celoj Srbiji."],
   ["Kada stiže paket?", "Porudžbinu šaljemo u roku od 1–2 radna dana, a kurir obično isporučuje dan ili dva posle slanja."],
   ["Koje veličine imate?", "31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's farmerke, uzmite isti broj. Na strani svakog modela kalkulator preporučuje broj po visini i težini."],
-  ["Da li postoji popust kad uzmem više komada?", "Da. Kad u korpi imate 2 ili više komada, dobijate 10% popusta na celu porudžbinu. Popust se ne sabira sa točkom sreće: važi veći."],
+  ["Da li postoji popust kad uzmem više komada?", `Da. ${bundleSentence()} Modele, boje, krojeve i brojeve kombinujete slobodno, a cena paketa se obračunava sama u korpi. Paket se ne sabira sa točkom sreće: važi ono što donosi veću uštedu.`],
   ["Da li moram da napravim nalog?", "Ne. Poručujete bez registracije, samo upišete ime, telefon i adresu. E-mail nije obavezan; ako ga upišete, na njega stiže potvrda porudžbine."],
   ["Šta ako nisam siguran za veličinu?", "Pišite nam na WhatsApp ili Viber +381 65 371 6716 pre porudžbine i preporučićemo vam broj i kroj."],
   ["Šta ako mi veličina ne odgovara?", SIZE_EXCHANGE_TEXT],

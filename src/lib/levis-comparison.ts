@@ -8,7 +8,7 @@
 // menja se samo ovaj fajl i datum. EXIT cene nikad ne pišemo ovde: dolaze iz živog kataloga.
 
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
-import { BUNDLE } from "@/lib/discounts";
+import { BUNDLE_OFFERS, bundleSentence } from "@/lib/bundle-pricing";
 import { din, minPrice, soldOut } from "@/lib/home-content";
 import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 
@@ -145,8 +145,8 @@ export function comparisonRows(products: Item[]): ComparisonRow[] {
       levis: `${range(LEVIS_SEEN_RANGE.min, LEVIS_SEEN_RANGE.max)} (${LEVIS_SOURCE.name}, ${LEVIS_CHECKED_LABEL})`,
     },
     {
-      label: "Popust",
-      exit: `${BUNDLE.pct}% na celu porudžbinu od ${BUNDLE.minQty} komada`,
+      label: "Više pari",
+      exit: `2 para po izboru ${din(BUNDLE_OFFERS.duo.saving)} manje, 3 para ${din(BUNDLE_OFFERS.trio.saving)} manje`,
       levis: "Povremena sniženja, zavise od prodavnice",
     },
     {
@@ -207,8 +207,8 @@ export function comparisonQuestions(products: Item[]): Question[] {
     {
       q: "Koliko koštaju EXIT farmerke?",
       a: exit
-        ? `EXIT farmerke koštaju od ${din(exit.min)}${exit.max !== exit.min ? ` do ${din(exit.max)}` : ""}. Za ${BUNDLE.minQty} ili više komada dobijate ${BUNDLE.pct}% popusta na celu porudžbinu, dostava po Srbiji je besplatna, a plaćate pouzećem.`
-        : `Aktuelne cene su u katalogu. Za ${BUNDLE.minQty} ili više komada dobijate ${BUNDLE.pct}% popusta na celu porudžbinu, dostava po Srbiji je besplatna, a plaćate pouzećem.`,
+        ? `EXIT farmerke koštaju od ${din(exit.min)}${exit.max !== exit.min ? ` do ${din(exit.max)}` : ""}. ${bundleSentence()} Dostava po Srbiji je besplatna, a plaćate pouzećem.`
+        : `Aktuelne cene su u katalogu. Za dva ili tri para po izboru cena po paru je niža (${BUNDLE_OFFERS.duo.name}, ${BUNDLE_OFFERS.trio.name}). Dostava po Srbiji je besplatna, a plaćate pouzećem.`,
     },
     {
       q: "Koji EXIT kroj je najbliži Levi's 511 ili 512?",

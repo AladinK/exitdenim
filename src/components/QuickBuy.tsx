@@ -5,7 +5,7 @@ import { Check, ArrowRight, X, ShoppingBag } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { ProductWithStock } from "@/lib/products.functions";
-import { BUNDLE } from "@/lib/discounts";
+import { bundleShort } from "@/lib/bundle-pricing";
 import { THUMB_WIDTHS } from "@/lib/image-urls";
 import { SmartImg } from "@/components/SmartImg";
 import { PriceTag } from "@/components/PriceTag";
@@ -44,6 +44,7 @@ export function QuickBuy({ product }: { product: ProductWithStock }) {
       size: chosenSize,
       unitPrice: Number(product.retail),
       image: product.image_url,
+      bundle: product.bundle_offer !== false,
     }, 1);
     if (openDrawer) setOpen(true);
   };
@@ -199,9 +200,11 @@ export function QuickBuy({ product }: { product: ProductWithStock }) {
                 <p className="mt-4 text-center text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                   Plaćanje pouzećem · Besplatna dostava na sve porudžbine
                 </p>
-                <p className="mt-1.5 text-center text-[10px] uppercase tracking-[0.22em] font-semibold text-accent">
-                  −{BUNDLE.pct}% kad uzmete {BUNDLE.minQty} ili više komada
-                </p>
+                {product.bundle_offer !== false && (
+                  <p className="mt-1.5 text-center text-[11px] font-semibold text-accent">
+                    {bundleShort()}
+                  </p>
+                )}
               </div>
             </div>
           </div>,

@@ -10,13 +10,19 @@ import { FitAdvisor } from "@/components/FitAdvisor";
 import { InseamInfo } from "@/components/InseamInfo";
 import { PriceTag } from "@/components/PriceTag";
 import { TrustRow } from "@/components/ProductValue";
+import { BundleSelector, type BundleGoal } from "@/components/BundleSelector";
+import { inBundleOffer } from "@/lib/promotion-validator";
 import { fewSizesLeft } from "@/lib/sale";
+import { track } from "@/lib/analytics";
 
 export function AddToCart({ product }: { product: ProductWithStock }) {
   const { add, setOpen } = useCart();
   const [size, setSize] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
   const [needSize, setNeedSize] = useState(false);
+  // Koliko pari kupac namerava da uzme (1, EXIT DUO ili EXIT TRIO). U korpu uvek ide samo ovaj par.
+  const [goal, setGoal] = useState<BundleGoal>(1);
+  const inOffer = inBundleOffer(product);
   const navigate = useNavigate();
   const [showSticky, setShowSticky] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -59,6 +65,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         size,
         unitPrice: Number(product.retail),
         image: product.image_url,
+        bundle: inOffer,
       },
       1,
     );
@@ -97,6 +104,16 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
 
   return (
     <div ref={rootRef} className="exit-purchase-controls">
+      {inOffer && (
+        <BundleSelector
+          price={Number(product.retail)}
+          value={goal}
+          onChange={(g) => {
+            setGoal(g);
+            track("bundle_select", { item_id: product.sku, pairs: g });
+          }}
+        />
+      )}
       <div className="flex items-baseline justify-between">
         <div className="eyebrow">Izaberite veličinu</div>
       </div>
@@ -120,26 +137,30 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
 
       <FitAdvisor product={product} picked={size} onPick={pickSize} />
 
+      {/* Uz DUO ili TRIO glavno dugme dodaje ovaj par i otvara korpu sa izborom ostalih;
+          jedan par se i tada poručuje jednim dodirom, drugim dugmetom. */}
       <Button
-        onClick={() => onAdd(true)}
+        onClick={() => onAdd(goal === 1)}
         className="mt-6 w-full inline-flex items-center justify-center gap-2 py-4 text-sm uppercase tracking-[0.2em] font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
       >
-        Naruči odmah
+        {goal === 1 ? "Naruči odmah" : goal === 2 ? "Dodaj i izaberi drugi par" : "Dodaj i izaberi još 2 para"}
       </Button>
       <Button variant="outline"
-        onClick={() => onAdd()}
+        onClick={() => onAdd(goal !== 1)}
         className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 text-sm uppercase tracking-[0.2em] font-medium border border-foreground hover:bg-foreground hover:text-background transition-all"
       >
         {added ? (
           <>
             <Check className="w-4 h-4" /> Dodato u korpu
           </>
-        ) : size ? (
+        ) : !size ? (
+          "Izaberi veličinu"
+        ) : goal === 1 ? (
           <>
             <ShoppingBag className="w-4 h-4" /> Dodaj u korpu
           </>
         ) : (
-          "Izaberi veličinu"
+          "Naruči samo ovaj par"
         )}
       </Button>
 

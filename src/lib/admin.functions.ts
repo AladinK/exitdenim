@@ -25,6 +25,10 @@ const productSchema = z.object({
   gallery: z.array(z.string().min(1).max(500)).max(20).optional(),
   active: z.boolean(),
   on_sale: z.boolean().optional(),
+  // Paketi EXIT DUO / EXIT TRIO i uvodna cena novog modela (pravila čuva i baza).
+  bundle_offer: z.boolean().optional(),
+  intro_regular_price: z.number().min(MIN_PRICE).max(1_000_000).nullable().optional(),
+  intro_until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
   sort_order: z.number().int(),
   // Dužina nogavice po broju, cm (unutrašnji šav); null kad nije upisana.
   inseam_cm: z.record(z.string().min(1).max(8), z.number().min(50).max(120)).nullable().optional(),

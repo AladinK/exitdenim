@@ -293,6 +293,9 @@ export type Database = {
           retail: number
           sale_reference_price: number | null
           sale_started_at: string | null
+          bundle_offer: boolean
+          intro_regular_price: number | null
+          intro_until: string | null
           sizes: string[]
           sku: string
           slug: string
@@ -325,6 +328,9 @@ export type Database = {
           retail: number
           sale_reference_price?: number | null
           sale_started_at?: string | null
+          bundle_offer?: boolean
+          intro_regular_price?: number | null
+          intro_until?: string | null
           sizes?: string[]
           sku: string
           slug: string
@@ -357,6 +363,9 @@ export type Database = {
           retail?: number
           sale_reference_price?: number | null
           sale_started_at?: string | null
+          bundle_offer?: boolean
+          intro_regular_price?: number | null
+          intro_until?: string | null
           sizes?: string[]
           sku?: string
           slug?: string
@@ -577,6 +586,9 @@ export type Database = {
           retail: number | null
           sale_reference_price: number | null
           sale_started_at: string | null
+          bundle_offer: boolean | null
+          intro_regular_price: number | null
+          intro_until: string | null
           sizes: string[] | null
           sku: string | null
           slug: string | null
@@ -601,6 +613,9 @@ export type Database = {
           retail?: number | null
           sale_reference_price?: number | null
           sale_started_at?: string | null
+          bundle_offer?: boolean | null
+          intro_regular_price?: number | null
+          intro_until?: string | null
           sizes?: string[] | null
           sku?: string | null
           slug?: string | null
@@ -625,6 +640,9 @@ export type Database = {
           retail?: number | null
           sale_reference_price?: number | null
           sale_started_at?: string | null
+          bundle_offer?: boolean | null
+          intro_regular_price?: number | null
+          intro_until?: string | null
           sizes?: string[] | null
           sku?: string | null
           slug?: string | null

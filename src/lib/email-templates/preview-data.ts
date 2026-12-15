@@ -67,7 +67,7 @@ export const PREVIEW_RECOMMENDATIONS: EmailProduct[] = [
   ),
 ];
 
-/** Dva komada: 11.980 din, 10% za 2+ komada (1.200 din), za kurira 10.780 din. */
+/** Dva para: 11.980 din, paket EXIT DUO (990 din manje), za kurira 10.990 din. */
 export const PREVIEW_ORDER = {
   orderNumber: "EXR-261127-0042",
   name: "Marko Marković",
@@ -77,8 +77,8 @@ export const PREVIEW_ORDER = {
   items: PREVIEW_ITEMS,
   subtotal: 11980,
   shipping: 0,
-  discount: 1200,
-  promoCode: "2+ KOMADA",
-  total: 10780,
+  discount: 990,
+  promoCode: "EXIT DUO",
+  total: 10990,
   recommendations: PREVIEW_RECOMMENDATIONS,
 };

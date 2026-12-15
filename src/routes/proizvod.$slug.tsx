@@ -19,7 +19,8 @@ import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import { useAuth } from "@/hooks/useAuth";
 import { productBadge } from "@/lib/sale";
-import { BundleLine, ProductPriceBlock, ValueBox } from "@/components/ProductValue";
+import { ValueBox } from "@/components/ProductValue";
+import { PricingDisplay } from "@/components/PricingDisplay";
 import { productAlt, productKind, fitPath, categoryLink } from "@/lib/seo-labels";
 import { B2BSpecs } from "@/components/B2BSpecs";
 import { productBreadcrumbSchema, productSchema } from "@/lib/product-schema";
@@ -188,7 +189,7 @@ function ProductDetail() {
             alt={productAlt(product)}
             sku={product.sku}
             fit={product.fit}
-            badge={badge}
+            badge={badge ?? undefined}
             caption={modelCaption(product.model_height_cm)}
           />
         </div>
@@ -201,7 +202,7 @@ function ProductDetail() {
           <h1 className="mt-2 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05]">{product.name}</h1>
           <div className="mt-1.5 text-sm text-muted-foreground">{product.color}</div>
 
-          <ProductPriceBlock
+          <PricingDisplay
             product={product}
             aside={approved && (
               <div className="text-right">
@@ -210,7 +211,6 @@ function ProductDetail() {
               </div>
             )}
           />
-          <BundleLine price={Number(product.retail)} />
 
           <div className="mt-5">
             <AddToCart product={product} />

@@ -1,80 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Check, HandCoins, Phone, RefreshCcw, Truck, X } from "lucide-react";
-import { useCart } from "@/hooks/useCart";
-import { BUNDLE } from "@/lib/discounts";
+import { Check, HandCoins, Phone, RefreshCcw, Truck } from "lucide-react";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { phoneHref } from "@/lib/contact";
-import { din } from "@/lib/cart-helpers";
 
 // Zajednički delovi korpe i kase (8.12.2026, vlasnik: korpa ne sme da plaši novog kupca).
 // Svaka tvrdnja ovde je stvarna: plaćanje pouzećem, besplatna dostava, zamena veličine iz
-// SIZE_EXCHANGE i popust iz discounts.ts. Ništa ne izmišljati i ne ponavljati isto više puta.
+// SIZE_EXCHANGE i paketi iz bundle-pricing.ts. Ništa ne izmišljati i ne ponavljati isto više puta.
 
-/** Red popusta u zbiru (dt/dd unutar CartTotals). */
-export function DiscountRow({
-  removable = false,
-  showCode = true,
-}: {
-  removable?: boolean;
-  showCode?: boolean;
-}) {
-  const { discount, discountPct, discountSource, promo, clearPromo } = useCart();
-  if (discount <= 0 || !discountSource) return null;
-  const label =
-    discountSource === "wheel"
-      ? `Točak sreće ${discountPct}%${showCode && promo ? ` · ${promo.code}` : ""}`
-      : `Popust ${discountPct}% za ${BUNDLE.minQty}+ komada`;
-  return (
-    <div className="exit-sum-row exit-sum-discount">
-      <dt>{label}</dt>
-      <dd>
-        −{din(discount)}
-        {removable && discountSource === "wheel" && (
-          <button type="button" onClick={clearPromo} aria-label="Ukloni popust sa točka sreće">
-            <X aria-hidden="true" />
-          </button>
-        )}
-      </dd>
-    </div>
-  );
-}
-
-/**
- * Zbir porudžbine. Sažeto (fioka): samo popust kad postoji i ukupno. Detaljno (korpa, kasa):
- * cena artikala, popust, dostava i ukupno.
- */
-export function CartTotals({
-  detailed = false,
-  removable = false,
-  showCode = true,
-}: {
-  detailed?: boolean;
-  removable?: boolean;
-  showCode?: boolean;
-}) {
-  const { subtotal, shipping, discount, total } = useCart();
-  return (
-    <dl className="exit-sum">
-      {(detailed || discount > 0) && (
-        <div className="exit-sum-row">
-          <dt>Cena artikala</dt>
-          <dd>{din(subtotal)}</dd>
-        </div>
-      )}
-      <DiscountRow removable={removable} showCode={showCode} />
-      {detailed && (
-        <div className="exit-sum-row">
-          <dt>Dostava</dt>
-          <dd>{shipping === 0 ? "Besplatna" : din(shipping)}</dd>
-        </div>
-      )}
-      <div className="exit-sum-total">
-        <dt>Ukupno</dt>
-        <dd>{din(total)}</dd>
-      </div>
-    </dl>
-  );
-}
+// Zbir porudžbine je u DynamicCartSummary.tsx; odavde se i dalje uvozi pod starim imenom.
+export { CartTotals, DiscountRow, DynamicCartSummary } from "@/components/DynamicCartSummary";
 
 /** Tri stvari koje novog kupca najviše brinu, svaka jednom i kratko. */
 export function CartAssurance({ className = "" }: { className?: string }) {

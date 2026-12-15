@@ -10,6 +10,7 @@ import {
   nationalPhone,
   pickUpsell,
   addOneEffect,
+  bundleLines,
   din,
   itemsLabel,
   plural,
@@ -182,24 +183,51 @@ describe("pickUpsell", () => {
 });
 
 describe("addOneEffect", () => {
-  it("drugi par otključava 10% na celu porudžbinu", () => {
-    expect(addOneEffect(5990, 1, 0, 5990)).toEqual({
-      saving: 1200,
-      totalIncrease: 4790,
-      unlocksBundle: true,
+  const pair = { price: 5990, quantity: 1 };
+  it("drugi par: EXIT DUO, doplata 5.000 din", () => {
+    expect(addOneEffect([pair], 0, 5990)).toEqual({
+      saving: 990,
+      totalIncrease: 5000,
+      discountAfter: 990,
+      bundleAfter: "EXIT DUO",
     });
   });
-  it("posle drugog para popust važi i za svaki sledeći", () => {
-    expect(addOneEffect(11980, 2, 0, 5990)).toEqual({
-      saving: 600,
-      totalIncrease: 5390,
-      unlocksBundle: false,
+  it("treći par: EXIT TRIO, doplata 4.000 din", () => {
+    expect(addOneEffect([{ price: 5990, quantity: 2 }], 0, 5990)).toEqual({
+      saving: 1990,
+      totalIncrease: 4000,
+      discountAfter: 2980,
+      bundleAfter: "EXIT TRIO",
     });
   });
-  it("točak od 15% je već veći: dodatni par dobija tih 15%, bez otključavanja", () => {
-    const r = addOneEffect(5990, 1, 15, 5990);
-    expect(r.unlocksBundle).toBe(false);
+  it("četvrti par ne donosi novu uštedu, peti opet da", () => {
+    expect(addOneEffect([{ price: 5990, quantity: 3 }], 0, 5990).saving).toBe(0);
+    expect(addOneEffect([{ price: 5990, quantity: 4 }], 0, 5990)).toMatchObject({
+      saving: 990,
+      bundleAfter: "EXIT TRIO + EXIT DUO",
+    });
+  });
+  it("skuplji model u paketu: ista ušteda, veća doplata", () => {
+    expect(addOneEffect([pair], 0, 7500)).toMatchObject({ saving: 990, totalIncrease: 6510 });
+  });
+  it("model koji ne učestvuje u ponudi ne otvara paket", () => {
+    expect(addOneEffect([pair], 0, 5990, false)).toMatchObject({ saving: 0, bundleAfter: null });
+  });
+  it("točak od 15% je povoljniji od DUO: važi točak, paket se ne nudi", () => {
+    const r = addOneEffect([pair], 15, 5990);
+    expect(r.bundleAfter).toBeNull();
     expect(r.saving).toBe(900);
+  });
+  it("stavke korpe: model isključen iz ponude se ne broji", () => {
+    expect(
+      bundleLines([
+        { unitPrice: 5990, quantity: 1 },
+        { unitPrice: 7500, quantity: 2, bundle: false },
+      ]),
+    ).toEqual([
+      { price: 5990, quantity: 1, eligible: true },
+      { price: 7500, quantity: 2, eligible: false },
+    ]);
   });
 });
 

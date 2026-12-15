@@ -1,12 +1,18 @@
-// Sniženje, znak u uglu fotografije i ponuda za 2 komada, sa istinitim brojevima.
+// Sniženje, uvodna cena, znak u uglu fotografije i paketi, sa istinitim brojevima.
 //
 // Zakon o trgovini (izmene, „Sl. glasnik RS“ 35/2026, čl. 37 st. 3–5): uz sniženu cenu ističe se
 // prethodna cena, a to je najniža cena po kojoj je model nuđen u 30 dana pre početka sniženja.
 // Prethodnu cenu i početak sniženja upisuje baza (supabase/migrations/20261215090000_snizenje_po_zakonu.sql)
 // kad vlasnik u adminu uključi „Na sniženju“ i spusti cenu; ovde se samo prikazuju. Prethodna
 // cena se nikad ne računa iz sadašnje: to je bilo lažno sniženje („−40%“ iz Lovable-a).
+//
+// Uvodna cena (promotivna prodaja, čl. 36 istog zakona): roba koja se prvi put uvodi u ponudu
+// sme da se nudi po nižoj ceni od redovne koja sledi, najduže 60 dana. Vlasnik u adminu upisuje
+// redovnu cenu i datum do kog uvodna važi; posle tog datuma baza sama podiže cenu na redovnu
+// (supabase/migrations/20261215130000_paketi_i_uvodna_cena.sql). Redovna cena se nikad ne
+// precrtava: to nije prethodna cena.
 
-import { BUNDLE, bestDiscount } from "@/lib/discounts";
+import { bundleOptions } from "@/lib/bundle-pricing";
 
 /**
  * Vlasnik, 15. 12. 2026: „ni jedna cena ne sme da bude niža od 5.990 din“ — maloprodajna cena
@@ -62,6 +68,54 @@ export function saleInfo(p: SaleFields, now: Date = new Date()): Sale | null {
   return { price, reference, pct, saved: reference - price };
 }
 
+/** Promotivna prodaja novog modela traje najduže 60 dana od uvođenja u ponudu. */
+export const INTRO_MAX_DAYS = 60;
+
+/** Današnji datum u Beogradu, „2026-12-15“. */
+export function belgradeDate(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Belgrade",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/** „12. 2. 2027.“ iz „2027-02-12“. */
+export function dateLabel(isoDate: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return `${d}. ${m}. ${y}.`;
+}
+
+export type IntroFields = SaleFields & {
+  intro_regular_price?: Money;
+  intro_until?: string | null;
+};
+
+export type Intro = {
+  /** Sadašnja, uvodna cena. */
+  price: number;
+  /** Redovna cena koja važi posle uvodnog perioda. */
+  regular: number;
+  /** Koliko je uvodna cena niža od redovne. */
+  saved: number;
+  /** Poslednji dan uvodne cene, „2027-02-12“. */
+  until: string;
+  untilLabel: string;
+};
+
+/** Uvodna cena koja se sme prikazati, ili null (i kad je model na stvarnom sniženju). */
+export function introInfo(p: IntroFields, now: Date = new Date()): Intro | null {
+  const until = typeof p.intro_until === "string" ? p.intro_until.slice(0, 10) : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) return null;
+  const price = Number(p.retail);
+  const regular = Number(p.intro_regular_price);
+  if (!(price > 0) || !(regular > price)) return null;
+  if (until < belgradeDate(now)) return null;
+  if (saleInfo(p, now)) return null;
+  return { price, regular, saved: regular - price, until, untilLabel: dateLabel(until) };
+}
+
 /** Model je u katalogu kraće od NEW_DAYS dana. */
 export function isNew(createdAt: string | null | undefined, now: Date = new Date()): boolean {
   const t = createdAt ? Date.parse(createdAt) : NaN;
@@ -70,21 +124,34 @@ export function isNew(createdAt: string | null | undefined, now: Date = new Date
   return age >= 0 && age <= NEW_DAYS * DAY;
 }
 
-export type BadgeKind = "soldout" | "sale" | "bestseller" | "new" | "bundle";
+export type BadgeKind = "soldout" | "sale" | "intro" | "bestseller" | "new" | "bundle";
 export type Badge = { kind: BadgeKind; label: string; title: string };
 
-export const BUNDLE_BADGE = `−${BUNDLE.pct}% za ${BUNDLE.minQty} kom`;
+/** Znak paketa za model po ceni `price`: „2 za 10.990 din“ (EXIT DUO). */
+export function bundleBadge(price: number): Badge | null {
+  const duo = bundleOptions(price).find((o) => o.key === "duo");
+  if (!duo || duo.saving <= 0) return null;
+  return {
+    kind: "bundle",
+    label: `2 za ${din(duo.total)}`,
+    title: `${duo.name}: 2 para po izboru za ${din(duo.total)}, ${din(duo.saving)} manje nego zasebno`,
+  };
+}
 
 /**
  * Jedan znak u gornjem desnom uglu fotografije, uvek sa istinitim sadržajem:
- * rasprodato → stvarno sniženje → najprodavanije (iz porudžbina) → novo u katalogu →
- * popust na 2 komada (važi za svaki model).
+ * rasprodato → stvarno sniženje → uvodna cena (do datuma) → najprodavanije (iz porudžbina) →
+ * novo u katalogu → cena paketa EXIT DUO (za modele koji učestvuju u ponudi).
  */
 export function productBadge(
-  p: SaleFields & { created_at?: string | null; bestseller?: number | null },
+  p: IntroFields & {
+    created_at?: string | null;
+    bestseller?: number | null;
+    bundle_offer?: boolean | null;
+  },
   soldOut: boolean,
   now: Date = new Date(),
-): Badge {
+): Badge | null {
   if (soldOut)
     return {
       kind: "soldout",
@@ -99,6 +166,14 @@ export function productBadge(
       title: `Sniženo sa ${din(sale.reference)} (najniža cena u 30 dana pre sniženja) na ${din(sale.price)}`,
     };
   }
+  const intro = introInfo(p, now);
+  if (intro) {
+    return {
+      kind: "intro",
+      label: "Uvodna cena",
+      title: `Uvodna cena do ${intro.untilLabel} Posle toga redovna cena: ${din(intro.regular)}`,
+    };
+  }
   if (p.bestseller) {
     return {
       kind: "bestseller",
@@ -108,25 +183,7 @@ export function productBadge(
   }
   if (isNew(p.created_at, now))
     return { kind: "new", label: "Novo", title: "Novi model u katalogu" };
-  return {
-    kind: "bundle",
-    label: BUNDLE_BADGE,
-    title: `${BUNDLE.pct}% popusta na celu porudžbinu od ${BUNDLE.minQty} komada`,
-  };
-}
-
-/** Koliko se plaća za 2 komada ovog modela, po istom pravilu kao korpa i server. */
-export function bundleExample(price: number) {
-  const qty = BUNDLE.minQty;
-  const subtotal = Math.round(price) * qty;
-  const discount = bestDiscount(subtotal, qty, 0);
-  return {
-    qty,
-    pct: discount.pct,
-    subtotal,
-    saved: discount.amount,
-    total: subtotal - discount.amount,
-  };
+  return p.bundle_offer === false ? null : bundleBadge(Number(p.retail));
 }
 
 /** Kad su dostupne još najviše dve veličine od bar tri: koje (iz stvarnog stanja). */

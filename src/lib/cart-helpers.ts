@@ -1,4 +1,5 @@
 import { bestDiscount } from "@/lib/discounts";
+import type { BundleLine } from "@/lib/bundle-pricing";
 
 // Pomoćne funkcije korpe i kase: količine, stanje artikala prema katalogu,
 // provera telefona i okvirni datum isporuke. Bez zavisnosti od Reacta, da se lako testiraju.
@@ -44,6 +45,8 @@ export type CatalogProduct = {
   active?: boolean | null;
   image_url?: string | null;
   stock?: Record<string, number> | null;
+  /** false kad model ne učestvuje u paketima EXIT DUO / EXIT TRIO. */
+  bundle_offer?: boolean | null;
 };
 
 export type LineStatus = "ok" | "soldOut" | "unavailable";
@@ -187,19 +190,40 @@ export function pickUpsell(
   return scored.slice(0, n).map(({ product, size, sizes }) => ({ product, size, sizes }));
 }
 
+/** Stavke korpe u obliku koji traži obračun paketa. */
+export function bundleLines(
+  items: { unitPrice: number; quantity: number; bundle?: boolean | null }[],
+): BundleLine[] {
+  return items.map((i) => ({
+    price: i.unitPrice,
+    quantity: i.quantity,
+    eligible: i.bundle !== false,
+  }));
+}
+
 /**
- * Šta jedan komad po ceni `price` radi porudžbini, po istom pravilu popusta kao korpa i server:
- * za koliko raste ukupan iznos i koliko popust na celu porudžbinu tada štedi.
- * Primer: 1 par od 5.990 din u korpi, dodaje se drugi od 5.990 → popust 10% na 11.980 = 1.200 din,
- * ukupno raste za 4.790 din.
+ * Šta još jedan par po ceni `price` radi porudžbini, po istom pravilu kao korpa i server:
+ * koliko se zaista doplaćuje za njega i koliko paket tada štedi.
+ * Primer: 1 par od 5.990 din u korpi, dodaje se drugi od 5.990 → EXIT DUO, doplata 5.000 din;
+ * treći par → EXIT TRIO, doplata 4.000 din.
  */
-export function addOneEffect(subtotal: number, count: number, wheelPct: number, price: number) {
-  const before = bestDiscount(subtotal, count, wheelPct);
-  const after = bestDiscount(subtotal + price, count + 1, wheelPct);
+export function addOneEffect(
+  lines: BundleLine[],
+  wheelPct: number,
+  price: number,
+  eligible: boolean = true,
+) {
+  const before = bestDiscount(lines, wheelPct);
+  const after = bestDiscount([...lines, { price, quantity: 1, eligible }], wheelPct);
   const saving = Math.max(0, after.amount - before.amount);
   return {
+    /** Koliko dodatni par štedi u odnosu na njegovu pojedinačnu cenu. */
     saving,
+    /** Koliko se za dodatni par zaista doplaćuje. */
     totalIncrease: price - saving,
-    unlocksBundle: before.source !== "bundle" && after.source === "bundle",
+    /** Popust na celu porudžbinu posle dodavanja. */
+    discountAfter: after.amount,
+    /** Paket koji tada važi („EXIT DUO“…), kad je paket povoljniji od točka. */
+    bundleAfter: after.source === "bundle" ? after.bundle.label : null,
   };
 }

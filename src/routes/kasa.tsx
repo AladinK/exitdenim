@@ -319,8 +319,10 @@ function CheckoutPage() {
             country: parsed.data.country,
           },
           note: parsed.data.note || null,
-          // Server bira veći popust (2+ komada ili točak sreće), isto kao korpa.
+          // Server bira veći popust (paket EXIT DUO / EXIT TRIO ili točak sreće), isto kao korpa.
           promo: promo ? { code: promo.code, pct: promo.pct } : null,
+          // Iznos koji kupac vidi na dugmetu i u zbiru; server ne naplaćuje više od toga.
+          shownTotal: total,
         },
       });
       ecommerce.purchase(res.orderNumber, gaItems(), res.total ?? total, shipping);
@@ -341,7 +343,7 @@ function CheckoutPage() {
       const raw = (err as { message?: unknown } | null)?.message;
       const message = typeof raw === "string" ? raw : "";
       // Poruke o artiklu i podacima su namenjene kupcu; tehničke greške se ne prikazuju doslovno.
-      const forCustomer = /^(Veličina|Artikal|Telefon|Email)/.test(message);
+      const forCustomer = /^(Veličina|Artikal|Telefon|Email|Iznos)/.test(message);
       setServerError(
         forCustomer
           ? message

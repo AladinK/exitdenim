@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readPromo, clearStoredPromo, type Promo } from "@/lib/promo";
 import { bestDiscount, type DiscountSource } from "@/lib/discounts";
-import { clampQty, lineKey, type CatalogProduct } from "@/lib/cart-helpers";
+import { bundleLines, clampQty, lineKey, type CatalogProduct } from "@/lib/cart-helpers";
+import type { BundlePlan } from "@/lib/bundle-pricing";
 import { track } from "@/lib/analytics";
 
 export type CartItem = {
@@ -13,6 +14,8 @@ export type CartItem = {
   unitPrice: number; // retail RSD
   image?: string | null;
   quantity: number;
+  /** false kad model ne učestvuje u paketima EXIT DUO / EXIT TRIO (iz kataloga). */
+  bundle?: boolean;
 };
 
 export type RemovedLine = { item: CartItem; index: number };
@@ -27,10 +30,13 @@ type CartCtx = {
   subtotal: number;
   shipping: number;
   promo: Promo | null;
-  /** Iznos popusta: veći od količinskog (2+ komada) i točka sreće; ne sabiraju se. */
+  /** Iznos popusta: veći od paketa (EXIT DUO / EXIT TRIO) i točka sreće; ne sabiraju se. */
   discount: number;
+  /** Procenat sa točka sreće kad on važi, inače 0. */
   discountPct: number;
   discountSource: DiscountSource | null;
+  /** Paket koji stavke korpe čine (i kad je točak povoljniji). */
+  bundle: BundlePlan;
   total: number;
   open: boolean;
   setOpen: (v: boolean) => void;
@@ -107,7 +113,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const subtotal = items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
     const count = items.reduce((s, i) => s + i.quantity, 0);
     const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-    const d = bestDiscount(subtotal, count, promo?.pct ?? 0);
+    const d = bestDiscount(bundleLines(items), promo?.pct ?? 0);
     const same = (x: CartItem, productId: string, size: string) => x.productId === productId && x.size === size;
     return {
       items,
@@ -119,6 +125,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       discount: d.amount,
       discountPct: d.pct,
       discountSource: d.source,
+      bundle: d.bundle,
       total: subtotal - d.amount + shipping,
       open,
       setOpen,
@@ -201,9 +208,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
             const image = p.image_url ?? i.image ?? null;
             const name = p.name ?? i.name;
             const slug = p.slug ?? i.slug;
-            if (unitPrice === i.unitPrice && image === (i.image ?? null) && name === i.name && slug === i.slug) return i;
+            const bundle = p.bundle_offer !== false;
+            if (unitPrice === i.unitPrice && image === (i.image ?? null) && name === i.name && slug === i.slug && bundle === (i.bundle !== false)) return i;
             changed = true;
-            return { ...i, unitPrice, image, name, slug };
+            return { ...i, unitPrice, image, name, slug, bundle };
           });
           return changed ? next : cur;
         });

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { bestDiscount } from "@/lib/discounts";
+import { bestDiscount, bundleCode } from "@/lib/discounts";
 import {
   dateTime,
   din,
@@ -33,7 +33,7 @@ describe("pomoćne funkcije za e-mail", () => {
   afterEach(() => vi.useRealTimers());
 
   it("iznosi su u dinarima sa tačkom za hiljade", () => {
-    expect(din(10780)).toBe("10.780 din");
+    expect(din(10990)).toBe("10.990 din");
     expect(din("5990.00")).toBe("5.990 din");
     expect(din(null)).toBe("0 din");
   });
@@ -97,9 +97,12 @@ describe("pomoćne funkcije za e-mail", () => {
   });
 
   it("probna porudžbina ima isti popust koji računa server", () => {
-    const pieces = PREVIEW_ORDER.items.reduce((s, i) => s + i.quantity, 0);
-    const best = bestDiscount(PREVIEW_ORDER.subtotal, pieces, 0);
+    const best = bestDiscount(
+      PREVIEW_ORDER.items.map((i) => ({ price: Number(i.unit_price), quantity: i.quantity })),
+      0,
+    );
     expect(best.amount).toBe(PREVIEW_ORDER.discount);
+    expect(bundleCode(best.bundle)).toBe(PREVIEW_ORDER.promoCode);
     expect(PREVIEW_ORDER.subtotal - best.amount + PREVIEW_ORDER.shipping).toBe(PREVIEW_ORDER.total);
   });
 });
@@ -119,10 +122,10 @@ describe("izgled e-mailova", () => {
     );
     expect(html).toContain("Crne Slim farmerke EXIT E-2027");
     expect(html).toContain("Veličina 32 · 1 kom");
-    expect(html).toContain("Popust za 2+ komada");
-    expect(html).toContain("−1.200 din");
+    expect(html).toContain("Paket EXIT DUO");
+    expect(html).toContain("−990 din");
     expect(html).toContain("Za kurira");
-    expect(html).toContain("10.780 din");
+    expect(html).toContain("10.990 din");
     expect(html).toContain("Besplatna");
     expect(html).toContain("uto 1.12. – pet 4.12.");
     expect(html).toMatch(/Primljena[\s\S]*Poslata[\s\S]*Isporučena/);
@@ -130,7 +133,7 @@ describe("izgled e-mailova", () => {
     expect(html).toContain(
       "https://wa.me/381653716716?text=Zdravo%2C%20pi%C5%A1em%20u%20vezi%20porud%C5%BEbine%20EXR-261127-0042.",
     );
-    expect(html).toContain("10% popusta na celu porudžbinu kad uzmeš 2 ili više komada");
+    expect(html).toContain("EXIT DUO: 2 para po izboru za 10.990 din, EXIT TRIO: 3 para za 14.990 din");
     expect(html).toContain("Besplatna zamena veličine u roku od 7 dana");
     expect(html).toContain("EX-301 Cargo Black");
     expect(html).toContain("TRI-B DOO");
@@ -166,7 +169,7 @@ describe("izgled e-mailova", () => {
     const shipped = await renderTemplate("order-status", { ...STATUS_DATA, status: "shipped" });
     expect(shipped.subject).toBe("Porudžbina #EXR-261127-0042 je na putu — EXIT Denim");
     expect(shipped.html).toContain("Tvoje farmerke su na putu");
-    expect(shipped.html).toContain("Za kurira pripremi 10.780 din.");
+    expect(shipped.html).toContain("Za kurira pripremi 10.990 din.");
     expect(shipped.html).toContain("Stiže okvirno");
 
     const cargo = await renderTemplate("order-status", {
@@ -208,7 +211,7 @@ describe("izgled e-mailova", () => {
     expect(html).toContain("Preuzmi ga u roku od 48 sati");
     expect(html).toContain("Paketomat na NIS Petrol pumpi, Novi Pazar");
     expect(html).toContain("Stiže preko Vibera ili SMS-a na broj 064 123 4567");
-    expect(html).toContain("Pokaži kasiru kod iz poruke i plati 10.780 din, gotovinom ili karticom.");
+    expect(html).toContain("Pokaži kasiru kod iz poruke i plati 10.990 din, gotovinom ili karticom.");
     expect(html).toContain("radno vreme pumpe");
     expect(html).toContain("roka čuvanja od 5 radnih dana. Posle toga se vraća nama.");
     expect(html).toContain("Za plaćanje");
@@ -235,7 +238,7 @@ describe("izgled e-mailova", () => {
     });
     expect(subject).toBe("Porudžbina #EXR-261127-0042 je na putu — EXIT Denim");
     expect(html).toContain("Paket smo poslali na Poštin paketomat.");
-    expect(html).toContain("paket te čeka 48 sati. Na kasi pumpe plaćaš 10.780 din.");
+    expect(html).toContain("paket te čeka 48 sati. Na kasi pumpe plaćaš 10.990 din.");
     expect(html).toContain("Plaćaš na kasi benzinske pumpe, gotovinom ili karticom.");
     expect(html).toContain("Paketomat na NIS Petrol pumpi, Novi Pazar");
     expect(html).not.toContain("kurir");
@@ -260,7 +263,7 @@ describe("izgled e-mailova", () => {
       email: "",
       createdAt: "2026-11-27T19:41:00Z",
     });
-    expect(subject).toBe("Nova porudžbina #EXR-261127-0042 — 10.780 din");
+    expect(subject).toBe("Nova porudžbina #EXR-261127-0042 — 10.990 din");
     expect(html).toContain("Za naplatu pouzećem");
     expect(html).toContain('href="tel:0641234567"');
     expect(html).toContain('href="https://wa.me/381641234567"');

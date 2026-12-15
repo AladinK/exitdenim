@@ -13,7 +13,8 @@ import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS,
 import { getMyProfile } from "@/lib/orders.functions";
 import { parseInseamDraft } from "@/lib/inseam";
 import { warmImageVariants } from "@/lib/image-warm";
-import { MIN_PRICE, SALE_MAX_DAYS, priceFloorError, saleInfo } from "@/lib/sale";
+import { INTRO_MAX_DAYS, MIN_PRICE, SALE_MAX_DAYS, dateLabel, priceFloorError, saleInfo } from "@/lib/sale";
+import { introInputError, introLastDay } from "@/lib/promotion-validator";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
 
@@ -92,6 +93,12 @@ type AdminProduct = {
   /** Upisuje baza kad počne sniženje (najniža cena u 30 dana pre toga); admin ih ne šalje. */
   sale_reference_price?: number | null;
   sale_started_at?: string | null;
+  /** Učestvuje u paketima EXIT DUO / EXIT TRIO (podrazumevano da). */
+  bundle_offer?: boolean;
+  /** Uvodna cena novog modela: redovna cena koja sledi i poslednji dan uvodne cene. */
+  intro_regular_price?: number | null;
+  intro_until?: string | null;
+  created_at?: string;
   /** Dužina nogavice po broju, cm (unutrašnji šav); null dok vlasnik ne upiše. */
   inseam_cm?: Record<string, number> | null;
   /** Visina modela sa fotografija, cm (natpis ispod galerije). */
@@ -759,6 +766,14 @@ function ProductForm({
     setErr(null);
     const floor = priceFloorError(Number(p.retail));
     if (floor) { setErr(floor); return; }
+    const introError = introInputError({
+      retail: Number(p.retail),
+      intro_regular_price: p.intro_regular_price ?? null,
+      intro_until: p.intro_until ?? null,
+      created_at: p.created_at ?? null,
+      on_sale: p.on_sale,
+    });
+    if (introError) { setErr(introError); return; }
     const inseam = parseInseamDraft(inseamDraft, p.sizes);
     if (inseam.error) { setErr(inseam.error); return; }
     const height = heightDraft.trim() ? Number(heightDraft.trim()) : null;
@@ -858,6 +873,45 @@ function ProductForm({
                 Na sniženju
               </label>
               <SaleStatus p={p} />
+            </div>
+            <div className="sm:col-span-2 border border-border p-3">
+              <label className="inline-flex items-center gap-2 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  checked={p.bundle_offer !== false}
+                  onChange={(e) => set("bundle_offer", e.target.checked)}
+                />
+                Učestvuje u paketima EXIT DUO / EXIT TRIO
+              </label>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                2 para po izboru: 990 din manje nego zasebno; 3 para: 2.980 din manje. Cena paketa se obračunava sama u korpi i na kasi.
+              </p>
+            </div>
+            <div className="sm:col-span-2 border border-border p-3">
+              <div className="text-sm font-medium">Uvodna cena novog modela</div>
+              <div className="mt-2 grid sm:grid-cols-2 gap-3">
+                <div>
+                  <Label>Redovna cena posle uvodnog perioda (din)</Label>
+                  <input
+                    type="number"
+                    className="input mt-1 w-full"
+                    value={p.intro_regular_price ?? ""}
+                    onChange={(e) => set("intro_regular_price", e.target.value === "" ? null : Number(e.target.value))}
+                  />
+                </div>
+                <div>
+                  <Label>Uvodna cena važi do (uključujući taj dan)</Label>
+                  <input
+                    type="date"
+                    className="input mt-1 w-full"
+                    value={p.intro_until ?? ""}
+                    onChange={(e) => set("intro_until", e.target.value || null)}
+                  />
+                </div>
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                Samo za nov model, najduže {INTRO_MAX_DAYS} dana od dodavanja u katalog (za ovaj model do {dateLabel(introLastDay(p.created_at))}). Na sajtu uz MPC piše „Uvodna cena“, datum i redovna cena koja sledi, bez precrtavanja. Sutradan po isteku sajt sam podiže MPC na redovnu cenu, da tvrdnja bude istinita. Oba polja prazna: bez uvodne cene.
+              </p>
             </div>
           </div>
 

@@ -1072,7 +1072,7 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 
 /* Cene i znakovi (vlasnik, 15. 12. 2026: cene „se utapaju“ u opis, treba upečatljiv znak u uglu).
    Cena je najjači tekst na kartici i na stranici proizvoda. Znak u uglu fotografije uvek nosi
-   istinit sadržaj (src/lib/sale.ts): stvarno sniženje, „Novo“ ili popust na 2 komada.
+   istinit sadržaj (src/lib/sale.ts): stvarno sniženje, uvodna cena, „Novo“ ili cena paketa.
    Crvena je samo za stvarno sniženje. Kao i blok „Korpa i kasa“, ovo nije u Tailwind sloju:
    ovde se ne postavljaju margin, padding ni display elementima koji nose i utility klase. */
 :root { --exit-sale: #B42318; }
@@ -1101,13 +1101,38 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 }
 .exit-gallery-badge { position: absolute; top: 12px; right: 52px; z-index: 1; pointer-events: none; }
 
-/* Stranica proizvoda: cena, ponuda za 2 komada, sigurnost kupovine i šta kupac dobija. */
+/* Stranica proizvoda: cena, paketi, sigurnost kupovine i šta kupac dobija. */
 .exit-price-block { margin-top: 16px; }
 .exit-sale-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
-.exit-bundle-line { margin-top: 14px; display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 8px; background: var(--secondary); font-size: 13px; line-height: 1.45; }
-.exit-bundle-line .exit-badge { flex-shrink: 0; margin-top: 1px; }
-.exit-bundle-line strong { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.exit-bundle-line p + p { margin-top: 2px; font-size: 12px; color: var(--muted-foreground); }
+/* Ušteda, uvodna cena i paketi EXIT DUO / EXIT TRIO (vlasnik, 15. 12. 2026). Zelena je boja
+   uštede; crvena ostaje samo za stvarno sniženje. Redovna cena uz uvodnu nije precrtana. */
+.exit-saving { font-size: 12.5px; line-height: 1.35; font-weight: 500; color: var(--action-text); font-variant-numeric: tabular-nums; }
+.exit-saving b { font-weight: 700; white-space: nowrap; }
+.exit-saving-chip { display: inline-block; margin-top: 10px; padding: 4px 8px; border-radius: 4px; background: var(--action-soft); font-size: 13px; }
+.exit-price-page .exit-price-later { font-size: 14px; }
+.exit-bundles { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.exit-bundles-title { padding: 0; font-size: 13px; line-height: 1.3; font-weight: 600; }
+.exit-bundles-list { margin-top: 8px; display: grid; gap: 8px; }
+.exit-bundle { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; column-gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.exit-bundle[data-kind="duo"] { border-color: color-mix(in oklch, var(--action) 55%, var(--border)); background: var(--action-soft); }
+.exit-bundle[data-checked] { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); }
+.exit-bundle:has(:focus-visible) { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.exit-bundle-radio { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--foreground); }
+.exit-bundle-body { display: grid; gap: 2px; min-width: 0; }
+.exit-bundle-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.exit-bundle-name { font-size: 14px; line-height: 1.3; font-weight: 700; }
+.exit-bundle-tag { padding: 2px 6px; border-radius: 4px; background: var(--foreground); color: var(--background); font-size: 10.5px; line-height: 1.3; font-weight: 600; }
+.exit-bundle-detail { font-size: 12.5px; line-height: 1.4; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.exit-bundle-save { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.exit-bundle-best { font-size: 12px; line-height: 1.35; font-weight: 600; }
+.exit-bundle-price { font-size: 16px; line-height: 1.3; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exit-bundles-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
+.exit-sum-saved { display: flex; justify-content: flex-end; }
+.exit-sum-saved dd { margin: 0; }
+.exit-upsell-on { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--action-text); }
+.exit-upsell-on svg { width: 14px; height: 14px; flex-shrink: 0; }
+h2.exit-upsell-sub { margin-top: 0; font-weight: 400; }
+.exit-upsell-inpack { display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--action-text); }
 .exit-trust-row { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .exit-trust-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; }
 .exit-trust-item svg { width: 18px; height: 18px; }

@@ -3,7 +3,15 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { BRAND } from "@/lib/brand";
 import { isValidPhone, samePhone } from "@/lib/cart-helpers";
-import { BUNDLE, bestDiscount } from "@/lib/discounts";
+import {
+  LEGACY_BUNDLE_CODE,
+  LEGACY_RULE_UNTIL,
+  bestDiscount,
+  bundleCode,
+  legacyBundleAmount,
+} from "@/lib/discounts";
+import { belgradeDate } from "@/lib/sale";
+import { inBundleOffer, wheelPct } from "@/lib/promotion-validator";
 
 const itemSchema = z.object({
   productId: z.string().uuid(),
@@ -45,6 +53,8 @@ const orderInput = z.object({
     .object({ code: z.string().trim().min(4).max(40), pct: z.number().int() })
     .optional()
     .nullable(),
+  /** Iznos „Ukupno“ koji je kupac video pre slanja; server nikad ne naplaćuje više od toga. */
+  shownTotal: z.number().nonnegative().max(100_000_000).optional(),
 });
 
 const FREE_SHIPPING_OVER = 0; // free shipping on all orders
@@ -81,7 +91,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
       await Promise.all([
         sb
           .from("products_public")
-          .select("id, sku, name, retail, sizes, active, slug, image_url, category")
+          .select("id, sku, name, retail, sizes, active, slug, image_url, category, bundle_offer")
           .in("id", ids),
         sb.rpc("get_stock_availability"),
         // Greška ovde nikad ne obara porudžbinu: potvrda tada ide bez preporuka.
@@ -106,6 +116,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
         );
 
     let subtotal = 0;
+    const bundleLines: { price: number; quantity: number; eligible: boolean }[] = [];
     const items = data.items.map((i) => {
       const p = products?.find((x) => x.id === i.productId);
       if (!p || !p.active) throw new Error(`Artikal nije dostupan (${i.productId})`);
@@ -118,6 +129,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
       }
       const price = Number(p.retail);
       subtotal += price * i.quantity;
+      bundleLines.push({ price, quantity: i.quantity, eligible: inBundleOffer(p) });
       return {
         product_id: p.id!,
         product_name: p.name!,
@@ -129,15 +141,36 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     });
 
     const shipping_cost = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-    // Popust se računa ovde, ne veruje se korpi: veći od količinskog (2+ komada) i
-    // točka sreće (samo 5/10/15%); ne sabiraju se.
-    const pieces = items.reduce((s, it) => s + it.quantity, 0);
-    const best = bestDiscount(subtotal, pieces, data.promo?.pct ?? 0);
-    const pct = best.pct;
-    const discount = best.amount;
-    const promoCode =
-      best.source === "wheel" ? data.promo!.code : best.source === "bundle" ? BUNDLE.code : null;
+    // Popust se računa ovde, ne veruje se korpi: paket EXIT DUO / EXIT TRIO (po cenama i
+    // učešću modela iz baze) ili točak sreće (samo 5/10/15%), onaj koji je veći; ne sabiraju se.
+    const best = bestDiscount(bundleLines, wheelPct(data.promo?.pct));
+    let pct = best.pct;
+    let discount = best.amount;
+    let promoCode =
+      best.source === "wheel"
+        ? data.promo!.code
+        : best.source === "bundle"
+          ? bundleCode(best.bundle)
+          : null;
+    // Prelazni period (vidi LEGACY_RULE_UNTIL): korpa sa starim kodom u pregledaču prikazala je
+    // „10% za 2+ komada“; ako je to za kupca povoljnije, naplaćuje se to što je video.
+    if (data.shownTotal == null && belgradeDate() <= LEGACY_RULE_UNTIL) {
+      const pieces = items.reduce((s, it) => s + it.quantity, 0);
+      const legacy = legacyBundleAmount(subtotal, pieces);
+      if (legacy > discount) {
+        discount = legacy;
+        pct = 10;
+        promoCode = LEGACY_BUNDLE_CODE;
+      }
+    }
     const total = subtotal - discount + shipping_cost;
+    // Kupac pre slanja vidi iznos koji plaća (ZZP čl. 32): ako bi server naplatio više od toga
+    // (cena ili učešće u paketu promenjeni dok je kasa bila otvorena), porudžbina se ne upisuje.
+    if (data.shownTotal != null && total > data.shownTotal) {
+      throw new Error(
+        "Iznos porudžbine se u međuvremenu promenio. Osvežite stranu da vidite novi iznos, pa pošaljite ponovo.",
+      );
+    }
 
     // Use admin client for the write path: everything is validated & priced server-side.
     // This avoids RLS EXISTS-subquery blocking guests from inserting order items.

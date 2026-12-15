@@ -1,7 +1,7 @@
 // Homepage facts derived from the live catalog and the confirmed brand data, so prices, counts
 // and answers never drift from what the shop actually sells. Pure functions: tested in home-content.test.ts.
 import { BRAND, MANUFACTURING, SIZE_EXCHANGE } from "@/lib/brand";
-import { BUNDLE } from "@/lib/discounts";
+import { bundleSentence } from "@/lib/bundle-pricing";
 import { LANDING_PAGES } from "@/lib/landing-pages";
 import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 
@@ -69,7 +69,7 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
   if (prices.length) {
     questions.push({
       q: "Koliko koštaju EXIT farmerke?",
-      a: `Cene su: ${prices.join(", ")}. Tačna cena piše uz svaki model. Dostava po Srbiji je besplatna, a za ${BUNDLE.minQty} ili više komada dobijate ${BUNDLE.pct}% popusta na celu porudžbinu.`,
+      a: `Cene su: ${prices.join(", ")}. Tačna cena piše uz svaki model. Dostava po Srbiji je besplatna. ${bundleSentence()}`,
     });
   }
   questions.push(

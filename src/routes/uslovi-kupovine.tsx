@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { BRAND, SIZE_EXCHANGE, SIZE_EXCHANGE_TEXT } from "@/lib/brand";
-import { BUNDLE } from "@/lib/discounts";
+import { bundleSentence } from "@/lib/bundle-pricing";
 import { phoneHref } from "@/lib/contact";
 
 const PAGE_URL = `${BRAND.url}/uslovi-kupovine`;
@@ -99,9 +99,11 @@ function TermsPage() {
             Cene su u dinarima. Plaćate iznos „Ukupno” iz porudžbine; dostava je besplatna i nema dodatnih troškova.
           </p>
           <p>
-            Kad u korpi imate {BUNDLE.minQty} ili više komada, dobijate {BUNDLE.pct}% popusta na celu porudžbinu. Popust
-            sa točka sreće (5, 10 ili 15%) ne sabira se sa ovim popustom: važi veći. Popust se obračunava pri slanju
-            porudžbine i vidi se u korpi i na kasi.
+            {bundleSentence()} Modeli, boje, krojevi i brojevi u paketu mogu biti različiti; za više od tri para
+            obračunava se najpovoljnija kombinacija paketa. U paketima učestvuju modeli uz koje je to naznačeno na
+            stranici modela. Popust sa točka sreće (5, 10 ili 15%) ne sabira se sa paketom: važi onaj koji vam
+            donosi veću uštedu. Cena paketa se obračunava sama, bez koda, i vidi se u korpi i na kasi pre slanja
+            porudžbine.
           </p>
         </Section>
 

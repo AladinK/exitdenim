@@ -4,16 +4,20 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Plus } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { catalogQuery } from "@/lib/product-queries";
-import { addOneEffect, din, pickUpsell, type UpsellPick } from "@/lib/cart-helpers";
-import { BUNDLE, piecesToBundle } from "@/lib/discounts";
+import { addOneEffect, bundleLines, din, pickUpsell, type UpsellPick } from "@/lib/cart-helpers";
+import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { ecommerce, track } from "@/lib/analytics";
 import { CartThumb } from "@/components/CartLine";
 
+const PAIRS_WORD = ["", "jedan par", "2 para", "3 para"];
+
 /**
- * Preporuka u korpi: farmerke prve (najbolja marža), sa veličinom koju kupac već nosi, tako da se
- * dodaju jednim dodirom. Ponuda za drugi par stoji jednom, na vrhu, sa stvarnim iznosom koji drugi
- * par štedi (isto pravilo popusta kao korpa i server). Dugmad su tiha: glavna radnja korpe je
- * „Završi kupovinu“, a ne preporuka. Koristi isti keš kataloga kao prodavnica.
+ * CartUpsell: preporuka u korpi. Farmerke prve (najbolja marža), sa veličinom koju kupac već
+ * nosi, tako da se dodaju jednim dodirom. Iznad preporuka stoji sledeći korak paketa sa stvarnim
+ * iznosom doplate, po istom obračunu kao korpa i server: uz jedan par „Dodajte još jedan par za
+ * samo 5.000 din“ (EXIT DUO), uz dva „Dodajte treći par za samo 4.000 din“ (EXIT TRIO). Kad je
+ * točak sreće povoljniji od paketa, ponuda paketa se ne prikazuje. Dugmad su tiha: glavna radnja
+ * korpe je „Završi kupovinu“. Koristi isti keš kataloga kao prodavnica.
  */
 export function CartUpsell({
   variant,
@@ -24,7 +28,7 @@ export function CartUpsell({
   enabled?: boolean;
   onNavigate?: () => void;
 }) {
-  const { items, count, subtotal, promo, discount, discountSource } = useCart();
+  const { items, promo, discount, discountSource, bundle } = useCart();
   const { data } = useQuery({ ...catalogQuery(), enabled: enabled && items.length > 0 });
   const products = data?.products;
   const picks = useMemo(
@@ -33,63 +37,90 @@ export function CartUpsell({
   );
   const titleId = useId();
   const wheelPct = promo?.pct ?? 0;
-  const missing = piecesToBundle(count);
-  const bundleAhead = missing > 0 && !(promo && promo.pct >= BUNDLE.pct);
-  const bundleOn = discountSource === "bundle";
+  const lines = useMemo(() => bundleLines(items), [items]);
+  // Šta bi svaki preporučeni model uradio porudžbini da se doda.
+  const effects = useMemo(
+    () =>
+      picks.map((pick) =>
+        addOneEffect(
+          lines,
+          wheelPct,
+          Number(pick.product.retail),
+          pick.product.bundle_offer !== false,
+        ),
+      ),
+    [picks, lines, wheelPct],
+  );
+  const bundleOn = discountSource === "bundle" && discount > 0;
 
-  // Kad kupac dodavanjem otključa popust, kartica ponude to kratko potvrdi.
+  // Kad kupac dodavanjem otključa paket (ili veći paket), kartica ponude to kratko potvrdi.
   const [unlocked, setUnlocked] = useState(false);
-  const wasOn = useRef(bundleOn);
+  const lastLabel = useRef(bundleOn ? bundle.label : null);
+  const currentLabel = bundleOn ? bundle.label : null;
   useEffect(() => {
-    if (bundleOn && !wasOn.current) {
+    if (currentLabel && currentLabel !== lastLabel.current) {
+      lastLabel.current = currentLabel;
       setUnlocked(true);
       const t = window.setTimeout(() => setUnlocked(false), 2400);
-      wasOn.current = bundleOn;
       return () => window.clearTimeout(t);
     }
-    wasOn.current = bundleOn;
-  }, [bundleOn]);
+    lastLabel.current = currentLabel;
+  }, [currentLabel]);
 
   if (!items.length || !picks.length) return null;
 
-  const first = addOneEffect(subtotal, count, wheelPct, Number(picks[0].product.retail));
-  const progress = Math.min(count, BUNDLE.minQty) / BUNDLE.minQty;
-  const offer = bundleAhead || bundleOn;
+  // Sledeći korak: modeli čijim dodavanjem paket donosi novu uštedu. U naslovu je najniža
+  // doplata među preporukama; svaka kartica nosi svoju („u paketu 5.000 din“).
+  const steps = effects.filter((e) => e.bundleAfter && e.saving > 0);
+  const next = steps.length
+    ? steps.reduce((best, e) => (e.totalIncrease < best.totalIncrease ? e : best))
+    : null;
+  const pairs = bundle.pairs;
+  const target = next ? pairs + 1 : null;
+  const offer = Boolean(next) || bundleOn;
 
   return (
     <section aria-labelledby={titleId} className={`exit-upsell exit-upsell-${variant}`}>
       {offer ? (
         <div className="exit-upsell-offer" data-unlocked={unlocked || undefined}>
-          <h2 id={titleId} className="exit-upsell-title">
-            {bundleOn ? (
-              <>
-                <Check aria-hidden="true" /> Popust {BUNDLE.pct}% je uključen
-              </>
-            ) : (
-              `Drugi par: ${BUNDLE.pct}% popusta na sve`
-            )}
-          </h2>
-          <p className="exit-upsell-sub">
-            {bundleOn ? (
-              <>
-                Štedite <b>{din(discount)}</b>. Važi i za svaki sledeći par.
-              </>
-            ) : first.saving > 0 ? (
-              <>
-                Uz još jedan par štedite <b>{din(first.saving)}</b> na celoj porudžbini.
-              </>
-            ) : (
-              `Od ${BUNDLE.minQty} komada popust važi za celu porudžbinu.`
-            )}
-          </p>
-          <div className="exit-upsell-progress" aria-hidden="true">
-            <span className="exit-upsell-bar" style={{ ["--fill" as string]: progress }}>
-              <i />
-            </span>
-            <span className="exit-upsell-step">
-              {Math.min(count, BUNDLE.minQty)} od {BUNDLE.minQty}
-            </span>
-          </div>
+          {bundleOn && (
+            <p className="exit-upsell-on">
+              <Check aria-hidden="true" /> {bundle.label} je uključen: štedite{" "}
+              <b>{din(discount)}</b>
+            </p>
+          )}
+          {next ? (
+            <>
+              <h2 id={titleId} className="exit-upsell-title">
+                Dodajte {pairs === 2 ? "treći par" : "još jedan par"} za samo{" "}
+                {din(next.totalIncrease)}
+              </h2>
+              <p className="exit-upsell-sub">
+                {next.bundleAfter}: {PAIRS_WORD[target ?? 0] ?? `${target} para`} po izboru,{" "}
+                <b>{din(next.discountAfter)}</b> manje nego zasebno.
+                {target === BUNDLE_OFFERS.trio.pairs ? " Najbolja vrednost po komadu." : ""}
+              </p>
+              {target && target <= BUNDLE_OFFERS.trio.pairs && (
+                <div className="exit-upsell-progress" aria-hidden="true">
+                  <span
+                    className="exit-upsell-bar"
+                    style={{ ["--fill" as string]: pairs / target }}
+                  >
+                    <i />
+                  </span>
+                  <span className="exit-upsell-step">
+                    {pairs} od {target}
+                  </span>
+                </div>
+              )}
+            </>
+          ) : (
+            <h2 id={titleId} className="exit-upsell-sub">
+              {bundle.trios > 0 && bundle.singles === 0
+                ? "Imate najbolju vrednost po komadu. Ako želite, dodajte još nešto:"
+                : "Ako želite, dodajte još nešto:"}
+            </h2>
+          )}
         </div>
       ) : (
         <h2 id={titleId} className="exit-upsell-heading">
@@ -103,6 +134,9 @@ export function CartUpsell({
             pick={pick}
             index={i}
             variant={variant}
+            inBundle={
+              effects[i]?.bundleAfter && effects[i].saving > 0 ? effects[i].totalIncrease : null
+            }
             onNavigate={onNavigate}
           />
         ))}
@@ -115,11 +149,14 @@ function UpsellCard({
   pick,
   index,
   variant,
+  inBundle,
   onNavigate,
 }: {
   pick: UpsellPick;
   index: number;
   variant: "drawer" | "page";
+  /** Stvarna doplata za ovaj model kad se doda u paket, ili null kad paket ne donosi uštedu. */
+  inBundle: number | null;
   onNavigate?: () => void;
 }) {
   const { add } = useCart();
@@ -142,6 +179,7 @@ function UpsellCard({
       size,
       unitPrice: price,
       image: p.image_url ?? null,
+      bundle: p.bundle_offer !== false,
     });
     ecommerce.addToCart({
       item_id: p.sku || p.id,
@@ -180,7 +218,10 @@ function UpsellCard({
       >
         {p.name}
       </Link>
-      <div className="exit-upsell-price">{din(price)}</div>
+      <div className="exit-upsell-price">
+        {din(price)}
+        {inBundle != null && <span className="exit-upsell-inpack">u paketu {din(inBundle)}</span>}
+      </div>
       <div className="exit-upsell-actions">
         {choosing && !added && (
           <select

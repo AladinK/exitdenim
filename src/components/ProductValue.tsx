@@ -1,10 +1,9 @@
-// Stranica proizvoda, ispod naziva: cena, ponuda za 2 komada, sigurnost kupovine i šta kupac
-// dobija za tu cenu. Samo proverljive činjenice: cene iz kataloga, popust iz discounts.ts,
-// uslovi iz brand.ts, sastav i težina iz podataka modela, Levi's cene sa izvorom i datumom.
+// Stranica proizvoda: sigurnost kupovine i šta kupac dobija za cenu modela (cenu prikazuje
+// PricingDisplay, pakete BundleSelector). Samo proverljive činjenice: cene iz kataloga, uslovi
+// iz brand.ts, sastav i težina iz podataka modela, Levi's cene sa izvorom i datumom.
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Banknote, Check, RefreshCw, Truck } from "lucide-react";
-import { PriceTag } from "@/components/PriceTag";
 import { BRAND, MANUFACTURING, SIZE_EXCHANGE } from "@/lib/brand";
 import {
   LEVIS_CHECKED_LABEL,
@@ -12,43 +11,8 @@ import {
   LEVIS_SOURCE,
   levisPricesFresh,
 } from "@/lib/levis-comparison";
-import { bundleExample, din, saleInfo, type SaleFields } from "@/lib/sale";
+import { din, type SaleFields } from "@/lib/sale";
 import { stretchPct, weightOz } from "@/lib/product-facts";
-
-export function ProductPriceBlock({ product, aside }: { product: SaleFields; aside?: ReactNode }) {
-  const sale = saleInfo(product);
-  return (
-    <div className="exit-price-block">
-      <div className="flex items-end justify-between gap-6">
-        <PriceTag product={product} size="page" />
-        {aside}
-      </div>
-      {sale && (
-        <p className="exit-sale-note">
-          Sniženo {sale.pct}%, uštedite {din(sale.saved)}. Precrtana cena je najniža cena ovog
-          modela u 30 dana pre sniženja.
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function BundleLine({ price }: { price: number }) {
-  const offer = bundleExample(price);
-  if (!offer.saved) return null;
-  return (
-    <div className="exit-bundle-line">
-      <span className="exit-badge">−{offer.pct}%</span>
-      <div>
-        <p>
-          {offer.qty} komada ovog modela: <strong>{din(offer.total)}</strong> umesto{" "}
-          {din(offer.subtotal)}.
-        </p>
-        <p>Popust važi za celu porudžbinu od {offer.qty} komada, i kad su modeli različiti.</p>
-      </div>
-    </div>
-  );
-}
 
 export function TrustRow() {
   return (

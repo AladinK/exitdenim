@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   MIN_PRICE,
   priceFloorError,
-  BUNDLE_BADGE,
-  bundleExample,
+  belgradeDate,
+  bundleBadge,
+  dateLabel,
   fewSizesLeft,
+  introInfo,
   isNew,
   productBadge,
   saleInfo,
@@ -83,7 +85,7 @@ describe("saleInfo", () => {
 describe("productBadge", () => {
   const old = daysAgo(90);
   it("rasprodat model nema ponudu", () => {
-    expect(productBadge({ retail: 5990, created_at: old }, true, now).label).toBe("Rasprodato");
+    expect(productBadge({ retail: 5990, created_at: old }, true, now)?.label).toBe("Rasprodato");
   });
   it("stvarno sniženje ima prednost", () => {
     const b = productBadge(
@@ -98,11 +100,11 @@ describe("productBadge", () => {
       now,
     );
     expect(b).toMatchObject({ kind: "sale", label: "−30%" });
-    expect(b.title).toContain("5.990 din");
+    expect(b?.title).toContain("5.990 din");
   });
   it("najprodavanije pre „Novo“, posle sniženja", () => {
     expect(
-      productBadge({ retail: 5990, created_at: daysAgo(5), bestseller: 1 }, false, now).label,
+      productBadge({ retail: 5990, created_at: daysAgo(5), bestseller: 1 }, false, now)?.label,
     ).toBe("Najprodavanije");
     const onSale = {
       retail: 6990,
@@ -112,31 +114,70 @@ describe("productBadge", () => {
       bestseller: 1,
       created_at: old,
     };
-    expect(productBadge(onSale, false, now).kind).toBe("sale");
+    expect(productBadge(onSale, false, now)?.kind).toBe("sale");
   });
   it("nov model nosi „Novo“ 30 dana", () => {
-    expect(productBadge({ retail: 5990, created_at: daysAgo(19) }, false, now).label).toBe("Novo");
+    expect(productBadge({ retail: 5990, created_at: daysAgo(19) }, false, now)?.label).toBe("Novo");
     expect(isNew(daysAgo(31), now)).toBe(false);
   });
-  it("ostali nose popust za 2 komada", () => {
+  it("ostali nose cenu paketa EXIT DUO", () => {
     expect(productBadge({ retail: 5990, created_at: old }, false, now)).toMatchObject({
       kind: "bundle",
-      label: BUNDLE_BADGE,
+      label: "2 za 10.990 din",
     });
-    expect(BUNDLE_BADGE).toBe("−10% za 2 kom");
+    expect(bundleBadge(7500)?.label).toBe("2 za 14.010 din");
+  });
+  it("model isključen iz paketa nema znak paketa", () => {
+    expect(
+      productBadge({ retail: 5990, created_at: old, bundle_offer: false }, false, now),
+    ).toBeNull();
+  });
+  it("uvodna cena: posle sniženja, pre „Najprodavanije“ i „Novo“", () => {
+    const intro = {
+      retail: 5990,
+      intro_regular_price: 8450,
+      intro_until: "2027-01-31",
+      created_at: daysAgo(1),
+      bestseller: 1,
+    };
+    const b = productBadge(intro, false, now);
+    expect(b).toMatchObject({ kind: "intro", label: "Uvodna cena" });
+    expect(b?.title).toContain("8.450 din");
+    expect(b?.title).toContain("31. 1. 2027.");
   });
 });
 
-describe("bundleExample", () => {
-  it("računa isto kao korpa i server", () => {
-    expect(bundleExample(5990)).toEqual({
-      qty: 2,
-      pct: 10,
-      subtotal: 11980,
-      saved: 1200,
-      total: 10780,
+describe("introInfo", () => {
+  const base = { retail: 5990, intro_regular_price: "8450.00", intro_until: "2026-12-20" };
+  it("važi do upisanog datuma, uključujući taj dan (vreme u Beogradu)", () => {
+    expect(introInfo(base, now)).toEqual({
+      price: 5990,
+      regular: 8450,
+      saved: 2460,
+      until: "2026-12-20",
+      untilLabel: "20. 12. 2026.",
     });
-    expect(bundleExample(7500)).toMatchObject({ saved: 1500, total: 13500 });
+    expect(introInfo(base, new Date("2026-12-20T22:30:00Z"))).not.toBeNull(); // 23:30 u Beogradu
+    expect(introInfo(base, new Date("2026-12-20T23:30:00Z"))).toBeNull(); // 21. 12. u Beogradu
+  });
+  it("bez datuma, bez redovne cene ili kad redovna nije viša: ništa", () => {
+    expect(introInfo({ retail: 5990, intro_regular_price: 8450 }, now)).toBeNull();
+    expect(introInfo({ retail: 5990, intro_until: "2026-12-20" }, now)).toBeNull();
+    expect(introInfo({ ...base, intro_regular_price: 5990 }, now)).toBeNull();
+    expect(introInfo({ ...base, intro_until: "nije datum" }, now)).toBeNull();
+  });
+  it("stvarno sniženje ima prednost", () => {
+    const sale = {
+      ...base,
+      on_sale: true,
+      sale_reference_price: 7500,
+      sale_started_at: daysAgo(1),
+    };
+    expect(introInfo(sale, now)).toBeNull();
+  });
+  it("datum u Beogradu i ispis datuma", () => {
+    expect(belgradeDate(new Date("2026-12-15T23:30:00Z"))).toBe("2026-12-16");
+    expect(dateLabel("2027-02-03")).toBe("3. 2. 2027.");
   });
 });
 
