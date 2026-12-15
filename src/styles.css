@@ -1100,6 +1100,18 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
   .exit-badge { height: 24px; padding: 0 8px; font-size: 12px; }
   .exit-badge-sale { font-size: 14px; }
 }
+/* Procenat u krugu: stvarno sniženje (crveno) ili uvodna cena (zeleno, uvek sa natpisom). */
+.exit-badge-round { flex-direction: column; justify-content: center; gap: 2px; width: 58px; height: 58px; padding: 0; border-radius: 999px; text-align: center; white-space: normal; }
+.exit-badge-round b { font-size: 16px; line-height: 1; font-weight: 800; letter-spacing: -.01em; }
+.exit-badge-round small { max-width: 46px; font-size: 9px; line-height: 1.05; font-weight: 700; }
+.exit-badge-sale.exit-badge-round { padding: 0; }
+.exit-badge-sale.exit-badge-round b { font-size: 18px; }
+@media (min-width: 768px) {
+  .exit-badge-round { width: 66px; height: 66px; padding: 0; }
+  .exit-badge-round b { font-size: 18px; }
+  .exit-badge-round small { max-width: 52px; font-size: 10px; }
+  .exit-badge-sale.exit-badge-round b { font-size: 20px; }
+}
 .exit-gallery-badge { position: absolute; top: 12px; right: 52px; z-index: 1; pointer-events: none; }
 
 /* Stranica proizvoda: cena, paketi, sigurnost kupovine i šta kupac dobija. */

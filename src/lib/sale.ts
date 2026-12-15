@@ -134,7 +134,17 @@ export function isNew(createdAt: string | null | undefined, now: Date = new Date
 }
 
 export type BadgeKind = "soldout" | "sale" | "intro" | "bestseller" | "new" | "bundle";
-export type Badge = { kind: BadgeKind; label: string; title: string };
+export type Badge = {
+  kind: BadgeKind;
+  label: string;
+  title: string;
+  /**
+   * Procenat za okrugli znak („−29%“): stvarno sniženje ili uvodna cena. Uz uvodnu cenu u krugu
+   * uvek stoji i `caption` („uvodna cena“), da procenat ne liči na sniženje sa prethodne cene.
+   */
+  pct?: string;
+  caption?: string;
+};
 
 /** Znak paketa za model po ceni `price`: „2 za 10.990 din“ (EXIT DUO). */
 export function bundleBadge(price: number): Badge | null {
@@ -172,6 +182,7 @@ export function productBadge(
     return {
       kind: "sale",
       label: `−${sale.pct}%`,
+      pct: `−${sale.pct}%`,
       title: `Sniženo sa ${din(sale.reference)} (najniža cena u 30 dana pre sniženja) na ${din(sale.price)}`,
     };
   }
@@ -182,6 +193,7 @@ export function productBadge(
       // Procenat je razlika prema redovnoj ceni koja sledi, i tako je i imenovan: ovo nije
       // sniženje sa prethodne cene (vlasnik, 15. 12. 2026: da se vide 8.450, 5.990 i −29%).
       label: intro.pct >= 1 ? `Uvodna cena −${intro.pct}%` : "Uvodna cena",
+      ...(intro.pct >= 1 ? { pct: `−${intro.pct}%`, caption: "uvodna cena" } : {}),
       title: `Uvodna cena do ${intro.untilLabel} Posle toga redovna cena: ${din(intro.regular)} (uvodna je ${din(intro.saved)} niža)`,
     };
   }

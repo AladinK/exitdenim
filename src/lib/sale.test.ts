@@ -99,7 +99,8 @@ describe("productBadge", () => {
       false,
       now,
     );
-    expect(b).toMatchObject({ kind: "sale", label: "−30%" });
+    expect(b).toMatchObject({ kind: "sale", label: "−30%", pct: "−30%" });
+    expect(b?.caption).toBeUndefined();
     expect(b?.title).toContain("5.990 din");
   });
   it("najprodavanije pre „Novo“, posle sniženja", () => {
@@ -141,7 +142,13 @@ describe("productBadge", () => {
       bestseller: 1,
     };
     const b = productBadge(intro, false, now);
-    expect(b).toMatchObject({ kind: "intro", label: "Uvodna cena −29%" });
+    // Procenat uz uvodnu cenu uvek nosi natpis „uvodna cena“.
+    expect(b).toMatchObject({
+      kind: "intro",
+      label: "Uvodna cena −29%",
+      pct: "−29%",
+      caption: "uvodna cena",
+    });
     expect(b?.title).toContain("8.450 din");
     expect(b?.title).toContain("31. 1. 2027.");
   });
