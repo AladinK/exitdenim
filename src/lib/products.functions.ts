@@ -17,6 +17,8 @@ export type ProductWithStock = Omit<
 > & {
   stock: Record<string, number>;
   wholesale?: number;
+  /** Mesto među najprodavanijim modelima (1–3) iz stvarnih porudžbina, inače null. */
+  bestseller?: number | null;
 };
 
 /**
@@ -46,16 +48,36 @@ function stockByProduct(
   return map;
 }
 
+/**
+ * Najprodavaniji modeli (get_bestsellers, iz stvarnih porudžbina). Nikad ne ruši ni ne
+ * usporava katalog: posle 1,5 s ili greške katalog ide bez tog znaka.
+ */
+async function readBestsellers(
+  sb: SupabaseClient<Database>,
+): Promise<Map<string, number>> {
+  const empty = new Map<string, number>();
+  const read = Promise.resolve(sb.rpc("get_bestsellers")).then(({ data, error }) => {
+    if (error) {
+      console.warn("[katalog] najprodavanije nije učitano:", error.message);
+      return empty;
+    }
+    return new Map((data ?? []).map((row) => [row.product_id, row.rank] as [string, number]));
+  }, () => empty);
+  const late = new Promise<Map<string, number>>((resolve) => setTimeout(() => resolve(empty), 1_500));
+  return Promise.race([read, late]);
+}
+
 async function readCatalog(): Promise<ProductWithStock[]> {
   const { createPublicServerClient } = await serverClients();
   const sb = createPublicServerClient();
-  const [products, availability] = await Promise.all([
+  const [products, availability, bestsellers] = await Promise.all([
     sb
       .from("products_public")
       .select("*")
       .eq("active", true)
       .order("sort_order", { ascending: true }),
     sb.rpc("get_stock_availability"),
+    readBestsellers(sb),
   ]);
   if (products.error) throw new Error(products.error.message);
   if (availability.error) throw new Error(availability.error.message);
@@ -68,6 +90,7 @@ async function readCatalog(): Promise<ProductWithStock[]> {
   return list.map((p) => ({
     ...p,
     on_sale: Boolean((p as { on_sale?: boolean | null }).on_sale),
+    bestseller: (p.id && bestsellers.get(p.id)) || null,
     gallery: p.gallery ?? [],
     image_url: publicImageUrl(p.image_url, "p"),
     stock: (p.id && stock[p.id]) || {},
@@ -77,9 +100,10 @@ async function readCatalog(): Promise<ProductWithStock[]> {
 async function readProduct(slug: string): Promise<ProductWithStock | null> {
   const { createPublicServerClient } = await serverClients();
   const sb = createPublicServerClient();
-  const [found, availability] = await Promise.all([
+  const [found, availability, bestsellers] = await Promise.all([
     sb.from("products_public").select("*").eq("slug", slug).eq("active", true).maybeSingle(),
     sb.rpc("get_stock_availability"),
+    readBestsellers(sb),
   ]);
   if (found.error) throw new Error(found.error.message);
   if (availability.error) throw new Error(availability.error.message);
@@ -97,6 +121,7 @@ async function readProduct(slug: string): Promise<ProductWithStock | null> {
   return {
     ...product,
     on_sale: Boolean((product as { on_sale?: boolean | null }).on_sale),
+    bestseller: (product.id && bestsellers.get(product.id)) || null,
     image_url: publicImageUrl(product.image_url, "p"),
     gallery: gallery.map((url) => publicImageUrl(url, "p")).filter((url): url is string => !!url),
     stock,

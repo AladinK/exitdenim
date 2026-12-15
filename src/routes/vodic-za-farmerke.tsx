@@ -76,7 +76,7 @@ function Guide() {
           <h2 className="text-xl md:text-2xl">Niste sigurni koji broj ili kroj?</h2>
           <p className="mt-2 text-muted-foreground">Pišite nam na WhatsApp ili Viber pre porudžbine. Dostava je besplatna, a plaćate pouzećem.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/katalog" className="btn-primary">Pogledaj sve modele</Link>
+            <Link to="/katalog" className="btn-primary">Pogledajte sve modele</Link>
             <a href="https://wa.me/381653716716" className="btn-outline">Pitaj na WhatsApp-u</a>
           </div>
         </section>

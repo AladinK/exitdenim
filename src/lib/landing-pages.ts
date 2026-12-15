@@ -33,7 +33,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Muške farmerke online — slim, regular i široke | EXIT Denim",
     description: "Muške farmerke od teksasa sa 98% pamuka, u slim, regular slim, relaxed, bootcut i flare kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Muške farmerke",
-    intro: "Farmerke od pravog teksasa, u krojevima od uskog slim do širokog flare. Domaća proizvodnja, plaćaš kad stigne.",
+    intro: "Farmerke od pravog teksasa, u krojevima od uskog slim do širokog flare. Domaća proizvodnja, plaćate kad stigne.",
     match: catIs("jeans"),
     sections: [
       { h: "Kako da izabereš kroj farmerki", p: "Slim je uzak celom dužinom i ide uz telo. Regular Slim ima malo više mesta u butini, a sužava se ka dnu. Relaxed je širok i opušten. Bootcut se blago širi od kolena, a Flare je uzak u kolenu i najširi na dnu. Cropped ima skraćenu nogavicu." },

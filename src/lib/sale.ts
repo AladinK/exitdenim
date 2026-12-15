@@ -70,17 +70,18 @@ export function isNew(createdAt: string | null | undefined, now: Date = new Date
   return age >= 0 && age <= NEW_DAYS * DAY;
 }
 
-export type BadgeKind = "soldout" | "sale" | "new" | "bundle";
+export type BadgeKind = "soldout" | "sale" | "bestseller" | "new" | "bundle";
 export type Badge = { kind: BadgeKind; label: string; title: string };
 
 export const BUNDLE_BADGE = `−${BUNDLE.pct}% za ${BUNDLE.minQty} kom`;
 
 /**
  * Jedan znak u gornjem desnom uglu fotografije, uvek sa istinitim sadržajem:
- * rasprodato → stvarno sniženje → novo u katalogu → popust na 2 komada (važi za svaki model).
+ * rasprodato → stvarno sniženje → najprodavanije (iz porudžbina) → novo u katalogu →
+ * popust na 2 komada (važi za svaki model).
  */
 export function productBadge(
-  p: SaleFields & { created_at?: string | null },
+  p: SaleFields & { created_at?: string | null; bestseller?: number | null },
   soldOut: boolean,
   now: Date = new Date(),
 ): Badge {
@@ -96,6 +97,13 @@ export function productBadge(
       kind: "sale",
       label: `−${sale.pct}%`,
       title: `Sniženo sa ${din(sale.reference)} (najniža cena u 30 dana pre sniženja) na ${din(sale.price)}`,
+    };
+  }
+  if (p.bestseller) {
+    return {
+      kind: "bestseller",
+      label: "Najprodavanije",
+      title: "Među najprodavanijim modelima u poslednjih 60 dana (iz stvarnih porudžbina)",
     };
   }
   if (isNew(p.created_at, now))

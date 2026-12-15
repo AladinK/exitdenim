@@ -135,7 +135,7 @@ function Comparison() {
             </li>
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/jeans" className="btn-primary">Pogledaj EXIT farmerke</Link>
+            <Link to="/jeans" className="btn-primary">Pogledajte EXIT farmerke</Link>
             <a href="#krojevi" className="btn-outline">Nađi svoj kroj</a>
           </div>
         </div>
@@ -299,7 +299,7 @@ function Comparison() {
             Napišite nam koji Levi's model i broj nosite, pa ćemo vam preporučiti EXIT kroj i broj. Dostava je besplatna, a plaćate pouzećem.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/jeans" className="btn-primary">Pogledaj EXIT farmerke</Link>
+            <Link to="/jeans" className="btn-primary">Pogledajte EXIT farmerke</Link>
             <a href={BRAND.whatsapp} className="btn-outline">Pitaj na WhatsApp-u</a>
           </div>
         </section>

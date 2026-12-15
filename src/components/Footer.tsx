@@ -13,7 +13,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo className="h-10" />
             <p className="text-lg md:text-xl mt-6 max-w-md leading-snug text-foreground">
-              Denim koji nosite, ne koji nosi vas. Pravljeno u Srbiji. Plaćate kad stigne.
+              Mi znamo pantalone. Specijalizovani za muške pantalone, domaća proizvodnja od 1991. Plaćate kad stigne.
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
               Ekološki pristup proizvodnji uz inovativnu lasersku tehnologiju španske kompanije Jeanologia.
@@ -74,7 +74,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-14 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} EXIT Denim · Proizvedeno u Srbiji</div>
-          <div className="flex gap-6">
+          <div className="exit-footer-legal flex gap-6">
             <Link to="/uslovi-kupovine" className="hover:text-foreground">Uslovi kupovine</Link>
             <Link to="/privatnost" className="hover:text-foreground">Politika privatnosti</Link>
           </div>

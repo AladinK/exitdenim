@@ -16,28 +16,31 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SpinWheel } from "@/components/SpinWheel";
 import { CookieBanner } from "@/components/CookieBanner";
 import { BRAND } from "@/lib/brand";
+import { Layout } from "@/components/Layout";
 
 
+// 404 u istom izgledu kao prodavnica (zaglavlje, korpa, podnožje), sa putem do modela.
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Stranica nije pronađena</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Stranica koju tražite ne postoji ili je premeštena.
+    <Layout>
+      <div className="container-x py-20 md:py-28 text-center">
+        <p className="eyebrow">404</p>
+        <h1 className="mt-3 text-3xl">Ova stranica ne postoji.</h1>
+        <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+          Adresa je možda pogrešno upisana ili je model premešten. Svi modeli su ovde:
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="btn-primary"
-          >
-            Nazad na početnu
-          </Link>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/katalog" className="btn-primary">Pogledajte sve modele</Link>
+          <Link to="/jeans" className="btn-outline">Farmerke</Link>
+          <Link to="/chino" className="btn-outline">Chino</Link>
+          <Link to="/cargo" className="btn-outline">Cargo</Link>
         </div>
+        <p className="mt-8 text-sm text-muted-foreground">
+          Pomoć oko modela ili broja:{" "}
+          <a href={BRAND.whatsapp} className="underline underline-offset-4">Viber/WhatsApp {BRAND.phoneLabel}</a>
+        </p>
       </div>
-    </div>
-
+    </Layout>
   );
 }
 

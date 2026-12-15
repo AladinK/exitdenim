@@ -77,6 +77,28 @@ describe("ponavljanje čitanja kada veza zakaže", () => {
     }
   });
 
+  it("ponovljeni pokušaj ide novom vezom kroz transport", async () => {
+    const { createSupabaseFetch } = await import("./env");
+    const fresh: boolean[] = [];
+    const transport = (_input: string | URL | Request, init: RequestInit, isFresh: boolean) => {
+      fresh.push(isFresh);
+      if (fresh.length === 1) {
+        return new Promise<Response>((_, reject) =>
+          init.signal?.addEventListener("abort", () => reject(init.signal!.reason)),
+        );
+      }
+      return Promise.resolve(new Response("[]", { status: 200 }));
+    };
+    const f = createSupabaseFetch("sb_publishable_x", {
+      timeoutMs: 1_000,
+      firstAttemptTimeoutMs: 30,
+      transport,
+    });
+    const res = await f(`${base}/rest/v1/products_public?select=*`, { method: "GET" });
+    expect(res.status).toBe(200);
+    expect(fresh).toEqual([false, true]);
+  });
+
   it("upis se ne ponavlja ni kada veza zakaže", async () => {
     const { createSupabaseFetch } = await import("./env");
     let calls = 0;

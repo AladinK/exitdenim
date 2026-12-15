@@ -127,9 +127,19 @@ function isConnectionFailure(error: unknown): boolean {
  * do isteka roka, iako je baza zdrava. Prvi pokušaj zato ima kraći rok, a ponovljeni
  * ide novom vezom. Upisi se nikad ne ponavljaju automatski (rizik od duplog upisa).
  */
+/**
+ * Kako server šalje zahtev ka Supabase-u. `fresh` traži sasvim novu vezu (ponovljeni
+ * pokušaj posle zaglavljene ili prekinute veze). Na serveru: transport.server.ts.
+ */
+export type FetchTransport = (
+  input: string | URL | Request,
+  init: RequestInit,
+  fresh: boolean,
+) => Promise<Response>;
+
 export function createSupabaseFetch(
   supabaseKey: string,
-  options: { timeoutMs?: number; firstAttemptTimeoutMs?: number } = {},
+  options: { timeoutMs?: number; firstAttemptTimeoutMs?: number; transport?: FetchTransport } = {},
 ): typeof fetch {
   return async (input, init) => {
     const headers = new Headers(
@@ -143,9 +153,14 @@ export function createSupabaseFetch(
     }
     headers.set("apikey", supabaseKey);
 
-    if (!options.timeoutMs) return fetch(input, { ...init, headers });
-
     const isRequestObject = typeof Request !== "undefined" && input instanceof Request;
+    // Request objekat se šalje globalnim fetch-om (ne prenosi se u drugu biblioteku).
+    const transport = isRequestObject ? undefined : options.transport;
+    const send = (requestInit: RequestInit, fresh: boolean) =>
+      transport ? transport(input, requestInit, fresh) : fetch(input, requestInit);
+
+    if (!options.timeoutMs) return send({ ...init, headers }, false);
+
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const method = init?.method ?? (isRequestObject ? (input as Request).method : "GET");
     // Telo iz Request objekta može da se pročita samo jednom, pa se takav zahtev ne ponavlja.
@@ -160,7 +175,8 @@ export function createSupabaseFetch(
       const timeout = AbortSignal.timeout(ms);
       const signal = init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
       try {
-        return await fetch(input, { ...init, headers, signal });
+        // Ponovljeni pokušaj ide sasvim novom vezom (ako transport to podržava).
+        return await send({ ...init, headers, signal }, attempt > 1);
       } catch (error) {
         const callerGaveUp = Boolean(init?.signal?.aborted);
         if (attempt >= attempts || callerGaveUp || !isConnectionFailure(error)) throw error;

@@ -14,6 +14,7 @@ import {
   requireAdminConfig,
   requirePublicConfig,
 } from "./env";
+import { serverTransport } from "./transport.server";
 
 const serverAuth = { storage: undefined, persistSession: false, autoRefreshToken: false } as const;
 // Biblioteka sama ponavlja neuspele upite (1 s, 2 s, 4 s). Na serveru to znači da posetilac
@@ -27,6 +28,7 @@ function createSupabaseAdminClient() {
     global: { fetch: createSupabaseFetch(key, {
       timeoutMs: SERVER_REQUEST_TIMEOUT_MS,
       firstAttemptTimeoutMs: SERVER_FIRST_READ_TIMEOUT_MS,
+      transport: serverTransport,
     }) },
     auth: serverAuth,
     db: serverDb,
@@ -48,6 +50,7 @@ export function createPublicServerClient() {
     global: { fetch: createSupabaseFetch(key, {
       timeoutMs: SERVER_REQUEST_TIMEOUT_MS,
       firstAttemptTimeoutMs: SERVER_FIRST_READ_TIMEOUT_MS,
+      transport: serverTransport,
     }) },
     auth: serverAuth,
     db: serverDb,

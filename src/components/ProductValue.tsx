@@ -87,12 +87,13 @@ export function ValueBox({ product }: { product: ValueProduct }) {
   const oz = weightOz(product.weight);
   const items: { text: ReactNode; note?: ReactNode }[] = [
     {
-      text: <>Proizvedeno u Srbiji, u našoj radionici u Novom Pazaru.</>,
+      text: (
+        <>Specijalizovani smo za muške pantalone i šijemo ih u našoj radionici u Novom Pazaru.</>
+      ),
       note: (
         <>
-          EXIT šije farmerke od {BRAND.foundedYear}. {BRAND.legalName}: {MANUFACTURING.employees}{" "}
-          radnika, oko {MANUFACTURING.averageMonthlyJeans.toLocaleString("sr-RS")} komada jeansa
-          mesečno.
+          EXIT od {BRAND.foundedYear}. {BRAND.legalName}: {MANUFACTURING.employees} radnika, oko{" "}
+          {MANUFACTURING.averageMonthlyJeans.toLocaleString("sr-RS")} komada jeansa mesečno.
         </>
       ),
     },
@@ -125,6 +126,18 @@ export function ValueBox({ product }: { product: ValueProduct }) {
       ),
     });
   }
+
+  // Cena po nošenju, kao primer sa jasnom pretpostavkom (ne obećanje trajanja).
+  const wears = 3 * 52;
+  items.push({
+    text: (
+      <>
+        Primer: nošene 3 puta nedeljno tokom godine, to je oko{" "}
+        {din(Math.round(Number(product.retail) / wears))} po nošenju.
+      </>
+    ),
+    note: <>Računica je primer, ne obećanje koliko će trajati.</>,
+  });
 
   return (
     <section className="exit-value" aria-labelledby="exit-value-title">

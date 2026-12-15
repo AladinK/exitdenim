@@ -21,6 +21,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
   const [showSticky, setShowSticky] = useState(false);
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const sizesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
 
@@ -45,7 +46,8 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
   const onAdd = (buyNow = false) => {
     if (!size) {
       setNeedSize(true);
-      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Ceo blok je visok (savetnik, dugmad): na sredinu ekrana dolaze brojevi, ne savetnik.
+      (sizesRef.current ?? rootRef.current)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     add(
@@ -99,7 +101,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         <div className="eyebrow">Izaberite veličinu</div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">{sizeButtons()}</div>
+      <div ref={sizesRef} className="mt-4 flex flex-wrap gap-2">{sizeButtons()}</div>
       {needSize && !size && (
         <p role="alert" className="mt-3 text-[12px] font-semibold text-primary">Izaberite broj da biste nastavili.</p>
       )}

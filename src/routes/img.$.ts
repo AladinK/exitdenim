@@ -43,6 +43,7 @@ function unavailable(retryAfter = 60) {
 async function openStorage(): Promise<Storage | Response> {
   const { requireAdminConfig, createSupabaseFetch, SERVER_REQUEST_TIMEOUT_MS } =
     await import("@/integrations/supabase/env");
+  const { serverTransport } = await import("@/integrations/supabase/transport.server");
   try {
     const config = requireAdminConfig();
     return {
@@ -51,6 +52,7 @@ async function openStorage(): Promise<Storage | Response> {
       fetch: createSupabaseFetch(config.key, {
         timeoutMs: SERVER_REQUEST_TIMEOUT_MS * 2,
         firstAttemptTimeoutMs: 2_000,
+        transport: serverTransport,
       }),
     };
   } catch (error) {

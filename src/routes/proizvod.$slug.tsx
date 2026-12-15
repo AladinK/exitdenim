@@ -8,6 +8,7 @@ import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { SizeMatrix } from "@/components/SizeMatrix";
 import { ProductCard } from "@/components/ProductCard";
+import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { AddToCart } from "@/components/AddToCart";
 import { getMyProfile } from "@/lib/orders.functions";
 import { generateLineSheet } from "@/lib/line-sheet.functions";
@@ -252,11 +253,35 @@ function ProductDetail() {
                 <li><Link to="/vodic-za-farmerke" hash="odrzavanje" className="underline underline-offset-4">Kako prati i održavati {productKind(product).replace("muške ", "")}</Link></li>
               </ul>
             </Section>
-            <Section title="Dostava i plaćanje">
-              <p className="leading-relaxed text-foreground/80">
-                Plaćanje pouzećem pri preuzimanju paketa. Dostava je besplatna na sve porudžbine.
-              </p>
-              <p className="mt-3 leading-relaxed text-foreground/80">{SIZE_EXCHANGE_TEXT}</p>
+            <Section title="Pitanja pre kupovine">
+              {/* Samo uslovi koji već važe: brand.ts (zamena), uslovi kupovine (odustanak), dostava. */}
+              <dl className="space-y-4">
+                <div>
+                  <dt className="font-semibold">Šta ako mi broj ne odgovara?</dt>
+                  <dd className="mt-1 leading-relaxed text-foreground/80">{SIZE_EXCHANGE_TEXT}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Koji broj da uzmem?</dt>
+                  <dd className="mt-1 leading-relaxed text-foreground/80">
+                    {product.category === "jeans" && "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. "}
+                    Savetnik iznad dugmeta „Naruči odmah“ preporučuje broj po visini i težini.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Kada stiže i kako se plaća?</dt>
+                  <dd className="mt-1 leading-relaxed text-foreground/80">
+                    Paket stiže za 2–5 radnih dana. Plaćate kuriru kad preuzmete paket; dostava je besplatna.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Mogu li da vratim kupljeno?</dt>
+                  <dd className="mt-1 leading-relaxed text-foreground/80">
+                    Da. Imate pravo da odustanete od kupovine u roku od 14 dana od prijema, bez navođenja razloga;
+                    direktne troškove vraćanja snosite vi.{" "}
+                    <Link to="/uslovi-kupovine" hash="odustanak" className="underline underline-offset-4">Uslovi kupovine</Link>
+                  </dd>
+                </div>
+              </dl>
             </Section>
           </div>
 
@@ -292,13 +317,15 @@ function ProductDetail() {
 
       <section className="border-t border-border section-pad bg-secondary/50">
         <div className="container-x">
-          <div className="eyebrow">Možda ti se svidi i</div>
+          <div className="eyebrow">Možda vam se svidi i</div>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-12">
             {related.length === 0 && [0,1,2,3].map((i) => <div key={i} className="aspect-[4/5] bg-secondary animate-pulse" />)}
             {related.map((p) => <ProductCard key={p.id} product={p} showB2B={approved} />)}
           </div>
         </div>
       </section>
+
+      <RecentlyViewed current={product.slug} products={all} showB2B={approved} />
 
     </Layout>
   );

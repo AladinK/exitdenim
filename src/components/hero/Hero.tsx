@@ -10,10 +10,11 @@ import original from "@/assets/exit-original-cover.webp.asset.json";
 
 const SLIDES = [
   // position: model je desno od sredine i glava je pri vrhu fotografije, pa isečak ide od vrha i malo udesno.
-  { image: collection.url, mobile: collectionPhone.url, title: "Muške farmerke.", caption: "Proizvedene u Novom Pazaru.", alt: "EXIT Denim kolekcija: muškarac u tamnoplavoj teksas košulji i pocepanim muškim farmerkama", to: "/jeans", position: "60% 12%" },
-  { image: city.url, mobile: city.url, title: "Teksas, izbliza.", caption: "Denim za svaki dan.", alt: "EXIT teksas u gradu, plave farmerke i košulja na modelu", to: "/katalog" },
-  { image: original.url, mobile: original.url, title: "Vaš kroj.", caption: "Proizvedeno u Srbiji.", alt: "EXIT originalna studijska kolekcija farmerki", to: "/wide-flare" },
-] as const satisfies readonly { image: string; mobile: string; title: string; caption: string; alt: string; to: string; position?: string }[];
+  { image: collection.url, mobile: collectionPhone.url, title: "Muške farmerke.", caption: "Proizvedene u Novom Pazaru.", alt: "EXIT Denim kolekcija: muškarac u tamnoplavoj teksas košulji i pocepanim muškim farmerkama", to: "/jeans", cta: "Izaberite model", position: "60% 12%" },
+  // Pozicioniranje (vlasnik, 15. 12. 2026): specijalisti za muške pantalone, domaća proizvodnja od 1991.
+  { image: city.url, mobile: city.url, title: "Mi znamo pantalone.", caption: "Ne pravimo svu garderobu. Samo muške pantalone, od 1991.", alt: "EXIT teksas u gradu, plave farmerke i košulja na modelu", to: "/katalog", cta: "Pogledajte modele" },
+  { image: original.url, mobile: original.url, title: "Nije do tebe. Do kroja je.", caption: "Pronađite kroj koji vam odgovara.", alt: "EXIT originalna studijska kolekcija farmerki", to: "/vodic-za-farmerke", cta: "Pronađite svoj kroj" },
+] as const satisfies readonly { image: string; mobile: string; title: string; caption: string; alt: string; to: string; cta: string; position?: string }[];
 
 /** Prvi slajd, za preload i strukturirane podatke početne. */
 export const HERO_FIRST = { wide: collection.url, phone: collectionPhone.url, width: 1400, height: 933, alt: SLIDES[0].alt } as const;
@@ -65,7 +66,7 @@ export function Hero() {
           {SLIDES.map((slide, index) => <div key={slide.title} className="exit-campaign-text" aria-hidden={active !== index} inert={active !== index}>
             {/* Naslov prvog slajda je H1 stranice: podnaslov ide u njega (isti izgled), da naslov kaže i odakle su farmerke. */}
             {index === 0 ? <h1 className="text-cover-foreground">{slide.title} <span className="block mt-1.5 text-sm font-normal">{slide.caption}</span></h1> : <><h2 className="text-cover-foreground">{slide.title}</h2><p className="text-cover-foreground text-sm">{slide.caption}</p></>}
-            <Button asChild variant="fashion" className="mt-3 h-9 px-5"><Link to={slide.to} onClick={() => ecommerce.cta("shop_all", "hero")}>Izaberite model</Link></Button>
+            <Button asChild variant="fashion" className="mt-3 h-9 px-5"><Link to={slide.to} onClick={() => ecommerce.cta("shop_all", "hero")}>{slide.cta}</Link></Button>
           </div>)}
         </div></div>
       </div>

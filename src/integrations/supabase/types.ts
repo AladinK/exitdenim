@@ -636,6 +636,13 @@ export type Database = {
       }
     }
     Functions: {
+      get_bestsellers: {
+        Args: never
+        Returns: {
+          product_id: string
+          rank: number
+        }[]
+      }
       get_stock_availability: {
         Args: never
         Returns: {

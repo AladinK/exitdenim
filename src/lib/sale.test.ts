@@ -100,6 +100,20 @@ describe("productBadge", () => {
     expect(b).toMatchObject({ kind: "sale", label: "−30%" });
     expect(b.title).toContain("5.990 din");
   });
+  it("najprodavanije pre „Novo“, posle sniženja", () => {
+    expect(
+      productBadge({ retail: 5990, created_at: daysAgo(5), bestseller: 1 }, false, now).label,
+    ).toBe("Najprodavanije");
+    const onSale = {
+      retail: 6990,
+      on_sale: true,
+      sale_reference_price: 7500,
+      sale_started_at: daysAgo(1),
+      bestseller: 1,
+      created_at: old,
+    };
+    expect(productBadge(onSale, false, now).kind).toBe("sale");
+  });
   it("nov model nosi „Novo“ 30 dana", () => {
     expect(productBadge({ retail: 5990, created_at: daysAgo(19) }, false, now).label).toBe("Novo");
     expect(isNew(daysAgo(31), now)).toBe(false);

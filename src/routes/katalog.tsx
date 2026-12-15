@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
+import { matchesQuery } from "@/lib/search";
 import { type ProductWithStock } from "@/lib/products.functions";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
@@ -42,7 +43,7 @@ const WIDE_FITS = ["Relaxed", "Bootcut", "Flare"];
 
 type Cat = "all" | "jeans" | "chino" | "cargo";
 type FitFilter = "all" | "Slim" | "Regular Slim" | "Relaxed" | "Bootcut" | "Flare" | "Cargo" | "Cropped";
-type SortKey = "featured" | "price-asc" | "price-desc" | "name";
+type SortKey = "featured" | "bestsellers" | "price-asc" | "price-desc" | "name";
 
 const CATS: { key: Cat; label: string }[] = [
   { key: "all", label: "Sve" },
@@ -100,16 +101,27 @@ function Katalog() {
       if (cat !== "all" && p.category !== cat) return false;
       if (fit !== "all" && p.fit !== fit) return false;
       if (wide && !WIDE_FITS.includes(p.fit as string)) return false;
-      if (q && !(`${p.name} ${p.sku} ${p.fabric ?? ""}`.toLowerCase().includes(q))) return false;
+      if (q && !matchesQuery(p, q)) return false;
       if (sizes.length && !sizes.some((s) => (p.stock?.[s] ?? 0) > 0)) return false;
       if (inStock && !Object.values(p.stock || {}).some((n) => n > 0)) return false;
       return true;
     });
+    // Najprodavaniji prvi (iz stvarnih porudžbina), ostali redom kao „Preporučeno“.
+    if (sort === "bestsellers") list = [...list].sort((a, b) => (a.bestseller || 99) - (b.bestseller || 99));
     if (sort === "price-asc") list = [...list].sort((a, b) => Number(a.retail) - Number(b.retail));
     if (sort === "price-desc") list = [...list].sort((a, b) => Number(b.retail) - Number(a.retail));
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "sr"));
     return list;
   }, [products, cat, fit, wide, sizes, query, inStock, sort]);
+
+  // Kad filteri ništa ne nađu: četiri modela na stanju, umesto prazne strane.
+  const suggestions = useMemo(
+    () =>
+      filtered.length
+        ? []
+        : products.filter((p) => Object.values(p.stock || {}).some((n) => n > 0)).slice(0, 4),
+    [filtered.length, products],
+  );
 
   const activeCount =
     (cat !== "all" ? 1 : 0) + (fit !== "all" ? 1 : 0) + (wide ? 1 : 0) + sizes.length + (query ? 1 : 0) + (inStock ? 1 : 0);
@@ -124,7 +136,7 @@ function Katalog() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Model, fit, materijal…"
+            placeholder="Kroj, boja, broj ili šifra"
             className="w-full bg-background/60 border border-border pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-foreground transition-colors"
           />
         </div>
@@ -256,6 +268,7 @@ function Katalog() {
               className="bg-transparent border border-border py-2 pl-3 pr-8 text-xs uppercase tracking-[0.14em] focus:outline-none focus:border-foreground appearance-none cursor-pointer"
             >
               <option value="featured">Preporučeno</option>
+              {products.some((p) => p.bestseller) && <option value="bestsellers">Najprodavanije</option>}
               <option value="price-asc">Cena ↑</option>
               <option value="price-desc">Cena ↓</option>
               <option value="name">Naziv A–Ž</option>
@@ -271,7 +284,7 @@ function Katalog() {
             {wide && <Chip onRemove={() => setWide(false)}>Wide & Flare</Chip>}
             {sizes.map((s) => <Chip key={s} onRemove={() => toggleSize(s)}>Veličina {s}</Chip>)}
             {inStock && <Chip onRemove={() => setInStock(false)}>Na stanju</Chip>}
-            {query && <Chip onRemove={() => setQuery("")}>„{query}"</Chip>}
+            {query && <Chip onRemove={() => setQuery("")}>„{query}“</Chip>}
           </div>
         )}
       </div>
@@ -285,10 +298,24 @@ function Katalog() {
             {catalogDown ? (
               <CatalogUnavailable />
             ) : filtered.length === 0 ? (
-              <div className="text-center py-24 border border-dashed border-border">
-                <div className="serif text-2xl">Nema rezultata</div>
-                <p className="text-sm text-muted-foreground mt-2">Probaj sa manje filtera.</p>
-                <button onClick={clearAll} className="btn-outline mt-6">Obriši filtere</button>
+              <div>
+                <div className="text-center py-14 border border-dashed border-border">
+                  <div className="serif text-2xl">
+                    {query.trim() ? <>Nema modela za „{query.trim()}“</> : "Nema modela sa ovim filterima"}
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-2 px-6">
+                    Probajte kroj (Relaxed, Regular Slim), boju ili broj, ili pogledajte sve modele.
+                  </p>
+                  <button onClick={clearAll} className="btn-outline mt-6">Prikaži sve modele</button>
+                </div>
+                {suggestions.length > 0 && (
+                  <div className="mt-10">
+                    <div className="eyebrow">Možda vam se dopadnu</div>
+                    <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-x-2 md:gap-x-3 gap-y-8">
+                      {suggestions.map((p) => <ProductCard key={p.id} product={p} showB2B={approved} />)}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-x-2 md:gap-x-3 gap-y-8 md:gap-y-12">
