@@ -25,7 +25,7 @@ export function PriceTag({
     <div className={`exit-price exit-price-${size}${sale ? " is-sale" : ""} ${className}`.trim()}>
       <span className="exit-price-now">
         {sale && <span className="sr-only">Snižena cena: </span>}
-        {intro && <span className="sr-only">Uvodna cena: </span>}
+        {intro && <span className="sr-only">Promotivna cena: </span>}
         <span className="exit-price-amount">{amount(price)}</span>{" "}
         <span className="exit-price-currency">din</span>
       </span>

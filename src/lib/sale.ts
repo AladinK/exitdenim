@@ -139,11 +139,11 @@ export type Badge = {
   label: string;
   title: string;
   /**
-   * Procenat za okrugli znak („−29%“): stvarno sniženje ili uvodna cena. Uz uvodnu cenu u krugu
-   * uvek stoji i `caption` („uvodna cena“), da procenat ne liči na sniženje sa prethodne cene.
+   * Procenat za okrugli znak („−29%“): stvarno sniženje (prema prethodnoj ceni iz baze) ili
+   * promotivna cena novog modela (prema redovnoj ceni koja sledi). U krugu je samo procenat
+   * (direktor, 15. 12. 2026); na šta se odnosi piše uz cenu.
    */
   pct?: string;
-  caption?: string;
 };
 
 /** Znak paketa za model po ceni `price`: „2 za 10.990 din“ (EXIT DUO). */
@@ -187,14 +187,14 @@ export function productBadge(
     };
   }
   const intro = introInfo(p, now);
-  if (intro) {
+  if (intro && intro.pct >= 1) {
     return {
       kind: "intro",
-      // Procenat je razlika prema redovnoj ceni koja sledi, i tako je i imenovan: ovo nije
-      // sniženje sa prethodne cene (vlasnik, 15. 12. 2026: da se vide 8.450, 5.990 i −29%).
-      label: intro.pct >= 1 ? `Uvodna cena −${intro.pct}%` : "Uvodna cena",
-      ...(intro.pct >= 1 ? { pct: `−${intro.pct}%`, caption: "uvodna cena" } : {}),
-      title: `Uvodna cena do ${intro.untilLabel} Posle toga redovna cena: ${din(intro.regular)} (uvodna je ${din(intro.saved)} niža)`,
+      // Samo procenat, bez natpisa (direktor, 15. 12. 2026). Procenat je razlika prema redovnoj
+      // ceni koja sledi; uz cenu zato uvek stoji „redovna 8.450 din“, neprecrtano.
+      label: `−${intro.pct}%`,
+      pct: `−${intro.pct}%`,
+      title: `${intro.pct}% niže od redovne cene ${din(intro.regular)}, do ${intro.untilLabel}`,
     };
   }
   if (p.bestseller) {

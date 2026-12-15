@@ -31,12 +31,14 @@ export function PricingDisplay({ product, aside }: { product: IntroFields; aside
           <SavingsIndicator
             chip
             amount={promo.intro.saved}
-            label="Uvodna cena:"
-            note={`manje od redovne (−${promo.intro.pct}%)`}
+            label="Sada"
+            note={`manje od redovne cene (−${promo.intro.pct}%)`}
           />
+          {/* Jedini red koji kaže šta je ovo: vrsta ponude i rok (Zakon o trgovini, čl. 36).
+              Bez njega procenat ne sme da stoji. */}
           <p className="exit-sale-note">
-            Uvodna cena novog modela važi do {promo.intro.untilLabel} Posle toga redovna cena je{" "}
-            {din(promo.intro.regular)}. Procenat je razlika prema toj redovnoj ceni.
+            Promotivna cena novog modela važi do {promo.intro.untilLabel} Posle toga redovna cena
+            je {din(promo.intro.regular)}.
           </p>
         </>
       )}
