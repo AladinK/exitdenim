@@ -47,6 +47,9 @@ export type CatalogProduct = {
   stock?: Record<string, number> | null;
   /** false kad model ne učestvuje u paketima EXIT DUO / EXIT TRIO. */
   bundle_offer?: boolean | null;
+  color?: string | null;
+  /** Mesto među najprodavanijim modelima (iz stvarnih porudžbina), inače null. */
+  bestseller?: number | null;
 };
 
 export type LineStatus = "ok" | "soldOut" | "unavailable";
@@ -149,27 +152,54 @@ const isJeans = (p: CatalogProduct) =>
   ["jeans", "farmerke"].includes(String(p.category ?? "").toLowerCase()) && p.fit !== "Cargo";
 
 /**
- * Preporuke za korpu (i e-mailove): modeli koji nisu u korpi i imaju bar jednu veličinu na stanju.
- * Farmerke uvek idu prve, jer na njima je najbolja marža (vlasnik, 30.11.2026). Unutar toga prednost
- * imaju modeli sa veličinom koju kupac već uzima (jedan dodir), pa isti kroj kao u korpi; inače
- * ostaje redosled iz kataloga.
+ * Šta znamo o kupcu sa ovog uređaja (vlasnik, 15. 12. 2026: „sve da bude automatski“, da
+ * kupac ne mora da razmišlja i klikće). Ništa od ovoga se ne šalje serveru.
+ */
+export type UpsellContext = {
+  /** Model koji kupac upravo gleda (stranica proizvoda): predlog prati njegov kroj. */
+  anchor?: CatalogProduct | null;
+  /** Slugovi modela koje je kupac otvarao, najskoriji prvi. */
+  viewed?: string[];
+  /** Broj koji kupac nosi: izabran na ovoj strani, ranije, ili iz savetnika. */
+  size?: string | null;
+};
+
+/**
+ * Preporuke za korpu, e-mailove i pakete DUO / TRIO: modeli koji nisu u korpi i imaju bar jednu
+ * veličinu na stanju. Redosled, od najjačeg:
+ * 1. farmerke (najbolja marža, vlasnik 30. 11. 2026); na stranici proizvoda umesto toga ista
+ *    kategorija kao model koji kupac gleda (uz cargo ide cargo);
+ * 2. model ima na stanju broj koji kupac nosi (dodaje se jednim dodirom);
+ * 3. isti kroj kao model koji gleda, odnosno kao u korpi (gleda Regular Slim: još jedan
+ *    Regular Slim; gleda Cropped: Cropped);
+ * 4. model koji je kupac već otvarao;
+ * 5. najprodavaniji modeli (iz stvarnih porudžbina);
+ * 6. druga boja od one koju već uzima (drugi par u drugoj boji);
+ * inače redosled iz kataloga.
  */
 export function pickUpsell(
   products: CatalogProduct[],
   items: { productId: string; size: string; quantity?: number }[],
   n: number,
+  context: UpsellContext = {},
 ): UpsellPick[] {
+  const anchor = context.anchor ?? null;
   const inCart = new Set(items.map((i) => i.productId));
   const sizeWeight = new Map<string, number>();
   for (const i of items) sizeWeight.set(i.size, (sizeWeight.get(i.size) ?? 0) + (i.quantity ?? 1));
-  const preferred = [...sizeWeight.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  const cartFits = new Set(
-    products.filter((p) => p.id && inCart.has(p.id) && p.fit).map((p) => p.fit as string),
+  const cartSize = [...sizeWeight.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  // Na stranici proizvoda vodi broj izabran na toj strani; u korpi broj koji je već u njoj.
+  const preferred = (anchor ? context.size || cartSize : cartSize || context.size) ?? null;
+  const mine = products.filter((p) => p.id && (inCart.has(p.id) || p.id === anchor?.id));
+  const fits = new Set(
+    (anchor?.fit ? [anchor] : mine).filter((p) => p.fit).map((p) => p.fit as string),
   );
+  const colors = new Set(mine.filter((p) => p.color).map((p) => String(p.color).toLowerCase()));
+  const viewed = new Set(context.viewed ?? []);
   const scored: (UpsellPick & { score: number; order: number })[] = [];
   products.forEach((p, order) => {
-    if (!p.id || inCart.has(p.id) || p.active === false || !(Number(p.retail) > 0) || !p.slug)
-      return;
+    if (!p.id || inCart.has(p.id) || p.id === anchor?.id) return;
+    if (p.active === false || !(Number(p.retail) > 0) || !p.slug) return;
     const stockKnown = !!p.stock && Object.keys(p.stock).length > 0;
     const sizes = (p.sizes ?? []).map((size) => ({
       size,
@@ -177,12 +207,20 @@ export function pickUpsell(
     }));
     if (!sizes.some((s) => s.inStock !== false)) return;
     const sameSize = !!preferred && sizes.some((s) => s.size === preferred && s.inStock !== false);
-    const sameFit = !!p.fit && cartFits.has(p.fit);
+    const sameFit = !!p.fit && fits.has(p.fit);
+    const first = anchor ? p.category === anchor.category : isJeans(p);
+    const otherColor = colors.size > 0 && !!p.color && !colors.has(String(p.color).toLowerCase());
     scored.push({
       product: p,
       size: sameSize ? preferred : null,
       sizes,
-      score: (isJeans(p) ? 4 : 0) + (sameSize ? 2 : 0) + (sameFit ? 1 : 0),
+      score:
+        (first ? 32 : 0) +
+        (sameSize ? 16 : 0) +
+        (sameFit ? 8 : 0) +
+        (viewed.has(p.slug) ? 4 : 0) +
+        (p.bestseller ? 2 : 0) +
+        (otherColor ? 1 : 0),
       order,
     });
   });

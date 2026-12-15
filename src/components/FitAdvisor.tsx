@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
@@ -67,10 +67,16 @@ export function FitAdvisor({
   product,
   picked,
   onPick,
+  onAdvice,
 }: {
   product: ProductWithStock;
   picked: string | null;
   onPick: (size: string) => void;
+  /**
+   * Broj koji savetnik preporučuje za ovaj model (na stanju), čim je preporuka gotova; samo kad
+   * je kupac savetnik već popunio. Stranica ga tada sama bira, da kupac ne klikće.
+   */
+  onAdvice?: (size: string | null) => void;
 }) {
   const [body, setBody] = useState<Body>(START);
   const [touched, setTouched] = useState(false);
@@ -169,6 +175,19 @@ export function FitAdvisor({
       ? adviseFits(body, fitsKnown)
       : [];
   const verdict = exact ? exact.verdict : verdictFor(body, product, fitsKnown.includes("Cropped"));
+
+  // Preporuka je gotova kad je odgovor po merama kroja stigao (ili ga za ovaj model nema).
+  const settled =
+    !request ||
+    (settledKey === requestKey &&
+      exactQuery.fetchStatus === "idle" &&
+      exactQuery.status !== "pending");
+  const advised = touched && settled ? (size.size ?? null) : undefined;
+  const adviceRef = useRef(onAdvice);
+  adviceRef.current = onAdvice;
+  useEffect(() => {
+    if (advised !== undefined) adviceRef.current?.(advised);
+  }, [advised]);
 
   // Drugi modeli samo kad savetnik predlaže drugi kroj umesto ovog, u preporučenom broju.
   const suggestFit = verdict?.suggest ?? null;

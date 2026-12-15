@@ -7,6 +7,7 @@ import { catalogQuery } from "@/lib/product-queries";
 import { addOneEffect, bundleLines, din, pickUpsell, type UpsellPick } from "@/lib/cart-helpers";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { ecommerce, track } from "@/lib/analytics";
+import { readShopperContext, type ShopperContext } from "@/lib/shopper-context";
 import { CartThumb } from "@/components/CartLine";
 
 const PAIRS_WORD = ["", "jedan par", "2 para", "3 para"];
@@ -31,9 +32,14 @@ export function CartUpsell({
   const { items, promo, discount, discountSource, bundle } = useCart();
   const { data } = useQuery({ ...catalogQuery(), enabled: enabled && items.length > 0 });
   const products = data?.products;
+  // Šta je kupac gledao i koji broj nosi (samo sa ovog uređaja): preporuke prate to.
+  const [shopper, setShopper] = useState<ShopperContext>({ viewed: [], size: null });
+  useEffect(() => {
+    if (enabled) setShopper(readShopperContext());
+  }, [enabled, items.length]);
   const picks = useMemo(
-    () => (products ? pickUpsell(products, items, variant === "drawer" ? 6 : 4) : []),
-    [products, items, variant],
+    () => (products ? pickUpsell(products, items, variant === "drawer" ? 6 : 4, shopper) : []),
+    [products, items, variant, shopper],
   );
   const titleId = useId();
   const wheelPct = promo?.pct ?? 0;

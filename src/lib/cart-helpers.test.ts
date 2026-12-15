@@ -182,6 +182,68 @@ describe("pickUpsell", () => {
   });
 });
 
+describe("pickUpsell sa onim što znamo o kupcu", () => {
+  const stock = (...sizes: string[]) => Object.fromEntries(sizes.map((s) => [s, 5]));
+  const model = (id: string, extra: Partial<CatalogProduct> = {}): CatalogProduct => ({
+    id,
+    slug: id,
+    name: id,
+    category: "jeans",
+    fit: "Slim",
+    retail: 5990,
+    sizes: ["32", "33", "34"],
+    stock: stock("32", "33", "34"),
+    color: "Plava",
+    ...extra,
+  });
+  const anchor = model("gleda", { fit: "Regular Slim", color: "Tamno plava" });
+  const catalog = [
+    anchor,
+    model("slim"),
+    model("rs-ista-boja", { fit: "Regular Slim", color: "Tamno plava" }),
+    model("rs-crna", { fit: "Regular Slim", color: "Crna" }),
+    model("rs-bez-33", { fit: "Regular Slim", color: "Crna", stock: stock("32", "34") }),
+    model("cropped", { fit: "Cropped" }),
+    model("cargo", { category: "cargo", fit: "Cargo" }),
+  ];
+  const ids = (picks: ReturnType<typeof pickUpsell>) => picks.map((p) => p.product.id);
+
+  it("gleda Regular Slim: prvo drugi Regular Slim, u drugoj boji, bez modela koji gleda", () => {
+    const picks = pickUpsell(catalog, [], 10, { anchor });
+    expect(ids(picks).slice(0, 3)).toEqual(["rs-crna", "rs-bez-33", "rs-ista-boja"]);
+    expect(ids(picks)).not.toContain("gleda");
+  });
+  it("njegov broj: prvo modeli koji taj broj imaju, i odmah je izabran", () => {
+    const picks = pickUpsell(catalog, [], 10, { anchor, size: "33" });
+    expect(ids(picks).slice(0, 2)).toEqual(["rs-crna", "rs-ista-boja"]);
+    expect(picks[0].size).toBe("33");
+    // Isti kroj bez njegovog broja ide iza drugih krojeva koji broj imaju.
+    expect(ids(picks).indexOf("rs-bez-33")).toBeGreaterThan(ids(picks).indexOf("slim"));
+    expect(picks.find((p) => p.product.id === "rs-bez-33")?.size).toBeNull();
+  });
+  it("gleda Cropped: Cropped; gleda cargo: cargo pre farmerki", () => {
+    const cropped2 = [...catalog, model("cropped-2", { fit: "Cropped", color: "Crna" })];
+    expect(ids(pickUpsell(cropped2, [], 1, { anchor: catalog[5] }))).toEqual(["cropped-2"]);
+    const cargo2 = [...catalog, model("cargo-2", { category: "cargo", fit: "Cargo" })];
+    expect(ids(pickUpsell(cargo2, [], 1, { anchor: catalog[6] }))).toEqual(["cargo-2"]);
+  });
+  it("pri istom kroju i broju: prvo model koji je otvarao, pa najprodavaniji", () => {
+    const same = [
+      anchor,
+      model("a", { fit: "Regular Slim", color: "Crna" }),
+      model("b", { fit: "Regular Slim", color: "Crna", bestseller: 1 }),
+      model("c", { fit: "Regular Slim", color: "Crna" }),
+    ];
+    expect(ids(pickUpsell(same, [], 3, { anchor, viewed: ["c"] }))).toEqual(["c", "b", "a"]);
+  });
+  it("na stranici modela vodi broj izabran na strani, u korpi broj iz korpe", () => {
+    const inCart = [{ productId: "slim", size: "34", quantity: 1 }];
+    expect(pickUpsell(catalog, inCart, 1, { anchor, size: "32" })[0].size).toBe("32");
+    expect(pickUpsell(catalog, inCart, 1, { size: "32" })[0].size).toBe("34");
+    expect(pickUpsell(catalog, [], 1, { size: "32" })[0].size).toBe("32");
+  });
+});
+
 describe("addOneEffect", () => {
   const pair = { price: 5990, quantity: 1 };
   it("drugi par: EXIT DUO, doplata 5.000 din", () => {

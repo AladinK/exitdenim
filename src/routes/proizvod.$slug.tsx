@@ -213,7 +213,8 @@ function ProductDetail() {
           />
 
           <div className="mt-5">
-            <AddToCart product={product} />
+            {/* key: nov model počinje bez izabranog broja i paketa prethodnog modela. */}
+            <AddToCart key={product.id} product={product} />
           </div>
 
           <ValueBox product={product} />

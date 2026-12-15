@@ -1133,6 +1133,23 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 .exit-bundle-save { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .exit-bundle-best { font-size: 12px; line-height: 1.35; font-weight: 600; }
 .exit-bundle-price { font-size: 16px; line-height: 1.3; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Predloženi parovi za paket (sistem ih bira sam: kroj koji kupac gleda, njegov broj). */
+.exit-partners { margin: -10px 0 22px; }
+.exit-partners-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.exit-partner { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+.exit-partner-photo { grid-row: span 2; display: block; width: 56px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--secondary); }
+.exit-partner-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exit-partner-body { display: grid; gap: 2px; min-width: 0; }
+.exit-partner-step { font-size: 11.5px; line-height: 1.3; font-weight: 600; color: var(--action-text); }
+.exit-partner-name { font-size: 13.5px; line-height: 1.3; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.exit-partner-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; line-height: 1.3; color: var(--muted-foreground); }
+.exit-partner-size { display: inline-flex; align-items: center; gap: 6px; }
+.exit-partner-size select { height: 32px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exit-partner-size[data-missing] select { border-color: var(--foreground); box-shadow: 0 0 0 1px var(--foreground); }
+.exit-partner-swap { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; font-size: 12.5px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.exit-partner-swap svg { width: 13px; height: 13px; }
+.exit-partner-swap:hover { color: var(--foreground); }
+.exit-partners-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
 .exit-bundles-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
 .exit-sum-saved { display: flex; justify-content: flex-end; }
 .exit-sum-saved dd { margin: 0; }
