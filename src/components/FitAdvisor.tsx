@@ -9,6 +9,7 @@ import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { fitPath } from "@/lib/seo-labels";
 import { formatCm, inseamFor } from "@/lib/inseam";
+import { adviseFit, type AdviseFitInput } from "@/lib/fit.functions";
 import {
   FIT_ADVISOR,
   FIT_STORAGE_KEY,
@@ -34,6 +35,27 @@ const START: Body = {
 
 const inStock = (p: ProductWithStock, size?: string | null) =>
   size ? (p.stock?.[size] ?? 0) > 0 : Object.values(p.stock ?? {}).some((n) => n > 0);
+
+/** Za crtež: koliko je nogavica duža (+) ili kraća (−), po opisu dužine iz saveta po merama. */
+const HEM_BY_LENGTH: Record<string, number> = {
+  kratko: -3,
+  taman: 0,
+  "malo-duze": 2.5,
+  duze: 6,
+  "cropped-kratko": -14,
+  "cropped-taman": -9,
+  "cropped-duze": -4,
+};
+
+/** Vrednost tek kad kupac stane (klizač), da savetnik ne šalje zahtev za svaki pomeraj. */
+function useSettled<T>(value: T, ms: number): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setSettled(value), ms);
+    return () => clearTimeout(t);
+  }, [value, ms]);
+  return settled;
+}
 
 /**
  * Savetnik za broj i kroj (vlasnik, 4. 12. 2026): uvek vidljiv ispod izbora broja. Kupac
@@ -89,7 +111,6 @@ export function FitAdvisor({
 
   const isJeans = product.category === "jeans";
   const available = product.sizes.filter((s) => (product.stock?.[s] ?? 0) > 0);
-  const size = adviseSize(useWaist ? body : { ...body, waistCm: null }, available);
 
   const jeansInStock = useMemo(
     () => all.filter((p) => p.category === "jeans" && p.active !== false && inStock(p)),
@@ -101,8 +122,53 @@ export function FitAdvisor({
   );
   // Dok se katalog ne učita, računamo sa krojem ovog modela i Cropped-om ako je ovo Cropped.
   const fitsKnown = fitsInStock.length ? fitsInStock : [product.fit].filter(Boolean);
-  const fits = isJeans ? adviseFits(body, fitsKnown) : [];
-  const verdict = verdictFor(body, product, fitsKnown.includes("Cropped"));
+
+  // Savet po merama našeg kroja (računa server; mere su poslovna tajna i nikad ne stižu
+  // ovde). Dok ne stigne, ili kad kroj nema šablon, važi javno pravilo vlasnika.
+  const request: AdviseFitInput | null =
+    isJeans && product.fit
+      ? {
+          height: body.height,
+          weight: body.weight,
+          waistCm: useWaist ? (body.waistCm ?? null) : null,
+          tummy: body.tummy,
+          thighs: body.thighs,
+          pref: body.pref,
+          fit: product.fit,
+          sizes: available,
+          fits: fitsKnown,
+          inseam: Object.fromEntries(
+            product.sizes.flatMap((s) => {
+              const cm = inseamFor(product.inseam_cm, s);
+              return cm == null ? [] : [[s, cm]];
+            }),
+          ),
+        }
+      : null;
+  const requestKey = request ? JSON.stringify(request) : "";
+  const settledKey = useSettled(requestKey, 350);
+  const exactQuery = useQuery({
+    queryKey: ["savetnik", product.id, settledKey],
+    queryFn: () => adviseFit({ data: JSON.parse(settledKey) as AdviseFitInput }),
+    enabled: touched && settledKey !== "",
+    staleTime: Infinity,
+    gcTime: 10 * 60_000,
+    retry: false,
+    refetchOnWindowFocus: false,
+    placeholderData: (prev, prevQuery) =>
+      prevQuery?.queryKey[1] === product.id ? prev : undefined,
+  });
+  const exact = touched && exactQuery.data?.ok ? exactQuery.data : null;
+  const pending = exact != null && (settledKey !== requestKey || exactQuery.isFetching);
+
+  const local = adviseSize(useWaist ? body : { ...body, waistCm: null }, available);
+  const size = exact ? { ideal: exact.size.ideal, size: exact.size.pick } : local;
+  const fits: { fit: string; why: string; length?: string }[] = exact
+    ? exact.fits
+    : isJeans
+      ? adviseFits(body, fitsKnown)
+      : [];
+  const verdict = exact ? exact.verdict : verdictFor(body, product, fitsKnown.includes("Cropped"));
 
   // Drugi modeli samo kad savetnik predlaže drugi kroj umesto ovog, u preporučenom broju.
   const suggestFit = verdict?.suggest ?? null;
@@ -115,7 +181,16 @@ export function FitAdvisor({
 
   const inseam = size.size ? inseamFor(product.inseam_cm, size.size) : null;
   const shownFit = previewFit ?? product.fit ?? "Regular Slim";
-  const hemOffset = isJeans ? hemOffsetForDrawing(body.height, shownFit) : 0;
+  const shownLength = exact
+    ? shownFit === product.fit
+      ? exact.lengthClass
+      : exact.fits.find((f) => f.fit === shownFit)?.length
+    : undefined;
+  const hemOffset = !isJeans
+    ? 0
+    : shownLength
+      ? (HEM_BY_LENGTH[shownLength] ?? 0)
+      : hemOffsetForDrawing(body.height, shownFit);
   // Model sa fotografija (visina iz baze; 195 za farmerke). Bez visine nema ni poređenja.
   const modelHeight = product.model_height_cm ?? null;
   const figureLabel = `Ilustracija: figura visine ${body.height} cm u ovom modelu${modelHeight ? `, pored modela sa fotografija visokog ${modelHeight} cm` : ""}.`;
@@ -235,7 +310,11 @@ export function FitAdvisor({
         />
       </div>
 
-      <div className="mt-4 border-t border-border pt-4" aria-live="polite">
+      <div
+        className={`mt-4 border-t border-border pt-4 transition-opacity duration-200 ${pending ? "opacity-60" : ""}`}
+        aria-live="polite"
+        aria-busy={pending}
+      >
         {!touched ? (
           <p className="text-[13px] text-muted-foreground">
             Pomerite klizače na svoju visinu i težinu: preporučićemo broj{isJeans ? " i kroj" : ""},
@@ -271,6 +350,12 @@ export function FitAdvisor({
                 </span>
               )}
             </div>
+            {exact && exact.size.usual !== exact.size.ideal && (
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Vaš uobičajeni broj je {exact.size.usual}, ali ovaj kroj je uži u struku, pa vam
+                treba {exact.size.ideal}.
+              </p>
+            )}
             {size.size && size.size !== size.ideal && (
               <p className="mt-1 text-[12px] text-muted-foreground">
                 Broj {size.ideal} ovde nemamo na stanju; najbliži veći je {size.size}.
@@ -299,6 +384,29 @@ export function FitAdvisor({
                   </>
                 )}
               </p>
+            )}
+
+            {exact && (
+              <div className="mt-3">
+                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Po merama našeg kroja
+                </div>
+                <dl className="mt-1.5 space-y-1 text-[13px]">
+                  {(
+                    [
+                      ["Struk", exact.zones.struk],
+                      ["Sedište", exact.zones.sediste],
+                      ["Butina", exact.zones.butina],
+                      ["Dužina", exact.zones.duzina],
+                    ] as const
+                  ).map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-[56px_1fr] gap-2">
+                      <dt className="text-muted-foreground">{label}</dt>
+                      <dd className="font-semibold">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             )}
 
             {fits.length > 0 && (

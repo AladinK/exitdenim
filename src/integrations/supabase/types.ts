@@ -643,6 +643,7 @@ export type Database = {
           rank: number
         }[]
       }
+      get_fit_model: { Args: never; Returns: Json }
       get_stock_availability: {
         Args: never
         Returns: {
