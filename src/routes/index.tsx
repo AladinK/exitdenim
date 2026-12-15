@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { HERO_FIRST, Hero } from "@/components/hero/Hero";
+import { HERO_FONT, HERO_PHOTO, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";
 import { DenimEditorial } from "@/components/DenimEditorial";
@@ -47,10 +47,10 @@ function homeWebsiteSchema(description: string) {
         about: { "@id": organizationSchema["@id"] },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${BRAND.url}${HERO_FIRST.wide}`,
-          width: HERO_FIRST.width,
-          height: HERO_FIRST.height,
-          caption: HERO_FIRST.alt,
+          url: `${BRAND.url}${HERO_PHOTO.url}`,
+          width: HERO_PHOTO.width,
+          height: HERO_PHOTO.height,
+          caption: HERO_PHOTO.alt,
         },
       },
     ],
@@ -82,8 +82,14 @@ export const Route = createFileRoute("/")({
       ],
       links: [
         { rel: "canonical", href: "https://www.exit.fashion/" },
-        { rel: "preload", as: "image", href: HERO_FIRST.wide, media: "(min-width: 768px)", fetchPriority: "high" },
-        { rel: "preload", as: "image", href: HERO_FIRST.phone, media: "(max-width: 767px)", fetchPriority: "high" },
+        // Slova naslova stižu pre ostalog. Naslovnu fotografiju React sam najavljuje (img sa fetchPriority="high").
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: HERO_FONT,
+          crossOrigin: "anonymous" as const,
+        },
       ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
@@ -97,13 +103,13 @@ export const Route = createFileRoute("/")({
 
 
 function HomePage() {
-  const { questions } = Route.useLoaderData();
+  const { questions, from } = Route.useLoaderData();
   const { data: products } = useSuspenseQuery(productsQuery());
   const fits = fitSummary(products);
   return (
     <Layout>
       <div className="exit-home bg-background">
-        <Hero />
+        <Hero from={from} />
         <div className="exit-service-line border-b border-border px-5 md:px-12 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
           <span>Besplatna dostava u Srbiji</span>
           <span>Plaćanje pouzećem</span>

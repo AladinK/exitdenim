@@ -113,6 +113,34 @@
       "bytes": 62427,
       "type": "image/jpeg",
       "note": "Ista fotografija, 1200 × 630 za deljenje linka početne; fajl je u repou"
+    },
+    {
+      "file": "exit-farmerke-laserska-obrada.webp",
+      "url": "https://www.exit.fashion/media/exit-farmerke-laserska-obrada.webp",
+      "bytes": 53378,
+      "type": "image/webp",
+      "note": "Naslovna (hero): kadar iz našeg snimka laserske obrade (jeanologia_laser_finishing.mp4, 10. sekunda), 1080 × 1919; natpis proizvođača mašine na zidu je retuširan; fajl je u repou"
+    },
+    {
+      "file": "exit-farmerke-laserska-obrada-720.webp",
+      "url": "https://www.exit.fashion/media/exit-farmerke-laserska-obrada-720.webp",
+      "bytes": 30412,
+      "type": "image/webp",
+      "note": "Isti kadar, 720 px; fajl je u repou"
+    },
+    {
+      "file": "exit-farmerke-laserska-obrada-480.webp",
+      "url": "https://www.exit.fashion/media/exit-farmerke-laserska-obrada-480.webp",
+      "bytes": 18468,
+      "type": "image/webp",
+      "note": "Isti kadar, 480 px; fajl je u repou"
+    },
+    {
+      "file": "league-gothic-exit.woff2",
+      "url": "https://www.exit.fashion/media/league-gothic-exit.woff2",
+      "bytes": 6044,
+      "type": "font/woff2",
+      "note": "Slova naslova na početnoj: League Gothic (SIL OFL, licenca u league-gothic-OFL.txt), samo latinica sa našim slovima; fajl je u repou"
     }
   ]
 }
