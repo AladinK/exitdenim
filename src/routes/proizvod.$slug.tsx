@@ -28,6 +28,7 @@ import { BRAND } from "@/lib/brand";
 import { fitGuidance } from "@/lib/fit-guidance";
 import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
 import { inseamSummary, inseamTable, modelCaption } from "@/lib/inseam";
+import { inseamsFor } from "@/lib/size-chart";
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -164,7 +165,7 @@ function ProductDetail() {
     throw notFound();
   }
 
-  const inseamText = inseamSummary(inseamTable(product.inseam_cm, product.sizes));
+  const inseamText = inseamSummary(inseamTable(inseamsFor(product), product.sizes));
   const stockValues = Object.values((product.stock || {}) as Record<string, number>);
   const badge = productBadge(product, stockValues.length > 0 && !stockValues.some((n) => n > 0));
 

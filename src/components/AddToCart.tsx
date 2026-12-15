@@ -8,9 +8,11 @@ import type { ProductWithStock } from "@/lib/products.functions";
 import { Button } from "@/components/ui/button";
 import { FitAdvisor } from "@/components/FitAdvisor";
 import { InseamInfo } from "@/components/InseamInfo";
+import { SizeChart } from "@/components/SizeChart";
 import { PriceTag } from "@/components/PriceTag";
 import { TrustRow } from "@/components/ProductValue";
 import { fewSizesLeft } from "@/lib/sale";
+import { inseamsFor } from "@/lib/size-chart";
 
 export function AddToCart({ product }: { product: ProductWithStock }) {
   const { add, setOpen } = useCart();
@@ -116,7 +118,8 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         );
       })()}
 
-      <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
+      <InseamInfo inseam={inseamsFor(product)} sizes={product.sizes} selected={size} />
+      <SizeChart fit={product.fit} sizes={product.sizes} selected={size} />
 
       <FitAdvisor product={product} picked={size} onPick={pickSize} />
 

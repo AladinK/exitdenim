@@ -1,5 +1,12 @@
 import { SIZE_EXCHANGE_TEXT } from "./brand";
+import { chartFits } from "./size-chart";
 export type GuideSection = { id: string; title: string; items: [string, string][] };
+
+// Tabela mera postoji samo za krojeve sa radioničkim listom (size-chart.ts): tekst se sam
+// menja kad se doda novi kroj.
+const MEASURE_FITS = chartFits();
+const MEASURE_WHERE =
+  MEASURE_FITS.length === 1 ? `za ${MEASURE_FITS[0]} kroj` : `za krojeve ${MEASURE_FITS.join(", ")}`;
 
 export const GUIDE: GuideSection[] = [
   {
@@ -52,6 +59,7 @@ export const GUIDE: GuideSection[] = [
       ["Da li su veličine iste kod svih brendova?", "Nisu. Svaki proizvođač ima svoj kalup. Naši brojevi prate Levi's, pa je najsigurnije uporediti ih sa Levi's farmerkama koje nosite ili koristiti kalkulator na strani modela."],
       ["Da li su vaše veličine iste u svakoj seriji?", "Da. Krojimo i šijemo u vlastitoj radionici, pa kroj i veličine ostaju isti od serije do serije."],
       ["Gde je kalkulator veličine?", "Na strani svakog modela, odmah ispod izbora broja: upišite visinu i težinu, izaberite da li želite uži ili komotniji kroj i dobićete preporučen broj."],
+      ["Gde mogu da vidim mere farmerki po broju?", `Na strani modela, ispod izbora broja, otvorite „Tabela mera“: struk, kukovi, butina, koleno, donji obim i dužina nogavice u centimetrima. Tabela je trenutno ${MEASURE_WHERE}, a mere su mere farmerki, ne tela. Izmerite farmerke koje vam najbolje stoje i uporedite.`],
     ],
   },
   {

@@ -98,11 +98,19 @@
 - `products.model_height_cm` is the caption under the gallery („Model na fotografijama je visok 195 cm.“; 195 for all jeans, owner 3 Dec 2026). The owner did not give the size the model wears or whether the hems are rolled; do not add them without him.
 - The owner decided the same day not to offer shortening (no hemming field, fee or no-return exception at checkout); do not add one without him.
 
+## Size chart (tabela mera)
+
+- Garment measurements per fit live in `src/lib/size-chart.ts`, copied exactly from the owner's workshop sheets (Cropped: „Slim CROPED EXT“, 27 Dec 2022, sent 15 Dec 2026). A fit without a sheet shows no table and no measurements; never estimate them or reuse another fit's numbers.
+- The sheet gives half-measurements of flat garments for belt, hip, thigh, knee and hem (belt 41.7 at size 32 is 83.4 cm around); customers see the doubled circumference (`half: true`), lengths as written. Front/back rise and belt height stay hidden (`show: false`) until the owner says how they are measured (with or without the waistband), then `true` shows them.
+- To add a fit: add a `FitChart` to `CHARTS` (same name as `products.fit`, columns in the sheet's order) and run `npm test`: it checks column counts, that measures never shrink as the size grows and that the belt follows the size in inches. The „Tabela mera“ under the size picker (`SizeChart.tsx`), the advisor line, the fit's landing page (`LandingPage.fit`) and the guide answer pick the new sheet up by themselves.
+- Leg length: the admin's `products.inseam_cm` wins per size; where it is empty the fit's sheet supplies the inseam (`inseamsFor`), so Cropped models show 70–74 cm without admin input. The sheet's „step length“ is the inseam. Say it only as a measurement, never as a promise that the length suits everyone.
+- Open for the owner: the Cropped hem jumps 1.4 cm between sizes 32 and 33 (14.5 → 15.9; 0.4 per size elsewhere); it is copied as written until he confirms it. The sheet's size 30 column is kept in the data but not sold.
+
 ## Size and fit advisor
 
 - The owner wanted the height/weight size helper turned into an always-visible, interactive advisor (4 Dec 2026): `src/components/FitAdvisor.tsx` sits under the size picker on every product page (it replaced `SizeAdvisor`). Sliders for height and weight (optionally waist circumference), choices for tummy, thighs and how the jeans should sit, and a figure (`FitFigure.tsx`, plain SVG, no libraries) that changes live and wears the model's fit in its colour, standing in front of a dashed outline of the photo model (`products.model_height_cm`). Tapping a recommended fit previews it on the figure. „Izaberi broj“ picks the size; the inputs are remembered on the device (`exit_fit_v1`).
 - Rules live in `src/lib/fit-advisor.ts`. Owner's length rule: below 185 cm Cropped first (best length); 185–189 cm all fits, the leg is a little long; from 190 cm all fits. The size comes from the owner's height/weight rule in `size-calc.ts` (a more pronounced tummy adds one step; a known waist uses Levi's W = waist in inches; „komotnije“ adds one step), the next larger size in stock when that one is sold out. Thighs choose among fits (stronger thighs: Regular Slim, Relaxed, Bootcut). Only jeans get length and fit advice; chino and cargo get the size.
-- The hem on the drawing (folds when the leg is long, ankle showing when it is short) illustrates the owner's rule; it is never printed as centimetres. The only lengths shown are the owner's `inseam_cm`. When the owner adds his full size chart, base the advice on it instead of the estimate.
+- The hem on the drawing (folds when the leg is long, ankle showing when it is short) illustrates the owner's rule; it is never printed as centimetres. The only lengths shown are the owner's `inseam_cm` and, for fits with a workshop sheet, the sheet's inseam (see Size chart). The height/weight → size rule stays the owner's (a garment sheet says nothing about bodies); the advisor adds the real measurements of the recommended size for fits that have a sheet.
 
 ## Product photos
 

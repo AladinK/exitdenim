@@ -9,6 +9,7 @@ import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { fitPath } from "@/lib/seo-labels";
 import { formatCm, inseamFor } from "@/lib/inseam";
+import { inseamsFor, measuresLine } from "@/lib/size-chart";
 import {
   FIT_ADVISOR,
   FIT_STORAGE_KEY,
@@ -113,7 +114,9 @@ export function FitAdvisor({
       .slice(0, 2);
   }, [jeansInStock, suggestFit, isJeans, product.id, size.ideal]);
 
-  const inseam = size.size ? inseamFor(product.inseam_cm, size.size) : null;
+  // Dužina nogavice: unos vlasnika u adminu, a bez njega tabela mera kroja (size-chart.ts).
+  const inseam = size.size ? inseamFor(inseamsFor(product), size.size) : null;
+  const measures = size.size ? measuresLine(product.fit, size.size) : null;
   const shownFit = previewFit ?? product.fit ?? "Regular Slim";
   const hemOffset = isJeans ? hemOffsetForDrawing(body.height, shownFit) : 0;
   // Model sa fotografija (visina iz baze; 195 za farmerke). Bez visine nema ni poređenja.
@@ -279,6 +282,11 @@ export function FitAdvisor({
             {inseam != null && (
               <p className="mt-1 text-[12px] text-muted-foreground">
                 Dužina nogavice u broju {size.size}: {formatCm(inseam)}.
+              </p>
+            )}
+            {measures && (
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Mere farmerki u broju {size.size} (cm): {measures}.
               </p>
             )}
 

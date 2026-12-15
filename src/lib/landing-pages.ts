@@ -5,6 +5,8 @@ import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
 export type LandingPage = {
   path: string;
   label: string;
+  /** Kroj strane (isto ime kao `products.fit`); strana kroja koji ima list mera prikazuje tabelu. */
+  fit?: string;
   title: string;
   description: string;
   h1: string;
@@ -88,7 +90,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ["flare", "Flare", "Flare farmerke su uske u kolenu i jako široke na dnu. Upečatljiv kroj koji se vratio u modu."],
     ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
   ] as const).map(([slug, fit, text]): LandingPage => ({
-    path: `/${slug}-farmerke`, label: `${fit} farmerke`,
+    path: `/${slug}-farmerke`, label: `${fit} farmerke`, fit,
     title: `Muške ${fit} farmerke — kroj i veličine | EXIT Denim`,
     description: `${text.split(". ")[0]}. Teksas sa 98% pamuka, od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.`.slice(0, 160),
     h1: `${fit} farmerke`,

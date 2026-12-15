@@ -11,7 +11,8 @@ import {
 } from "@/lib/admin.functions";
 import { adminListSiteAssets, upsertSiteAsset, deleteSiteAsset, HOME_ASSET_KEYS, type HomeAssetKey } from "@/lib/site-assets.functions";
 import { getMyProfile } from "@/lib/orders.functions";
-import { parseInseamDraft } from "@/lib/inseam";
+import { inseamSummary, inseamTable, parseInseamDraft } from "@/lib/inseam";
+import { inseamsFor } from "@/lib/size-chart";
 import { warmImageVariants } from "@/lib/image-warm";
 import { MIN_PRICE, SALE_MAX_DAYS, priceFloorError, saleInfo } from "@/lib/sale";
 
@@ -901,6 +902,17 @@ function ProductForm({
             <p className="text-[11px] text-muted-foreground mt-1">
               Meri se po unutrašnjem šavu, od međunožja do dna nogavice. Prikazuje se na strani modela ispod izbora broja; prazno polje se ne prikazuje.
             </p>
+            {(() => {
+              // Kroj sa tabelom mera (size-chart.ts): prazno polje znači dužina sa liste kroja.
+              const fromChart = inseamSummary(
+                inseamTable(inseamsFor({ fit: p.fit, sizes: p.sizes, inseam_cm: null }), p.sizes),
+              );
+              return fromChart ? (
+                <p className="text-[11px] text-muted-foreground mt-1">
+                  Prazno polje: sajt koristi dužinu iz tabele mera za {p.fit} kroj ({fromChart}). Upisana dužina ima prednost.
+                </p>
+              ) : null;
+            })()}
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2">
               {p.sizes.map((s) => (
                 <div key={s} className="border border-border p-2 text-center">

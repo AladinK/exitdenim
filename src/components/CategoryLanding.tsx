@@ -4,7 +4,10 @@ import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
+import { SizeChartTable } from "@/components/SizeChart";
 import { LANDING_PAGES, type LandingPage } from "@/lib/landing-pages";
+import { SIZE_STEPS } from "@/lib/size-calc";
+import { chartTable } from "@/lib/size-chart";
 
 const BASE = "https://www.exit.fashion";
 
@@ -43,6 +46,8 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
   // Samo kada baza ne odgovara: umesto prazne liste ide obaveštenje sa kontaktom.
   const { data: catalogState } = useSuspenseQuery(catalogStateQuery());
   const catalogDown = catalogState === "down" && (data ?? []).length === 0;
+  // Tabela mera samo za kroj koji ima radionički list (size-chart.ts).
+  const sizeTable = chartTable(page.fit, SIZE_STEPS);
   return (
     <Layout>
       <section className="exit-category-heading container-x pt-10 md:pt-16 pb-8">
@@ -73,6 +78,18 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
           </div>
         ))}
       </section>
+
+      {sizeTable && (
+        <section id="tabela-mera" className="container-x pb-16 max-w-3xl scroll-mt-28">
+          <h2 className="text-xl md:text-2xl">Tabela mera: {page.h1}</h2>
+          <p className="mt-3 text-muted-foreground leading-relaxed">
+            Mere farmerki po broju, od struka do dužine nogavice.
+          </p>
+          <div className="mt-4 border border-border p-4 text-[13px]">
+            <SizeChartTable table={sizeTable} />
+          </div>
+        </section>
+      )}
 
       <section className="container-x pb-16 max-w-3xl">
         <h2 className="text-xl md:text-2xl">Česta pitanja</h2>

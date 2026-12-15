@@ -6,8 +6,10 @@
 // - ispod 185 cm, za savršenu dužinu, prvo se preporučuje Cropped;
 // - od 185 do 189 cm odgovaraju svi krojevi, a nogavica je malo duža;
 // - od 190 cm odgovaraju svi krojevi.
-// Broj po visini i težini je vlasnikovo pravilo iz `size-calc.ts`. Kada vlasnik objavi tačnu
-// tabelu mera, ona zamenjuje procenu; do tada savetnik ne navodi centimetre koje nemamo.
+// Broj po visini i težini je vlasnikovo pravilo iz `size-calc.ts` (radionički list opisuje
+// farmerke, ne telo, pa to pravilo ne menja). Mere farmerki su u `size-chart.ts`, po kroju, iz
+// listova vlasnika: savetnik ih navodi samo za krojeve koji imaju list (sada Cropped), a za
+// ostale ne navodi centimetre koje nemamo.
 
 import { SIZE_STEPS, sizeAtStep, sizeIndexFor, type Preference } from "./size-calc";
 
