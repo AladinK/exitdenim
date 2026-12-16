@@ -10,13 +10,14 @@ import { HeroFinder } from "./HeroFinder";
 // Naslovna (vlasnik, 15. i 16. 12. 2026): film koji se pomera skrolom, pa birač broja. Sve što se
 // vidi je pravo: naš snimak laserske obrade, kadar po kadar (public/media/film: „m“ je ceo
 // uspravni kadar za telefone, „d“ položeni isečak koji prati laser, za računare), pa prava
-// fotografija dugmeta sa našim znakom. Nijedna AI slika i nijedan kodirani 3D prikaz.
+// fotografija modela koji sedi na podu (vlasnik, 16. 12.: pokazuje koliko su udobne, a dole je, pa
+// ne smeta biraču gore). Nijedna AI slika i nijedan kodirani 3D prikaz.
 // Izgled prati ostatak sajta (vlasnik, 16. 12.: „luxury“, manje teksta, brže do birača): slova
 // sajta, rečenični oblik, dugme sajta; bez traka i velikih slova.
 const FRAMES = 121;
 const frame = (set: "m" | "d", index: number) =>
   `/media/film/${set}/${String(index).padStart(3, "0")}.webp`;
-const BUTTON = { m: "/media/exit-dugme-kroj-m.webp", d: "/media/exit-dugme-kroj-d.webp" } as const;
+const SEATED = { m: "/media/exit-sedi-pod-m.webp", d: "/media/exit-sedi-pod-d.webp" } as const;
 
 /** Prvi kadar filma: vidi se odmah, pre nego što film krene, i ostaje kad film ne radi. */
 export const HERO_POSTER = {
@@ -33,15 +34,15 @@ export const HERO_PHOTO = {
   alt: HERO_POSTER.alt,
 } as const;
 
-// Raspored po napretku skrola (0–1): naslov, laser, pretapanje u fotografiju dugmeta, birač.
+// Raspored po napretku skrola (0–1): naslov, laser, pretapanje u fotografiju modela, birač.
 const HOOK_UNTIL = 0.08;
 const LASER = [0, 0.6] as const;
-const BUTTON_FROM = 0.66;
+const SEATED_FROM = 0.66;
 const END_FROM = 0.7;
 
 const clips = (set: "m" | "d"): Clip[] => [
   { count: FRAMES, url: (index) => frame(set, index), from: LASER[0], to: LASER[1] },
-  { count: 1, url: () => BUTTON[set], from: BUTTON_FROM, to: 1, zoom: [1.06, 1] },
+  { count: 1, url: () => SEATED[set], from: SEATED_FROM, to: 1, zoom: [1.04, 1] },
 ];
 
 /** `from` je najniža cena iz kataloga; bez kataloga cenu ne prikazujemo. */
@@ -149,7 +150,7 @@ export function Hero({ from }: { from: number | null }) {
 
         <HeroFinder from={END_FROM} to={2} />
 
-        <div className="exit-film-go" data-from={HOOK_UNTIL + 0.02} data-to={BUTTON_FROM - 0.03}>
+        <div className="exit-film-go" data-from={HOOK_UNTIL + 0.02} data-to={SEATED_FROM - 0.03}>
           <Button asChild size="sm" className="exit-film-cta">
             <Link to="/moj-kroj" onClick={() => ecommerce.cta("find_fit", "hero_film")}>
               Pronađi svoj kroj <ArrowRight />

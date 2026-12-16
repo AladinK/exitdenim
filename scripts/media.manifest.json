@@ -122,25 +122,25 @@
       "note": "Kadar iz našeg snimka laserske obrade (10. sekunda), 1080 × 1919, za pretraživače i strukturirane podatke početne; natpis proizvođača mašine na zidu je retuširan; fajl je u repou"
     },
     {
-      "file": "exit-dugme-kroj-m.webp",
-      "url": "https://www.exit.fashion/media/exit-dugme-kroj-m.webp",
-      "bytes": 58418,
-      "type": "image/webp",
-      "note": "Prava fotografija vlasnika (IMG_6127, 15. 12. 2026): dugme sa našim znakom na sivom teksasu, isečak 540 × 960 za telefone, potamnjeno; kraj filma na početnoj i birač kroja; fajl je u repou"
-    },
-    {
-      "file": "exit-dugme-kroj-d.webp",
-      "url": "https://www.exit.fashion/media/exit-dugme-kroj-d.webp",
-      "bytes": 39316,
-      "type": "image/webp",
-      "note": "Ista fotografija dugmeta za računare: 1280 × 720, levo crno polje za birač, desno fotografija; fajl je u repou"
-    },
-    {
       "file": "exit-etiketa-pojas.webp",
       "url": "https://www.exit.fashion/media/exit-etiketa-pojas.webp",
       "bytes": 114828,
       "type": "image/webp",
       "note": "Prava fotografija vlasnika (IMG_6128): unutrašnje etikete na pojasu („SLIM“ i „is one eXT“), okrenuta da se čita; pokazuje kupcu gde je etiketa; fajl je u repou"
+    },
+    {
+      "file": "exit-sedi-pod-m.webp",
+      "url": "https://www.exit.fashion/media/exit-sedi-pod-m.webp",
+      "bytes": 10000,
+      "type": "image/webp",
+      "note": "Prava fotografija iz 2021. (exit-seated-cover): model sedi na podu; za telefone 540 × 960, fotografija dole, iznad nastavak pozadine studija; kraj filma na početnoj (vlasnik, 16. 12. 2026); fajl je u repou"
+    },
+    {
+      "file": "exit-sedi-pod-d.webp",
+      "url": "https://www.exit.fashion/media/exit-sedi-pod-d.webp",
+      "bytes": 20456,
+      "type": "image/webp",
+      "note": "Ista fotografija za računare: 1280 × 720, fotografija desno, levo nastavak pozadine za birač; fajl je u repou"
     }
   ]
 }

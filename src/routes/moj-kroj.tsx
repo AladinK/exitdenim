@@ -20,7 +20,7 @@ export const Route = createFileRoute("/moj-kroj")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: URL },
-      { property: "og:image", content: `${BRAND.url}/media/exit-dugme-kroj-d.webp` },
+      { property: "og:image", content: `${BRAND.url}/media/exit-muske-farmerke-kolekcija-share.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],

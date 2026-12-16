@@ -457,7 +457,7 @@
 .exit-film-poster, .exit-film .exit-film-poster img, .exit-film-canvas { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; }
 .exit-film-canvas { opacity: 0; transition: opacity 240ms ease; }
 .exit-film-canvas[data-drawn] { opacity: 1; }
-.exit-film-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(8 9 10 / .82), rgb(8 9 10 / .28) 44%, rgb(8 9 10 / 0) 68%), linear-gradient(to bottom, rgb(8 9 10 / .3), rgb(8 9 10 / 0) 20%); }
+.exit-film-shade { position: absolute; inset: 0; pointer-events: none; opacity: clamp(.3, calc(1 - (var(--p, 0) - .6) * 9), 1); background: linear-gradient(to top, rgb(8 9 10 / .82), rgb(8 9 10 / .28) 44%, rgb(8 9 10 / 0) 68%), linear-gradient(to bottom, rgb(8 9 10 / .3), rgb(8 9 10 / 0) 20%); }
 .exit-film-bar { position: absolute; z-index: 3; top: 0; right: 0; left: 0; height: 2px; background: rgb(255 255 255 / .14); }
 .exit-film-bar::after { content: ""; position: absolute; inset: 0; background: var(--film-paper); transform: scaleX(var(--p, 0)); transform-origin: left; }
 .exit-film-cap { position: absolute; z-index: 2; opacity: 0; visibility: hidden; will-change: opacity, transform; }
