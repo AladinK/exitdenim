@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finderFits, fitsFromLabel, sizeFromWaist, waistFromEu } from "./kroj-finder";
+import { finderFits } from "./kroj-finder";
 
 const ALL = ["Slim", "Regular Slim", "Relaxed", "Bootcut", "Cropped"];
 
@@ -51,65 +51,5 @@ describe("krojevi u biraču", () => {
     for (const f of finderFits({ height: 170, thighs: "prosecne", pref: "usko" }, ALL)) {
       expect(f.why).not.toMatch(/svima|svakom|uvek/i);
     }
-  });
-});
-
-describe("broj sa etikete", () => {
-  it("naš broj ostaje isti", () => {
-    expect(sizeFromWaist(34)).toEqual({ size: "34", alt: null, note: null });
-    expect(sizeFromWaist(31)?.size).toBe("31");
-  });
-
-  it("između dva naša broja: veći, a manji kao druga mogućnost", () => {
-    expect(sizeFromWaist(35)).toMatchObject({ size: "36", alt: "34" });
-    expect(sizeFromWaist(37)).toMatchObject({ size: "38", alt: "36" });
-    expect(sizeFromWaist(39)).toMatchObject({ size: "40", alt: "38" });
-    expect(sizeFromWaist(35)?.note).toContain("36");
-  });
-
-  it("ispod i iznad raspona kaže najmanji, odnosno najveći broj", () => {
-    expect(sizeFromWaist(29)).toMatchObject({ size: "31" });
-    expect(sizeFromWaist(44)).toMatchObject({ size: "40" });
-    expect(sizeFromWaist(29)?.note).toContain("31");
-  });
-
-  it("besmislen broj odbija", () => {
-    expect(sizeFromWaist(12)).toBeNull();
-    expect(sizeFromWaist(Number.NaN)).toBeNull();
-    expect(sizeFromWaist(60)).toBeNull();
-  });
-
-  it("evropski broj: 48 je W32, 50 je W34", () => {
-    expect(waistFromEu(48)).toBe(32);
-    expect(waistFromEu(50)).toBe(34);
-  });
-});
-
-describe("kroj po etiketi i testu čučnja", () => {
-  it("kad ga farmerke ne stežu, ostaje kroj koji već nosi", () => {
-    expect(fitsFromLabel("Slim", false, ALL)[0].fit).toBe("Slim");
-    expect(fitsFromLabel("Relaxed", false, ALL)[0].fit).toBe("Relaxed");
-  });
-
-  it("kad stežu u butini, prvi je kroj sa više mesta, nikad isti uski", () => {
-    const fits = fitsFromLabel("Slim", true, ALL).map((f) => f.fit);
-    expect(fits[0]).toBe("Regular Slim");
-    expect(fits).not.toContain("Slim");
-    expect(fitsFromLabel("Regular Slim", true, ALL)[0].fit).toBe("Relaxed");
-  });
-
-  it("bez kroja sa etikete kreće od krojeva sa mestom u butini", () => {
-    expect(fitsFromLabel(null, false, ALL).map((f) => f.fit)).toEqual([
-      "Regular Slim",
-      "Relaxed",
-      "Slim",
-    ]);
-    expect(fitsFromLabel(null, true, ALL)[0].fit).toBe("Regular Slim");
-  });
-
-  it("nudi samo krojeve koje imamo", () => {
-    expect(fitsFromLabel("Bootcut", false, ["Regular Slim"]).map((f) => f.fit)).toEqual([
-      "Regular Slim",
-    ]);
   });
 });

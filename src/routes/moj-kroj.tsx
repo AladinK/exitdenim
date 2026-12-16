@@ -6,7 +6,7 @@ import { loadCatalog } from "@/lib/catalog-loader";
 
 const TITLE = "Pronađite svoj broj i kroj farmerki | EXIT Denim";
 const DESCRIPTION =
-  "Upišite visinu i težinu, ili broj sa etikete farmerki koje vam stoje, i za deset sekundi vidite svoj EXIT broj, kroj i modele u tom broju. Besplatna zamena broja, plaćanje pouzećem.";
+  "Upišite visinu i težinu i za deset sekundi vidite svoj EXIT broj, kroj i modele u tom broju. Besplatna zamena broja, plaćanje pouzećem.";
 const URL = `${BRAND.url}/moj-kroj`;
 
 // Birač „Pronađi svoj kroj“: dugme sa naslovne vodi ovde (vlasnik, 15. 12. 2026).
