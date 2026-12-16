@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowDown, ArrowRight, Camera, Check } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { PriceTag } from "@/components/PriceTag";
-import { SmartImg } from "@/components/SmartImg";
+import { ProductCard } from "@/components/ProductCard";
+import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/useCart";
 import { ecommerce } from "@/lib/analytics";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
 import { adviseFit } from "@/lib/fit.functions";
 import { FIT_ADVISOR, PREFS, THIGHS, TUMMY, adviseSize, type Body } from "@/lib/fit-advisor";
-import { CARD_SIZES, CARD_WIDTHS } from "@/lib/image-urls";
 import {
   LABEL_FIT_CHOICES,
   START_BODY,
@@ -23,15 +23,16 @@ import {
 } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
-import { productAlt } from "@/lib/seo-labels";
 import { rememberSize } from "@/lib/shopper-context";
 import { SIZE_STEPS } from "@/lib/size-calc";
 
-// Birač „Pronađi svoj kroj“ (vlasnik, 15. 12. 2026): kupac upiše visinu i kilažu, ili broj sa
-// etikete farmerki koje mu već stoje, i dobije broj, krojeve i modele u tom broju, spremne za
-// korpu jednim dodirom. Sve što unese ostaje na njegovom uređaju (exit_fit_v1, exit_label_v1,
-// exit_size_v1), pa strane modela same biraju njegov broj. Broj po krojevima računa server po
-// našim šablonima kad su dostupni (mere se nikad ne šalju kupcu), inače javno pravilo vlasnika.
+// Birač „Pronađite svoj broj“ (/moj-kroj; vlasnik, 15. 12. 2026): kupac upiše visinu i težinu,
+// ili broj sa etikete farmerki koje mu već stoje, i dobije broj, krojeve i modele u tom broju,
+// spremne za korpu jednim dodirom. Izgled i glas prate ostatak prodavnice (vlasnik, 16. 12.:
+// „da se sve globalizuje“): ista slova, dugmad, klizači i kartice modela kao na strani modela.
+// Sve što kupac unese ostaje na njegovom uređaju (exit_fit_v1, exit_label_v1, exit_size_v1), pa
+// strane modela same biraju njegov broj. Broj po krojevima računa server po našim šablonima kad
+// su dostupni (mere se nikad ne šalju kupcu), inače važi javno pravilo vlasnika.
 
 type Mode = "telo" | "etiketa";
 /** Broj struka (W), izbor kroja sa etikete i odgovor na test čučnja. */
@@ -177,17 +178,12 @@ export function KrojFinder() {
   const size = (activeFit && sizeByFit[activeFit]) || publicSize;
 
   const shown = useMemo(() => {
-    if (!known || !activeFit) return [];
-    const want = sizeByFit[activeFit] ?? size;
-    if (!want) return [];
+    if (!known || !activeFit || !size) return [];
     return jeans
-      .filter((p) => p.fit === activeFit && (p.stock?.[want] ?? 0) > 0)
+      .filter((p) => p.fit === activeFit && (p.stock?.[size] ?? 0) > 0)
       .sort((a, b) => (a.bestseller ?? 9) - (b.bestseller ?? 9))
-      .slice(0, 8)
-      .map((product) => ({ product, size: want }));
-    // sizeByFit se računa iz fits i exact pri svakom renderu; ključ je broj.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [known, activeFit, size, jeans, JSON.stringify(sizeByFit)]);
+      .slice(0, 8);
+  }, [known, activeFit, size, jeans]);
 
   const showModels = () => {
     resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -196,132 +192,146 @@ export function KrojFinder() {
 
   return (
     <div className="exit-finder">
-      <section className="exit-finder-top" aria-labelledby="finder-title">
-        <div className="exit-finder-photo" aria-hidden="true" />
-        <div className="exit-finder-inner">
-          <h1 id="finder-title" className="exit-strips">
-            <span className="exit-strip">Tvoj broj.</span>
-            <span className="exit-strip">Tvoj kroj.</span>
-          </h1>
-          <p className="exit-finder-lead">
-            Upiši visinu i kilažu, ili broj sa etikete farmerki koje ti već stoje. Za deset sekundi
-            znaš šta da naručiš.
-          </p>
+      <section className="exit-category-heading container-x pt-10 md:pt-16 pb-6 md:pb-8">
+        <nav
+          aria-label="Putanja"
+          className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+        >
+          <Link to="/" className="hover:text-foreground">
+            Početna
+          </Link>{" "}
+          / <span>Pronađite svoj broj</span>
+        </nav>
+        <h1 className="mt-4 text-[clamp(2.25rem,6vw,4.5rem)] leading-none">Pronađite svoj broj</h1>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          Upišite visinu i težinu, ili broj sa etikete farmerki koje vam već stoje. Za deset sekundi
+          znate koji broj i kroj da naručite.
+        </p>
+      </section>
 
-          <div className="exit-finder-tabs" role="tablist" aria-label="Kako da nađemo tvoj broj">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "telo"}
-              onClick={() => setMode("telo")}
-            >
-              Visina i kilaža
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "etiketa"}
-              onClick={() => setMode("etiketa")}
-            >
-              Etiketa farmerki
-            </button>
-          </div>
-
-          {mode === "telo" ? (
-            <BodyForm body={body} onChange={updateBody} />
-          ) : (
-            <LabelForm label={label} onChange={updateLabel} />
-          )}
-
-          <div className="exit-finder-answer" data-known={known} aria-live="polite">
-            <p className="exit-finder-tag">
-              <span>Tvoj broj</span>
-              <strong key={known ? (size ?? "?") : "?"}>{known && size ? size : "?"}</strong>
-            </p>
-            <div className="exit-finder-fits">
-              {known ? (
-                <>
-                  <p className="exit-finder-small">
-                    {mode === "etiketa" && labelSize?.note
-                      ? labelSize.note
-                      : "Krojevi za tebe. Dodirni kroj da vidiš modele."}
-                  </p>
-                  <ul>
-                    {fits.map(({ fit, why }) => (
-                      <li key={fit}>
-                        <button
-                          type="button"
-                          aria-pressed={fit === activeFit}
-                          onClick={() => setChosenFit(fit)}
-                        >
-                          <b>{fit}</b>
-                          <span>{why || fitWhy(fit)}</span>
-                          {sizeByFit[fit] && sizeByFit[fit] !== size ? (
-                            <em>u ovom kroju broj {sizeByFit[fit]}</em>
-                          ) : null}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="exit-finder-small">
-                  {mode === "telo"
-                    ? "Pomeri klizače ili upiši svoje mere."
-                    : "Izaberi broj sa etikete."}
-                </p>
-              )}
+      <section className="container-x pb-10 md:pb-16" aria-label="Unos mera">
+        <div className="exit-finder-layout">
+          <div className="exit-finder-panel">
+            <div className="exit-finder-tabs" role="group" aria-label="Kako da nađemo vaš broj">
+              {(
+                [
+                  ["telo", "Visina i težina"],
+                  ["etiketa", "Etiketa farmerki"],
+                ] as const
+              ).map(([value, text]) => (
+                <Button
+                  key={value}
+                  type="button"
+                  variant="fashion"
+                  aria-pressed={mode === value}
+                  onClick={() => setMode(value)}
+                  className={`h-10 px-4 text-sm ${mode === value ? "bg-primary text-primary-foreground hover:bg-primary/90" : ""}`}
+                >
+                  {text}
+                </Button>
+              ))}
             </div>
+            {mode === "telo" ? (
+              <BodyForm body={body} onChange={updateBody} />
+            ) : (
+              <LabelForm label={label} onChange={updateLabel} />
+            )}
           </div>
 
-          {known && size ? (
-            <button type="button" className="exit-film-cta exit-finder-go" onClick={showModels}>
-              Modeli u broju {size} <span aria-hidden="true">↓</span>
-            </button>
-          ) : null}
+          <aside className="exit-finder-result" aria-live="polite">
+            <p className="text-[12px] text-muted-foreground">Vaš broj</p>
+            <p className="exit-finder-size" data-known={known}>
+              <span key={known ? (size ?? "") : "-"}>{known && size ? size : "?"}</span>
+            </p>
+            {known ? (
+              <>
+                {mode === "etiketa" && labelSize?.note ? (
+                  <p className="text-[13px] text-muted-foreground">{labelSize.note}</p>
+                ) : null}
+                <p className="mt-4 text-[12px] text-muted-foreground">Krojevi za vas</p>
+                <ul className="exit-finder-fits">
+                  {fits.map(({ fit, why }) => (
+                    <li key={fit}>
+                      <button
+                        type="button"
+                        aria-pressed={fit === activeFit}
+                        onClick={() => setChosenFit(fit)}
+                      >
+                        <span className="font-semibold">{fit}</span>
+                        <span className="text-[12px] text-muted-foreground">
+                          {why || fitWhy(fit)}
+                          {sizeByFit[fit] && sizeByFit[fit] !== size
+                            ? ` · u ovom kroju broj ${sizeByFit[fit]}`
+                            : ""}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {size ? (
+                  <Button type="button" size="lg" className="mt-4 w-full" onClick={showModels}>
+                    Pogledajte modele u broju {size} <ArrowDown />
+                  </Button>
+                ) : null}
+              </>
+            ) : (
+              <p className="mt-2 text-[13px] text-muted-foreground">
+                {mode === "telo"
+                  ? "Pomerite klizače ili upišite svoje mere."
+                  : "Izaberite broj sa etikete."}
+              </p>
+            )}
+          </aside>
         </div>
       </section>
 
       <section
         ref={resultsRef}
         id="modeli"
-        className="exit-finder-results"
-        aria-label="Modeli u tvom broju"
+        className="exit-finder-results container-x pb-16"
+        aria-label="Modeli u vašem broju"
       >
         {known && size && activeFit ? (
           <>
-            <h2>
+            <h2 className="text-lg md:text-xl">
               {activeFit} u broju {size}
             </h2>
             {shown.length ? (
-              <ul className="exit-finder-grid">
-                {shown.map(({ product, size: s }) => (
-                  <FinderCard key={product.id} product={product} size={s} />
+              <ul className="exit-finder-grid exit-showroom-grid">
+                {shown.map((product) => (
+                  <FinderCard key={product.id} product={product} size={size} />
                 ))}
               </ul>
             ) : (
-              <p className="exit-finder-empty">
-                U kroju {activeFit} broj {size} je trenutno rasprodat. Pogledaj drugi kroj iznad ili{" "}
-                <Link to="/katalog" search={{ q: size }}>
-                  sve modele u broju {size}
+              <p className="mt-4 text-muted-foreground">
+                U kroju {activeFit} broj {size} je trenutno rasprodat. Izaberite drugi kroj iznad
+                ili{" "}
+                <Link
+                  to="/katalog"
+                  search={{ q: size }}
+                  className="text-foreground underline underline-offset-4"
+                >
+                  pogledajte sve modele u broju {size}
                 </Link>
                 .
               </p>
             )}
-            <ul className="exit-finder-perks">
+            <ul className="mt-8 space-y-1 border-t border-border pt-5 text-[13px] text-muted-foreground">
               <li>Ne odgovara broj? Zamena je besplatna u roku od {SIZE_EXCHANGE.days} dana.</li>
               <li>EXIT DUO i TRIO: {bundleShort()}.</li>
-              <li>Besplatna dostava u Srbiji · Plaćanje pouzećem</li>
+              <li>Besplatna dostava u Srbiji. Plaćate kada preuzmete paket.</li>
             </ul>
-            <p className="exit-finder-more">
-              <Link to="/katalog" search={{ q: size }}>
-                Svi modeli u broju {size}, i chino i cargo →
+            <p className="mt-4 text-sm">
+              <Link
+                to="/katalog"
+                search={{ q: size }}
+                className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4"
+              >
+                Svi modeli u broju {size} <ArrowRight className="h-4 w-4" />
               </Link>
             </p>
           </>
-        ) : (
-          <p className="exit-finder-empty">Tvoji modeli stižu ovde čim upišeš mere.</p>
-        )}
+        ) : null}
       </section>
     </div>
   );
@@ -350,27 +360,22 @@ function FinderCard({ product, size }: { product: ProductWithStock; size: string
     ecommerce.cta("finder_add", product.fit ?? "");
   };
   return (
-    <li className="exit-finder-card">
-      <Link
-        to="/proizvod/$slug"
-        params={{ slug: product.slug! }}
-        onClick={() => rememberSize(size)}
-        className="exit-finder-card-link"
+    <li className="exit-finder-card" onClickCapture={() => rememberSize(size)}>
+      <ProductCard product={product} />
+      <Button
+        type="button"
+        variant={added ? "outline" : "default"}
+        className="mt-2 w-full"
+        onClick={buy}
       >
-        <span className="exit-finder-card-photo">
-          <SmartImg
-            src={product.image_url}
-            widths={CARD_WIDTHS}
-            sizes={CARD_SIZES}
-            alt={productAlt(product)}
-          />
-        </span>
-        <span className="exit-finder-card-name">{product.name}</span>
-      </Link>
-      <PriceTag product={product} size="card" />
-      <button type="button" className="exit-finder-add" onClick={buy} data-added={added}>
-        {added ? `U korpi · broj ${size}` : `Dodaj u korpu · broj ${size}`}
-      </button>
+        {added ? (
+          <>
+            <Check /> U korpi · broj {size}
+          </>
+        ) : (
+          `Dodaj · broj ${size}`
+        )}
+      </Button>
     </li>
   );
 }
@@ -393,18 +398,12 @@ function Measure({
   const id = useId();
   const [draft, setDraft] = useState(String(value));
   useEffect(() => setDraft(String(value)), [value]);
-  const clamp = (n: number) => Math.min(max, Math.max(min, n));
   return (
-    <div className="exit-finder-measure">
-      <label htmlFor={id}>{label}</label>
+    <div className="min-w-0">
+      <label htmlFor={id} className="text-[12px] text-muted-foreground">
+        {label}
+      </label>
       <div className="exit-finder-number">
-        <button
-          type="button"
-          aria-label={`${label}: manje`}
-          onClick={() => onChange(clamp(value - 1))}
-        >
-          −
-        </button>
         <input
           id={id}
           inputMode="numeric"
@@ -420,61 +419,66 @@ function Measure({
           onFocus={(event) => event.target.select()}
         />
         <span>{unit}</span>
-        <button
-          type="button"
-          aria-label={`${label}: više`}
-          onClick={() => onChange(clamp(value + 1))}
-        >
-          +
-        </button>
       </div>
       <input
         type="range"
+        className="exit-fit-range"
         min={min}
         max={max}
         value={value}
         style={fill(value, min, max)}
-        aria-label={`${label} u ${unit === "cm" ? "centimetrima" : "kilogramima"}`}
+        aria-label={label}
+        aria-valuetext={`${value} ${unit}`}
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </div>
   );
 }
 
+/** Izbor kao u savetniku na strani modela: oznaka levo, dugmad desno. */
 function Choice<T extends string>({
   label,
   options,
   value,
   onChange,
+  wide,
 }: {
   label: string;
-  options: { value: T; label: string }[];
+  options: readonly { value: T; label: string }[];
   value: T | null;
   onChange: (value: T) => void;
+  wide?: boolean;
 }) {
   return (
-    <fieldset className="exit-finder-choice">
-      <legend>{label}</legend>
+    <div
+      className="exit-finder-choice"
+      data-wide={wide || undefined}
+      role="group"
+      aria-label={label}
+    >
+      <span className="text-[12px] text-muted-foreground">{label}</span>
       <div>
         {options.map((option) => (
-          <button
+          <Button
             key={option.value}
             type="button"
-            aria-pressed={option.value === value}
+            variant="outline"
+            aria-pressed={value === option.value}
             onClick={() => onChange(option.value)}
+            className="px-2 py-1.5 text-[13px]"
           >
             {option.label}
-          </button>
+          </Button>
         ))}
       </div>
-    </fieldset>
+    </div>
   );
 }
 
 function BodyForm({ body, onChange }: { body: Body; onChange: (patch: Partial<Body>) => void }) {
   return (
     <div className="exit-finder-form">
-      <div className="exit-finder-measures">
+      <div className="grid grid-cols-2 gap-3">
         <Measure
           label="Visina"
           unit="cm"
@@ -498,20 +502,22 @@ function BodyForm({ body, onChange }: { body: Body; onChange: (patch: Partial<Bo
         value={body.thighs}
         onChange={(thighs) => onChange({ thighs })}
       />
-      <details className="exit-finder-more-body">
-        <summary>Još preciznije: stomak i kako voliš da stoje</summary>
-        <Choice
-          label="Stomak"
-          options={TUMMY}
-          value={body.tummy}
-          onChange={(tummy) => onChange({ tummy })}
-        />
-        <Choice
-          label="Kako voliš da stoje"
-          options={PREFS}
-          value={body.pref}
-          onChange={(pref) => onChange({ pref })}
-        />
+      <details className="exit-finder-more">
+        <summary>Još preciznije: stomak i kako volite da sede</summary>
+        <div className="mt-3 space-y-2">
+          <Choice
+            label="Stomak"
+            options={TUMMY}
+            value={body.tummy}
+            onChange={(tummy) => onChange({ tummy })}
+          />
+          <Choice
+            label="Da sede"
+            options={PREFS}
+            value={body.pref}
+            onChange={(pref) => onChange({ pref })}
+          />
+        </div>
       </details>
     </div>
   );
@@ -541,7 +547,12 @@ function LabelForm({
     [pants],
   );
 
-  const ask = `Pozdrav! Šaljem slike etikete i farmerki koje mi stoje. Koji EXIT broj i kroj da uzmem?`;
+  const pick = (set: (url: string) => void) => (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) set(URL.createObjectURL(file));
+  };
+  const ask =
+    "Pozdrav! Šaljem slike etikete i farmerki koje mi stoje. Koji EXIT broj i kroj da uzmem?";
 
   return (
     <div className="exit-finder-form">
@@ -553,98 +564,109 @@ function LabelForm({
           alt="Unutrašnje etikete na pojasu EXIT farmerki"
           loading="lazy"
         />
-        <p>
-          Etiketa je unutra, na pojasu ili uz bočni šav. Na njoj su broj (W, npr. W33) i često kroj
-          (Slim, Regular, Relaxed).
+        <p className="text-[13px] text-muted-foreground">
+          Etiketa je unutra, na pojasu ili uz bočni šav. Na njoj je broj struka (W, npr. W33), a
+          često i kroj.
         </p>
       </div>
 
-      <div className="exit-finder-shots">
+      <div className="grid grid-cols-2 gap-2">
         <label className="exit-finder-shot">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) setPhoto(URL.createObjectURL(file));
-            }}
-          />
-          {photo ? <img src={photo} alt="Tvoja fotografija etikete" /> : null}
-          <span>{photo ? "Slikaj ponovo" : "Slikaj etiketu"}</span>
+          <input type="file" accept="image/*" onChange={pick(setPhoto)} />
+          <Camera className="h-4 w-4" /> {photo ? "Nova slika etikete" : "Slikajte etiketu"}
         </label>
-        <label className="exit-finder-shot" data-kind="pants">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) setPants(URL.createObjectURL(file));
-            }}
-          />
-          {pants ? <img src={pants} alt="Tvoja fotografija farmerki" /> : null}
-          <span>{pants ? "Slikaj ponovo" : "Slikaj cele farmerke"}</span>
+        <label className="exit-finder-shot">
+          <input type="file" accept="image/*" onChange={pick(setPants)} />
+          <Camera className="h-4 w-4" /> {pants ? "Nova slika farmerki" : "Slikajte farmerke"}
         </label>
       </div>
-      {photo ? (
-        <figure className="exit-finder-preview">
-          <img src={photo} alt="Tvoja etiketa, uvećano" />
-          <figcaption>Pročitaj broj sa svoje etikete i dodirni ga ispod.</figcaption>
-        </figure>
+      {photo || pants ? (
+        <div className="exit-finder-previews">
+          {photo ? (
+            <figure>
+              <img src={photo} alt="Vaša etiketa" />
+              <figcaption>Pročitajte broj sa etikete i izaberite ga ispod.</figcaption>
+            </figure>
+          ) : null}
+          {pants ? (
+            <figure>
+              <img src={pants} alt="Vaše farmerke" />
+            </figure>
+          ) : null}
+        </div>
       ) : (
-        <p className="exit-finder-small">
-          Slike ostaju na tvom telefonu: ne šaljemo ih nikome dok nam ih sam ne pošalješ.
+        <p className="text-[12px] text-muted-foreground">
+          Slike ostaju na vašem telefonu. Ne šaljemo ih nikome dok nam ih sami ne pošaljete.
         </p>
       )}
 
-      <fieldset className="exit-finder-choice exit-finder-w">
-        <legend>{eu ? "Evropski broj sa etikete" : "Broj struka sa etikete (W)"}</legend>
-        <div>
+      <div className="space-y-2">
+        <span className="text-[12px] text-muted-foreground">
+          {eu ? "Evropski broj sa etikete" : "Broj struka sa etikete (W)"}
+        </span>
+        <div className="exit-finder-w" role="group" aria-label="Broj sa etikete">
           {(eu ? EU_GRID : W_GRID).map((n) => {
             const waist = eu ? waistFromEu(n) : n;
             return (
-              <button
+              <Button
                 key={n}
                 type="button"
+                variant="outline"
                 aria-pressed={label.waist === waist}
                 onClick={() => onChange({ waist })}
+                className="px-0 text-[13px] tabular-nums"
               >
                 {eu ? n : `W${n}`}
-              </button>
+              </Button>
             );
           })}
         </div>
-        <button type="button" className="exit-finder-link" onClick={() => setEu(!eu)}>
-          {eu ? "Na etiketi piše W (npr. W33)" : "Na etiketi piše 46, 48, 50…? To je evropski broj"}
+        <button
+          type="button"
+          className="text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          onClick={() => setEu(!eu)}
+        >
+          {eu
+            ? "Na etiketi piše W (npr. W33)"
+            : "Na etiketi piše 46, 48, 50…? To je evropski broj."}
         </button>
-      </fieldset>
+      </div>
 
       <Choice
+        wide
         label="Kroj sa etikete"
         options={[...LABEL_FIT_CHOICES, { value: "nema", label: "Ne piše" }]}
         value={label.choice ?? null}
         onChange={(choice) => onChange({ choice })}
       />
       <Choice
-        label="Test čučnja: kad čučneš ili sedneš u kola, stežu u butini?"
+        wide
+        label="Kad čučnete ili sednete u kola, stežu li u butini?"
         options={[
           { value: "da", label: "Da, stežu" },
-          { value: "ne", label: "Ne, taman su" },
+          { value: "ne", label: "Ne" },
         ]}
         value={label.tight == null ? null : label.tight ? "da" : "ne"}
         onChange={(value) => onChange({ tight: value === "da" })}
       />
 
-      <div className="exit-finder-send">
-        <p>Nisi siguran? Pošalji nam slike etikete i farmerki, pa ti kažemo broj i kroj.</p>
-        <div>
-          <a
-            href={`${BRAND.whatsapp}?text=${encodeURIComponent(ask)}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            WhatsApp
-          </a>
-          <a href={`viber://chat?number=${encodeURIComponent(BRAND.phone)}`}>Viber</a>
+      <div className="border-t border-border pt-4">
+        <p className="text-[13px] text-muted-foreground">
+          Niste sigurni? Pošaljite nam slike etikete i farmerki, pa vam kažemo broj i kroj.
+        </p>
+        <div className="mt-2 flex gap-2">
+          <Button asChild variant="outline" size="sm">
+            <a
+              href={`${BRAND.whatsapp}?text=${encodeURIComponent(ask)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href={`viber://chat?number=${encodeURIComponent(BRAND.phone)}`}>Viber</a>
+          </Button>
         </div>
       </div>
     </div>

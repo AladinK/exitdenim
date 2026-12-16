@@ -1,17 +1,52 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
+import { Button } from "@/components/ui/button";
 import { ecommerce } from "@/lib/analytics";
 import { FIT_ADVISOR, adviseSize, type Body } from "@/lib/fit-advisor";
 import { START_BODY, readBody, saveBody } from "@/lib/kroj-finder";
 
-// Kraj filma na naslovnoj: kupac klizačima podesi visinu i kilažu i odmah vidi svoj broj na
-// zelenoj traci (kao u našim reklamama: „183 cm, 94 kg“ → broj). Klizači, a ne polja za kucanje:
-// tastatura na telefonu bi pomerila stranicu i film. Broj je vlasnikovo javno pravilo
-// (size-calc.ts); mere ostaju na uređaju i birač /moj-kroj ih preuzima.
+// Kraj filma na naslovnoj: kupac pomeri visinu i kilažu i odmah vidi svoj broj (kao u našim
+// reklamama: „183 cm, 94 kg“ → 34). Klizači, a ne polja za kucanje: tastatura na telefonu bi
+// pomerila stranicu i film. Klizači su isti kao u savetniku na strani modela. Broj je vlasnikovo
+// javno pravilo (size-calc.ts); mere ostaju na uređaju i birač /moj-kroj ih preuzima.
 const { height: H, weight: W } = FIT_ADVISOR;
 
-const fill = (value: number, min: number, max: number) =>
-  ({ "--fill": `${((value - min) / (max - min)) * 100}%` }) as CSSProperties;
+function Slider({
+  label,
+  unit,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  unit: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <label className="exit-pick-row">
+      <span>{label}</span>
+      <output>
+        {value} {unit}
+      </output>
+      <input
+        type="range"
+        className="exit-fit-range"
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        style={{ "--fill": `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
+        aria-valuetext={`${value} ${unit}`}
+        onChange={(event) => onChange(Number(event.target.value))}
+      />
+    </label>
+  );
+}
 
 export function HeroFinder({ from, to }: { from: number; to: number }) {
   const [body, setBody] = useState<Body>(START_BODY);
@@ -38,54 +73,40 @@ export function HeroFinder({ from, to }: { from: number; to: number }) {
 
   return (
     <div className="exit-film-cap exit-film-end" data-from={from} data-to={to}>
-      <p className="exit-strips">
-        <span className="exit-strip">Koliko si visok?</span>
-        <span className="exit-strip">Koliko imaš kila?</span>
-      </p>
+      <h2>Koji broj nosiš?</h2>
       <div className="exit-pick">
         <div className="exit-pick-sliders">
-          <label className="exit-pick-row">
-            <span className="exit-pick-name">Visina</span>
-            <output className="exit-pick-value">{body.height} cm</output>
-            <input
-              type="range"
-              min={H.min}
-              max={H.max}
-              step={1}
-              value={body.height}
-              style={fill(body.height, H.min, H.max)}
-              aria-valuetext={`${body.height} centimetara`}
-              onChange={(event) => update({ height: Number(event.target.value) })}
-            />
-          </label>
-          <label className="exit-pick-row">
-            <span className="exit-pick-name">Težina</span>
-            <output className="exit-pick-value">{body.weight} kg</output>
-            <input
-              type="range"
-              min={W.min}
-              max={W.max}
-              step={1}
-              value={body.weight}
-              style={fill(body.weight, W.min, W.max)}
-              aria-valuetext={`${body.weight} kilograma`}
-              onChange={(event) => update({ weight: Number(event.target.value) })}
-            />
-          </label>
+          <Slider
+            label="Visina"
+            unit="cm"
+            value={body.height}
+            min={H.min}
+            max={H.max}
+            onChange={(height) => update({ height })}
+          />
+          <Slider
+            label="Težina"
+            unit="kg"
+            value={body.weight}
+            min={W.min}
+            max={W.max}
+            onChange={(weight) => update({ weight })}
+          />
         </div>
-        <p className="exit-pick-tile" data-known={known} aria-live="polite">
-          <span>{known ? "Tvoj broj" : "Tvoj broj?"}</span>
+        <p className="exit-pick-size" data-known={known} aria-live="polite">
+          <span>Tvoj broj</span>
           <strong key={known ? size : "?"}>{known ? size : "?"}</strong>
         </p>
       </div>
-      <Link
-        to="/moj-kroj"
-        hash={known ? "modeli" : undefined}
-        className="exit-film-cta"
-        onClick={() => ecommerce.cta("find_fit", known ? "hero_size" : "hero_end")}
-      >
-        {known ? `Modeli u broju ${size}` : "Pronađi svoj kroj"} <span aria-hidden="true">→</span>
-      </Link>
+      <Button asChild size="lg" className="exit-film-cta">
+        <Link
+          to="/moj-kroj"
+          hash={known ? "modeli" : undefined}
+          onClick={() => ecommerce.cta("find_fit", known ? "hero_size" : "hero_end")}
+        >
+          {known ? `Modeli u broju ${size}` : "Pronađi svoj kroj"} <ArrowRight />
+        </Link>
+      </Button>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { HERO_FONT, HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
+import { HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";
 import { DenimEditorial } from "@/components/DenimEditorial";
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/")({
       ],
       links: [
         { rel: "canonical", href: "https://www.exit.fashion/" },
-        // Prvi kadar filma (po položaju ekrana) i slova natpisa stižu pre ostalog.
+        // Prvi kadar filma (po položaju ekrana) stiže pre ostalog.
         ...[HERO_POSTER.phone, HERO_POSTER.wide].map((poster) => ({
           rel: "preload",
           as: "image",
@@ -90,13 +90,6 @@ export const Route = createFileRoute("/")({
           media: poster.media,
           fetchPriority: "high" as const,
         })),
-        {
-          rel: "preload",
-          as: "font",
-          type: "font/woff2",
-          href: HERO_FONT,
-          crossOrigin: "anonymous" as const,
-        },
       ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(organizationSchema) },

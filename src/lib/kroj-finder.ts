@@ -116,7 +116,7 @@ export function sizeFromWaist(waist: number): LabelSize | null {
   return {
     size: above,
     alt: below,
-    note: `Broj ${w} ne šijemo. Uzmi ${above}; u komotnijem kroju može i ${below}.`,
+    note: `Broj ${w} ne šijemo. Uzmite ${above}; u komotnijem kroju može i ${below}.`,
   };
 }
 
