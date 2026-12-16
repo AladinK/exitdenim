@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { HERO_FONT, HERO_PHOTO, Hero } from "@/components/hero/Hero";
+import { HERO_FONT, HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";
 import { DenimEditorial } from "@/components/DenimEditorial";
@@ -82,7 +82,14 @@ export const Route = createFileRoute("/")({
       ],
       links: [
         { rel: "canonical", href: "https://www.exit.fashion/" },
-        // Slova naslova stižu pre ostalog. Naslovnu fotografiju React sam najavljuje (img sa fetchPriority="high").
+        // Prvi kadar filma (po položaju ekrana) i slova natpisa stižu pre ostalog.
+        ...[HERO_POSTER.phone, HERO_POSTER.wide].map((poster) => ({
+          rel: "preload",
+          as: "image",
+          href: poster.url,
+          media: poster.media,
+          fetchPriority: "high" as const,
+        })),
         {
           rel: "preload",
           as: "font",
@@ -113,7 +120,7 @@ function HomePage() {
         <div className="exit-service-line border-b border-border px-5 md:px-12 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
           <span>Besplatna dostava u Srbiji</span>
           <span>Plaćanje pouzećem</span>
-          <Link to="/vodic-za-farmerke" className="inline-flex items-center gap-2 font-medium">Pomoć oko veličine <ArrowUpRight className="h-4 w-4" /></Link>
+          <Link to="/moj-kroj" className="inline-flex items-center gap-2 font-medium">Pronađi svoj broj <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
         <CategorySlider />
         <HomeCollection />

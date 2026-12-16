@@ -26,6 +26,7 @@ import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as KorpaRouteImport } from './routes/korpa'
 import { Route as MediaKitRouteImport } from './routes/media-kit'
 import { Route as MerchantDotxmlRouteImport } from './routes/merchant[.]xml'
+import { Route as MojKrojRouteImport } from './routes/moj-kroj'
 import { Route as PostaniPartnerRouteImport } from './routes/postani-partner'
 import { Route as PrivateLabelRouteImport } from './routes/private-label'
 import { Route as PrivatnostRouteImport } from './routes/privatnost'
@@ -134,6 +135,11 @@ const MediaKitRoute = MediaKitRouteImport.update({
 const MerchantDotxmlRoute = MerchantDotxmlRouteImport.update({
   id: '/merchant.xml',
   path: '/merchant.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MojKrojRoute = MojKrojRouteImport.update({
+  id: '/moj-kroj',
+  path: '/moj-kroj',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostaniPartnerRoute = PostaniPartnerRouteImport.update({
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/korpa': typeof KorpaRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
+  '/moj-kroj': typeof MojKrojRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/korpa': typeof KorpaRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
+  '/moj-kroj': typeof MojKrojRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/korpa': typeof KorpaRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
+  '/moj-kroj': typeof MojKrojRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -413,6 +422,7 @@ export interface FileRouteTypes {
     | '/korpa'
     | '/media-kit'
     | '/merchant.xml'
+    | '/moj-kroj'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/korpa'
     | '/media-kit'
     | '/merchant.xml'
+    | '/moj-kroj'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -500,6 +511,7 @@ export interface FileRouteTypes {
     | '/korpa'
     | '/media-kit'
     | '/merchant.xml'
+    | '/moj-kroj'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -545,6 +557,7 @@ export interface RootRouteChildren {
   KorpaRoute: typeof KorpaRoute
   MediaKitRoute: typeof MediaKitRoute
   MerchantDotxmlRoute: typeof MerchantDotxmlRoute
+  MojKrojRoute: typeof MojKrojRoute
   PostaniPartnerRoute: typeof PostaniPartnerRoute
   PrivateLabelRoute: typeof PrivateLabelRoute
   PrivatnostRoute: typeof PrivatnostRoute
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       path: '/merchant.xml'
       fullPath: '/merchant.xml'
       preLoaderRoute: typeof MerchantDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moj-kroj': {
+      id: '/moj-kroj'
+      path: '/moj-kroj'
+      fullPath: '/moj-kroj'
+      preLoaderRoute: typeof MojKrojRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/postani-partner': {
@@ -902,6 +922,7 @@ const rootRouteChildren: RootRouteChildren = {
   KorpaRoute: KorpaRoute,
   MediaKitRoute: MediaKitRoute,
   MerchantDotxmlRoute: MerchantDotxmlRoute,
+  MojKrojRoute: MojKrojRoute,
   PostaniPartnerRoute: PostaniPartnerRoute,
   PrivateLabelRoute: PrivateLabelRoute,
   PrivatnostRoute: PrivatnostRoute,
