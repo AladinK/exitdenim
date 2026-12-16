@@ -7,6 +7,6 @@ const page = landingByPath("/chino");
 
 export const Route = createFileRoute("/chino")({
   loader: ({ context }) => loadCatalog(context.queryClient),
-  head: () => landingHead(page),
+  head: ({ loaderData }) => landingHead(page, loaderData),
   component: () => <CategoryLanding page={page} />,
 });

@@ -7,6 +7,6 @@ const page = landingByPath("/wide-flare");
 
 export const Route = createFileRoute("/wide-flare")({
   loader: ({ context }) => loadCatalog(context.queryClient),
-  head: () => landingHead(page),
+  head: ({ loaderData }) => landingHead(page, loaderData),
   component: () => <CategoryLanding page={page} />,
 });

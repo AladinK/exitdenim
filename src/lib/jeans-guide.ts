@@ -1,4 +1,4 @@
-import { SIZE_EXCHANGE_TEXT } from "./brand";
+import { PRICE_LIST_TEXT, SIZE_EXCHANGE_TEXT } from "./brand";
 export type GuideSection = { id: string; title: string; items: [string, string][] };
 
 export const GUIDE: GuideSection[] = [
@@ -125,7 +125,7 @@ export const GUIDE: GuideSection[] = [
     id: "kupovina",
     title: "Kupovina kod EXIT-a",
     items: [
-      ["Koliko koštaju vaše farmerke?", "Farmerke i chino pantalone koštaju 5.990 din, a cargo džeparke 7.500 din."],
+      ["Koliko koštaju vaše farmerke?", PRICE_LIST_TEXT],
       ["Kako se plaća?", "Plaćate pouzećem, kuriru kada paket stigne. Ne treba vam kartica i nema plaćanja unapred."],
       ["Koliko košta dostava?", "Dostava je besplatna za sve porudžbine po celoj Srbiji."],
       ["Kada stiže porudžbina?", "Porudžbinu šaljemo u roku od 1–2 radna dana. Kurir obično isporučuje dan ili dva nakon slanja."],

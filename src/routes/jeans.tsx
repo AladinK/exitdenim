@@ -7,6 +7,6 @@ const page = landingByPath("/jeans");
 
 export const Route = createFileRoute("/jeans")({
   loader: ({ context }) => loadCatalog(context.queryClient),
-  head: () => landingHead(page),
+  head: ({ loaderData }) => landingHead(page, loaderData),
   component: () => <CategoryLanding page={page} />,
 });

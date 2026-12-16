@@ -7,6 +7,6 @@ const page = landingByPath("/flare-farmerke");
 
 export const Route = createFileRoute("/flare-farmerke")({
   loader: ({ context }) => loadCatalog(context.queryClient),
-  head: () => landingHead(page),
+  head: ({ loaderData }) => landingHead(page, loaderData),
   component: () => <CategoryLanding page={page} />,
 });

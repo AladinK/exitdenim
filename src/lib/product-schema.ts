@@ -1,4 +1,4 @@
-import { BRAND } from "./brand";
+import { BRAND, returnPolicySchema } from "./brand";
 import { absoluteUrl } from "./image-urls";
 
 type PublicProduct = {
@@ -52,6 +52,7 @@ export function productSchema(p: PublicProduct, url: string) {
       itemCondition: "https://schema.org/NewCondition",
       availability: available.length ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", "@id": `${BRAND.url}/#organization`, name: BRAND.name },
+      hasMerchantReturnPolicy: returnPolicySchema,
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "RSD" },

@@ -1,6 +1,8 @@
-import type { ProductWithStock } from "@/lib/products.functions";
 import { fitGuidance } from "@/lib/fit-guidance";
-import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
+import { PRICE_LIST_TEXT, SIZE_EXCHANGE_TEXT } from "@/lib/brand";
+
+/** Dovoljno polja da se odluči kojoj stranici kroja model pripada (i u mapi sajta). */
+export type LandingProduct = { fit?: string | null; category?: string | null };
 
 export type LandingPage = {
   path: string;
@@ -9,17 +11,25 @@ export type LandingPage = {
   description: string;
   h1: string;
   intro: string;
-  match: (p: ProductWithStock) => boolean;
+  match: (p: LandingProduct) => boolean;
   sections: { h: string; p: string }[];
   faq: { q: string; a: string }[];
 };
 
-const fitIs = (...f: string[]) => (p: ProductWithStock) => f.includes(String(p.fit ?? ""));
-const catIs = (c: string) => (p: ProductWithStock) => String(p.category ?? "").toLowerCase() === c;
+const fitIs = (...f: string[]) => (p: LandingProduct) => f.includes(String(p.fit ?? ""));
+const catIs = (c: string) => (p: LandingProduct) => String(p.category ?? "").toLowerCase() === c;
+
+/**
+ * Stranica kroja bez ijednog modela u prodaji je za pretraživače prazna stranica („soft 404“):
+ * tada je `noindex`, nema je u mapi sajta i ne linkuje se sa drugih stranica kroja.
+ * Kad katalog ne odgovara (`down`), ne znamo da li je prazna, pa se ništa ne krije.
+ */
+export const landingHasModels = (page: LandingPage, products: readonly LandingProduct[]) =>
+  products.some(page.match);
 
 const COMMON_FAQ = [
   { q: "Šta ako veličina ne odgovara?", a: SIZE_EXCHANGE_TEXT },
-  { q: "Koliko košta i kako se plaća?", a: "Farmerke i chino koštaju 5.990 din, cargo džeparke 7.500 din. Plaćaš pouzećem, kuriru kad paket stigne, bez kartice i bez avansa." },
+  { q: "Koliko košta i kako se plaća?", a: `${PRICE_LIST_TEXT} Plaćaš pouzećem, kuriru kad paket stigne, bez kartice i bez avansa.` },
   { q: "Koliko košta dostava i kada stiže?", a: "Dostava je besplatna na sve porudžbine po celoj Srbiji. Porudžbinu šaljemo u roku od 1–2 radna dana." },
   { q: "Koje veličine postoje?", a: "Šijemo veličine 31, 32, 33, 34, 36, 38 i 40. Ako nisi siguran za broj, javi nam se pre porudžbine." },
 ];
@@ -31,9 +41,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/jeans", label: "Muške farmerke",
     title: "Muške farmerke online — slim, regular i široke | EXIT Denim",
-    description: "Muške farmerke od teksasa sa 98% pamuka, u slim, regular slim, relaxed, bootcut i flare kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Muške farmerke od teksasa sa 98% pamuka, u slim, regular slim, relaxed, bootcut i cropped kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Muške farmerke",
-    intro: "Farmerke od pravog teksasa, u krojevima od uskog slim do širokog flare. Domaća proizvodnja, plaćate kad stigne.",
+    intro: "Farmerke od pravog teksasa, u krojevima od uskog slim do širokog relaxed. Domaća proizvodnja, plaćate kad stigne.",
     match: catIs("jeans"),
     sections: [
       { h: "Kako da izabereš kroj farmerki", p: "Slim je uzak celom dužinom i ide uz telo. Regular Slim ima malo više mesta u butini, a sužava se ka dnu. Relaxed je širok i opušten. Bootcut se blago širi od kolena, a Flare je uzak u kolenu i najširi na dnu. Cropped ima skraćenu nogavicu." },
@@ -69,10 +79,10 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     path: "/wide-flare", label: "Široke farmerke",
-    title: "Široke muške farmerke — relaxed, bootcut i flare | EXIT Denim",
-    description: "Široke muške farmerke u relaxed, bootcut i flare kroju, od teksasa sa 98% pamuka. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    title: "Široke muške farmerke — relaxed i bootcut | EXIT Denim",
+    description: "Široke muške farmerke u relaxed i bootcut kroju, od teksasa sa 98% pamuka. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Široke farmerke",
-    intro: "Relaxed, Bootcut i Flare: tri načina da nogavica bude šira.",
+    intro: "Relaxed i Bootcut: dva načina da nogavica bude šira.",
     match: fitIs("Relaxed", "Bootcut", "Flare"),
     sections: [
       { h: "Razlika između relaxed, bootcut i flare", p: "Relaxed je širok od butine do dna. Bootcut je kao regular do kolena, pa se blago širi. Flare je uzak u kolenu i jako širok na dnu." },

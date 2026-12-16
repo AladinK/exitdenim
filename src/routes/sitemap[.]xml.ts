@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
+import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
 import hero from "@/assets/exit-farmerke-laserska-obrada.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
 import studioDenim from "@/assets/exit-studio-denim.webp.asset.json";
@@ -33,18 +34,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0", images: HOME_IMAGES },
           { path: "/katalog", changefreq: "weekly", priority: "0.9" },
-          ...[
-            "/jeans",
-            "/chino",
-            "/cargo",
-            "/wide-flare",
-            "/slim-farmerke",
-            "/regular-slim-farmerke",
-            "/relaxed-farmerke",
-            "/bootcut-farmerke",
-            "/flare-farmerke",
-            "/cropped-farmerke",
-          ].map((path) => ({ path, changefreq: "weekly" as const, priority: "0.9" })),
+        ];
+        const rest: SitemapEntry[] = [
           { path: "/postani-partner", changefreq: "monthly", priority: "0.8" },
           { path: "/proizvodnja", changefreq: "monthly", priority: "0.6" },
           { path: "/private-label", changefreq: "monthly", priority: "0.8" },
@@ -66,10 +57,20 @@ export const Route = createFileRoute("/sitemap.xml")({
             await import("@/integrations/supabase/client.server");
           const { data, error } = await createPublicServerClient()
             .from("products_public")
-            .select("slug, updated_at, image_url, gallery")
+            .select("slug, updated_at, image_url, gallery, fit, category")
             .eq("active", true);
           if (error) throw new Error(error.message);
-          for (const p of data ?? []) {
+          const rows = data ?? [];
+          // Stranice kroja ulaze u mapu tek kad imaju bar jedan model u prodaji (prazne su noindex).
+          entries.push(
+            ...LANDING_PAGES.filter((page) => landingHasModels(page, rows)).map((page) => ({
+              path: page.path,
+              changefreq: "weekly" as const,
+              priority: "0.9",
+            })),
+            ...rest,
+          );
+          for (const p of rows) {
             if (!p.slug) continue;
             const gallery = Array.isArray(p.gallery)
               ? p.gallery.filter((g): g is string => typeof g === "string")

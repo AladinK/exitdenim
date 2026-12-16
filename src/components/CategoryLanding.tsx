@@ -4,14 +4,18 @@ import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
-import { LANDING_PAGES, type LandingPage } from "@/lib/landing-pages";
+import { LANDING_PAGES, landingHasModels, type LandingPage } from "@/lib/landing-pages";
+import type { Catalog } from "@/lib/products.functions";
 
 const BASE = "https://www.exit.fashion";
 
-export function landingHead(l: LandingPage) {
+/** `catalog` je rezultat loadera; bez modela u prodaji stranica ne ide u indeks (vidi landingHasModels). */
+export function landingHead(l: LandingPage, catalog?: Catalog) {
+  const empty = !!catalog && catalog.state !== "down" && !landingHasModels(l, catalog.products);
   return {
     meta: [
       { title: l.title },
+      ...(empty ? [{ name: "robots", content: "noindex, follow" }] : []),
       { name: "description", content: l.description },
       { property: "og:title", content: l.title },
       { property: "og:description", content: l.description },
@@ -89,7 +93,7 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
       <section className="container-x pb-20">
         <h2 className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Pogledajte i</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {LANDING_PAGES.filter((l) => l.path !== page.path).map((l) => (
+          {LANDING_PAGES.filter((l) => l.path !== page.path && (catalogDown || landingHasModels(l, data ?? []))).map((l) => (
             <li key={l.path}><a href={l.path} className="inline-block border border-border px-3 py-1.5 text-sm hover:border-foreground">{l.label}</a></li>
           ))}
           <li><Link to="/vodic-za-farmerke" className="inline-block border border-border px-3 py-1.5 text-sm hover:border-foreground">Vodič: kako izabrati farmerke</Link></li>

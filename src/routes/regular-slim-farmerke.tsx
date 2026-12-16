@@ -7,6 +7,6 @@ const page = landingByPath("/regular-slim-farmerke");
 
 export const Route = createFileRoute("/regular-slim-farmerke")({
   loader: ({ context }) => loadCatalog(context.queryClient),
-  head: () => landingHead(page),
+  head: ({ loaderData }) => landingHead(page, loaderData),
   component: () => <CategoryLanding page={page} />,
 });

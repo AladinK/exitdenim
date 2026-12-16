@@ -1,5 +1,26 @@
 import { expect, it } from "vitest";
-import { BRAND, MANUFACTURING, SIZE_EXCHANGE, organizationSchema } from "./brand";
+import {
+  BRAND,
+  MANUFACTURING,
+  PRICE_LIST_TEXT,
+  SIZE_EXCHANGE,
+  WITHDRAWAL,
+  organizationSchema,
+  returnPolicySchema,
+} from "./brand";
+import { MIN_PRICE } from "./sale";
+
+it("names the store-wide return policy the terms of sale state", () => {
+  expect(WITHDRAWAL.days).toBe(14);
+  expect(organizationSchema.hasMerchantReturnPolicy).toBe(returnPolicySchema);
+  expect(returnPolicySchema.returnPolicyCategory).toBe("https://schema.org/MerchantReturnFiniteReturnWindow");
+});
+it("gives one price sentence that starts at the lowest allowed price", () => {
+  expect(PRICE_LIST_TEXT).toContain(`${MIN_PRICE.toLocaleString("sr-RS")} din`);
+  expect(PRICE_LIST_TEXT).toContain("6.990 din");
+  expect(PRICE_LIST_TEXT).toContain("7.500 din");
+  expect(PRICE_LIST_TEXT).not.toMatch(/E-\d{4}/);
+});
 
 it("preserves the supplied tax identifier", () => {
   expect(BRAND.taxId).toBe("101792816");

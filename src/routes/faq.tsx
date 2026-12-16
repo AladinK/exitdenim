@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { SIZE_EXCHANGE_TEXT } from "@/lib/brand";
+import { PRICE_LIST_TEXT, SIZE_EXCHANGE_TEXT } from "@/lib/brand";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/faq")({
 });
 
 const QA: Array<[string, string]> = [
-  ["Koliko koštaju farmerke?", "Većina farmerki i chino pantalona košta 5.990 din, cepani modeli 6.990 din, a cargo džeparke 7.500 din. Tačna cena piše na strani svakog modela."],
+  ["Koliko koštaju farmerke?", PRICE_LIST_TEXT],
   ["Kako se plaća?", "Plaćate pouzećem, kuriru kada paket stigne. Bez kartice i bez plaćanja unapred."],
   ["Koliko košta dostava?", "Dostava je besplatna za sve porudžbine po celoj Srbiji."],
   ["Kada stiže paket?", "Porudžbinu šaljemo u roku od 1–2 radna dana, a kurir obično isporučuje dan ili dva posle slanja."],

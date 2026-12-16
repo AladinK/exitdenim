@@ -34,4 +34,11 @@ describe("public product facts", () => {
     expect(productSchema(product, url).offers.shippingDetails.shippingRate.value).toBe(0);
     expect(productSchema(product, url).offers.shippingDetails.shippingDestination.addressCountry).toBe("RS");
   });
+  it("states only the statutory 14-day withdrawal from the terms, with the customer paying return shipping", () => {
+    const policy = productSchema(product, url).offers.hasMerchantReturnPolicy;
+    expect(policy.merchantReturnDays).toBe(14);
+    expect(policy.applicableCountry).toBe("RS");
+    expect(policy.returnFees).toBe("https://schema.org/ReturnFeesCustomerResponsibility");
+    expect(policy.merchantReturnLink).toBe("https://www.exit.fashion/uslovi-kupovine#odustanak");
+  });
 });
