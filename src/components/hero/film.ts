@@ -24,6 +24,8 @@ export type FilmOptions = {
   clips: Clip[];
   /** Javlja napredak filma (0–1), već ublažen. */
   onProgress: (progress: number) => void;
+  /** false: kadar tačno prati skrol, bez dokližavanja (kupac je tražio manje pokreta). */
+  smooth?: boolean;
 };
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -75,7 +77,7 @@ export function clipAt(clips: Pick<Clip, "from" | "to">[], p: number) {
   return { index: k, local: clamp((p - clip.from) / (clip.to - clip.from || 1)), next: -1, mix: 0 };
 }
 
-export function startFilm({ track, stage, canvas, clips, onProgress }: FilmOptions) {
+export function startFilm({ track, stage, canvas, clips, onProgress, smooth = true }: FilmOptions) {
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) return () => {};
 
@@ -139,7 +141,7 @@ export function startFilm({ track, stage, canvas, clips, onProgress }: FilmOptio
     raf = 0;
     if (!alive) return;
     const delta = target - current;
-    current = Math.abs(delta) < 0.0004 ? target : current + delta * 0.14;
+    current = !smooth || Math.abs(delta) < 0.0004 ? target : current + delta * 0.14;
     const key = current.toFixed(4);
     if (dirty || key !== painted) {
       painted = key;

@@ -442,8 +442,9 @@
 /* Naslovna „do jaja“ (vlasnik, 15. i 16. 12. 2026): film koji se pomera skrolom i natpisi na trakama,
    kao u našim reklamama (Montserrat 900; bela i crna traka, zelena #86BC2B samo za odgovor i za
    dugme). Sekcija je visoka nekoliko ekrana (--film-len), a scena u njoj stoji zalepljena ispod
-   zaglavlja (--film-nav) dok film teče. Bez JavaScripta, uz „manje pokreta“ ili štednju podataka
-   (data-film="off") ostaje jedan ekran sa prvim kadrom, naslovom i dugmetom.
+   zaglavlja (--film-nav) dok film teče. Bez JavaScripta ili uz štednju podataka (data-film="off")
+   ostaje jedan ekran sa prvim kadrom, naslovom i dugmetom. Uz „manje pokreta“ film ide (pomera se
+   samo dok kupac skroluje), ali bez animacija koje idu same.
    Na telefonu je naslov gore, a dugme i cena dole, iznad donjih 176 px: pri prvoj poseti to mesto
    pokriva obaveštenje o kolačićima, a između ostaju farmerke i laser. Birač na kraju filma je gore,
    iz istog razloga. Zatamnjenje preko filma služi samo čitljivosti. */

@@ -69,8 +69,11 @@ export function Hero({ from }: { from: number | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [film, setFilm] = useState<"off" | "on">("off");
   const [wide, setWide] = useState(false);
+  const [calm, setCalm] = useState(false);
 
-  // Film ide samo kad ima smisla: bez „manje pokreta“, bez štednje podataka i uz uključen JS.
+  // Film ide uz uključen JS i bez štednje podataka. Pomera se samo dok kupac skroluje, pa ide i uz
+  // „manje pokreta“ (Windows sa isključenim animacijama to javlja i vlasniku): tada kadar tačno
+  // prati skrol, bez dokližavanja, a trake ne „udaraju“.
   useEffect(() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const land = window.matchMedia(HERO_POSTER.wide.media);
@@ -78,7 +81,8 @@ export function Hero({ from }: { from: number | null }) {
       .connection;
     const sync = () => {
       setWide(land.matches);
-      setFilm(calm.matches || connection?.saveData ? "off" : "on");
+      setCalm(calm.matches);
+      setFilm(connection?.saveData ? "off" : "on");
     };
     sync();
     calm.addEventListener("change", sync);
@@ -102,6 +106,7 @@ export function Hero({ from }: { from: number | null }) {
       stage: scene,
       canvas: screen,
       clips: clips(wide ? "d" : "m"),
+      smooth: !calm,
       onProgress: (p) => {
         scene.style.setProperty("--p", p.toFixed(4));
         for (const cap of caps) {
@@ -117,7 +122,7 @@ export function Hero({ from }: { from: number | null }) {
         }
       },
     });
-  }, [film, wide]);
+  }, [film, wide, calm]);
 
   const skip = () => {
     const root = track.current;
