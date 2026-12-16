@@ -497,7 +497,7 @@
   .exit-film .exit-film-cta { height: 52px; padding: 0 26px; font-size: 16px; }
   .exit-film .exit-film-terms { font-size: 14px; }
   .exit-film .exit-film-caption { font-size: 15px; }
-  .exit-film-end { top: max(28px, calc(50% - 190px)); right: auto; width: 420px; max-width: none; padding: 24px; gap: 20px; }
+  .exit-film-end { top: max(28px, calc(50% - 190px)); right: auto; width: clamp(340px, 30vw, 420px); max-width: none; padding: 24px; gap: 20px; }
   .exit-film .exit-film-end h2 { font-size: 26px; }
   .exit-film .exit-pick-size strong { font-size: 64px; }
   .exit-film-go { bottom: 28px; }
