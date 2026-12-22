@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 import { imageSrcSet, type ImageWidth } from "@/lib/image-urls";
 
+// Samo na preglednim verzijama (vite.config.ts): /img/... sa produkcije. Inače prazno.
+const IMG_ORIGIN = (import.meta.env.VITE_IMG_ORIGIN as string | undefined) ?? "";
+function previewOrigin(value: string | undefined): string | undefined {
+  if (!IMG_ORIGIN || !value) return value;
+  return value.replace(/(^|, )\/img\//g, `$1${IMG_ORIGIN}/img/`);
+}
+
 /**
  * Fotografija sa smanjenim kopijama (srcset) kad je iz skladišta, a običan <img> za sve ostalo
  * (/media, spoljne adrese). Ako kopija ne stigne, prelazi na original, pa se slika nikad ne
@@ -22,7 +29,8 @@ export function SmartImg({
 } & Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet" | "sizes">) {
   const ref = useRef<HTMLImageElement>(null);
   const [original, setOriginal] = useState(false);
-  const srcSet = original ? undefined : imageSrcSet(src, widths);
+  const srcSet = previewOrigin(original ? undefined : imageSrcSet(src, widths));
+  src = previewOrigin(src ?? undefined);
 
   // Odmah učitana slika koja ne uspe pre nego što React preuzme stranu ne javi onError, pa je
   // proverimo pri prvom prikazu. (Lenje slike se učitavaju posle toga, i onError ih hvata.)

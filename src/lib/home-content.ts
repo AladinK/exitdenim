@@ -48,7 +48,7 @@ export function fitSummary(products: CatalogItem[]) {
 
 export type HomeQuestion = { q: string; a: string; link?: { to: string; label: string } };
 
-/** Homepage questions, in the formal voice the homepage uses. */
+/** Homepage questions, in „ti“ like the rest of the homepage (22. 12. 2026). */
 export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
   const jeans = minPrice(products, "jeans");
   const chino = minPrice(products, "chino");
@@ -80,12 +80,12 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
     },
     {
       q: "Koju veličinu da uzmem?",
-      a: "Šijemo veličine 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, uzmite isti broj. Na strani svakog modela kalkulator preporučuje broj po visini i težini.",
+      a: "Šijemo veličine 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosiš Levi's, uzmi isti broj. Na strani svakog modela kalkulator preporučuje broj po visini i težini.",
       link: { to: "/exit-ili-levis", label: "Levi's broj i kroj u EXIT-u" },
     },
     {
       q: "Kako se plaća i kada stiže paket?",
-      a: `Plaćate pouzećem, kuriru kada paket stigne, bez kartice i bez avansa. Dostava je besplatna po celoj Srbiji: paket šaljemo u roku od 1–2 radna dana, a kurir obično isporučuje dan ili dva posle slanja. Ako veličina ne odgovara, zamena je besplatna u roku od ${SIZE_EXCHANGE.days} dana.`,
+      a: `Plaćaš pouzećem, kuriru kada paket stigne, bez kartice i bez avansa. Dostava je besplatna po celoj Srbiji: paket šaljemo u roku od 1–2 radna dana, a kurir obično isporučuje dan ili dva posle slanja. Ako veličina ne odgovara, zamena je besplatna u roku od ${SIZE_EXCHANGE.days} dana.`,
       link: { to: "/faq", label: "Sva pitanja o kupovini" },
     },
     {

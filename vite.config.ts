@@ -37,6 +37,9 @@ export default defineConfig(({ mode }) => {
   const publicKey = firstOf(process.env, SUPABASE_PUBLISHABLE_KEY_NAMES);
   if (publicUrl) process.env.VITE_SUPABASE_URL = publicUrl;
   if (publicKey) process.env.VITE_SUPABASE_PUBLISHABLE_KEY = publicKey;
+  // Pregledne verzije (preview) nemaju tajni ključ, pa /img/... tamo ne radi. Fotografije
+  // proizvoda zato vuku sa produkcije, da vlasnik vidi stranu kao kupac. Produkcija ovo nema.
+  process.env.VITE_IMG_ORIGIN = process.env.VERCEL_ENV === "preview" ? "https://www.exit.fashion" : "";
 
   return {
     envDir: IGNORE_ENV_FILES ? false : undefined,

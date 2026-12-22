@@ -18,12 +18,15 @@ const FRAMES = 121;
 const frame = (set: "m" | "d", index: number) =>
   `/media/film/${set}/${String(index).padStart(3, "0")}.webp`;
 const SEATED = { m: "/media/exit-sedi-pod-m.webp", d: "/media/exit-sedi-pod-d.webp" } as const;
+// Prvi kadar (22. 12. 2026, za veću prodaju): prava studijska fotografija modela u EXIT
+// farmerkama, cela figura do patika, pa se pretapa u laser. Kupac prvo vidi kako farmerke stoje.
+const STANDING = { m: "/media/exit-stoji-m.webp", d: "/media/exit-stoji-d.webp" } as const;
 
 /** Prvi kadar filma: vidi se odmah, pre nego što film krene, i ostaje kad film ne radi. */
 export const HERO_POSTER = {
-  phone: { url: frame("m", 0), media: "(orientation: portrait)", width: 540, height: 960 },
-  wide: { url: frame("d", 0), media: "(orientation: landscape)", width: 1280, height: 720 },
-  alt: "Farmerke na laseru za obradu denima u proizvodnji EXIT",
+  phone: { url: STANDING.m, media: "(orientation: portrait)", width: 540, height: 960 },
+  wide: { url: STANDING.d, media: "(orientation: landscape)", width: 1280, height: 720 },
+  alt: "Muškarac u plavim EXIT farmerkama i beloj majici, cela figura u studiju",
 } as const;
 
 /** Fotografija početne za pretraživače i strukturirane podatke (kadar iz istog snimka). */
@@ -34,13 +37,16 @@ export const HERO_PHOTO = {
   alt: HERO_POSTER.alt,
 } as const;
 
-// Raspored po napretku skrola (0–1): naslov, laser, pretapanje u fotografiju modela, birač.
-const HOOK_UNTIL = 0.08;
-const LASER = [0, 0.6] as const;
+// Raspored po napretku skrola (0–1): model u farmerkama sa naslovom, pretapanje u laser,
+// pretapanje u fotografiju modela koji sedi, birač.
+const HOOK_UNTIL = 0.1;
+const OPENING = [0, 0.09] as const;
+const LASER = [0.15, 0.6] as const;
 const SEATED_FROM = 0.66;
 const END_FROM = 0.7;
 
 const clips = (set: "m" | "d"): Clip[] => [
+  { count: 1, url: () => STANDING[set], from: OPENING[0], to: OPENING[1], zoom: [1, 1.03] },
   { count: FRAMES, url: (index) => frame(set, index), from: LASER[0], to: LASER[1] },
   { count: 1, url: () => SEATED[set], from: SEATED_FROM, to: 1, zoom: [1.04, 1] },
 ];
@@ -144,7 +150,7 @@ export function Hero({ from }: { from: number | null }) {
           </p>
         </div>
 
-        <p className="exit-film-cap exit-film-caption" data-from={HOOK_UNTIL + 0.04} data-to={0.5}>
+        <p className="exit-film-cap exit-film-caption" data-from={LASER[0] + 0.02} data-to={0.5}>
           Laserska obrada u našoj radionici u Novom Pazaru.
         </p>
 
