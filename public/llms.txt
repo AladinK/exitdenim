@@ -27,9 +27,15 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Široke farmerke](/wide-flare): Relaxed i bootcut modeli.
 - [Slim farmerke](/slim-farmerke): Uža nogavica.
 - [Regular Slim farmerke](/regular-slim-farmerke): Više prostora u butini i suženje prema dnu.
-- [Relaxed farmerke](/relaxed-farmerke): Opuštenija nogavica.
+- [Regular fit farmerke ravnog kroja](/relaxed-farmerke): Ravna nogavica i mesta u butini (Relaxed).
 - [Bootcut farmerke](/bootcut-farmerke): Blago širenje od kolena.
-- [Cropped farmerke](/cropped-farmerke): Skraćena nogavica.
+- [Cropped farmerke za niže muškarce](/cropped-farmerke): Skraćena nogavica.
+- [Crne farmerke](/crne-farmerke): Svi crni modeli i održavanje boje.
+- [Tamnoplave farmerke](/tamnoplave-farmerke): Tamnoplavi modeli za posao i svaki dan.
+- [Farmerke za jače butine](/farmerke-za-jace-butine): Regular Slim, ravna nogavica i Bootcut; test čučnja.
+- [Farmerke za visoke muškarce](/farmerke-za-visoke-muskarce): Izbor kroja i provera dužine nogavice.
+- [Farmerke bez cepanja](/farmerke-bez-cepanja): Modeli bez oštećenja na tkanini.
+- [Pazarske farmerke](/pazarske-farmerke): Farmerke iz EXIT radionice u Novom Pazaru.
 
 ## Pomoć pri kupovini
 - [Česta pitanja](/faq): Dostava, plaćanje, veličine i kontakt za zamenu.

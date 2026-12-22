@@ -15,9 +15,13 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BootcutFarmerkeRouteImport } from './routes/bootcut-farmerke'
 import { Route as CargoRouteImport } from './routes/cargo'
 import { Route as ChinoRouteImport } from './routes/chino'
+import { Route as CrneFarmerkeRouteImport } from './routes/crne-farmerke'
 import { Route as CroppedFarmerkeRouteImport } from './routes/cropped-farmerke'
 import { Route as ExitIliLevisRouteImport } from './routes/exit-ili-levis'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FarmerkeBezCepanjaRouteImport } from './routes/farmerke-bez-cepanja'
+import { Route as FarmerkeZaJaceButineRouteImport } from './routes/farmerke-za-jace-butine'
+import { Route as FarmerkeZaVisokeMuskarceRouteImport } from './routes/farmerke-za-visoke-muskarce'
 import { Route as FlareFarmerkeRouteImport } from './routes/flare-farmerke'
 import { Route as JeansRouteImport } from './routes/jeans'
 import { Route as KasaRouteImport } from './routes/kasa'
@@ -28,6 +32,7 @@ import { Route as MediaKitRouteImport } from './routes/media-kit'
 import { Route as MerchantDotxmlRouteImport } from './routes/merchant[.]xml'
 import { Route as MojKrojRouteImport } from './routes/moj-kroj'
 import { Route as MuskeFarmerkeChar123gradChar125RouteImport } from './routes/muske-farmerke-{$grad}'
+import { Route as PazarskeFarmerkeRouteImport } from './routes/pazarske-farmerke'
 import { Route as PostaniPartnerRouteImport } from './routes/postani-partner'
 import { Route as PrivateLabelRouteImport } from './routes/private-label'
 import { Route as PrivatnostRouteImport } from './routes/privatnost'
@@ -39,6 +44,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SlimFarmerkeRouteImport } from './routes/slim-farmerke'
+import { Route as TamnoplaveFarmerkeRouteImport } from './routes/tamnoplave-farmerke'
 import { Route as UsloviKupovineRouteImport } from './routes/uslovi-kupovine'
 import { Route as VodicZaFarmerkeRouteImport } from './routes/vodic-za-farmerke'
 import { Route as WideFlareRouteImport } from './routes/wide-flare'
@@ -83,6 +89,11 @@ const ChinoRoute = ChinoRouteImport.update({
   path: '/chino',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CrneFarmerkeRoute = CrneFarmerkeRouteImport.update({
+  id: '/crne-farmerke',
+  path: '/crne-farmerke',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CroppedFarmerkeRoute = CroppedFarmerkeRouteImport.update({
   id: '/cropped-farmerke',
   path: '/cropped-farmerke',
@@ -98,6 +109,22 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FarmerkeBezCepanjaRoute = FarmerkeBezCepanjaRouteImport.update({
+  id: '/farmerke-bez-cepanja',
+  path: '/farmerke-bez-cepanja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FarmerkeZaJaceButineRoute = FarmerkeZaJaceButineRouteImport.update({
+  id: '/farmerke-za-jace-butine',
+  path: '/farmerke-za-jace-butine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FarmerkeZaVisokeMuskarceRoute =
+  FarmerkeZaVisokeMuskarceRouteImport.update({
+    id: '/farmerke-za-visoke-muskarce',
+    path: '/farmerke-za-visoke-muskarce',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FlareFarmerkeRoute = FlareFarmerkeRouteImport.update({
   id: '/flare-farmerke',
   path: '/flare-farmerke',
@@ -149,6 +176,11 @@ const MuskeFarmerkeChar123gradChar125Route =
     path: '/muske-farmerke-{$grad}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PazarskeFarmerkeRoute = PazarskeFarmerkeRouteImport.update({
+  id: '/pazarske-farmerke',
+  path: '/pazarske-farmerke',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PostaniPartnerRoute = PostaniPartnerRouteImport.update({
   id: '/postani-partner',
   path: '/postani-partner',
@@ -202,6 +234,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SlimFarmerkeRoute = SlimFarmerkeRouteImport.update({
   id: '/slim-farmerke',
   path: '/slim-farmerke',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TamnoplaveFarmerkeRoute = TamnoplaveFarmerkeRouteImport.update({
+  id: '/tamnoplave-farmerke',
+  path: '/tamnoplave-farmerke',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UsloviKupovineRoute = UsloviKupovineRouteImport.update({
@@ -282,9 +319,13 @@ export interface FileRoutesByFullPath {
   '/bootcut-farmerke': typeof BootcutFarmerkeRoute
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
+  '/crne-farmerke': typeof CrneFarmerkeRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
   '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
+  '/farmerke-bez-cepanja': typeof FarmerkeBezCepanjaRoute
+  '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
+  '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
@@ -295,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -306,6 +348,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slim-farmerke': typeof SlimFarmerkeRoute
+  '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
   '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
@@ -327,9 +370,13 @@ export interface FileRoutesByTo {
   '/bootcut-farmerke': typeof BootcutFarmerkeRoute
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
+  '/crne-farmerke': typeof CrneFarmerkeRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
   '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
+  '/farmerke-bez-cepanja': typeof FarmerkeBezCepanjaRoute
+  '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
+  '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
@@ -340,6 +387,7 @@ export interface FileRoutesByTo {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -351,6 +399,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slim-farmerke': typeof SlimFarmerkeRoute
+  '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
   '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
@@ -374,9 +423,13 @@ export interface FileRoutesById {
   '/bootcut-farmerke': typeof BootcutFarmerkeRoute
   '/cargo': typeof CargoRoute
   '/chino': typeof ChinoRoute
+  '/crne-farmerke': typeof CrneFarmerkeRoute
   '/cropped-farmerke': typeof CroppedFarmerkeRoute
   '/exit-ili-levis': typeof ExitIliLevisRoute
   '/faq': typeof FaqRoute
+  '/farmerke-bez-cepanja': typeof FarmerkeBezCepanjaRoute
+  '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
+  '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
@@ -387,6 +440,7 @@ export interface FileRoutesById {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -398,6 +452,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slim-farmerke': typeof SlimFarmerkeRoute
+  '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
   '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
@@ -421,9 +476,13 @@ export interface FileRouteTypes {
     | '/bootcut-farmerke'
     | '/cargo'
     | '/chino'
+    | '/crne-farmerke'
     | '/cropped-farmerke'
     | '/exit-ili-levis'
     | '/faq'
+    | '/farmerke-bez-cepanja'
+    | '/farmerke-za-jace-butine'
+    | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
     | '/jeans'
     | '/kasa'
@@ -434,6 +493,7 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -445,6 +505,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/slim-farmerke'
+    | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
     | '/vodic-za-farmerke'
     | '/wide-flare'
@@ -466,9 +527,13 @@ export interface FileRouteTypes {
     | '/bootcut-farmerke'
     | '/cargo'
     | '/chino'
+    | '/crne-farmerke'
     | '/cropped-farmerke'
     | '/exit-ili-levis'
     | '/faq'
+    | '/farmerke-bez-cepanja'
+    | '/farmerke-za-jace-butine'
+    | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
     | '/jeans'
     | '/kasa'
@@ -479,6 +544,7 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -490,6 +556,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/slim-farmerke'
+    | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
     | '/vodic-za-farmerke'
     | '/wide-flare'
@@ -512,9 +579,13 @@ export interface FileRouteTypes {
     | '/bootcut-farmerke'
     | '/cargo'
     | '/chino'
+    | '/crne-farmerke'
     | '/cropped-farmerke'
     | '/exit-ili-levis'
     | '/faq'
+    | '/farmerke-bez-cepanja'
+    | '/farmerke-za-jace-butine'
+    | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
     | '/jeans'
     | '/kasa'
@@ -525,6 +596,7 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -536,6 +608,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/slim-farmerke'
+    | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
     | '/vodic-za-farmerke'
     | '/wide-flare'
@@ -559,9 +632,13 @@ export interface RootRouteChildren {
   BootcutFarmerkeRoute: typeof BootcutFarmerkeRoute
   CargoRoute: typeof CargoRoute
   ChinoRoute: typeof ChinoRoute
+  CrneFarmerkeRoute: typeof CrneFarmerkeRoute
   CroppedFarmerkeRoute: typeof CroppedFarmerkeRoute
   ExitIliLevisRoute: typeof ExitIliLevisRoute
   FaqRoute: typeof FaqRoute
+  FarmerkeBezCepanjaRoute: typeof FarmerkeBezCepanjaRoute
+  FarmerkeZaJaceButineRoute: typeof FarmerkeZaJaceButineRoute
+  FarmerkeZaVisokeMuskarceRoute: typeof FarmerkeZaVisokeMuskarceRoute
   FlareFarmerkeRoute: typeof FlareFarmerkeRoute
   JeansRoute: typeof JeansRoute
   KasaRoute: typeof KasaRoute
@@ -572,6 +649,7 @@ export interface RootRouteChildren {
   MerchantDotxmlRoute: typeof MerchantDotxmlRoute
   MojKrojRoute: typeof MojKrojRoute
   MuskeFarmerkeChar123gradChar125Route: typeof MuskeFarmerkeChar123gradChar125Route
+  PazarskeFarmerkeRoute: typeof PazarskeFarmerkeRoute
   PostaniPartnerRoute: typeof PostaniPartnerRoute
   PrivateLabelRoute: typeof PrivateLabelRoute
   PrivatnostRoute: typeof PrivatnostRoute
@@ -583,6 +661,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlimFarmerkeRoute: typeof SlimFarmerkeRoute
+  TamnoplaveFarmerkeRoute: typeof TamnoplaveFarmerkeRoute
   UsloviKupovineRoute: typeof UsloviKupovineRoute
   VodicZaFarmerkeRoute: typeof VodicZaFarmerkeRoute
   WideFlareRoute: typeof WideFlareRoute
@@ -639,6 +718,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChinoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/crne-farmerke': {
+      id: '/crne-farmerke'
+      path: '/crne-farmerke'
+      fullPath: '/crne-farmerke'
+      preLoaderRoute: typeof CrneFarmerkeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cropped-farmerke': {
       id: '/cropped-farmerke'
       path: '/cropped-farmerke'
@@ -658,6 +744,27 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farmerke-bez-cepanja': {
+      id: '/farmerke-bez-cepanja'
+      path: '/farmerke-bez-cepanja'
+      fullPath: '/farmerke-bez-cepanja'
+      preLoaderRoute: typeof FarmerkeBezCepanjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farmerke-za-jace-butine': {
+      id: '/farmerke-za-jace-butine'
+      path: '/farmerke-za-jace-butine'
+      fullPath: '/farmerke-za-jace-butine'
+      preLoaderRoute: typeof FarmerkeZaJaceButineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farmerke-za-visoke-muskarce': {
+      id: '/farmerke-za-visoke-muskarce'
+      path: '/farmerke-za-visoke-muskarce'
+      fullPath: '/farmerke-za-visoke-muskarce'
+      preLoaderRoute: typeof FarmerkeZaVisokeMuskarceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flare-farmerke': {
@@ -728,6 +835,13 @@ declare module '@tanstack/react-router' {
       path: '/muske-farmerke-{$grad}'
       fullPath: '/muske-farmerke-{$grad}'
       preLoaderRoute: typeof MuskeFarmerkeChar123gradChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pazarske-farmerke': {
+      id: '/pazarske-farmerke'
+      path: '/pazarske-farmerke'
+      fullPath: '/pazarske-farmerke'
+      preLoaderRoute: typeof PazarskeFarmerkeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/postani-partner': {
@@ -805,6 +919,13 @@ declare module '@tanstack/react-router' {
       path: '/slim-farmerke'
       fullPath: '/slim-farmerke'
       preLoaderRoute: typeof SlimFarmerkeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tamnoplave-farmerke': {
+      id: '/tamnoplave-farmerke'
+      path: '/tamnoplave-farmerke'
+      fullPath: '/tamnoplave-farmerke'
+      preLoaderRoute: typeof TamnoplaveFarmerkeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/uslovi-kupovine': {
@@ -932,9 +1053,13 @@ const rootRouteChildren: RootRouteChildren = {
   BootcutFarmerkeRoute: BootcutFarmerkeRoute,
   CargoRoute: CargoRoute,
   ChinoRoute: ChinoRoute,
+  CrneFarmerkeRoute: CrneFarmerkeRoute,
   CroppedFarmerkeRoute: CroppedFarmerkeRoute,
   ExitIliLevisRoute: ExitIliLevisRoute,
   FaqRoute: FaqRoute,
+  FarmerkeBezCepanjaRoute: FarmerkeBezCepanjaRoute,
+  FarmerkeZaJaceButineRoute: FarmerkeZaJaceButineRoute,
+  FarmerkeZaVisokeMuskarceRoute: FarmerkeZaVisokeMuskarceRoute,
   FlareFarmerkeRoute: FlareFarmerkeRoute,
   JeansRoute: JeansRoute,
   KasaRoute: KasaRoute,
@@ -945,6 +1070,7 @@ const rootRouteChildren: RootRouteChildren = {
   MerchantDotxmlRoute: MerchantDotxmlRoute,
   MojKrojRoute: MojKrojRoute,
   MuskeFarmerkeChar123gradChar125Route: MuskeFarmerkeChar123gradChar125Route,
+  PazarskeFarmerkeRoute: PazarskeFarmerkeRoute,
   PostaniPartnerRoute: PostaniPartnerRoute,
   PrivateLabelRoute: PrivateLabelRoute,
   PrivatnostRoute: PrivatnostRoute,
@@ -956,6 +1082,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlimFarmerkeRoute: SlimFarmerkeRoute,
+  TamnoplaveFarmerkeRoute: TamnoplaveFarmerkeRoute,
   UsloviKupovineRoute: UsloviKupovineRoute,
   VodicZaFarmerkeRoute: VodicZaFarmerkeRoute,
   WideFlareRoute: WideFlareRoute,

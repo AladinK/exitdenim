@@ -37,9 +37,9 @@ export const soldOut = (p: CatalogItem) => {
 
 /** Fit pages worth linking from the homepage: only fits the shop sells right now. */
 export function fitSummary(products: CatalogItem[]) {
-  return LANDING_PAGES.filter((page) => page.path.endsWith("-farmerke"))
+  return LANDING_PAGES.filter((page) => !!page.fit)
     .map((page) => {
-      const fit = page.h1.replace(/ farmerke$/, "");
+      const fit = page.fit ?? "";
       const count = products.filter((p) => kindOf(p) === "jeans" && p.fit === fit).length;
       return { fit, to: page.path, label: page.label, count };
     })

@@ -11,9 +11,9 @@ import { b2bLanguageLinks } from "@/lib/b2b-english";
 export const Route = createFileRoute("/proizvodnja")({
   head: () => ({
     meta: [
-      { title: "O brendu i proizvodnji u Novom Pazaru — EXIT Denim" },
+      { title: "Kvalitetne muške farmerke: kako ih pravimo | EXIT Denim" },
       { name: "description", content: "EXIT Denim, osnovan 1991. u Novom Pazaru: 35 zaposlenih, oko 5.000 komada jeansa mesečno, izvoz u EU i region i Jeanologia laserska obrada." },
-      { property: "og:title", content: "O brendu i proizvodnji u Novom Pazaru — EXIT Denim" },
+      { property: "og:title", content: "Kvalitetne muške farmerke: kako ih pravimo | EXIT Denim" },
       { property: "og:description", content: "Od 1991. u Novom Pazaru. Oko 5.000 komada jeansa mesečno, 35 zaposlenih i izvoz u zemlje EU i bivše Jugoslavije." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

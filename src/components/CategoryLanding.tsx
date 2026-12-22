@@ -4,13 +4,14 @@ import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
-import { LANDING_PAGES, landingHasModels, type LandingPage } from "@/lib/landing-pages";
+import { LANDING_PAGES, landingHasModels, landingItems, type LandingPage } from "@/lib/landing-pages";
 import type { Catalog } from "@/lib/products.functions";
 
 const BASE = "https://www.exit.fashion";
 
 /** `catalog` je rezultat loadera; bez modela u prodaji stranica ne ide u indeks (vidi landingHasModels). */
 export function landingHead(l: LandingPage, catalog?: Catalog) {
+  const items = catalog ? landingItems(l, catalog.products).filter((p) => p.slug) : [];
   const empty = !!catalog && catalog.state !== "down" && !landingHasModels(l, catalog.products);
   return {
     meta: [
@@ -37,13 +38,38 @@ export function landingHead(l: LandingPage, catalog?: Catalog) {
           ],
         }),
       },
+      ...(items.length
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                name: l.h1,
+                description: l.description,
+                url: BASE + l.path,
+                inLanguage: "sr-Latn",
+                mainEntity: {
+                  "@type": "ItemList",
+                  numberOfItems: items.length,
+                  itemListElement: items.map((p, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    name: p.name,
+                    url: `${BASE}/proizvod/${p.slug}`,
+                  })),
+                },
+              }),
+            },
+          ]
+        : []),
     ],
   };
 }
 
 export function CategoryLanding({ page }: { page: LandingPage }) {
   const { data } = useSuspenseQuery(productsQuery());
-  const items = (data ?? []).filter(page.match);
+  const items = landingItems(page, data ?? []);
   // Samo kada baza ne odgovara: umesto prazne liste ide obaveštenje sa kontaktom.
   const { data: catalogState } = useSuspenseQuery(catalogStateQuery());
   const catalogDown = catalogState === "down" && (data ?? []).length === 0;

@@ -20,7 +20,7 @@ import cargoStudio from "@/assets/exit-studio-cargo.webp.asset.json";
 // Slika za deljenje mora imati punu adresu, inače je WhatsApp, Viber i Facebook ne prikažu.
 const SHARE_IMAGE = `${BRAND.url}${share.url}`;
 // Ključna reč na početku naslova: domen je nov, a ime EXIT deli rezultate sa festivalom.
-const TITLE = "Muške farmerke proizvedene u Srbiji | EXIT Denim";
+const TITLE = "Domaće muške farmerke proizvedene u Srbiji | EXIT Denim";
 
 /** Sajt i početna kao povezani entiteti (WebSite → WebPage → Organization), sa naslovnom fotografijom. */
 function homeWebsiteSchema(description: string) {
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/")({
   },
   head: ({ loaderData }) => {
     const from = loaderData?.from;
-    const description = `Muške farmerke domaće proizvodnje iz Novog Pazara: slim, regular slim, relaxed i bootcut.${from ? ` Od ${din(from)},` : ""} besplatna dostava i plaćanje pouzećem.`;
+    const description = `Domaće muške farmerke iz Novog Pazara: regular slim, ravna nogavica, bootcut i slim.${from ? ` Od ${din(from)},` : ""} besplatna dostava i plaćanje pouzećem.`;
     return {
       meta: [
         { title: TITLE },

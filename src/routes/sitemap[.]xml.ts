@@ -59,7 +59,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             await import("@/integrations/supabase/client.server");
           const { data, error } = await createPublicServerClient()
             .from("products_public")
-            .select("slug, updated_at, image_url, gallery, fit, category")
+            .select("slug, updated_at, image_url, gallery, fit, category, color, description")
             .eq("active", true);
           if (error) throw new Error(error.message);
           const rows = data ?? [];

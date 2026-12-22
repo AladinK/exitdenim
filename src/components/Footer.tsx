@@ -28,6 +28,7 @@ export function Footer() {
             <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold">Prodavnica</div>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link to="/katalog" className="hover:text-accent transition-colors">Svi modeli</Link></li><li><Link to="/wide-flare" className="hover:text-accent transition-colors">Široke farmerke</Link></li>
+              <li><Link to="/crne-farmerke" className="hover:text-accent transition-colors">Crne farmerke</Link></li><li><Link to="/farmerke-bez-cepanja" className="hover:text-accent transition-colors">Bez cepanja</Link></li><li><Link to="/farmerke-za-jace-butine" className="hover:text-accent transition-colors">Za jače butine</Link></li>
               <li><Link to="/jeans" className="hover:text-accent transition-colors">Farmerke</Link></li><li><Link to="/chino" className="hover:text-accent transition-colors">Chino</Link></li><li><Link to="/cargo" className="hover:text-accent transition-colors">Cargo (džeparke)</Link></li>
             </ul>
           </div>
