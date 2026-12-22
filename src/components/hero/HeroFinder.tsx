@@ -128,8 +128,8 @@ export function HeroFinder({ from }: { from: number | null }) {
   const price = from ? Math.round(from).toLocaleString("sr-RS") : null;
 
   return (
-    <div className="exit-finder-box">
-      <div className="exit-finder-steps">
+    <div className="exit-hero-box">
+      <div className="exit-hero-steps">
         <Stepper
           label="Visina"
           unit="cm"
@@ -147,11 +147,11 @@ export function HeroFinder({ from }: { from: number | null }) {
           onChange={(weight) => update({ weight })}
         />
       </div>
-      <p className="exit-finder-result" data-known={known} aria-live="polite">
+      <p className="exit-hero-result" data-known={known} aria-live="polite">
         <span>{known ? "Tvoj broj" : "Tvoj broj vidiš ovde"}</span>
         <strong key={known ? size : "?"}>{known ? size : "?"}</strong>
       </p>
-      <Button asChild size="lg" className="exit-finder-go">
+      <Button asChild size="lg" className="exit-hero-go">
         <Link
           to="/moj-kroj"
           hash={known ? "modeli" : undefined}
