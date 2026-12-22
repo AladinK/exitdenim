@@ -9,7 +9,7 @@ export const Route = createFileRoute("/kontakt")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
-      { title: "Kontakt — EXIT Denim" },
+      { title: "EXIT Denim kontakt: telefon, adresa, WhatsApp" },
       { name: "description", content: "Pitanja o veličini, porudžbini ili dostavi? Javite nam se telefonom, preko WhatsApp-a ili Vibera." },
       { property: "og:title", content: "Kontakt — EXIT Denim" },
       { property: "og:description", content: "Pitanja o veličini, porudžbini ili dostavi? Javite nam se telefonom, preko WhatsApp-a ili Vibera." },

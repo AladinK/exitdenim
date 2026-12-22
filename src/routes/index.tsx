@@ -19,8 +19,9 @@ import cargoStudio from "@/assets/exit-studio-cargo.webp.asset.json";
 
 // Slika za deljenje mora imati punu adresu, inače je WhatsApp, Viber i Facebook ne prikažu.
 const SHARE_IMAGE = `${BRAND.url}${share.url}`;
-// Ključna reč na početku naslova: domen je nov, a ime EXIT deli rezultate sa festivalom.
-const TITLE = "Domaće muške farmerke proizvedene u Srbiji | EXIT Denim";
+// Search Console (22. 12. 2026): skoro svi klikovi na početnu dolaze od ljudi koji traže EXIT
+// („exit denim“, „exit fashion“, „exit online shop srbija“), pa ime ide prvo. „Muške farmerke“ cilja /jeans.
+const TITLE = "EXIT Denim online shop | Domaće muške farmerke";
 
 /** Sajt i početna kao povezani entiteti (WebSite → WebPage → Organization), sa naslovnom fotografijom. */
 function homeWebsiteSchema(description: string) {
@@ -32,6 +33,7 @@ function homeWebsiteSchema(description: string) {
         "@type": "WebSite",
         "@id": `${BRAND.url}/#website`,
         name: BRAND.name,
+        alternateName: ["EXIT", "exit.fashion"],
         url: home,
         inLanguage: "sr-Latn",
         publisher: { "@id": organizationSchema["@id"] },

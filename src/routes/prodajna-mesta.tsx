@@ -18,8 +18,8 @@ import {
 } from "@/lib/prodajna-mesta-mapa";
 
 const PAGE_URL = "https://www.exit.fashion/prodajna-mesta";
-const TITLE = "Prodajna mesta — EXIT farmerke u Srbiji, BiH i Crnoj Gori";
-const DESCRIPTION = `EXIT farmerke prodaju butici i predstavnici u ${PLACE_COUNT} gradova: Niš, Kragujevac, Banja Luka, Podgorica i drugi. Pogledajte mapu i pronađite svoj grad.`;
+const TITLE = "EXIT prodavnice i butici: Srbija, BiH i Crna Gora";
+const DESCRIPTION = `EXIT butici i prodavnice u ${PLACE_COUNT} gradova: Lazarevac, Leskovac, Bijeljina, Doboj, Posušje, Pljevlja i drugi. Pronađite svoj grad na mapi.`;
 const COUNTRIES = Object.keys(PLACES) as Country[];
 
 export const Route = createFileRoute("/prodajna-mesta")({
@@ -91,7 +91,7 @@ function ProdajnaMesta() {
         <div className="container-x py-20 md:py-28">
           <div className="text-[10px] uppercase tracking-[0.36em] text-accent">Prodajna mesta</div>
           <h1 className="mt-7 h1-editorial text-background">
-            EXIT u vašem <span className="italic">gradu</span>.
+            EXIT prodavnice u vašem <span className="italic">gradu</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-background/75 leading-relaxed">
             Naše farmerke prodaju butici i predstavnici u {PLACE_COUNT} gradova u Srbiji, Bosni i Hercegovini i Crnoj Gori.

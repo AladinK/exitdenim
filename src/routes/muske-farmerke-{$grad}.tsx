@@ -23,8 +23,9 @@ function joinStores(stores: CityStore[]) {
 
 function titleFor(c: CityPage) {
   if (c.slug === "novi-pazar") return "Muške farmerke Novi Pazar | EXIT radionica od 1991.";
-  if (c.stores.length > 1) return `Muške farmerke ${c.name} | ${c.stores.length} EXIT radnje`;
-  if (c.stores.length === 1) return `Muške farmerke ${c.name} | EXIT radnja, ${c.stores[0].street}`;
+  // Kupci ovde kucaju „exit lazarevac“, „exit backa palanka“ (Search Console), pa ime radnje ide prvo.
+  if (c.stores.length > 1) return `EXIT ${c.name}: ${c.stores.length} radnje, muške farmerke`;
+  if (c.stores.length === 1) return `EXIT ${c.name}, ${c.stores[0].street} | Muške farmerke`;
   if (c.country === "RS") return `Muške farmerke ${c.name} | EXIT, besplatna dostava`;
   return `Muške farmerke ${c.name} | EXIT Denim`;
 }
@@ -189,7 +190,7 @@ function CityPageView() {
             <span aria-hidden="true"> › </span>
             <span className="text-background/85">{city.name}</span>
           </nav>
-          <h1 className="mt-7 h1-editorial text-background">Muške farmerke u {city.inName}</h1>
+          <h1 className="mt-7 h1-editorial text-background">{city.stores.length ? `EXIT ${city.name}: muške farmerke` : `Muške farmerke u ${city.inName}`}</h1>
           <p className="mt-6 max-w-2xl text-background/80 leading-relaxed">{introFor(city)}</p>
         </div>
       </section>

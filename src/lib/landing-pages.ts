@@ -76,6 +76,13 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
     title: "Muške slim fit farmerke — kroj i veličine | EXIT Denim",
     h1: "Slim fit farmerke",
     description: "Muške slim fit farmerke uz liniju noge, 98% pamuk i 2% elastin. Od 5.990 din, plaćanje pouzećem. Imaš jače butine? Uporedi ih sa regular slim krojem.",
+    sections: [
+      { h: "Kome odgovara ovaj kroj", p: fitGuidance("Slim") ?? "" },
+      { h: "Slim nije skinny", p: "Slim prati liniju noge, ali ne sme da steže kao helanke. Kad sedneš, tkanina treba da popusti, a ne da te seče u preponi ili ispod kolena. Ako vidiš vodoravne nabore preko butine, uzmi Regular Slim." },
+      { h: "Slim ili Regular Slim", p: "Razlika je u butini i sedištu: Regular Slim tu ima više mesta, a dno je slično. Mršaviji i niži tip građe lepo nosi Slim. Ko trenira noge ili puno vozi, obično je zadovoljniji u Regular Slim kroju." },
+      FABRIC,
+      MADE,
+    ],
   },
   Relaxed: {
     title: "Muške regular fit farmerke ravnog kroja | EXIT Denim",
@@ -123,6 +130,8 @@ export const LANDING_PAGES: LandingPage[] = [
     match: catIs("chino"),
     sections: [
       { h: "Kada nositi chino", p: "Chino ide uz košulju i sako za posao, ali i uz majicu i patike vikendom. Ako ti farmerke deluju previše ležerno, a odelo previše formalno, chino je sredina." },
+      { h: "Bež ili teget", p: "Teget je bliži poslovnim pantalonama i lakše sakrije tragove dana. Bež je svetliji i opušteniji, najlepši uz belu ili teget majicu i braon cipele. Ako uzimaš prvi par za posao, kreni od teget." },
+      { h: "Chino ili farmerke", p: "Naš chino je od tkanine sa 97% pamuka i 3% elastina, težine 9 oz, pa je lakši od teksasa od oko 12 oz. Farmerke su čvršće i duže čuvaju oblik, chino je prozračniji i uredniji." },
       MADE,
     ],
     faq: COMMON_FAQ,
@@ -130,12 +139,14 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/cargo", label: "Cargo pantalone",
     title: "Muške cargo pantalone (džeparke) | EXIT Denim",
-    description: "Muške cargo pantalone sa bočnim džepovima, opušten kroj i čvrst materijal. 7.500 din, plaćanje pouzećem i besplatna dostava po celoj Srbiji.",
+    description: "Muške cargo pantalone (kargo, džeparke) od 100% pamuka, sa bočnim džepovima i gumicom na dnu. 7.500 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
     h1: "Muške cargo pantalone",
-    intro: "Cargo sa bočnim džepovima, opušten kroj i čvrst materijal za svakodnevno nošenje.",
+    intro: "Džeparke od 100% pamuka: bočni džepovi sa preklopom, gumica na dnu nogavice i tri mirne boje.",
     match: (p) => catIs("cargo")(p) || fitIs("Cargo")(p),
     sections: [
       { h: "Zašto cargo", p: "Bočni džepovi nose telefon, ključeve i novčanik bez torbe. Kroj je širi i opušteniji od klasičnih farmerki, pa ide uz streetwear stil i veće patike." },
+      { h: "Maslinasta, crna ili peščana", p: "Crna je najmirnija i ide uz sve tamno. Maslinasta je klasična boja za džeparke i lako se slaže sa belom, bež i crnom. Peščana je najsvetlija i najbolja za proleće i jesen." },
+      { h: "Kako da pogodiš broj", p: "Cargo je od čistog pamuka, bez elastina, pa se ne rasteže kao farmerke. Ako si između dva broja, uzmi veći. Gumica na dnu drži nogavicu iznad patike." },
       MADE,
     ],
     faq: COMMON_FAQ,
