@@ -87,7 +87,7 @@ export const Route = createFileRoute("/")({
       ],
       links: [
         { rel: "canonical", href: "https://www.exit.fashion/" },
-        // Prvi kadar filma (po položaju ekrana) stiže pre ostalog.
+        // Fotografija naslovne (po širini ekrana) stiže pre ostalog.
         ...[HERO_POSTER.phone, HERO_POSTER.wide].map((poster) => ({
           rel: "preload",
           as: "image",
@@ -122,8 +122,6 @@ function HomePage() {
     <Layout>
       <div className="exit-home bg-background">
         <Hero from={from} />
-        {/* Odmah ispod naslovne (22. 12. 2026, za veću prodaju): ponuda za 2 i 3 para i ocena kupaca. */}
-        <HomeOffer goal={goal} onPick={pick} />
         <HomeCollection goal={goal} onClearGoal={() => setGoal(1)} />
         <CategorySlider />
         <DenimEditorial />
@@ -151,6 +149,8 @@ function HomePage() {
             <Link to="/kontakt" className="block mt-4 text-sm underline underline-offset-4 text-muted-foreground">Pitaj nas za savet</Link>
           </div>
         </section>
+        {/* Ponuda za 2 i 3 para je sporedna (vlasnik, 22. 12. 2026): jedan par ide prvi, ovo niže. */}
+        <HomeOffer goal={goal} onPick={pick} />
         <HomeCities />
         <EcoProduction />
         {/* Podaci o firmi i izrada za druge brendove su za poslovne kupce, pa idu pri dnu. */}

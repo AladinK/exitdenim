@@ -103,7 +103,7 @@ export function Navbar() {
                   <Button variant="ghost" onClick={signOut}><LogOut />Odjava</Button>
                 </div>
               </> : <Button asChild variant="outline" className="w-full"><Link to="/auth" onClick={() => setOpen(false)}><UserIcon />Prijava / registracija</Link></Button>}
-              <p><Truck />Besplatna dostava · Plaćanje pouzećem</p>
+              <p><Truck />Šaljemo za 1–2 radna dana · Plaćanje pouzećem</p>
             </div>
           </SheetContent>
         </Sheet>

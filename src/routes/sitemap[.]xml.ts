@@ -3,7 +3,7 @@ import type {} from "@tanstack/react-start";
 import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
 import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
 import { CITY_PAGES, cityPath } from "@/lib/gradovi";
-import hero from "@/assets/exit-farmerke-laserska-obrada.webp.asset.json";
+import hero from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
 import studioDenim from "@/assets/exit-studio-denim.webp.asset.json";
 import straightDenim from "@/assets/exit-straight-denim.webp.asset.json";
