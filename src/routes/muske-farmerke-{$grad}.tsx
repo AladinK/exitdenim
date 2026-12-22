@@ -135,7 +135,7 @@ export const Route = createFileRoute("/muske-farmerke-{$grad}")({
           postalCode: s.postalCode,
           addressCountry: city.country,
         },
-        geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lon },
+        ...(s.lat && s.lon ? { geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lon } } : {}),
         url,
         hasMap: mapsUrl(s, city.name),
         ...(s.phoneE164 ? { telephone: s.phoneE164 } : {}),
@@ -204,7 +204,7 @@ function CityPageView() {
               </h2>
               <ul className="mt-5 grid gap-5 md:grid-cols-2">
                 {city.stores.map((s) => (
-                  <li key={s.placeId} className="rounded-[var(--radius-card,12px)] border border-border p-6">
+                  <li key={s.street} className="rounded-[var(--radius-card,12px)] border border-border p-6">
                     <h3 className="text-lg font-semibold">{s.name}</h3>
                     <p className="mt-2 text-foreground/80">
                       {s.street}, {s.postalCode} {city.name}

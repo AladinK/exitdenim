@@ -11,10 +11,10 @@ export type CityStore = {
   phone?: string;
   /** E.164, za schema.org i tel: link. */
   phoneE164?: string;
-  lat: number;
-  lon: number;
-  /** Google Maps place_id radnje. */
-  placeId: string;
+  lat?: number;
+  lon?: number;
+  /** Google Maps place_id radnje; nema ga kad radnja nema Google profil. */
+  placeId?: string;
   instagram?: string;
 };
 
@@ -136,7 +136,62 @@ export const CITY_PAGES: CityPage[] = [
     ],
     local:
       "U Zvorniku EXIT radnju nalazite u ulici Svetog Save 14. To je najbliža EXIT adresa za kupce iz istočne Bosne, a preko Drine je i EXIT u Loznici.",
-    near: ["loznica"],
+    near: ["bijeljina", "loznica"],
+  },
+  // Bijeljina, Posušje, Doboj: adrese dao vlasnik 22. 12. 2026. Posušje i Doboj se slažu sa Google
+  // profilima; Bijeljina nema Google profil, pa nema koordinata. Pljevlja nisu dodata: Google
+  // na adresi Kralja Petra 55 vodi EXIT kao trajno zatvoren (čeka potvrdu vlasnika).
+  {
+    slug: "bijeljina",
+    name: "Bijeljina",
+    inName: "Bijeljini",
+    country: "BA",
+    stores: [{ name: "EXIT Shop", street: "Gavrila Principa 5B", postalCode: "76300" }],
+    local:
+      "EXIT Shop u Bijeljini je u ulici Gavrila Principa 5B. Bijeljina leži između Drine i Save, pa je ova radnja na dohvat ruke i kupcima iz Ugljevika, Janje i ostatka Semberije. Ako vašeg broja nema na polici, pitajte i u EXIT radnji u Zvorniku.",
+    near: ["zvornik", "doboj", "loznica"],
+  },
+  {
+    slug: "posusje",
+    name: "Posušje",
+    inName: "Posušju",
+    country: "BA",
+    stores: [
+      {
+        name: "Modna kuća EXIT",
+        street: "Ante Starčevića 6",
+        postalCode: "88240",
+        lat: 43.4736084,
+        lon: 17.3288549,
+        placeId: "ChIJXxX6KhsnSxMR-KpOdWhq3TU",
+        instagram: "https://www.instagram.com/modnakuca_exit_posusje/",
+      },
+    ],
+    local:
+      "Modna kuća EXIT je u glavnoj ulici u Posušju, Ante Starčevića 6. Uz farmerke ovde možete da složite i celu kombinaciju: u ponudi su i košulje, sakoi, odijela i obuća. EXIT farmerke imaju i butici u Grudama, Širokom Brijegu i Ljubuškom.",
+    near: ["doboj", "podgorica"],
+  },
+  {
+    slug: "doboj",
+    name: "Doboj",
+    inName: "Doboju",
+    country: "BA",
+    stores: [
+      {
+        name: "Butik EXIT",
+        street: "Cara Dušana 13A",
+        postalCode: "74000",
+        phone: "+387 53 962 615",
+        phoneE164: "+38753962615",
+        lat: 44.7306066,
+        lon: 18.0850858,
+        placeId: "ChIJCwxcHACDXkcRNAtq05xADeE",
+        instagram: "https://www.instagram.com/exitdoboj/",
+      },
+    ],
+    local:
+      "Butik EXIT u Doboju drži isključivo mušku garderobu, u ulici Cara Dušana 13A. Doboj je raskrsnica puteva između Sarajeva, Tuzle i Banje Luke, pa se ovde lako svraća i usput. Pre dolaska pozovite i pitajte da li imaju vaš broj.",
+    near: ["bijeljina", "zvornik", "posusje"],
   },
   {
     slug: "vranje",
@@ -323,4 +378,4 @@ export const findCity = (slug: string) => CITY_PAGES.find((c) => c.slug === slug
 export const mapsUrl = (store: CityStore, city: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${store.name}, ${store.street}, ${city}`,
-  )}&query_place_id=${store.placeId}`;
+  )}${store.placeId ? `&query_place_id=${store.placeId}` : ""}`;
