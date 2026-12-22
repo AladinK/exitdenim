@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/lib/gradovi";
 import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 
@@ -24,9 +24,9 @@ export function HomeCities() {
             {withStore.map((c) => (
               <li key={c.slug}>
                 <Link to="/muske-farmerke-{$grad}" params={{ grad: c.slug }}>
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>{c.name}</span>
                   <small>{c.stores.length === 1 ? "EXIT radnja" : `${c.stores.length} EXIT radnje`}</small>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </li>
             ))}
