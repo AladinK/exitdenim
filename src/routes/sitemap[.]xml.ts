@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
 import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
+import { CITY_PAGES, cityPath } from "@/lib/gradovi";
 import hero from "@/assets/exit-farmerke-laserska-obrada.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
 import studioDenim from "@/assets/exit-studio-denim.webp.asset.json";
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/moj-kroj", changefreq: "monthly", priority: "0.8" },
           { path: "/exit-ili-levis", changefreq: "monthly", priority: "0.7" },
           { path: "/prodajna-mesta", changefreq: "monthly", priority: "0.7" },
+          ...CITY_PAGES.map((c) => ({ path: cityPath(c.slug), changefreq: "monthly" as const, priority: "0.7" })),
           { path: "/kontakt", changefreq: "monthly", priority: "0.5" },
         ];
         // Bez baze ne šaljemo krnju mapu sajta: pretraživač bi zaključio da su proizvodi

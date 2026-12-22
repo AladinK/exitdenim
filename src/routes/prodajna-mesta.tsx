@@ -8,6 +8,7 @@ import {
   type Country,
   type Place,
 } from "@/lib/prodajna-mesta";
+import { CITY_PAGES } from "@/lib/gradovi";
 import {
   CONTEXT_PATH,
   MAP_HEIGHT,
@@ -189,6 +190,21 @@ function ProdajnaMesta() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
+            <h2 className="eyebrow">EXIT radnje i gradske stranice</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
+              {[...CITY_PAGES]
+                .sort((a, b) => a.name.localeCompare(b.name, "sr"))
+                .map((c) => (
+                  <li key={c.slug}>
+                    <Link to="/muske-farmerke-{$grad}" params={{ grad: c.slug }} className="underline underline-offset-4">
+                      Muške farmerke {c.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
           </div>
 
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10 grid gap-8 md:grid-cols-2">

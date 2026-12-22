@@ -39,6 +39,24 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [EXIT ili Levi's](/exit-ili-levis): Isti broj struka kao Levi's, najbliži EXIT kroj za Levi's modele, cene sa datumom i izvorom.
 - [Prodajna mesta](/prodajna-mesta): Gradovi u Srbiji, Bosni i Hercegovini i Crnoj Gori u kojima EXIT farmerke prodaju butici i predstavnici.
 
+## Muške farmerke po gradu
+- [Muške farmerke Leskovac](/muske-farmerke-leskovac): dve EXIT radnje, Bulevar Oslobođenja 105 i Južnomoravskih brigada 28.
+- [Muške farmerke Lazarevac](/muske-farmerke-lazarevac): EXIT radnja, Kralja Petra I 7.
+- [Muške farmerke Loznica](/muske-farmerke-loznica): EXIT radnja, Pašićeva 4.
+- [Muške farmerke Zvornik](/muske-farmerke-zvornik): EXIT radnja, Svetog Save 14.
+- [Muške farmerke Vranje](/muske-farmerke-vranje): Exit Shop Vranje, Kralja Stefana Prvovenčanog 117.
+- [Muške farmerke Šid](/muske-farmerke-sid): Boutique EXIT, Karađorđeva 35.
+- [Muške farmerke Bačka Palanka](/muske-farmerke-backa-palanka): Best fashion Exit, Milana Kurepe 1.
+- [Muške farmerke Rožaje](/muske-farmerke-rozaje): EXIT radnja, 30. septembar.
+- [Muške farmerke Bijelo Polje](/muske-farmerke-bijelo-polje): Butik Exit, Ulica slobode.
+- [Muške farmerke Beograd](/muske-farmerke-beograd): online poručivanje, najbliža radnja u Lazarevcu.
+- [Muške farmerke Novi Sad](/muske-farmerke-novi-sad): online poručivanje, najbliža radnja u Bačkoj Palanci.
+- [Muške farmerke Novi Pazar](/muske-farmerke-novi-pazar): EXIT radionica, Save Kovačevića 31b, proba uz najavu.
+- [Muške farmerke Kraljevo](/muske-farmerke-kraljevo): online poručivanje.
+- [Muške farmerke Tutin](/muske-farmerke-tutin): online poručivanje, radionica u Novom Pazaru.
+- [Muške farmerke Sjenica](/muske-farmerke-sjenica): partnerski butik, adresa na Viber/WhatsApp.
+- [Muške farmerke Podgorica](/muske-farmerke-podgorica): partnerski butik, adresa na Viber/WhatsApp.
+
 ## Optional
 - [Media kit](/media-kit): Javne informacije i materijali brenda.
 - [Sitemap](/sitemap.xml): Indeks javnih stranica.

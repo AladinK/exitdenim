@@ -27,6 +27,7 @@ import { Route as KorpaRouteImport } from './routes/korpa'
 import { Route as MediaKitRouteImport } from './routes/media-kit'
 import { Route as MerchantDotxmlRouteImport } from './routes/merchant[.]xml'
 import { Route as MojKrojRouteImport } from './routes/moj-kroj'
+import { Route as MuskeFarmerkeChar123gradChar125RouteImport } from './routes/muske-farmerke-{$grad}'
 import { Route as PostaniPartnerRouteImport } from './routes/postani-partner'
 import { Route as PrivateLabelRouteImport } from './routes/private-label'
 import { Route as PrivatnostRouteImport } from './routes/privatnost'
@@ -142,6 +143,12 @@ const MojKrojRoute = MojKrojRouteImport.update({
   path: '/moj-kroj',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MuskeFarmerkeChar123gradChar125Route =
+  MuskeFarmerkeChar123gradChar125RouteImport.update({
+    id: '/muske-farmerke-{$grad}',
+    path: '/muske-farmerke-{$grad}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PostaniPartnerRoute = PostaniPartnerRouteImport.update({
   id: '/postani-partner',
   path: '/postani-partner',
@@ -287,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
+  '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -331,6 +339,7 @@ export interface FileRoutesByTo {
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
+  '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -377,6 +386,7 @@ export interface FileRoutesById {
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
+  '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
   '/privatnost': typeof PrivatnostRoute
@@ -423,6 +433,7 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
+    | '/muske-farmerke-{$grad}'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
+    | '/muske-farmerke-{$grad}'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -512,6 +524,7 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
+    | '/muske-farmerke-{$grad}'
     | '/postani-partner'
     | '/private-label'
     | '/privatnost'
@@ -558,6 +571,7 @@ export interface RootRouteChildren {
   MediaKitRoute: typeof MediaKitRoute
   MerchantDotxmlRoute: typeof MerchantDotxmlRoute
   MojKrojRoute: typeof MojKrojRoute
+  MuskeFarmerkeChar123gradChar125Route: typeof MuskeFarmerkeChar123gradChar125Route
   PostaniPartnerRoute: typeof PostaniPartnerRoute
   PrivateLabelRoute: typeof PrivateLabelRoute
   PrivatnostRoute: typeof PrivatnostRoute
@@ -707,6 +721,13 @@ declare module '@tanstack/react-router' {
       path: '/moj-kroj'
       fullPath: '/moj-kroj'
       preLoaderRoute: typeof MojKrojRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/muske-farmerke-{$grad}': {
+      id: '/muske-farmerke-{$grad}'
+      path: '/muske-farmerke-{$grad}'
+      fullPath: '/muske-farmerke-{$grad}'
+      preLoaderRoute: typeof MuskeFarmerkeChar123gradChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/postani-partner': {
@@ -923,6 +944,7 @@ const rootRouteChildren: RootRouteChildren = {
   MediaKitRoute: MediaKitRoute,
   MerchantDotxmlRoute: MerchantDotxmlRoute,
   MojKrojRoute: MojKrojRoute,
+  MuskeFarmerkeChar123gradChar125Route: MuskeFarmerkeChar123gradChar125Route,
   PostaniPartnerRoute: PostaniPartnerRoute,
   PrivateLabelRoute: PrivateLabelRoute,
   PrivatnostRoute: PrivatnostRoute,
