@@ -276,7 +276,8 @@ export const LANDING_PAGES: LandingPage[] = [
     description: `${text.split(". ")[0]}. Teksas sa 98% pamuka, od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.`.slice(0, 160),
     h1: `${fit} farmerke`,
     intro: text,
-    match: fitIs(fit),
+    // Samo farmerke: i chino ima Slim kroj, ali ne spada na stranu farmerki.
+    match: (p) => isJeans(p) && fitIs(fit)(p),
     fit,
     sections: [{ h: "Kome odgovara ovaj kroj", p: fitGuidance(fit) ?? text }, FABRIC, MADE],
     faq: COMMON_FAQ,
