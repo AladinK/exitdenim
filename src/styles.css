@@ -575,7 +575,7 @@
 /* Početna, 22. 12. 2026 (za veću prodaju): ponuda 1, 2 i 3 para ispod naslovne (izbor vodi na
    modele, model se otvara sa paketom), izbor nijanse iznad modela, gradovi sa radnjama. Ista
    slova, razmaci i mirne boje kao ostatak prodavnice; bez traka, zvezdica i velikih slova. */
-.exit-offer { display: grid; background: var(--home-paper); }
+.exit-offer { display: grid; background: oklch(.962 .012 78); }
 .exit-offer-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--secondary); }
 .exit-offer-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .exit-offer-body { padding: 48px 20px 52px; }
