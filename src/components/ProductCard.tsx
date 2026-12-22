@@ -10,7 +10,8 @@ import type { ProductWithStock } from "@/lib/products.functions";
 import { useState } from "react";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 
-export function ProductCard({ product, showB2B }: { product: ProductWithStock; showB2B?: boolean }) {
+/** `bundle`: kupac je na početnoj izabrao EXIT DUO (2) ili TRIO (3); strana modela ga otvara već izabranog. */
+export function ProductCard({ product, showB2B, bundle }: { product: ProductWithStock; showB2B?: boolean; bundle?: 2 | 3 }) {
   const stock = (product.stock || {}) as Record<string, number>;
   const sizes = Object.keys(stock).sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
   const soldOut = sizes.length > 0 && !sizes.some((s) => stock[s] > 0);
@@ -33,6 +34,7 @@ export function ProductCard({ product, showB2B }: { product: ProductWithStock; s
     <Link
       to="/proizvod/$slug"
       params={{ slug: product.slug }}
+      search={(bundle ? { paket: bundle } : undefined) as never}
       className="exit-product-card group block focus-visible:outline-none"
       aria-label={label}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}

@@ -2,14 +2,14 @@
 // iz kataloga; boja kruga je ton te nijanse teksasa, bez slike i bez izmišljenih boja.
 // Nijansa bez modela se ne prikazuje, pa nova boja u katalogu ne pravi prazan krug.
 
-export type Shade = { key: string; label: string; swatch: string; note: string; match: string[] };
+export type Shade = { key: string; label: string; swatch: string; match: string[] };
 
 export const SHADES: Shade[] = [
-  { key: "svetla", label: "Svetlo plava", swatch: "#a7bcd4", note: "letnja, isprana, ide uz sve", match: ["svetlo plava", "plava sa ispranim efektom"] },
-  { key: "srednja", label: "Srednje plava", swatch: "#5d7fa8", note: "klasičan teksas za svaki dan", match: ["srednje plava", "plava"] },
-  { key: "tamna", label: "Tamno plava", swatch: "#243450", note: "ozbiljnija, ide i uz sako", match: ["tamno plava", "navy"] },
-  { key: "siva", label: "Siva", swatch: "#80848a", note: "mirna boja, uz crno i belo", match: ["siva", "tamno siva", "grey", "gray"] },
-  { key: "crna", label: "Crna", swatch: "#1d1d20", note: "uvek čista, za dan i veče", match: ["crna", "black"] },
+  { key: "svetla", label: "Svetlo plava", swatch: "#a7bcd4", match: ["svetlo plava", "plava sa ispranim efektom"] },
+  { key: "srednja", label: "Srednje plava", swatch: "#5d7fa8", match: ["srednje plava", "plava"] },
+  { key: "tamna", label: "Tamno plava", swatch: "#243450", match: ["tamno plava", "navy"] },
+  { key: "siva", label: "Siva", swatch: "#80848a", match: ["siva", "tamno siva", "grey", "gray"] },
+  { key: "crna", label: "Crna", swatch: "#1d1d20", match: ["crna", "black"] },
 ];
 
 export function shadeOf(color: string | null | undefined): Shade | null {

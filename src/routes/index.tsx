@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import type { BundleGoal } from "@/components/BundleSelector";
 import { HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";
@@ -110,13 +112,19 @@ function HomePage() {
   const { data: products } = useSuspenseQuery(productsQuery());
   const fits = fitSummary(products);
   const { from } = Route.useLoaderData();
+  const [goal, setGoal] = useState<BundleGoal | null>(null);
+  const pick = (next: BundleGoal) => {
+    setGoal(next);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("modeli")?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  };
   return (
     <Layout>
       <div className="exit-home bg-background">
         <Hero from={from} />
         {/* Odmah ispod naslovne (22. 12. 2026, za veću prodaju): ponuda za 2 i 3 para i ocena kupaca. */}
-        <HomeOffer />
-        <HomeCollection />
+        <HomeOffer goal={goal} onPick={pick} />
+        <HomeCollection goal={goal} onClearGoal={() => setGoal(1)} />
         <CategorySlider />
         <DenimEditorial />
         <section className="exit-cargo-story relative isolate overflow-hidden text-cover-foreground" aria-labelledby="cargo-story-title">

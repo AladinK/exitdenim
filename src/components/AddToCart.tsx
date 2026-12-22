@@ -41,6 +41,14 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
 
   useEffect(() => setMounted(true), []);
 
+  // Paket izabran na početnoj (?paket=2 ili 3): strana se otvara sa njim i predlaže ostale parove.
+  useEffect(() => {
+    const wanted = Number(new URLSearchParams(window.location.search).get("paket"));
+    if (inOffer && (wanted === 2 || wanted === 3)) setGoal(wanted);
+    // Samo pri otvaranju strane.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Sticky mobile bar appears once the inline block scrolls out of view.
   useEffect(() => {
     const el = rootRef.current;
