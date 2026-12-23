@@ -24,6 +24,8 @@ export type CityStore = {
   /** Google Maps place_id radnje; nema ga kad radnja nema Google profil. */
   placeId?: string;
   instagram?: string;
+  /** Šta radnja drži, po njenim objavama na Instagramu i Facebooku (23. 12. 2026). */
+  offer?: string[];
   /** Radno vreme sa Google profila radnje (HOURS_CHECKED). */
   hours?: WeekHours;
 };
@@ -76,6 +78,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 21.9511623,
         placeId: "ChIJRSW77lKdVUcRnHVvXhD52VY",
         instagram: "https://www.instagram.com/exit__shop/",
+        offer: ["Odela i sakoi", "Košulje", "Pantalone", "Kožne cipele i mokasine", "Kaiševi i novčanici"],
         hours: wk("09:00", "21:00", ["09:00", "15:00"]),
       },
       {
@@ -111,6 +114,8 @@ export const CITY_PAGES: CityPage[] = [
         lat: 44.532854,
         lon: 19.2238799,
         placeId: "ChIJl4v8T5lhWUcRS3QW9wDd6-k",
+        instagram: "https://www.instagram.com/exitloznica/",
+        offer: ["Farmerke", "Pantalone", "Odela i sakoi", "Jakne", "Patike i cipele", "Torbe"],
         hours: wk("08:00", "20:00", ["08:00", "18:00"]),
       },
     ],
@@ -134,6 +139,8 @@ export const CITY_PAGES: CityPage[] = [
         lat: 44.3855738,
         lon: 19.1032958,
         placeId: "ChIJ30B0DRBpWUcRgrwXUyLGhxg",
+        instagram: "https://www.instagram.com/exit_shop_zvornik/",
+        offer: ["Odijela", "Košulje", "Farmerke", "Jakne i kaputi", "Patike i cipele", "Ženska garderoba"],
         hours: wk("08:00", "20:00", ["09:00", "18:00"]),
       },
     ],
@@ -149,7 +156,16 @@ export const CITY_PAGES: CityPage[] = [
     name: "Bijeljina",
     inName: "Bijeljini",
     country: "BA",
-    stores: [{ slug: "bijeljina", name: "EXIT Shop", street: "Gavrila Principa 5B", postalCode: "76300" }],
+    stores: [
+      {
+        slug: "bijeljina",
+        name: "EXIT Shop",
+        street: "Gavrila Principa 5B",
+        postalCode: "76300",
+        instagram: "https://www.instagram.com/exit_bijeljina/",
+        offer: ["Farmerke", "Odijela i sakoi", "Košulje", "Džemperi", "Jakne i kaputi", "Patike i cipele"],
+      },
+    ],
     local:
       "EXIT Shop u Bijeljini je u ulici Gavrila Principa 5B. Bijeljina leži između Drine i Save, pa je ova radnja na dohvat ruke i kupcima iz Ugljevika, Janje i ostatka Semberije. Ako vašeg broja nema na polici, pitajte i u EXIT radnji u Zvorniku.",
     near: ["zvornik", "doboj", "loznica"],
@@ -169,6 +185,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 17.3288549,
         placeId: "ChIJXxX6KhsnSxMR-KpOdWhq3TU",
         instagram: "https://www.instagram.com/modnakuca_exit_posusje/",
+        offer: ["Muška odjeća", "Ženska odjeća", "Dječja odjeća", "Odijela", "Obuća", "Torbe"],
         hours: wk("08:30", "20:00", ["08:30", "19:30"]),
       },
     ],
@@ -193,6 +210,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 18.0850858,
         placeId: "ChIJCwxcHACDXkcRNAtq05xADeE",
         instagram: "https://www.instagram.com/exitdoboj/",
+        offer: ["Odijela i sakoi", "Košulje", "Farmerke", "Džemperi", "Kaputi i jakne", "Patike i cipele"],
         hours: wk("09:00", "21:00", ["09:00", "17:00"]),
       },
     ],
@@ -217,6 +235,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 21.8991232,
         placeId: "ChIJnRN9ZoMfVRMRMOZKuDvHLXc",
         instagram: "https://www.instagram.com/butik_exit/",
+        offer: ["Muška garderoba", "Muška obuća", "Ženska garderoba"],
         hours: wk("10:00", "20:00", ["10:00", "16:00"]),
       },
     ],
@@ -240,6 +259,8 @@ export const CITY_PAGES: CityPage[] = [
         lat: 45.1258655,
         lon: 19.2245007,
         placeId: "ChIJMRyHGxmDW0cRJZM67SZ83ps",
+        instagram: "https://www.instagram.com/boutique.exit/",
+        offer: ["Košulje od lana i pamuka", "Džemperi i rolke", "Jakne i prsluci", "Muška i ženska garderoba"],
         hours: wk("08:00", "20:00", ["08:00", "14:00"]),
       },
     ],
@@ -284,6 +305,8 @@ export const CITY_PAGES: CityPage[] = [
         lat: 43.0347565,
         lon: 19.747273,
         placeId: "ChIJAZ0BnlCjUhMRH7d1Qd12mGU",
+        instagram: "https://www.instagram.com/exit.shop/",
+        offer: ["Farmerke", "Odijela", "Jakne", "Duksevi", "Patike i cipele"],
         hours: wk("09:00", "21:00", null),
       },
     ],

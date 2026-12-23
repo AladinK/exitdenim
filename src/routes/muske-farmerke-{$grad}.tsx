@@ -11,6 +11,7 @@ import {
   type CityPage,
   type CityStore,
 } from "@/lib/gradovi";
+import { storeMedia } from "@/lib/radnje-foto";
 
 // Gradske stranice „Muške farmerke <grad>“. Podaci i pravila su u src/lib/gradovi.ts.
 
@@ -139,6 +140,7 @@ export const Route = createFileRoute("/muske-farmerke-{$grad}")({
         },
         ...(s.lat && s.lon ? { geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lon } } : {}),
         url,
+        ...(storeMedia(s.slug) ? { image: `${BRAND.url}${storeMedia(s.slug)!.photos[0].src}` } : {}),
         hasMap: mapsUrl(s, city.name),
         ...(s.phoneE164 ? { telephone: s.phoneE164 } : {}),
         ...(s.instagram ? { sameAs: [s.instagram] } : {}),
@@ -160,6 +162,7 @@ export const Route = createFileRoute("/muske-farmerke-{$grad}")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
+        ...city.stores.flatMap((s) => storeMedia(s.slug) ?? []).slice(0, 1).map((m) => ({ property: "og:image", content: `${BRAND.url}${m.share}` })),
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -205,8 +208,16 @@ function CityPageView() {
                 {city.stores.length > 1 ? `EXIT radnje u ${city.inName}` : `EXIT radnja u ${city.inName}`}
               </h2>
               <ul className="mt-5 grid gap-5 md:grid-cols-2">
-                {city.stores.map((s) => (
-                  <li key={s.street} className="rounded-[var(--radius-card,12px)] border border-border p-6">
+                {city.stores.map((s) => {
+                  const photo = storeMedia(s.slug)?.photos[0];
+                  return (
+                  <li key={s.street} className="exit-store-card rounded-[var(--radius-card,12px)] border border-border">
+                    {photo && (
+                      <Link to="/radnja/$slug" params={{ slug: s.slug }} tabIndex={-1} aria-hidden="true">
+                        <img src={photo.small} width={photo.width} height={photo.height} alt={photo.alt} decoding="async" />
+                      </Link>
+                    )}
+                    <div className="p-6">
                     <h3 className="text-lg font-semibold">
                       <Link to="/radnja/$slug" params={{ slug: s.slug }} className="hover:underline underline-offset-4">{s.name}</Link>
                     </h3>
@@ -220,14 +231,16 @@ function CityPageView() {
                       </p>
                     )}
                     <div className="mt-4 flex flex-wrap gap-3">
-                      <Link to="/radnja/$slug" params={{ slug: s.slug }} className="btn-primary">Radno vreme i kontakt</Link>
+                      <Link to="/radnja/$slug" params={{ slug: s.slug }} className="btn-primary">Stranica radnje</Link>
                       <a href={mapsUrl(s, city.name)} className="btn-outline" target="_blank" rel="noopener">Otvori na mapi</a>
                       {s.instagram && (
                         <a href={s.instagram} className="btn-outline" target="_blank" rel="noopener">Instagram</a>
                       )}
                     </div>
+                    </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </>
           )}

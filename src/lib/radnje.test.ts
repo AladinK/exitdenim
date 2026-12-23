@@ -1,5 +1,8 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CITY_PAGES, REMOVED_CITY_SLUGS, findStore, storePath } from "./gradovi";
+import { STORE_MEDIA } from "./radnje-foto";
 
 describe("stranice radnji", () => {
   const stores = CITY_PAGES.flatMap((c) => c.stores);
@@ -29,5 +32,16 @@ describe("stranice radnji", () => {
 
   it("Lazarevac i Rožaje nisu na spisku (vlasnik, 23. 12. 2026)", () => {
     for (const slug of REMOVED_CITY_SLUGS) expect(CITY_PAGES.some((c) => c.slug === slug)).toBe(false);
+  });
+
+  it("fotografije radnji pripadaju postojećoj radnji i postoje kao fajlovi", () => {
+    for (const [slug, media] of Object.entries(STORE_MEDIA)) {
+      expect(findStore(slug)).toBeDefined();
+      const files = [...media.photos.flatMap((p) => [p.src, p.small]), media.share, ...(media.video ? [media.video.src] : [])];
+      for (const f of files) {
+        expect(f.startsWith(`/media/radnje/${slug}/`)).toBe(true);
+        expect(existsSync(path.join(process.cwd(), "public", f)), f).toBe(true);
+      }
+    }
   });
 });

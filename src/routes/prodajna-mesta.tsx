@@ -9,6 +9,7 @@ import {
   type Place,
 } from "@/lib/prodajna-mesta";
 import { CITY_PAGES } from "@/lib/gradovi";
+import { storeMedia } from "@/lib/radnje-foto";
 import {
   CONTEXT_PATH,
   MAP_HEIGHT,
@@ -194,6 +195,20 @@ function ProdajnaMesta() {
 
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
             <h2 className="eyebrow">EXIT radnje: adresa, telefon i radno vreme</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-5">
+              {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s, photo: storeMedia(s.slug)?.photos[0] })))
+                .filter(({ photo }) => photo)
+                .map(({ c, s, photo }) => (
+                  <li key={s.slug} className="exit-store-card">
+                    <Link to="/radnja/$slug" params={{ slug: s.slug }} className="block text-sm">
+                      <img src={photo!.small} width={photo!.width} height={photo!.height} alt={photo!.alt} loading="lazy" decoding="async" />
+                      <span className="mt-2 block font-semibold">{c.name}</span>
+                      <span className="block text-foreground/60">{s.name}, {s.street}</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+            <p className="mt-10 text-sm font-semibold">Sve radnje</p>
             <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm md:grid-cols-2">
               {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s })))
                 .sort((a, b) => a.c.name.localeCompare(b.c.name, "sr"))
