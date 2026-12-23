@@ -698,8 +698,6 @@
 .exit-product-detail > div:last-child { background: var(--background); }
 .exit-product-gallery > div:first-child { border-radius: 8px; overflow: hidden; }
 .exit-product-gallery > div:first-child > span:first-of-type { border-radius: 5px; }
-.exit-purchase-controls button[aria-label^="Veličina"] { border-radius: 50%; width: 44px; height: 44px; min-width: 44px; padding: 0; font-size: 12px; box-shadow: none; }
-.exit-purchase-controls > button { border-radius: 8px; min-height: 48px; text-transform: none; box-shadow: none; }
 .storefront .btn-primary, .storefront .btn-accent, .storefront .btn-outline { border-radius: 8px; text-transform: none; font-size: 13px; padding: 12px 18px; }
 .storefront .btn-primary, .storefront .btn-accent { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 .storefront .eyebrow { font-family: var(--font-sans); font-size: 11px; text-transform: none; }
@@ -1208,22 +1206,6 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 .exit-saving b { font-weight: 700; white-space: nowrap; }
 .exit-saving-chip { display: inline-block; margin-top: 10px; padding: 4px 8px; border-radius: 4px; background: var(--action-soft); font-size: 13px; }
 .exit-price-page .exit-price-later { font-size: 14px; }
-.exit-bundles { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
-.exit-bundles-title { padding: 0; font-size: 13px; line-height: 1.3; font-weight: 600; }
-.exit-bundles-list { margin-top: 8px; display: grid; gap: 8px; }
-.exit-bundle { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; column-gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
-.exit-bundle[data-kind="duo"] { border-color: color-mix(in oklch, var(--action) 55%, var(--border)); background: var(--action-soft); }
-.exit-bundle[data-checked] { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); }
-.exit-bundle:has(:focus-visible) { outline: 2px solid var(--foreground); outline-offset: 2px; }
-.exit-bundle-radio { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--foreground); }
-.exit-bundle-body { display: grid; gap: 2px; min-width: 0; }
-.exit-bundle-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.exit-bundle-name { font-size: 14px; line-height: 1.3; font-weight: 700; }
-.exit-bundle-tag { padding: 2px 6px; border-radius: 4px; background: var(--foreground); color: var(--background); font-size: 10.5px; line-height: 1.3; font-weight: 600; }
-.exit-bundle-detail { font-size: 12.5px; line-height: 1.4; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.exit-bundle-save { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-.exit-bundle-best { font-size: 12px; line-height: 1.35; font-weight: 600; }
-.exit-bundle-price { font-size: 16px; line-height: 1.3; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Predloženi parovi za paket (sistem ih bira sam: kroj koji kupac gleda, njegov broj). */
 .exit-partners { margin: -10px 0 22px; }
 .exit-partners-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -1241,24 +1223,86 @@ a.exit-step-label { text-decoration: underline; text-underline-offset: 3px; text
 .exit-partner-swap svg { width: 13px; height: 13px; }
 .exit-partner-swap:hover { color: var(--foreground); }
 .exit-partners-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
-.exit-bundles-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
 .exit-sum-saved { display: flex; justify-content: flex-end; }
 .exit-sum-saved dd { margin: 0; }
 .exit-upsell-on { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--action-text); }
 .exit-upsell-on svg { width: 14px; height: 14px; flex-shrink: 0; }
 h2.exit-upsell-sub { margin-top: 0; font-weight: 400; }
 .exit-upsell-inpack { display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--action-text); }
-.exit-trust-row { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.exit-trust-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; }
-.exit-trust-item svg { width: 18px; height: 18px; }
-.exit-trust-item small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted-foreground); }
-.exit-value { margin-top: 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
-.exit-value h2 { font-size: 15px; font-weight: 700; line-height: 1.3; }
-.exit-value ul { margin-top: 12px; display: grid; gap: 10px; }
-.exit-value li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; }
+.exit-value ul { display: grid; gap: 10px; }
+.exit-value li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; }
 .exit-value li > svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
-.exit-value small { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--muted-foreground); }
+.exit-value small { display: block; margin-top: 1px; font-size: 13px; line-height: 1.4; color: var(--muted-foreground); }
 .exit-value a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kupovina u koracima na stranici proizvoda (vlasnik, 23. 12. 2026: „ekstremno laka i
+   pregledna“). Otvoren je jedan korak; završen je jedan red. Zeleno je samo dugme koje vodi
+   dalje. Kao i blok „Korpa i kasa“, van Tailwind sloja je: bez utility razmaka na ovim klasama. */
+.exit-buy { margin-top: 24px; scroll-margin-top: 80px; }
+.exit-buy-steps { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
+.exit-buy-step + .exit-buy-step { border-top: 1px solid var(--border); }
+.exit-buy-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 0 16px; border: 0; background: none; text-align: left; color: var(--foreground); }
+button.exit-buy-head { cursor: pointer; }
+button.exit-buy-head:hover .exit-buy-change { color: var(--foreground); }
+.exit-buy-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--border); font-size: 14px; line-height: 1; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.exit-buy-mark svg { width: 16px; height: 16px; stroke-width: 2.5; }
+.exit-buy-step[data-open="true"] .exit-buy-mark { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+.exit-buy-step[data-done] .exit-buy-mark { background: var(--action-soft); border-color: transparent; color: var(--action-text); }
+.exit-buy .exit-buy-title { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 400; color: var(--muted-foreground); outline: none; }
+.exit-buy .exit-buy-step[data-open="true"] .exit-buy-title { font-size: 18px; font-weight: 700; color: var(--foreground); }
+.exit-buy-value { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exit-buy-value small { font-size: 13px; font-weight: 400; color: var(--muted-foreground); }
+.exit-buy-change { flex: none; font-size: 14px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 3px; }
+.exit-buy-panel { padding: 4px 16px 20px; }
+.exit-buy-panel[hidden] { display: none; }
+.exit-buy-step[data-open="true"] .exit-buy-panel { animation: exit-buy-in .22s cubic-bezier(.16, 1, .3, 1); }
+@keyframes exit-buy-in { from { opacity: 0; transform: translateY(6px); } }
+.exit-buy-sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.exit-buy-sizes button { height: 56px; border: 1px solid oklch(.8 0 0); border-radius: 8px; background: #fff; color: var(--foreground); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; transition: border-color .15s ease, background-color .15s ease; }
+.exit-buy-sizes button:hover:not(:disabled) { border-color: var(--foreground); }
+.exit-buy-sizes button:active:not(:disabled) { background: var(--secondary); }
+.exit-buy-sizes button[aria-pressed="true"] { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.exit-buy-sizes button:disabled { border-color: var(--border); background: var(--secondary); color: var(--muted-foreground); font-weight: 400; text-decoration: line-through; cursor: not-allowed; }
+.exit-buy-alert { margin-top: 12px; font-size: 14px; line-height: 1.4; font-weight: 600; }
+.exit-buy-few { margin-top: 12px; font-size: 14px; line-height: 1.4; }
+.exit-buy-help { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 0 -10px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; color: var(--action-text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.exit-buy-pairs { display: grid; gap: 8px; }
+.exit-buy-pairs button { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 12px 8px 16px; border: 1px solid oklch(.8 0 0); border-radius: 8px; background: #fff; color: var(--foreground); text-align: left; cursor: pointer; touch-action: manipulation; transition: border-color .15s ease; }
+.exit-buy-pairs button:hover { border-color: var(--foreground); }
+.exit-buy-pairs button[aria-pressed="true"] { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); }
+.exit-buy-pairs-name { flex: 1; min-width: 0; font-size: 17px; line-height: 1.25; font-weight: 600; }
+.exit-buy-pairs-name small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--action-text); font-variant-numeric: tabular-nums; }
+.exit-buy-pairs b { font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exit-buy-pairs svg { flex: none; width: 18px; height: 18px; color: var(--muted-foreground); }
+.exit-buy .exit-partners { margin: 16px 0 0; }
+.exit-buy button.exit-buy-main, .exit-buy button.exit-buy-second { width: 100%; height: 56px; margin-top: 16px; border-radius: 8px; font-size: 17px; font-weight: 700 !important; letter-spacing: 0; text-transform: none; }
+.exit-buy button.exit-buy-second { height: 48px; margin-top: 8px; font-size: 15px; font-weight: 500 !important; }
+.exit-buy-lines { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.exit-buy-lines li { display: flex; align-items: center; gap: 12px; }
+.exit-buy-photo { flex: none; display: block; width: 48px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--secondary); }
+.exit-buy-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exit-buy-line-name { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.exit-buy-line-name small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }
+.exit-buy-line-price { font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exit-buy-sum { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 6px; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.exit-buy-sum div { display: flex; justify-content: space-between; gap: 16px; }
+.exit-buy-sum dd { margin: 0; }
+.exit-buy-sum [data-saved] { color: var(--action-text); }
+.exit-buy-sum [data-total] { margin-top: 2px; align-items: baseline; font-size: 16px; font-weight: 700; }
+.exit-buy-sum [data-total] dd { font-size: 22px; }
+.exit-buy-sure { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.exit-fit-more { margin-top: 12px; }
+.exit-fit-more > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 14px; color: var(--foreground); cursor: pointer; list-style: none; }
+.exit-fit-more > summary::-webkit-details-marker { display: none; }
+.exit-fit-more > summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted-foreground); }
+.exit-fit-more[open] > summary::after { content: "−"; }
+.exit-buy-bar { --foreground: oklch(.17 0 0); --muted-foreground: oklch(.46 0 0); --border: oklch(.88 0 0); font-family: Arial, Helvetica, sans-serif; font-feature-settings: normal; position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #fff; transform: translateY(100%); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.exit-buy-bar[data-show] { transform: none; }
+.exit-buy-bar-price { flex: none; }
+.exit-buy-bar-price small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted-foreground); }
+.exit-buy-bar button { flex: 1; height: 52px; background: var(--action); color: var(--action-foreground); border-radius: 8px; font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+@media (min-width: 1024px) { .exit-buy-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .exit-buy-step[data-open="true"] .exit-buy-panel { animation: none; } .exit-buy-bar { transition: none; } }
 
 /* Pretraga u zaglavlju: brze pretrage ispod polja (krojevi i boje iz ponude). */
 .exit-quick-search { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

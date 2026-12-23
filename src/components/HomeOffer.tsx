@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { bundleOptions, BUNDLE_BASE_PRICE } from "@/lib/bundle-pricing";
 import { SIZE_EXCHANGE } from "@/lib/brand";
-import type { BundleGoal } from "@/components/BundleSelector";
+import type { BundleGoal } from "@/components/AddToCart";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("sr-RS");
 

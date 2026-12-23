@@ -149,6 +149,13 @@
 - Preview builds (`VERCEL_ENV=preview`) load `/img/...` photos from `https://www.exit.fashion` (`VITE_IMG_ORIGIN`, `SmartImg`), so a preview looks like the shop; production is unchanged.
 - Preview deployments have no Supabase secret key: `/img/...` answers 503 and the site assets are empty there. For before/after screenshots of a preview, point those images at `https://www.exit.fashion`.
 
+## Product page: buying in steps (owner, 23 Dec 2026)
+
+- The owner: „kad čovek uđe u produkt, ima previše informacija, gubi se… prebaciti purchasing u stepove, ekstremno laka i pregledna“. Under the name and price stands one card with three steps (`AddToCart.tsx`, `.exit-buy-*`), only one open at a time: 1 „Izaberite broj“, 2 „Koliko pari želite?“ (1 / 2 / 3 pairs with prices from `bundle-pricing.ts`), 3 „Proverite i poručite“ (photo, size, saving, delivery, total, „Naruči odmah“ and a quiet „Dodaj u korpu“). A model outside the bundle offer has steps 1 and 3 only. Tapping a size or „1 par“ moves on by itself; a finished step is one line with „Promeni“. 2 or 3 pairs first show the suggested pairs, then „Nastavi“.
+- A known size (advisor or last choice) finishes step 1 by itself and says why („po vašim merama“, „kao prošli put“). The advisor is folded behind „Ne znam svoj broj“; it stays mounted while folded so it can preselect, but while it is open it never picks or moves a step for the customer: he presses „Uzmi broj 34“. Build, waist and the fit report are folded inside it.
+- One green button at a time, sizes 56 px, main text at least 14 px. On phones a bottom bar (price, one button) shows until the steps are on screen. No thumbnails under the photo on phones (the counter stays), so price and steps sit higher.
+- Everything else is folded in five plain sections below: Opis i materijal, Kome odgovara ovaj kroj, Dostava plaćanje i zamena broja, Šta dobijate za X din, Slični modeli i saveti. Do not add open blocks, tiles or badges around the steps. The introductory-price line under the price must stay. This replaces older notes about `BundleSelector` (three rows, „Preporučeno“), the three trust tiles and the always-visible advisor.
+
 ## Size and fit finder (/moj-kroj, owner 15 Dec 2026)
 
 - „Pronađi svoj kroj“ (hero, the service line under it) opens `/moj-kroj` (`src/components/finder/KrojFinder.tsx`, rules in `src/lib/kroj-finder.ts`). It looks like the rest of the store (owner, 16 Dec 2026: „da se sve globalizuje“): the category-page heading, bordered panels like the product-page advisor, the same sliders, outline choice buttons and green action button, and `ProductCard` for the models.

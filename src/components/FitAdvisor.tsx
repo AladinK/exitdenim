@@ -58,7 +58,8 @@ function useSettled<T>(value: T, ms: number): T {
 }
 
 /**
- * Savetnik za broj i kroj (vlasnik, 4. 12. 2026): uvek vidljiv ispod izbora broja. Kupac
+ * Savetnik za broj i kroj (vlasnik, 4. 12. 2026): otvara se u prvom koraku kupovine
+ * („Ne znam svoj broj“, 23. 12. 2026). Kupac
  * klizačima podesi visinu i težinu (po želji i obim struka), izabere građu i kako voli da
  * farmerke sede, a figura u farmerkama ovog modela se menja uživo pored modela od 195 cm.
  * Preporučuje broj (dugme ga bira) i kroj; ispod 185 cm prvo Cropped. Unos se pamti na uređaju.
@@ -215,12 +216,10 @@ export function FitAdvisor({
   const figureLabel = `Ilustracija: figura visine ${body.height} cm u ovom modelu${modelHeight ? `, pored modela sa fotografija visokog ${modelHeight} cm` : ""}.`;
 
   return (
-    <section className="exit-fit mt-5 border border-border p-4" aria-labelledby="exit-fit-title">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="exit-fit-title" className="text-[11px] font-semibold uppercase tracking-[0.16em]">
-          Pronađite svoj broj i kroj
-        </h2>
-      </div>
+    <section className="exit-fit mt-4 border-t border-border pt-4" aria-labelledby="exit-fit-title">
+      <h3 id="exit-fit-title" className="text-[15px] font-semibold">
+        Podesite visinu i težinu
+      </h3>
 
       <div className="mt-3 grid grid-cols-[104px_1fr] gap-4 sm:grid-cols-[124px_1fr]">
         <div>
@@ -289,9 +288,38 @@ export function FitAdvisor({
               hint="Izmerite tamo gde nosite farmerke."
             />
           )}
+        </div>
+      </div>
+
+      {/* Većini su dovoljne visina i težina; građa i obim struka su za one koji žele preciznije. */}
+      <details className="exit-fit-more">
+        <summary>Preciznije: građa i obim struka</summary>
+        <div className="mt-1 space-y-2">
+          {!useWaist && (
+            <Choice
+              label="Stomak"
+              options={TUMMY}
+              value={body.tummy}
+              onChange={(tummy) => update({ tummy })}
+            />
+          )}
+          {isJeans && (
+            <Choice
+              label="Butine"
+              options={THIGHS}
+              value={body.thighs}
+              onChange={(thighs) => update({ thighs })}
+            />
+          )}
+          <Choice
+            label="Da sede"
+            options={PREFS}
+            value={body.pref}
+            onChange={(pref) => update({ pref })}
+          />
           <button
             type="button"
-            className="text-[11px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
             onClick={() => {
               const next = !useWaist;
               setUseWaist(next);
@@ -302,32 +330,7 @@ export function FitAdvisor({
             {useWaist ? "Ne znam obim struka" : "Znam obim struka (tačniji broj)"}
           </button>
         </div>
-      </div>
-
-      <div className="mt-4 space-y-2">
-        {!useWaist && (
-          <Choice
-            label="Stomak"
-            options={TUMMY}
-            value={body.tummy}
-            onChange={(tummy) => update({ tummy })}
-          />
-        )}
-        {isJeans && (
-          <Choice
-            label="Butine"
-            options={THIGHS}
-            value={body.thighs}
-            onChange={(thighs) => update({ thighs })}
-          />
-        )}
-        <Choice
-          label="Da sede"
-          options={PREFS}
-          value={body.pref}
-          onChange={(pref) => update({ pref })}
-        />
-      </div>
+      </details>
 
       <div
         className={`mt-4 border-t border-border pt-4 transition-opacity duration-200 ${pending ? "opacity-60" : ""}`}
@@ -341,36 +344,24 @@ export function FitAdvisor({
           </p>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Vaš broj
-                </div>
-                <div
-                  key={size.ideal}
-                  className="text-3xl font-semibold tabular-nums animate-in fade-in duration-300"
-                >
-                  {size.ideal}
-                </div>
-              </div>
-              {size.size ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  aria-pressed={picked === size.size}
-                  onClick={() => onPick(size.size!)}
-                  className="px-4 py-2.5 text-[13px]"
-                >
-                  {picked === size.size ? `Izabran broj ${size.size}` : `Izaberi broj ${size.size}`}
-                </Button>
-              ) : (
-                <span className="max-w-[55%] text-right text-[12px] text-muted-foreground">
-                  Ovaj model u tom broju trenutno nemamo.
-                </span>
-              )}
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[15px] text-muted-foreground">Vaš broj</span>
+              <span
+                key={size.ideal}
+                className="text-4xl font-bold tabular-nums animate-in fade-in duration-300"
+              >
+                {size.ideal}
+              </span>
             </div>
+            {size.size ? (
+              <Button type="button" onClick={() => onPick(size.size!)} className="exit-buy-main">
+                Uzmi broj {size.size}
+              </Button>
+            ) : (
+              <p className="mt-2 text-[14px]">Ovaj model u tom broju trenutno nemamo.</p>
+            )}
             {exact && exact.size.usual !== exact.size.ideal && (
-              <p className="mt-1 text-[12px] text-muted-foreground">
+              <p className="mt-1 text-[13px] text-muted-foreground">
                 Vaš uobičajeni broj je {exact.size.usual}, ali ovaj kroj je uži u struku, pa vam
                 treba {exact.size.ideal}.
               </p>
@@ -405,113 +396,115 @@ export function FitAdvisor({
               </p>
             )}
 
-            {exact && (
-              <div className="mt-3">
-                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Po merama našeg kroja
+            <details className="exit-fit-more">
+              <summary>Kako će vam stajati ovaj kroj</summary>
+              {exact && (
+                <div className="mt-1">
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    Po merama našeg kroja
+                  </div>
+                  <dl className="mt-1.5 space-y-1 text-[13px]">
+                    {(
+                      [
+                        ["Struk", exact.zones.struk],
+                        ["Sedište", exact.zones.sediste],
+                        ["Butina", exact.zones.butina],
+                        ["Dužina", exact.zones.duzina],
+                      ] as const
+                    ).map(([label, value]) => (
+                      <div key={label} className="grid grid-cols-[56px_1fr] gap-2">
+                        <dt className="text-muted-foreground">{label}</dt>
+                        <dd className="font-semibold">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-                <dl className="mt-1.5 space-y-1 text-[13px]">
-                  {(
-                    [
-                      ["Struk", exact.zones.struk],
-                      ["Sedište", exact.zones.sediste],
-                      ["Butina", exact.zones.butina],
-                      ["Dužina", exact.zones.duzina],
-                    ] as const
-                  ).map(([label, value]) => (
-                    <div key={label} className="grid grid-cols-[56px_1fr] gap-2">
-                      <dt className="text-muted-foreground">{label}</dt>
-                      <dd className="font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
+              )}
 
-            {fits.length > 0 && (
-              <div className="mt-3">
-                <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Krojevi za vas
-                </div>
-                <ol className="mt-1.5 space-y-1">
-                  {fits.map((f, i) => {
-                    const own = f.fit === product.fit;
-                    const shown = shownFit === f.fit;
-                    return (
-                      <li key={f.fit} className="flex items-stretch gap-1.5">
-                        <button
-                          type="button"
-                          aria-pressed={shown}
-                          onClick={() => setPreviewFit(own ? null : f.fit)}
-                          className={`flex min-w-0 flex-1 items-baseline gap-2 border px-2 py-1.5 text-left text-[13px] transition-colors ${shown ? "border-[var(--action)] bg-[var(--action-soft)]" : "border-transparent hover:border-border"}`}
-                        >
-                          <span className="w-4 shrink-0 tabular-nums text-muted-foreground">
-                            {i + 1}.
-                          </span>
-                          <span className="min-w-0">
-                            <span className="font-semibold">{f.fit}</span>
-                            {own && <span className="text-muted-foreground"> (ovaj model)</span>}
-                            <span className="text-muted-foreground"> · {f.why}</span>
-                          </span>
-                        </button>
-                        {!own && fitPath(f.fit) && (
-                          <Link
-                            to={fitPath(f.fit)!}
-                            className="flex shrink-0 items-center gap-1 px-1.5 text-[12px] font-semibold underline underline-offset-4"
-                            aria-label={`${f.fit} modeli`}
+              {fits.length > 0 && (
+                <div className="mt-3">
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    Krojevi za vas
+                  </div>
+                  <ol className="mt-1.5 space-y-1">
+                    {fits.map((f, i) => {
+                      const own = f.fit === product.fit;
+                      const shown = shownFit === f.fit;
+                      return (
+                        <li key={f.fit} className="flex items-stretch gap-1.5">
+                          <button
+                            type="button"
+                            aria-pressed={shown}
+                            onClick={() => setPreviewFit(own ? null : f.fit)}
+                            className={`flex min-w-0 flex-1 items-baseline gap-2 border px-2 py-1.5 text-left text-[13px] transition-colors ${shown ? "border-[var(--action)] bg-[var(--action-soft)]" : "border-transparent hover:border-border"}`}
                           >
-                            Modeli <ArrowRight className="h-3 w-3" aria-hidden />
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Dodirnite kroj da ga vidite na figuri.
-                </p>
-              </div>
-            )}
+                            <span className="w-4 shrink-0 tabular-nums text-muted-foreground">
+                              {i + 1}.
+                            </span>
+                            <span className="min-w-0">
+                              <span className="font-semibold">{f.fit}</span>
+                              {own && <span className="text-muted-foreground"> (ovaj model)</span>}
+                              <span className="text-muted-foreground"> · {f.why}</span>
+                            </span>
+                          </button>
+                          {!own && fitPath(f.fit) && (
+                            <Link
+                              to={fitPath(f.fit)!}
+                              className="flex shrink-0 items-center gap-1 px-1.5 text-[12px] font-semibold underline underline-offset-4"
+                              aria-label={`${f.fit} modeli`}
+                            >
+                              Modeli <ArrowRight className="h-3 w-3" aria-hidden />
+                            </Link>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    Dodirnite kroj da ga vidite na figuri.
+                  </p>
+                </div>
+              )}
 
-            {suggestions.length > 0 && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {suggestions.map((p) => (
-                  <Link
-                    key={p.id}
-                    to="/proizvod/$slug"
-                    params={{ slug: p.slug }}
-                    className="group flex items-center gap-2 border border-border p-2 hover:border-foreground"
-                  >
-                    {p.image_url && (
-                      <SmartImg
-                        src={p.image_url}
-                        widths={[96, 192]}
-                        sizes="44px"
-                        alt=""
-                        className="h-14 w-11 shrink-0 bg-secondary object-cover"
-                      />
-                    )}
-                    <span className="min-w-0 text-[12px] leading-tight">
-                      <span className="line-clamp-2">{p.name}</span>
-                      <span className="mt-0.5 flex items-center gap-1 font-semibold tabular-nums">
-                        {Number(p.retail).toLocaleString("sr-RS")} din
-                        <ArrowRight
-                          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden
+              {suggestions.length > 0 && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {suggestions.map((p) => (
+                    <Link
+                      key={p.id}
+                      to="/proizvod/$slug"
+                      params={{ slug: p.slug }}
+                      className="group flex items-center gap-2 border border-border p-2 hover:border-foreground"
+                    >
+                      {p.image_url && (
+                        <SmartImg
+                          src={p.image_url}
+                          widths={[96, 192]}
+                          sizes="44px"
+                          alt=""
+                          className="h-14 w-11 shrink-0 bg-secondary object-cover"
                         />
+                      )}
+                      <span className="min-w-0 text-[12px] leading-tight">
+                        <span className="line-clamp-2">{p.name}</span>
+                        <span className="mt-0.5 flex items-center gap-1 font-semibold tabular-nums">
+                          {Number(p.retail).toLocaleString("sr-RS")} din
+                          <ArrowRight
+                            className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden
+                          />
+                        </span>
                       </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </details>
           </>
         )}
       </div>
 
       <p className="mt-4 text-[12px] text-muted-foreground">
-        Naši brojevi prate Levi's: ako nosite Levi's farmerke, uzmite isti broj. Niste sigurni?
-        Pišite na Viber/WhatsApp{" "}
+        {isJeans && "Nosite Levi's? Uzmite isti broj. "}Niste sigurni? Pišite na Viber/WhatsApp{" "}
         <a href="tel:+381653716716" className="text-foreground underline underline-offset-4">
           065 371 6716
         </a>
@@ -543,7 +536,7 @@ function Range({
   const fill = ((value - min) / (max - min)) * 100;
   return (
     <div>
-      <div className="flex items-baseline justify-between text-[12px]">
+      <div className="flex items-baseline justify-between text-[14px]">
         <label htmlFor={id} className="text-muted-foreground">
           {label}
         </label>

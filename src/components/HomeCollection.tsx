@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { soldOut } from "@/lib/home-content";
 import { SHADES, shadeOf } from "@/lib/shades";
 import { BUNDLE_BASE_TOTALS } from "@/lib/bundle-pricing";
-import type { BundleGoal } from "@/components/BundleSelector";
+import type { BundleGoal } from "@/components/AddToCart";
 
 const FILTERS = [
   { label: "Svi krojevi", fits: [] },

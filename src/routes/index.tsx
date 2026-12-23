@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import type { BundleGoal } from "@/components/BundleSelector";
+import type { BundleGoal } from "@/components/AddToCart";
 import { HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
 import { EcoProduction } from "@/components/EcoProduction";
 import { HomeCollection } from "@/components/HomeCollection";

@@ -18,7 +18,7 @@ import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import { useAuth } from "@/hooks/useAuth";
-import { productBadge } from "@/lib/sale";
+import { din, productBadge } from "@/lib/sale";
 import { ValueBox } from "@/components/ProductValue";
 import { PricingDisplay } from "@/components/PricingDisplay";
 import { productAlt, productKind, fitPath, categoryLink } from "@/lib/seo-labels";
@@ -171,8 +171,8 @@ function ProductDetail() {
 
   return (
     <Layout>
-      <div className="container-x pt-10">
-        <Link to="/katalog" className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors">
+      <div className="container-x pt-4 lg:pt-8">
+        <Link to="/katalog" className="min-h-8 text-[13px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors">
           <ChevronLeft className="w-3.5 h-3.5" /> Nazad na katalog
         </Link>
 
@@ -196,11 +196,12 @@ function ProductDetail() {
 
         {/* Info Panel */}
         <div className="min-w-0 px-5 md:px-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-          <div className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-            {product.category} · {product.fit} fit
-          </div>
-          <h1 className="mt-2 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05]">{product.name}</h1>
-          <div className="mt-1.5 text-sm text-muted-foreground">{product.color}</div>
+          <h1 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05]">{product.name}</h1>
+          <p className="mt-1.5 text-[15px] text-muted-foreground">
+            {[product.fit && product.fit !== "Cargo" ? `${product.fit} kroj` : null, product.color]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
 
           <PricingDisplay
             product={product}
@@ -212,16 +213,19 @@ function ProductDetail() {
             )}
           />
 
-          <div className="mt-5">
-            {/* key: nov model počinje bez izabranog broja i paketa prethodnog modela. */}
-            <AddToCart key={product.id} product={product} />
-          </div>
+          {/* key: nov model počinje bez izabranog broja i paketa prethodnog modela. */}
+          <AddToCart key={product.id} product={product} />
 
-          <ValueBox product={product} />
-
-          <div className="mt-6 border-t border-border">
-            <Section title="Opis" open>
+          {/* Sve ostalo je sklopljeno: kupac otvara samo ono što ga zanima. */}
+          <div className="mt-6">
+            <Section title="Opis i materijal">
               <p className="leading-relaxed text-foreground/80">{product.description}</p>
+              <dl className="mt-5 grid grid-cols-2 gap-4">
+                <Spec label="Sastav" value={product.fabric} />
+                <Spec label="Težina" value={product.weight} />
+                <Spec label="Šifra" value={product.sku} />
+                {inseamText && <Spec label="Dužina nogavice" value={inseamText} />}
+              </dl>
             </Section>
             {fitGuidance(product.fit) && (
               <Section title="Kome odgovara ovaj kroj">
@@ -229,32 +233,7 @@ function ProductDetail() {
                 <Link to="/vodic-za-farmerke" hash="krojevi" className="mt-3 inline-block underline underline-offset-4">Uporedite krojeve i proverite mere pre poručivanja</Link>
               </Section>
             )}
-            <Section title="Detalji i materijal">
-              <dl className="grid grid-cols-2 gap-4">
-                <Spec label="Kroj" value={`${product.fit} fit`} />
-                <Spec label="Sastav" value={product.fabric} />
-                <Spec label="Težina" value={product.weight} />
-                <Spec label="Šifra" value={product.sku} />
-                {inseamText && <Spec label="Dužina nogavice" value={inseamText} />}
-              </dl>
-            </Section>
-            <Section title="Ekološki pristup proizvodnji">
-              <p className="leading-relaxed text-foreground/80">
-                U EXIT proizvodnji koristimo inovativnu lasersku tehnologiju španske kompanije Jeanologia kao deo našeg ekološkog pristupa obradi denima.
-              </p>
-              <Link to="/proizvodnja" className="mt-3 inline-block underline underline-offset-4">Više o našoj proizvodnji</Link>
-            </Section>
-            <Section title="Slični modeli i saveti">
-              <ul className="space-y-2 text-sm">
-                {fitPath(product.fit) && fitPath(product.fit) !== categoryLink(product).to && (
-                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">Sve {product.fit} farmerke</Link></li>
-                )}
-                <li><Link to={categoryLink(product).to as any} className="underline underline-offset-4">{categoryLink(product).label}</Link></li>
-                <li><Link to="/vodic-za-farmerke" hash="velicine" className="underline underline-offset-4">Kako izabrati veličinu i dužinu</Link></li>
-                <li><Link to="/vodic-za-farmerke" hash="odrzavanje" className="underline underline-offset-4">Kako prati i održavati {productKind(product).replace("muške ", "")}</Link></li>
-              </ul>
-            </Section>
-            <Section title="Pitanja pre kupovine">
+            <Section title="Dostava, plaćanje i zamena broja">
               {/* Samo uslovi koji već važe: brand.ts (zamena), uslovi kupovine (odustanak), dostava. */}
               <dl className="space-y-4">
                 <div>
@@ -265,7 +244,7 @@ function ProductDetail() {
                   <dt className="font-semibold">Koji broj da uzmem?</dt>
                   <dd className="mt-1 leading-relaxed text-foreground/80">
                     {product.category === "jeans" && "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. "}
-                    Savetnik iznad dugmeta „Naruči odmah“ preporučuje broj po visini i težini.
+                    U prvom koraku dodirnite „Ne znam svoj broj“ i podesite visinu i težinu.
                   </dd>
                 </div>
                 <div>
@@ -283,6 +262,23 @@ function ProductDetail() {
                   </dd>
                 </div>
               </dl>
+            </Section>
+            <Section title={`Šta dobijate za ${din(Number(product.retail))}`}>
+              <ValueBox product={product} />
+              <p className="mt-5 leading-relaxed text-foreground/80">
+                U EXIT proizvodnji koristimo inovativnu lasersku tehnologiju španske kompanije Jeanologia kao deo našeg ekološkog pristupa obradi denima.{" "}
+                <Link to="/proizvodnja" className="underline underline-offset-4">Više o našoj proizvodnji</Link>
+              </p>
+            </Section>
+            <Section title="Slični modeli i saveti">
+              <ul className="space-y-3">
+                {fitPath(product.fit) && fitPath(product.fit) !== categoryLink(product).to && (
+                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">Sve {product.fit} farmerke</Link></li>
+                )}
+                <li><Link to={categoryLink(product).to as any} className="underline underline-offset-4">{categoryLink(product).label}</Link></li>
+                <li><Link to="/vodic-za-farmerke" hash="velicine" className="underline underline-offset-4">Kako izabrati veličinu i dužinu</Link></li>
+                <li><Link to="/vodic-za-farmerke" hash="odrzavanje" className="underline underline-offset-4">Kako prati i održavati {productKind(product).replace("muške ", "")}</Link></li>
+              </ul>
             </Section>
           </div>
 
@@ -332,14 +328,14 @@ function ProductDetail() {
   );
 }
 
-function Section({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <details open={open} className="group border-b border-border">
-      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[12px] font-semibold uppercase tracking-[0.16em]">
+    <details className="group border-b border-border">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
         {title}
-        <span className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+        <span aria-hidden className="text-xl font-normal leading-none transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="pb-5 text-sm">{children}</div>
+      <div className="pb-6 text-[15px]">{children}</div>
     </details>
   );
 }
@@ -347,8 +343,8 @@ function Section({ title, open, children }: { title: string; open?: boolean; chi
 function Spec({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{label}</dt>
-      <dd className="mt-1.5 font-medium text-foreground">{value}</dd>
+      <dt className="text-[13px] text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 font-medium text-foreground">{value}</dd>
     </div>
   );
 }

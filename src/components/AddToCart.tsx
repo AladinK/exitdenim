@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "@tanstack/react-router";
-import { ShoppingBag, Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import type { ProductWithStock } from "@/lib/products.functions";
@@ -9,8 +9,9 @@ import { Button } from "@/components/ui/button";
 import { FitAdvisor } from "@/components/FitAdvisor";
 import { InseamInfo } from "@/components/InseamInfo";
 import { PriceTag } from "@/components/PriceTag";
-import { TrustRow } from "@/components/ProductValue";
-import { BundleSelector, type BundleGoal } from "@/components/BundleSelector";
+import { CartThumb } from "@/components/CartLine";
+import { SIZE_EXCHANGE } from "@/lib/brand";
+import { bundleOptions } from "@/lib/bundle-pricing";
 import { BundlePartners } from "@/components/BundlePartners";
 import { useBundlePartners } from "@/hooks/useBundlePartners";
 import { bestDiscount } from "@/lib/discounts";
@@ -20,6 +21,17 @@ import { inBundleOffer } from "@/lib/promotion-validator";
 import { fewSizesLeft } from "@/lib/sale";
 import { track } from "@/lib/analytics";
 
+type StepKey = "size" | "pairs" | "order";
+export type BundleGoal = 1 | 2 | 3;
+
+const PAIRS: Record<BundleGoal, string> = { 1: "1 par", 2: "2 para", 3: "3 para" };
+
+/**
+ * Kupovina u koracima (vlasnik, 23. 12. 2026: „previše informacija, gubi se… prebaciti kupovinu
+ * u korake, ekstremno laka i pregledna“). Uvek je otvoren samo jedan korak: broj, koliko pari,
+ * pregled i poručivanje. Dodir na broj ili na „1 par“ sam otvara sledeći korak; završen korak
+ * ostaje jedan red sa izborom i „Promeni“. Model van ponude paketa ima dva koraka.
+ */
 export function AddToCart({ product }: { product: ProductWithStock }) {
   const { add, setOpen, items, promo, total: cartTotal } = useCart();
   const [size, setSize] = useState<string | null>(null);
@@ -27,17 +39,18 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
   const [auto, setAuto] = useState<"advisor" | "memory" | null>(null);
   const manual = useRef(false);
   const [missingPartner, setMissingPartner] = useState<string | null>(null);
-  const partnersRef = useRef<HTMLDivElement>(null);
   const [added, setAdded] = useState(false);
   const [needSize, setNeedSize] = useState(false);
-  // Koliko pari kupac namerava da uzme (1, EXIT DUO ili EXIT TRIO). U korpu uvek ide samo ovaj par.
+  const [step, setStep] = useState<StepKey>("size");
+  /** „Ne znam svoj broj“: savetnik je otvoren unutar prvog koraka. */
+  const [advisor, setAdvisor] = useState(false);
+  // Koliko pari kupac namerava da uzme (1, EXIT DUO ili EXIT TRIO). U korpu ništa ne ide dok ne pritisne dugme.
   const [goal, setGoal] = useState<BundleGoal>(1);
   const inOffer = inBundleOffer(product);
   const navigate = useNavigate();
   const [showSticky, setShowSticky] = useState(false);
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const sizesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
 
@@ -49,17 +62,38 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sticky mobile bar appears once the inline block scrolls out of view.
+  // Traka na telefonu stoji dok se koraci (bar prvi red brojeva) ne vide na ekranu.
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([entry]) => setShowSticky(!entry.isIntersecting),
-      { rootMargin: "-80px 0px 0px 0px" },
-    );
+    const io = new IntersectionObserver(([entry]) => setShowSticky(!entry.isIntersecting), {
+      rootMargin: "-80px 0px -200px 0px",
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // Posle promene koraka vrh kupovine ostaje na ekranu, a čitač ekrana i tastatura idu na novi
+  // korak. Pri samom otvaranju strane ništa se ne pomera.
+  const moved = useRef(false);
+  const goTo = (next: StepKey) => {
+    moved.current = true;
+    setStep(next);
+  };
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    const el = rootRef.current;
+    if (!el) return;
+    el.querySelector<HTMLElement>('[data-open="true"] .exit-buy-title')?.focus({
+      preventScroll: true,
+    });
+    const box = el.getBoundingClientRect();
+    if (box.top < 72 || box.top > window.innerHeight * 0.6) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [step]);
+  const afterSize: StepKey = inOffer ? "pairs" : "order";
 
   const sizeInStock = (s: string) => product.sizes.includes(s) && (product.stock?.[s] ?? 0) > 0;
 
@@ -69,6 +103,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     if (remembered && sizeInStock(remembered) && !manual.current) {
       setSize((current) => current ?? remembered);
       setAuto((current) => current ?? "memory");
+      setStep((current) => (current === "size" ? afterSize : current));
     }
     // Samo pri otvaranju modela (komponenta se pravi iznova za svaki model).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -76,10 +111,12 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
 
   // Kupac je popunio savetnik: bira se broj koji savetnik preporučuje za ovaj kroj.
   const onAdvice = (advised: string | null) => {
-    if (manual.current || !advised || !sizeInStock(advised)) return;
+    // Dok kupac podešava mere u otvorenom savetniku, ništa se ne bira i ne pomera umesto njega.
+    if (advisor || manual.current || !advised || !sizeInStock(advised)) return;
     setSize(advised);
     setAuto("advisor");
     setNeedSize(false);
+    setStep((current) => (current === "size" ? afterSize : current));
   };
 
   const pickSize = (s: string) => {
@@ -89,6 +126,16 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     setNeedSize(false);
     rememberSize(s);
     ecommerce.selectSize(itemFromProduct(product), s);
+    setAdvisor(false);
+    goTo(afterSize);
+  };
+
+  const pickGoal = (g: BundleGoal) => {
+    setGoal(g);
+    setMissingPartner(null);
+    track("bundle_select", { item_id: product.sku, pairs: g });
+    // Uz jedan par nema šta više da se bira; uz dva ili tri kupac prvo vidi predložene parove.
+    if (g === 1) goTo("order");
   };
 
   // Paket: ostale parove predlaže sistem (kroj koji kupac gleda, njegov broj).
@@ -108,19 +155,25 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     allLines.reduce((sum, l) => sum + l.price * l.quantity, 0) -
     bestDiscount(allLines, promo?.pct ?? 0).amount -
     cartTotal;
+  const packSaved = packLines.reduce((sum, l) => sum + l.price, 0) - packCost;
+  const inCart = items.reduce((sum, i) => sum + i.quantity, 0);
+
+  const askSize = () => {
+    setNeedSize(true);
+    setStep("size");
+    rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const onAdd = (buyNow = false, pack = false) => {
     if (!size) {
-      setNeedSize(true);
-      // Ceo blok je visok (savetnik, dugmad): na sredinu ekrana dolaze brojevi, ne savetnik.
-      (sizesRef.current ?? rootRef.current)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      askSize();
       return;
     }
     const others = pack ? partners : [];
     const noSize = others.find((p) => !p.size);
     if (noSize) {
       setMissingPartner(noSize.product.id);
-      partnersRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      goTo("pairs");
       return;
     }
     add(
@@ -162,170 +215,275 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     else setOpen(true);
   };
 
-  const sizeButtons = (compact = false) =>
-    product.sizes.map((s) => {
-      const stock = product.stock?.[s] ?? 0;
-      const disabled = stock <= 0;
-      const active = size === s;
-      return (
-        <Button variant="outline"
-          key={s}
-          type="button"
-          disabled={disabled}
-          onClick={() => pickSize(s)}
-          className={`${compact ? "min-w-[44px] px-2.5 py-2 text-[13px]" : "min-w-[52px] px-3 py-3 text-sm"} font-medium border transition-all tabular-nums ${
-            active
-              ? "border-foreground bg-foreground text-background"
-              : disabled
-                ? "border-border text-muted-foreground line-through cursor-not-allowed opacity-50"
-                : "border-border hover:border-foreground"
-          }`}
-          aria-pressed={active}
-          aria-label={`Veličina ${s}${disabled ? " (nema na stanju)" : ""}`}
-        >
-          {s}
-        </Button>
-      );
-    });
+  const options = inOffer ? bundleOptions(Number(product.retail)) : [];
+  const keys: StepKey[] = inOffer ? ["size", "pairs", "order"] : ["size", "order"];
+  const at = keys.indexOf(step);
+  // Samo iz stvarnog stanja: koje veličine su ostale, bez tvrdnji o brzini prodaje.
+  const left = fewSizesLeft(
+    Object.fromEntries(product.sizes.map((s) => [s, product.stock?.[s] ?? 0])),
+  );
+  const partnerNoSize = partners.some((p) => !p.size);
+  const pairLines = [
+    { id: product.id, name: product.name, image: product.image_url, size, price: product.retail },
+    ...partners.map((p) => ({
+      id: p.product.id,
+      name: p.product.name,
+      image: p.product.image_url,
+      size: p.size,
+      price: p.product.retail,
+    })),
+  ];
 
   return (
-    <div ref={rootRef} className="exit-purchase-controls">
-      {inOffer && (
-        <BundleSelector
-          price={Number(product.retail)}
-          value={goal}
-          onChange={(g) => {
-            setGoal(g);
-            setMissingPartner(null);
-            track("bundle_select", { item_id: product.sku, pairs: g });
-          }}
-        />
-      )}
-      {goal > 1 && (
-        <div ref={partnersRef}>
-          <BundlePartners
-            partners={partners}
-            canSwap={canSwap}
-            missingId={missingPartner}
-            onSwap={swap}
-            onSize={(id, value) => {
-              setPartnerSize(id, value);
-              setMissingPartner(null);
-            }}
-          />
-          {missingPartner && (
-            <p role="alert" className="mt-2 text-[12px] font-semibold text-primary">
-              Izaberite broj i za predloženi par.
+    <div ref={rootRef} className="exit-buy">
+      <ol className="exit-buy-steps">
+        <Step
+          n={1}
+          title="Izaberite broj"
+          open={step === "size"}
+          done={at > 0 && !!size}
+          value={size ? `Broj ${size}` : null}
+          note={
+            auto === "advisor" ? "po vašim merama" : auto === "memory" ? "kao prošli put" : null
+          }
+          onOpen={() => goTo("size")}
+        >
+          <div className="exit-buy-sizes" role="group" aria-label="Broj">
+            {product.sizes.map((s) => {
+              const disabled = (product.stock?.[s] ?? 0) <= 0;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => pickSize(s)}
+                  aria-pressed={size === s}
+                  aria-label={`Veličina ${s}${disabled ? " (nema na stanju)" : ""}`}
+                >
+                  {s}
+                </button>
+              );
+            })}
+          </div>
+          {needSize && !size && (
+            <p role="alert" className="exit-buy-alert">
+              Izaberite broj da biste nastavili.
             </p>
           )}
-        </div>
-      )}
-      <div className="flex items-baseline justify-between">
-        <div className="eyebrow">Izaberite veličinu</div>
-      </div>
+          {left && (
+            <p className="exit-buy-few">
+              {left.length === 1
+                ? `Na stanju je još samo broj ${left[0]}.`
+                : `Na stanju su još samo brojevi ${left.join(" i ")}.`}
+            </p>
+          )}
+          <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
+          <button
+            type="button"
+            className="exit-buy-help"
+            aria-expanded={advisor}
+            onClick={() => setAdvisor((v) => !v)}
+          >
+            {advisor ? "Zatvori savetnik" : "Ne znam svoj broj"}
+          </button>
+          {/* Savetnik radi i dok je sklopljen: kupcu koji je mere već uneo sam bira broj. */}
+          <div hidden={!advisor}>
+            <FitAdvisor product={product} picked={size} onPick={pickSize} onAdvice={onAdvice} />
+          </div>
+        </Step>
 
-      <div ref={sizesRef} className="mt-4 flex flex-wrap gap-2">{sizeButtons()}</div>
-      {needSize && !size && (
-        <p role="alert" className="mt-3 text-[12px] font-semibold text-primary">Izaberite broj da biste nastavili.</p>
-      )}
-      {size && auto && (
-        <p className="mt-3 text-[12px] text-muted-foreground">
-          {auto === "advisor"
-            ? `Broj ${size} je izabran po vašim merama iz savetnika.`
-            : `Broj ${size} je izabran jer ste ga birali ranije.`}{" "}
-          Možete ga promeniti.
-        </p>
-      )}
-      {(() => {
-        // Samo iz stvarnog stanja: koje veličine su ostale, bez tvrdnji o brzini prodaje.
-        const left = fewSizesLeft(Object.fromEntries(product.sizes.map((s) => [s, product.stock?.[s] ?? 0])));
-        if (!left) return null;
-        return (
-          <p className="mt-3 text-[12px] font-semibold text-accent">
-            {left.length === 1 ? `Na stanju je još samo broj ${left[0]}.` : `Na stanju su još samo brojevi ${left.join(" i ")}.`}
-          </p>
-        );
-      })()}
-
-      <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
-
-      <FitAdvisor product={product} picked={size} onPick={pickSize} onAdvice={onAdvice} />
-
-      {/* Uz DUO ili TRIO glavno dugme dodaje ovaj par i otvara korpu sa izborom ostalih;
-          jedan par se i tada poručuje jednim dodirom, drugim dugmetom. */}
-      {/* Uz DUO ili TRIO sistem sam predlaže ostale parove: glavno dugme poručuje ceo paket po
-          ceni koja na njemu piše. Dok predloga nema (katalog se učitava), dodaje ovaj par i
-          otvara korpu sa izborom ostalih. Jedan par ostaje na jedan dodir. */}
-      <Button
-        onClick={() => (withPartners ? onAdd(true, true) : onAdd(goal === 1))}
-        className="mt-6 w-full inline-flex items-center justify-center gap-2 py-4 text-sm uppercase tracking-[0.2em] font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
-      >
-        {goal === 1
-          ? "Naruči odmah"
-          : withPartners
-            ? `Naruči ${goal === 2 ? "oba para" : "sva 3 para"} · ${din(packCost)}`
-            : goal === 2
-              ? "Dodaj i izaberi drugi par"
-              : "Dodaj i izaberi još 2 para"}
-      </Button>
-      <Button variant="outline"
-        onClick={() => onAdd(goal !== 1)}
-        className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 text-sm uppercase tracking-[0.2em] font-medium border border-foreground hover:bg-foreground hover:text-background transition-all"
-      >
-        {added ? (
-          <>
-            <Check className="w-4 h-4" /> Dodato u korpu
-          </>
-        ) : !size ? (
-          "Izaberi veličinu"
-        ) : goal === 1 ? (
-          <>
-            <ShoppingBag className="w-4 h-4" /> Dodaj u korpu
-          </>
-        ) : (
-          "Naruči samo ovaj par"
+        {inOffer && (
+          <Step
+            n={2}
+            title="Koliko pari želite?"
+            open={step === "pairs"}
+            done={at > 1}
+            value={PAIRS[goal]}
+            note={goal > 1 && packSaved > 0 ? `ušteda ${din(packSaved)}` : null}
+            onOpen={size ? () => goTo("pairs") : undefined}
+          >
+            <div className="exit-buy-pairs">
+              {options.map((o) => {
+                const g = o.pairs as BundleGoal;
+                return (
+                  <button
+                    key={o.key}
+                    type="button"
+                    aria-pressed={goal === g && g > 1}
+                    onClick={() => pickGoal(g)}
+                  >
+                    <span className="exit-buy-pairs-name">
+                      {PAIRS[g]}
+                      {o.saving > 0 && <small>Ušteda {din(o.saving)}</small>}
+                    </span>
+                    <b>{din(o.total)}</b>
+                    <ChevronRight aria-hidden />
+                  </button>
+                );
+              })}
+            </div>
+            {goal > 1 && (
+              <>
+                <BundlePartners
+                  partners={partners}
+                  canSwap={canSwap}
+                  missingId={missingPartner}
+                  onSwap={swap}
+                  onSize={(id, value) => {
+                    setPartnerSize(id, value);
+                    setMissingPartner(null);
+                  }}
+                />
+                {missingPartner && (
+                  <p role="alert" className="exit-buy-alert">
+                    Izaberite broj i za predloženi par.
+                  </p>
+                )}
+                <Button
+                  className="exit-buy-main"
+                  disabled={!complete}
+                  onClick={() => {
+                    const noSize = partners.find((p) => !p.size);
+                    if (noSize) setMissingPartner(noSize.product.id);
+                    else goTo("order");
+                  }}
+                >
+                  {complete ? "Nastavi" : "Biramo predlog…"}
+                </Button>
+              </>
+            )}
+          </Step>
         )}
-      </Button>
 
-      <TrustRow />
+        <Step n={keys.length} title="Proverite i poručite" open={step === "order"}>
+          <ul className="exit-buy-lines">
+            {pairLines.map((l) => (
+              <li key={l.id}>
+                <span className="exit-buy-photo">
+                  <CartThumb src={l.image} sizes="48px" />
+                </span>
+                <span className="exit-buy-line-name">
+                  {l.name}
+                  <small>Broj {l.size}</small>
+                </span>
+                <span className="exit-buy-line-price">{din(Number(l.price))}</span>
+              </li>
+            ))}
+          </ul>
+          <dl className="exit-buy-sum">
+            {packSaved > 0 && (
+              <div data-saved>
+                <dt>Ušteda</dt>
+                <dd>−{din(packSaved)}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Dostava</dt>
+              <dd>besplatna</dd>
+            </div>
+            <div data-total>
+              <dt>{inCart > 0 ? "Dodaje se u korpu" : "Ukupno"}</dt>
+              <dd>{din(packCost)}</dd>
+            </div>
+          </dl>
+          <Button
+            className="exit-buy-main"
+            onClick={() => onAdd(true, withPartners)}
+            disabled={goal > 1 && (!complete || partnerNoSize)}
+          >
+            Naruči odmah
+          </Button>
+          <Button
+            variant="outline"
+            className="exit-buy-second"
+            onClick={() => onAdd(false, withPartners)}
+            disabled={goal > 1 && (!complete || partnerNoSize)}
+          >
+            {added ? (
+              <>
+                <Check className="w-4 h-4" /> Dodato u korpu
+              </>
+            ) : (
+              "Dodaj u korpu"
+            )}
+          </Button>
+          <p className="exit-buy-sure">
+            Plaćate kuriru kad paket stigne, za 2–5 radnih dana. Broj ne odgovara? Menjamo ga
+            besplatno u roku od {SIZE_EXCHANGE.days} dana.
+          </p>
+        </Step>
+      </ol>
 
-      {/* Mobile sticky add-to-cart */}
+      {/* Telefon: dok koraci nisu na ekranu, na dnu stoji cena i jedno dugme koje vodi na njih. */}
       {mounted &&
         createPortal(
-          <div
-            className={`lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/97 backdrop-blur-xl transition-transform duration-300 ${
-              showSticky ? "translate-y-0" : "translate-y-full"
-            }`}
-            style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-          >
-            <div className="px-4 pt-2.5 pb-3">
-              <div className="flex gap-1.5 overflow-x-auto scrollbar-none pb-2">{sizeButtons(true)}</div>
-              <div className="flex items-center gap-3">
-                <div className="shrink-0">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Cena</div>
-                  <PriceTag product={product} size="bar" />
-                </div>
-                <Button
-                  onClick={() => onAdd()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 text-[12.5px] uppercase tracking-[0.18em] font-semibold bg-primary text-primary-foreground"
-                >
-                  {added ? (
-                    <>
-                      <Check className="w-4 h-4" /> Dodato
-                    </>
-                  ) : size ? (
-                    <>
-                      <ShoppingBag className="w-4 h-4" /> Dodaj u korpu
-                    </>
-                  ) : (
-                    "Izaberi veličinu"
-                  )}
-                </Button>
-              </div>
+          <div className="exit-buy-bar" data-show={showSticky || undefined} inert={!showSticky}>
+            <div className="exit-buy-bar-price">
+              <PriceTag product={product} size="bar" />
+              <small>{size ? `Broj ${size}` : product.fit}</small>
             </div>
+            <Button
+              onClick={() =>
+                rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+            >
+              {size ? "Nastavi kupovinu" : "Izaberite broj"}
+            </Button>
           </div>,
           document.body,
         )}
     </div>
+  );
+}
+
+/** Jedan korak: naslov sa brojem; kad je završen, jedan red sa izborom i „Promeni“. */
+function Step({
+  n,
+  title,
+  open,
+  done = false,
+  value,
+  note,
+  onOpen,
+  children,
+}: {
+  n: number;
+  title: string;
+  open: boolean;
+  done?: boolean;
+  value?: string | null;
+  note?: string | null;
+  onOpen?: () => void;
+  children: ReactNode;
+}) {
+  const mark = (
+    <span className="exit-buy-mark" aria-hidden>
+      {done ? <Check /> : n}
+    </span>
+  );
+  return (
+    <li className="exit-buy-step" data-open={open} data-done={done || undefined}>
+      {done && !open ? (
+        <button type="button" className="exit-buy-head" onClick={onOpen}>
+          {mark}
+          <span className="exit-buy-value">
+            {value}
+            {note && <small> · {note}</small>}
+          </span>
+          <span className="exit-buy-change">Promeni</span>
+        </button>
+      ) : (
+        <div className="exit-buy-head" aria-current={open ? "step" : undefined}>
+          {mark}
+          <h2 className="exit-buy-title" tabIndex={-1}>
+            {title}
+          </h2>
+        </div>
+      )}
+      {/* Sklopljen korak ostaje u strani (savetnik u njemu i dalje sam bira broj). */}
+      <div className="exit-buy-panel" hidden={!open}>
+        {children}
+      </div>
+    </li>
   );
 }

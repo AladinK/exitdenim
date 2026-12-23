@@ -10,7 +10,7 @@ import { GALLERY_SIZES, GALLERY_WIDTHS, resizedImageUrl } from "@/lib/image-urls
 // slike“). Okvir je uvek 4:5, ali se fotografija nikad ne seče: prikazuje se cela, a prazan
 // deo okvira (kad fotografija nije 4:5) popunjava ista fotografija, jako zamućena, pa se ne
 // vide trake. Na računaru je okvir visok najviše koliko ekran, sa trakom sličica levo; na
-// telefonu se prevlači, a sličice su ispod. Dodir otvara fotografije preko celog ekrana.
+// telefonu se prevlači (redni broj je u uglu, sličica nema, da cena i izbor broja dođu više). Dodir otvara fotografije preko celog ekrana.
 
 /** Fotografija galerije: smanjene kopije, a original ako kopija ne stigne (SmartImg). */
 function GalleryImg({
@@ -72,7 +72,7 @@ function Thumbs({
       className={
         vertical
           ? "relative hidden w-[72px] shrink-0 flex-col gap-2 overflow-y-auto scrollbar-none lg:flex lg:max-h-[calc(100svh_-_11rem)]"
-          : "relative mt-2 flex gap-2 overflow-x-auto px-5 scrollbar-none md:px-0 lg:hidden"
+          : "relative mt-2 hidden gap-2 overflow-x-auto scrollbar-none md:flex lg:hidden"
       }
     >
       {images.map((src, i) => (
