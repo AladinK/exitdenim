@@ -1,5 +1,5 @@
 // Gradovi u kojima EXIT farmerke prodaju butici ili predstavnici (spisak od vlasnika,
-// 26.11.2026). Koordinate su centri mesta (GeoNames / Wikipedia). Novi grad se dodaje
+// 26.11.2026; Lazarevac i Rožaje skinuti 23.12.2026). Koordinate su centri mesta (GeoNames / Wikipedia). Novi grad se dodaje
 // samo ovde: mapa sama računa položaj iz geografske širine i dužine.
 
 export type Country = "Srbija" | "Bosna i Hercegovina" | "Crna Gora";
@@ -76,7 +76,6 @@ export const PLACES: Record<Country, Place[]> = {
     { name: "Nikšić", lat: 42.7731, lon: 18.9445 },
     { name: "Pljevlja", lat: 43.3567, lon: 19.3584 },
     { name: "Podgorica", lat: 42.4411, lon: 19.2636 },
-    { name: "Rožaje", lat: 42.833, lon: 20.1665 },
     { name: "Ulcinj", lat: 41.9294, lon: 19.2244 },
   ],
 };

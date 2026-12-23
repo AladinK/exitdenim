@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { BRAND, PRICE_LIST_TEXT, SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleSentence } from "@/lib/bundle-pricing";
@@ -6,6 +6,7 @@ import {
   COUNTRY_NAME,
   cityPath,
   findCity,
+  REMOVED_CITY_SLUGS,
   mapsUrl,
   type CityPage,
   type CityStore,
@@ -23,7 +24,7 @@ function joinStores(stores: CityStore[]) {
 
 function titleFor(c: CityPage) {
   if (c.slug === "novi-pazar") return "Muške farmerke Novi Pazar | EXIT radionica od 1991.";
-  // Kupci ovde kucaju „exit lazarevac“, „exit backa palanka“ (Search Console), pa ime radnje ide prvo.
+  // Kupci ovde kucaju „exit loznica“, „exit backa palanka“ (Search Console), pa ime radnje ide prvo.
   if (c.stores.length > 1) return `EXIT ${c.name}: ${c.stores.length} radnje, muške farmerke`;
   if (c.stores.length === 1) return `EXIT ${c.name}, ${c.stores[0].street} | Muške farmerke`;
   if (c.country === "RS") return `Muške farmerke ${c.name} | EXIT, besplatna dostava`;
@@ -91,6 +92,7 @@ function faqFor(c: CityPage) {
 
 export const Route = createFileRoute("/muske-farmerke-{$grad}")({
   loader: ({ params }) => {
+    if (REMOVED_CITY_SLUGS.includes(params.grad)) throw redirect({ to: "/prodajna-mesta", statusCode: 301 });
     const city = findCity(params.grad);
     if (!city) throw notFound();
     return { slug: city.slug };

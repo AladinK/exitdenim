@@ -19,7 +19,7 @@ import {
 
 const PAGE_URL = "https://www.exit.fashion/prodajna-mesta";
 const TITLE = "EXIT prodavnice i butici: Srbija, BiH i Crna Gora";
-const DESCRIPTION = `EXIT butici i prodavnice u ${PLACE_COUNT} gradova: Lazarevac, Leskovac, Bijeljina, Doboj, Posušje i drugi. Pronađite svoj grad na mapi.`;
+const DESCRIPTION = `EXIT butici i prodavnice u ${PLACE_COUNT} gradova: Leskovac, Loznica, Bijeljina, Doboj, Posušje i drugi. Pronađite svoj grad na mapi.`;
 const COUNTRIES = Object.keys(PLACES) as Country[];
 
 export const Route = createFileRoute("/prodajna-mesta")({

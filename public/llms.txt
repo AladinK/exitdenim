@@ -47,7 +47,6 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 
 ## Muške farmerke po gradu
 - [Muške farmerke Leskovac](/muske-farmerke-leskovac): dve EXIT radnje, Bulevar Oslobođenja 105 i Južnomoravskih brigada 28.
-- [Muške farmerke Lazarevac](/muske-farmerke-lazarevac): EXIT radnja, Kralja Petra I 7.
 - [Muške farmerke Loznica](/muske-farmerke-loznica): EXIT radnja, Pašićeva 4.
 - [Muške farmerke Zvornik](/muske-farmerke-zvornik): EXIT radnja, Svetog Save 14.
 - [Muške farmerke Bijeljina](/muske-farmerke-bijeljina): EXIT Shop, Gavrila Principa 5B.
@@ -56,9 +55,8 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Muške farmerke Vranje](/muske-farmerke-vranje): Exit Shop Vranje, Kralja Stefana Prvovenčanog 117.
 - [Muške farmerke Šid](/muske-farmerke-sid): Boutique EXIT, Karađorđeva 35.
 - [Muške farmerke Bačka Palanka](/muske-farmerke-backa-palanka): Best fashion Exit, Milana Kurepe 1.
-- [Muške farmerke Rožaje](/muske-farmerke-rozaje): EXIT radnja, 30. septembar.
 - [Muške farmerke Bijelo Polje](/muske-farmerke-bijelo-polje): Butik Exit, Ulica slobode.
-- [Muške farmerke Beograd](/muske-farmerke-beograd): online poručivanje, najbliža radnja u Lazarevcu.
+- [Muške farmerke Beograd](/muske-farmerke-beograd): online poručivanje.
 - [Muške farmerke Novi Sad](/muske-farmerke-novi-sad): online poručivanje, najbliža radnja u Bačkoj Palanci.
 - [Muške farmerke Novi Pazar](/muske-farmerke-novi-pazar): EXIT radionica, Save Kovačevića 31b, proba uz najavu.
 - [Muške farmerke Kraljevo](/muske-farmerke-kraljevo): online poručivanje.

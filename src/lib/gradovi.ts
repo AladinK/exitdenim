@@ -75,28 +75,6 @@ export const CITY_PAGES: CityPage[] = [
     near: ["vranje", "beograd", "novi-pazar"],
   },
   {
-    slug: "lazarevac",
-    name: "Lazarevac",
-    inName: "Lazarevcu",
-    country: "RS",
-    stores: [
-      {
-        name: "EXIT",
-        street: "Kralja Petra I 7",
-        postalCode: "11550",
-        phone: "011 811 0666",
-        phoneE164: "+381118110666",
-        lat: 44.3798941,
-        lon: 20.2647489,
-        placeId: "ChIJsV_KG-IBWkcR8DY2lWk8kJM",
-        instagram: "https://www.instagram.com/exit_fashion/",
-      },
-    ],
-    local:
-      "EXIT radnja u Lazarevcu radi od 1998. i jedna je od najstarijih EXIT adresa. Ovde dolaze kupci iz Lazarevca, Velikih Crljena i okolnih sela da probaju farmerke na licu mesta, a mnogi posle isti broj poručuju online.",
-    near: ["beograd", "loznica"],
-  },
-  {
     slug: "loznica",
     name: "Loznica",
     inName: "Loznici",
@@ -115,7 +93,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
     local:
       "U Loznici je EXIT u Pašićevoj ulici, u samom centru. Radnja je blizu granice sa BiH, pa ovde svraćaju i kupci iz Malog Zvornika i okoline kad traže farmerke domaće izrade.",
-    near: ["zvornik", "sid", "lazarevac"],
+    near: ["zvornik", "sid", "beograd"],
   },
   {
     slug: "zvornik",
@@ -258,27 +236,6 @@ export const CITY_PAGES: CityPage[] = [
     near: ["sid", "novi-sad"],
   },
   {
-    slug: "rozaje",
-    name: "Rožaje",
-    inName: "Rožajama",
-    country: "ME",
-    stores: [
-      {
-        name: "EXIT",
-        street: "30. septembar",
-        postalCode: "84310",
-        phone: "+382 67 588 506",
-        phoneE164: "+38267588506",
-        lat: 42.8441841,
-        lon: 20.1699346,
-        placeId: "ChIJN2KRM_3nUhMRFvhbhSrnp7E",
-      },
-    ],
-    local:
-      "EXIT u Rožajama je u ulici 30. septembar. Rožaje su blizu Novog Pazara, gde EXIT farmerke šijemo, pa je ovo jedna od radnji najbližih našoj radionici.",
-    near: ["bijelo-polje", "novi-pazar", "tutin"],
-  },
-  {
     slug: "bijelo-polje",
     name: "Bijelo Polje",
     inName: "Bijelom Polju",
@@ -295,7 +252,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
     local:
       "U Bijelom Polju butik „Exit“ je u Ulici slobode, kod hotela Rada. EXIT je u Bijelom Polju prisutan bar od 2015.",
-    near: ["rozaje", "podgorica"],
+    near: ["podgorica", "novi-pazar"],
   },
   {
     slug: "beograd",
@@ -304,8 +261,8 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [],
     local:
-      "U centru Beograda EXIT trenutno nema radnju. Najbliža EXIT radnja je u Lazarevcu, a EXIT farmerke prodaju i butici u Vrčinu i Velikim Crljenima. Zato većina kupaca iz Beograda poručuje online: dostava je besplatna u sve opštine, od Zemuna do Mirijeva, a plaćate kad paket stigne.",
-    near: ["lazarevac", "novi-sad"],
+      "U centru Beograda EXIT trenutno nema radnju. EXIT farmerke u okolini Beograda prodaju butici u Vrčinu i Velikim Crljenima. Zato većina kupaca iz Beograda poručuje online: dostava je besplatna u sve opštine, od Zemuna do Mirijeva, a plaćate kad paket stigne.",
+    near: ["novi-sad", "loznica"],
   },
   {
     slug: "novi-sad",
@@ -325,7 +282,7 @@ export const CITY_PAGES: CityPage[] = [
     stores: [],
     local:
       "Novi Pazar je dom EXIT-a. Farmerke šijemo od 1991. u sopstvenoj radionici u ulici Save Kovačevića 31b, gde radi 35 ljudi i mesečno nastaje oko 5.000 komada. U radionicu možete da dođete uz prethodnu najavu i probate kompletnu kolekciju.",
-    near: ["tutin", "sjenica", "rozaje"],
+    near: ["tutin", "sjenica", "kraljevo"],
   },
   {
     slug: "kraljevo",
@@ -345,7 +302,7 @@ export const CITY_PAGES: CityPage[] = [
     stores: [],
     local:
       "Tutin je u susedstvu Novog Pazara, gde EXIT farmerke šijemo od 1991. Kupci iz Tutina poručuju online uz besplatnu dostavu ili dolaze u radionicu u Novom Pazaru da probaju modele uživo.",
-    near: ["novi-pazar", "sjenica", "rozaje"],
+    near: ["novi-pazar", "sjenica", "kraljevo"],
   },
   {
     slug: "sjenica",
@@ -366,12 +323,15 @@ export const CITY_PAGES: CityPage[] = [
     stores: [],
     listedPartner: true,
     local:
-      "U Podgorici EXIT farmerke prodaje butik iz našeg partnerskog spiska; adresu vam javljamo na Viber ili WhatsApp. Najbliže EXIT radnje sa javnom adresom u Crnoj Gori su u Bijelom Polju i Rožajama.",
-    near: ["bijelo-polje", "rozaje"],
+      "U Podgorici EXIT farmerke prodaje butik iz našeg partnerskog spiska; adresu vam javljamo na Viber ili WhatsApp. Najbliža EXIT radnja sa javnom adresom u Crnoj Gori je u Bijelom Polju.",
+    near: ["bijelo-polje", "novi-pazar"],
   },
 ];
 
 export const cityPath = (slug: string) => `/muske-farmerke-${slug}`;
+
+// Gradovi skinuti sa spiska prodajnih mesta (vlasnik, 23. 12. 2026): stare adrese idu na /prodajna-mesta.
+export const REMOVED_CITY_SLUGS = ["lazarevac", "rozaje"];
 
 export const findCity = (slug: string) => CITY_PAGES.find((c) => c.slug === slug);
 
