@@ -1347,3 +1347,4 @@ button.exit-buy-head:hover .exit-buy-change { color: var(--foreground); }
 .exit-store-bar a:first-child { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 .exit-store { padding-bottom: 72px; }
 @media (min-width: 768px) { .exit-store-bar { display: none; } .exit-store { padding-bottom: 0; } }
+.storefront .exit-store .container-x { max-width: 1120px; margin-inline: auto; }
