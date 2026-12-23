@@ -4,7 +4,15 @@
 // prikazuju. Dostava van Srbije se ne obećava: za BiH i Crnu Goru vlasnik još nije potvrdio
 // uslove, pa te stranice upućuju samo na Viber/WhatsApp.
 
+/** Radno vreme od ponedeljka do nedelje: [otvara, zatvara] ili null kad je zatvoreno. */
+export type WeekHours = [
+  [string, string] | null, [string, string] | null, [string, string] | null, [string, string] | null,
+  [string, string] | null, [string, string] | null, [string, string] | null,
+];
+
 export type CityStore = {
+  /** Adresa stranice radnje: /radnja/<slug>. */
+  slug: string;
   name: string;
   street: string;
   postalCode: string;
@@ -16,7 +24,16 @@ export type CityStore = {
   /** Google Maps place_id radnje; nema ga kad radnja nema Google profil. */
   placeId?: string;
   instagram?: string;
+  /** Radno vreme sa Google profila radnje (HOURS_CHECKED). */
+  hours?: WeekHours;
 };
+
+/** Kada je radno vreme radnji poslednji put prepisano sa njihovih Google profila. */
+export const HOURS_CHECKED = "23. 12. 2026.";
+
+const wk = (open: string, close: string, sat: [string, string] | null): WeekHours => [
+  [open, close], [open, close], [open, close], [open, close], [open, close], sat, null,
+];
 
 export type CityCountry = "RS" | "BA" | "ME";
 
@@ -49,6 +66,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [
       {
+        slug: "leskovac-exit-shop",
         name: "EXIT Shop",
         street: "Bulevar Oslobođenja 105",
         postalCode: "16000",
@@ -58,8 +76,10 @@ export const CITY_PAGES: CityPage[] = [
         lon: 21.9511623,
         placeId: "ChIJRSW77lKdVUcRnHVvXhD52VY",
         instagram: "https://www.instagram.com/exit__shop/",
+        hours: wk("09:00", "21:00", ["09:00", "15:00"]),
       },
       {
+        slug: "leskovac-egzit-sop",
         name: "Egzit šop",
         street: "Južnomoravskih brigada 28",
         postalCode: "16000",
@@ -68,6 +88,7 @@ export const CITY_PAGES: CityPage[] = [
         lat: 42.9953683,
         lon: 21.9433718,
         placeId: "ChIJnUJldU6dVUcRzEMiQprS1gM",
+        hours: wk("09:00", "21:00", ["09:00", "21:00"]),
       },
     ],
     local:
@@ -81,6 +102,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [
       {
+        slug: "loznica",
         name: "EXIT",
         street: "Pašićeva 4",
         postalCode: "15300",
@@ -89,6 +111,7 @@ export const CITY_PAGES: CityPage[] = [
         lat: 44.532854,
         lon: 19.2238799,
         placeId: "ChIJl4v8T5lhWUcRS3QW9wDd6-k",
+        hours: wk("08:00", "20:00", ["08:00", "18:00"]),
       },
     ],
     local:
@@ -102,6 +125,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "BA",
     stores: [
       {
+        slug: "zvornik",
         name: "EXIT",
         street: "Svetog Save 14",
         postalCode: "75400",
@@ -110,6 +134,7 @@ export const CITY_PAGES: CityPage[] = [
         lat: 44.3855738,
         lon: 19.1032958,
         placeId: "ChIJ30B0DRBpWUcRgrwXUyLGhxg",
+        hours: wk("08:00", "20:00", ["09:00", "18:00"]),
       },
     ],
     local:
@@ -124,7 +149,7 @@ export const CITY_PAGES: CityPage[] = [
     name: "Bijeljina",
     inName: "Bijeljini",
     country: "BA",
-    stores: [{ name: "EXIT Shop", street: "Gavrila Principa 5B", postalCode: "76300" }],
+    stores: [{ slug: "bijeljina", name: "EXIT Shop", street: "Gavrila Principa 5B", postalCode: "76300" }],
     local:
       "EXIT Shop u Bijeljini je u ulici Gavrila Principa 5B. Bijeljina leži između Drine i Save, pa je ova radnja na dohvat ruke i kupcima iz Ugljevika, Janje i ostatka Semberije. Ako vašeg broja nema na polici, pitajte i u EXIT radnji u Zvorniku.",
     near: ["zvornik", "doboj", "loznica"],
@@ -136,6 +161,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "BA",
     stores: [
       {
+        slug: "posusje",
         name: "Modna kuća EXIT",
         street: "Ante Starčevića 6",
         postalCode: "88240",
@@ -143,6 +169,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 17.3288549,
         placeId: "ChIJXxX6KhsnSxMR-KpOdWhq3TU",
         instagram: "https://www.instagram.com/modnakuca_exit_posusje/",
+        hours: wk("08:30", "20:00", ["08:30", "19:30"]),
       },
     ],
     local:
@@ -156,6 +183,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "BA",
     stores: [
       {
+        slug: "doboj",
         name: "Butik EXIT",
         street: "Cara Dušana 13A",
         postalCode: "74000",
@@ -165,6 +193,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 18.0850858,
         placeId: "ChIJCwxcHACDXkcRNAtq05xADeE",
         instagram: "https://www.instagram.com/exitdoboj/",
+        hours: wk("09:00", "21:00", ["09:00", "17:00"]),
       },
     ],
     local:
@@ -178,6 +207,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [
       {
+        slug: "vranje",
         name: "Exit Shop Vranje",
         street: "Kralja Stefana Prvovenčanog 117",
         postalCode: "17500",
@@ -187,6 +217,7 @@ export const CITY_PAGES: CityPage[] = [
         lon: 21.8991232,
         placeId: "ChIJnRN9ZoMfVRMRMOZKuDvHLXc",
         instagram: "https://www.instagram.com/butik_exit/",
+        hours: wk("10:00", "20:00", ["10:00", "16:00"]),
       },
     ],
     local:
@@ -200,6 +231,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [
       {
+        slug: "sid",
         name: "Boutique EXIT",
         street: "Karađorđeva 35",
         postalCode: "22240",
@@ -208,6 +240,7 @@ export const CITY_PAGES: CityPage[] = [
         lat: 45.1258655,
         lon: 19.2245007,
         placeId: "ChIJMRyHGxmDW0cRJZM67SZ83ps",
+        hours: wk("08:00", "20:00", ["08:00", "14:00"]),
       },
     ],
     local:
@@ -221,6 +254,7 @@ export const CITY_PAGES: CityPage[] = [
     country: "RS",
     stores: [
       {
+        slug: "backa-palanka",
         name: "Best fashion „Exit“",
         street: "Milana Kurepe 1",
         postalCode: "21400",
@@ -229,6 +263,7 @@ export const CITY_PAGES: CityPage[] = [
         lat: 45.2496264,
         lon: 19.3844141,
         placeId: "ChIJydLGVBR6W0cRPUuhzJ0efcA",
+        hours: wk("09:00", "21:00", ["09:00", "16:00"]),
       },
     ],
     local:
@@ -242,12 +277,14 @@ export const CITY_PAGES: CityPage[] = [
     country: "ME",
     stores: [
       {
+        slug: "bijelo-polje",
         name: "Butik „Exit“",
         street: "Ulica slobode",
         postalCode: "84000",
         lat: 43.0347565,
         lon: 19.747273,
         placeId: "ChIJAZ0BnlCjUhMRH7d1Qd12mGU",
+        hours: wk("09:00", "21:00", null),
       },
     ],
     local:
@@ -332,6 +369,16 @@ export const cityPath = (slug: string) => `/muske-farmerke-${slug}`;
 
 // Gradovi skinuti sa spiska prodajnih mesta (vlasnik, 23. 12. 2026): stare adrese idu na /prodajna-mesta.
 export const REMOVED_CITY_SLUGS = ["lazarevac", "rozaje"];
+
+export const findStore = (slug: string) => {
+  for (const city of CITY_PAGES) {
+    const store = city.stores.find((s) => s.slug === slug);
+    if (store) return { city, store };
+  }
+  return undefined;
+};
+
+export const storePath = (slug: string) => `/radnja/${slug}`;
 
 export const findCity = (slug: string) => CITY_PAGES.find((c) => c.slug === slug);
 

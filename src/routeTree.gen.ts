@@ -59,6 +59,7 @@ import { Route as EnPrivateLabelRouteImport } from './routes/en.private-label'
 import { Route as ImgSplatRouteImport } from './routes/img.$'
 import { Route as PorudzbinaNumberRouteImport } from './routes/porudzbina.$number'
 import { Route as ProizvodSlugRouteImport } from './routes/proizvod.$slug'
+import { Route as RadnjaSlugRouteImport } from './routes/radnja.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -312,6 +313,11 @@ const ProizvodSlugRoute = ProizvodSlugRouteImport.update({
   path: '/proizvod/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RadnjaSlugRoute = RadnjaSlugRouteImport.update({
+  id: '/radnja/$slug',
+  path: '/radnja/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -363,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
+  '/radnja/$slug': typeof RadnjaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -414,6 +421,7 @@ export interface FileRoutesByTo {
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
+  '/radnja/$slug': typeof RadnjaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -467,6 +475,7 @@ export interface FileRoutesById {
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
+  '/radnja/$slug': typeof RadnjaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -520,6 +529,7 @@ export interface FileRouteTypes {
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
+    | '/radnja/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
+    | '/radnja/$slug'
   id:
     | '__root__'
     | '/'
@@ -623,6 +634,7 @@ export interface FileRouteTypes {
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
+    | '/radnja/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -672,6 +684,7 @@ export interface RootRouteChildren {
   ImgSplatRoute: typeof ImgSplatRoute
   PorudzbinaNumberRoute: typeof PorudzbinaNumberRoute
   ProizvodSlugRoute: typeof ProizvodSlugRoute
+  RadnjaSlugRoute: typeof RadnjaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1026,6 +1039,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProizvodSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/radnja/$slug': {
+      id: '/radnja/$slug'
+      path: '/radnja/$slug'
+      fullPath: '/radnja/$slug'
+      preLoaderRoute: typeof RadnjaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1093,6 +1113,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImgSplatRoute: ImgSplatRoute,
   PorudzbinaNumberRoute: PorudzbinaNumberRoute,
   ProizvodSlugRoute: ProizvodSlugRoute,
+  RadnjaSlugRoute: RadnjaSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

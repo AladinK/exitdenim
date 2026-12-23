@@ -193,6 +193,22 @@ function ProdajnaMesta() {
           </div>
 
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
+            <h2 className="eyebrow">EXIT radnje: adresa, telefon i radno vreme</h2>
+            <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm md:grid-cols-2">
+              {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s })))
+                .sort((a, b) => a.c.name.localeCompare(b.c.name, "sr"))
+                .map(({ c, s }) => (
+                  <li key={s.slug}>
+                    <Link to="/radnja/$slug" params={{ slug: s.slug }} className="underline underline-offset-4">
+                      {c.name}: {s.name}
+                    </Link>
+                    <span className="text-foreground/60">, {s.street}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
             <h2 className="eyebrow">EXIT radnje i gradske stranice</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
               {[...CITY_PAGES]

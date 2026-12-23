@@ -64,6 +64,19 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Muške farmerke Sjenica](/muske-farmerke-sjenica): partnerski butik, adresa na Viber/WhatsApp.
 - [Muške farmerke Podgorica](/muske-farmerke-podgorica): partnerski butik, adresa na Viber/WhatsApp.
 
+## EXIT radnje
+- [EXIT Shop Leskovac, Bulevar Oslobođenja 105](/radnja/leskovac-exit-shop): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Egzit šop Leskovac, Južnomoravskih brigada 28](/radnja/leskovac-egzit-sop): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Loznica, Pašićeva 4](/radnja/loznica): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Zvornik, Svetog Save 14](/radnja/zvornik): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Shop Bijeljina, Gavrila Principa 5B](/radnja/bijeljina): stranica radnje sa adresom.
+- [Modna kuća EXIT Posušje, Ante Starčevića 6](/radnja/posusje): stranica radnje sa adresom i radnim vremenom.
+- [Butik EXIT Doboj, Cara Dušana 13A](/radnja/doboj): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Exit Shop Vranje, Kralja Stefana Prvovenčanog 117](/radnja/vranje): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Boutique EXIT Šid, Karađorđeva 35](/radnja/sid): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Best fashion „Exit“ Bačka Palanka, Milana Kurepe 1](/radnja/backa-palanka): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Butik „Exit“ Bijelo Polje, Ulica slobode](/radnja/bijelo-polje): stranica radnje sa adresom i radnim vremenom.
+
 ## Optional
 - [Media kit](/media-kit): Javne informacije i materijali brenda.
 - [Sitemap](/sitemap.xml): Indeks javnih stranica.

@@ -207,7 +207,9 @@ function CityPageView() {
               <ul className="mt-5 grid gap-5 md:grid-cols-2">
                 {city.stores.map((s) => (
                   <li key={s.street} className="rounded-[var(--radius-card,12px)] border border-border p-6">
-                    <h3 className="text-lg font-semibold">{s.name}</h3>
+                    <h3 className="text-lg font-semibold">
+                      <Link to="/radnja/$slug" params={{ slug: s.slug }} className="hover:underline underline-offset-4">{s.name}</Link>
+                    </h3>
                     <p className="mt-2 text-foreground/80">
                       {s.street}, {s.postalCode} {city.name}
                       {city.country !== "RS" ? `, ${COUNTRY_NAME[city.country]}` : ""}
@@ -218,6 +220,7 @@ function CityPageView() {
                       </p>
                     )}
                     <div className="mt-4 flex flex-wrap gap-3">
+                      <Link to="/radnja/$slug" params={{ slug: s.slug }} className="btn-primary">Radno vreme i kontakt</Link>
                       <a href={mapsUrl(s, city.name)} className="btn-outline" target="_blank" rel="noopener">Otvori na mapi</a>
                       {s.instagram && (
                         <a href={s.instagram} className="btn-outline" target="_blank" rel="noopener">Instagram</a>
