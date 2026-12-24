@@ -11,6 +11,7 @@ import {
   type CityPage,
   type CityStore,
 } from "@/lib/gradovi";
+import { KM_RATE_DATE, km, useRememberKm } from "@/lib/km";
 import { storeMedia } from "@/lib/radnje-foto";
 
 // Gradske stranice „Muške farmerke <grad>“. Podaci i pravila su u src/lib/gradovi.ts.
@@ -57,6 +58,15 @@ function introFor(c: CityPage) {
   return `EXIT muške farmerke za ${c.name} poručujete online na exit.fashion, u veličinama od 31 do 40. Dostava je besplatna, a plaćate kuriru kad paket stigne.`;
 }
 
+/** Cene u BiH: preračun u KM; paketi i dostava važe samo za porudžbine u Srbiji, pa se ne pominju. */
+const BA_PRICES = [
+  { label: "Farmerke i chino", rsd: 5990 },
+  { label: "Pojedini modeli sa cijepanjem", rsd: 6990 },
+  { label: "Cargo džeparke", rsd: 7500 },
+];
+const BA_NOTE = "Iznos je preračunat iz dinara. Tačnu cijenu vam kaže radnja.";
+const BA_PRICE_TEXT = `Većina farmerki i chino pantalona je oko ${km(5990)}, pojedini modeli sa cijepanjem oko ${km(6990)}, a cargo džeparke oko ${km(7500)}. ${BA_NOTE}`;
+
 function faqFor(c: CityPage) {
   const rs = c.country === "RS";
   const where = c.stores.length
@@ -80,7 +90,7 @@ function faqFor(c: CityPage) {
           };
   const list = [
     where,
-    { q: "Koliko koštaju EXIT muške farmerke?", a: `${PRICE_LIST_TEXT} ${bundleSentence()}` },
+    { q: "Koliko koštaju EXIT muške farmerke?", a: c.country === "BA" ? BA_PRICE_TEXT : `${PRICE_LIST_TEXT} ${bundleSentence()}` },
     { q: "Koje veličine postoje?", a: "31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, uzmite isti broj." },
   ];
   if (rs)
@@ -181,6 +191,8 @@ function CityPageView() {
   const { slug } = Route.useLoaderData();
   const city = findCity(slug)!;
   const rs = city.country === "RS";
+  const bosnia = city.country === "BA";
+  useRememberKm(bosnia);
   const faq = faqFor(city);
   const near = city.near.map(findCity).filter((c): c is CityPage => !!c);
 
@@ -249,6 +261,21 @@ function CityPageView() {
             <h2 className="eyebrow">EXIT i {city.name}</h2>
             <p className="mt-4 text-foreground/85 leading-relaxed">{city.local}</p>
           </div>
+
+          {bosnia && (
+            <div className="mt-14">
+              <h2 className="eyebrow">Cijene u konvertibilnim markama</h2>
+              <dl className="mt-4 max-w-md">
+                {BA_PRICES.map((p) => (
+                  <div key={p.label} className="flex items-baseline justify-between gap-6 border-b border-border py-3">
+                    <dt className="text-foreground/85">{p.label}</dt>
+                    <dd className="text-xl font-bold tabular-nums whitespace-nowrap">oko {km(p.rsd)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-sm text-foreground/70">{BA_NOTE} Kurs od {KM_RATE_DATE}</p>
+            </div>
+          )}
 
           <div className="mt-14">
             <h2 className="eyebrow">Koji kroj da izaberete</h2>

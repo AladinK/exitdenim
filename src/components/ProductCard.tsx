@@ -5,7 +5,8 @@ import { CARD_SIZES, CARD_WIDTHS } from "@/lib/image-urls";
 import { SmartImg } from "@/components/SmartImg";
 import { PriceTag } from "@/components/PriceTag";
 import { ProductBadge } from "@/components/ProductBadge";
-import { din, fewSizesLeft, productBadge, saleInfo } from "@/lib/sale";
+import { km, useShowKm } from "@/lib/km";
+import { din as inDin, fewSizesLeft, productBadge, saleInfo } from "@/lib/sale";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { useState } from "react";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
@@ -18,6 +19,7 @@ export function ProductCard({ product, showB2B, bundle }: { product: ProductWith
   const fewLeft = soldOut ? null : fewSizesLeft(stock);
   const badge = productBadge(product, soldOut);
   const sale = saleInfo(product);
+  const din = useShowKm() ? km : inDin;
   const [hovered, setHovered] = useState(false);
   const [alternateReady, setAlternateReady] = useState(false);
   const alternate = product.gallery?.find((url) => url !== product.image_url && /^https?:\/\//.test(url));

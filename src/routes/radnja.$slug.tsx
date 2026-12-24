@@ -19,6 +19,7 @@ import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { loadCatalog } from "@/lib/catalog-loader";
 import { landingByPath, landingItems } from "@/lib/landing-pages";
 import { productsQuery } from "@/lib/product-queries";
+import { ShowKm, useRememberKm } from "@/lib/km";
 import { storeMedia, type StoreMedia, type StorePhoto } from "@/lib/radnje-foto";
 import {
   COUNTRY_NAME,
@@ -369,6 +370,8 @@ function StorePage() {
   const openNow = useOpenNow(store.hours);
   const name = displayName(store, city);
   const rs = city.country === "RS";
+  const bosnia = city.country === "BA";
+  useRememberKm(bosnia);
   const map = mapsUrl(store, city.name);
   const address = `${store.street}, ${store.postalCode} ${city.name}${rs ? "" : `, ${COUNTRY_NAME[city.country]}`}`;
   const igHandle = store.instagram
@@ -563,14 +566,17 @@ function StorePage() {
             {rs ? " možete kasnije da poručite i online." : " ostaje isti i kod sledeće kupovine."}
           </p>
           {models.length > 0 && (
-            <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8">
-              {models.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
+            <ShowKm.Provider value={bosnia}>
+              <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8">
+                {models.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+            </ShowKm.Provider>
           )}
           <p className="mt-6 text-sm text-foreground/70">
             Šta je trenutno na polici zna radnja.{" "}
+            {bosnia ? "Cijene u KM su preračunate iz dinara, a tačnu cijenu vam kaže radnja." : ""}
             {rs ? "Ako vašeg broja nema, poručite online: plaćate kuriru kad paket stigne." : ""}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

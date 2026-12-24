@@ -7,17 +7,22 @@
 import type { ReactNode } from "react";
 import { PriceTag } from "@/components/PriceTag";
 import { SavingsIndicator } from "@/components/SavingsIndicator";
+import { km, useCameFromBosnia } from "@/lib/km";
 import { pricePromotion } from "@/lib/promotion-validator";
 import { din, type IntroFields } from "@/lib/sale";
 
 export function PricingDisplay({ product, aside }: { product: IntroFields; aside?: ReactNode }) {
   const promo = pricePromotion(product);
+  const fromBosnia = useCameFromBosnia();
   return (
     <div className="exit-price-block">
       <div className="flex items-end justify-between gap-6">
         <PriceTag product={product} size="page" />
         {aside}
       </div>
+      {fromBosnia && (
+        <p className="exit-sale-note">Oko {km(Number(product.retail))}, preračunato iz dinara.</p>
+      )}
       {promo.kind === "sale" && (
         <>
           <SavingsIndicator chip amount={promo.sale.saved} note={`(−${promo.sale.pct}%)`} />
