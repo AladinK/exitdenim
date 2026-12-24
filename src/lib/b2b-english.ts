@@ -17,6 +17,8 @@ export const B2B_ENGLISH = {
 export type EnglishB2BPage = keyof typeof B2B_ENGLISH;
 
 export function b2bLanguageLinks(srPath: string, enPath: string) {
+  // Proizvodnja ima i nemačku stranu, pa njene veze za sva tri jezika dodaje koren sajta.
+  if (enPath === "/en/manufacturing") return [];
   return [
     { rel: "alternate", hrefLang: "sr", href: `${BRAND.url}${srPath}` },
     { rel: "alternate", hrefLang: "en", href: `${BRAND.url}${enPath}` },

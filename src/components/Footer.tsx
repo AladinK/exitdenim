@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
@@ -76,6 +77,7 @@ export function Footer() {
         <div className="border-t border-border mt-14 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} EXIT Denim · Proizvedeno u Srbiji</div>
           <div className="exit-footer-legal flex gap-6">
+            <LangSwitch />
             <Link to="/uslovi-kupovine" className="hover:text-foreground">Uslovi kupovine</Link>
             <Link to="/privatnost" className="hover:text-foreground">Politika privatnosti</Link>
           </div>

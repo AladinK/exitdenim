@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, LogOut, ShoppingBag, Shield, User as UserIcon, Package, ArrowUpRight, Truck, Sparkles } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { openSpinWheel } from "./SpinWheel";
+import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { StoreSearch } from "./StoreSearch";
 import { useAuth } from "@/hooks/useAuth";
@@ -94,6 +95,7 @@ export function Navbar() {
               {user && <Button variant="ghost" className="exit-menu-promo" onClick={() => { setOpen(false); window.setTimeout(openSpinWheel, 250); }}><Sparkles />Osvojite popust</Button>}
             </div>
             <div className="exit-menu-bottom">
+              <LangSwitch />
               {user ? <>
                 <div className="exit-menu-user">{displayName}</div>
                 <div className="flex flex-wrap gap-2">
@@ -113,6 +115,7 @@ export function Navbar() {
       </div>
       <Link to="/" className="exit-navigation-logo" aria-label="EXIT Denim — Početna"><Logo /></Link>
       <div className="exit-header-actions">
+        <LangSwitch className="hidden xl:flex" />
         <StoreSearch />
         <Button variant="fashion" size="icon" className="exit-header-icon" aria-label={`Korpa (${cartCount})`} title="Korpa" onClick={() => setCartOpen(true)}>
           <ShoppingBag />{cartCount > 0 && <span className="exit-cart-count">{cartCount}</span>}

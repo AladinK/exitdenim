@@ -54,14 +54,23 @@ import { Route as AuthenticatedMojePorudzbineRouteImport } from './routes/_authe
 import { Route as AuthenticatedNarudzbaRouteImport } from './routes/_authenticated/narudzba'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiStatusObavestenjaRouteImport } from './routes/api/status-obavestenja'
+import { Route as DeIndexRouteImport } from './routes/de.index'
+import { Route as DeGroessenUndBestellungRouteImport } from './routes/de.groessen-und-bestellung'
+import { Route as DeProduktionRouteImport } from './routes/de.produktion'
+import { Route as DeShopRouteImport } from './routes/de.shop'
+import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnManufacturingRouteImport } from './routes/en.manufacturing'
 import { Route as EnPrivateLabelRouteImport } from './routes/en.private-label'
+import { Route as EnShopRouteImport } from './routes/en.shop'
+import { Route as EnSizesAndOrderingRouteImport } from './routes/en.sizes-and-ordering'
 import { Route as ImgSplatRouteImport } from './routes/img.$'
 import { Route as PorudzbinaNumberRouteImport } from './routes/porudzbina.$number'
 import { Route as ProizvodSlugRouteImport } from './routes/proizvod.$slug'
 import { Route as RadnjaSlugRouteImport } from './routes/radnja.$slug'
 import { Route as VodicZaFarmerkeIndexRouteImport } from './routes/vodic-za-farmerke.index'
 import { Route as VodicZaFarmerkeSlugRouteImport } from './routes/vodic-za-farmerke.$slug'
+import { Route as DeProduktSlugRouteImport } from './routes/de.produkt.$slug'
+import { Route as EnProductSlugRouteImport } from './routes/en.product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -290,6 +299,31 @@ const ApiStatusObavestenjaRoute = ApiStatusObavestenjaRouteImport.update({
   path: '/api/status-obavestenja',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeIndexRoute = DeIndexRouteImport.update({
+  id: '/de/',
+  path: '/de/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeGroessenUndBestellungRoute = DeGroessenUndBestellungRouteImport.update({
+  id: '/de/groessen-und-bestellung',
+  path: '/de/groessen-und-bestellung',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeProduktionRoute = DeProduktionRouteImport.update({
+  id: '/de/produktion',
+  path: '/de/produktion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeShopRoute = DeShopRouteImport.update({
+  id: '/de/shop',
+  path: '/de/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnManufacturingRoute = EnManufacturingRouteImport.update({
   id: '/en/manufacturing',
   path: '/en/manufacturing',
@@ -298,6 +332,16 @@ const EnManufacturingRoute = EnManufacturingRouteImport.update({
 const EnPrivateLabelRoute = EnPrivateLabelRouteImport.update({
   id: '/en/private-label',
   path: '/en/private-label',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnShopRoute = EnShopRouteImport.update({
+  id: '/en/shop',
+  path: '/en/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnSizesAndOrderingRoute = EnSizesAndOrderingRouteImport.update({
+  id: '/en/sizes-and-ordering',
+  path: '/en/sizes-and-ordering',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImgSplatRoute = ImgSplatRouteImport.update({
@@ -328,6 +372,16 @@ const VodicZaFarmerkeIndexRoute = VodicZaFarmerkeIndexRouteImport.update({
 const VodicZaFarmerkeSlugRoute = VodicZaFarmerkeSlugRouteImport.update({
   id: '/vodic-za-farmerke/$slug',
   path: '/vodic-za-farmerke/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeProduktSlugRoute = DeProduktSlugRouteImport.update({
+  id: '/de/produkt/$slug',
+  path: '/de/produkt/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnProductSlugRoute = EnProductSlugRouteImport.update({
+  id: '/en/product/$slug',
+  path: '/en/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -376,14 +430,23 @@ export interface FileRoutesByFullPath {
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
+  '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
+  '/de/produktion': typeof DeProduktionRoute
+  '/de/shop': typeof DeShopRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
+  '/en/shop': typeof EnShopRoute
+  '/en/sizes-and-ordering': typeof EnSizesAndOrderingRoute
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
   '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/de/': typeof DeIndexRoute
+  '/en/': typeof EnIndexRoute
   '/vodic-za-farmerke/': typeof VodicZaFarmerkeIndexRoute
+  '/de/produkt/$slug': typeof DeProduktSlugRoute
+  '/en/product/$slug': typeof EnProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -430,14 +493,23 @@ export interface FileRoutesByTo {
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
+  '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
+  '/de/produktion': typeof DeProduktionRoute
+  '/de/shop': typeof DeShopRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
+  '/en/shop': typeof EnShopRoute
+  '/en/sizes-and-ordering': typeof EnSizesAndOrderingRoute
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
   '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/de': typeof DeIndexRoute
+  '/en': typeof EnIndexRoute
   '/vodic-za-farmerke': typeof VodicZaFarmerkeIndexRoute
+  '/de/produkt/$slug': typeof DeProduktSlugRoute
+  '/en/product/$slug': typeof EnProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -486,14 +558,23 @@ export interface FileRoutesById {
   '/_authenticated/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
+  '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
+  '/de/produktion': typeof DeProduktionRoute
+  '/de/shop': typeof DeShopRoute
   '/en/manufacturing': typeof EnManufacturingRoute
   '/en/private-label': typeof EnPrivateLabelRoute
+  '/en/shop': typeof EnShopRoute
+  '/en/sizes-and-ordering': typeof EnSizesAndOrderingRoute
   '/img/$': typeof ImgSplatRoute
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
   '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/de/': typeof DeIndexRoute
+  '/en/': typeof EnIndexRoute
   '/vodic-za-farmerke/': typeof VodicZaFarmerkeIndexRoute
+  '/de/produkt/$slug': typeof DeProduktSlugRoute
+  '/en/product/$slug': typeof EnProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -542,14 +623,23 @@ export interface FileRouteTypes {
     | '/narudzba'
     | '/api/geo'
     | '/api/status-obavestenja'
+    | '/de/groessen-und-bestellung'
+    | '/de/produktion'
+    | '/de/shop'
     | '/en/manufacturing'
     | '/en/private-label'
+    | '/en/shop'
+    | '/en/sizes-and-ordering'
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
     | '/vodic-za-farmerke/$slug'
+    | '/de/'
+    | '/en/'
     | '/vodic-za-farmerke/'
+    | '/de/produkt/$slug'
+    | '/en/product/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -596,14 +686,23 @@ export interface FileRouteTypes {
     | '/narudzba'
     | '/api/geo'
     | '/api/status-obavestenja'
+    | '/de/groessen-und-bestellung'
+    | '/de/produktion'
+    | '/de/shop'
     | '/en/manufacturing'
     | '/en/private-label'
+    | '/en/shop'
+    | '/en/sizes-and-ordering'
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
     | '/vodic-za-farmerke/$slug'
+    | '/de'
+    | '/en'
     | '/vodic-za-farmerke'
+    | '/de/produkt/$slug'
+    | '/en/product/$slug'
   id:
     | '__root__'
     | '/'
@@ -651,14 +750,23 @@ export interface FileRouteTypes {
     | '/_authenticated/narudzba'
     | '/api/geo'
     | '/api/status-obavestenja'
+    | '/de/groessen-und-bestellung'
+    | '/de/produktion'
+    | '/de/shop'
     | '/en/manufacturing'
     | '/en/private-label'
+    | '/en/shop'
+    | '/en/sizes-and-ordering'
     | '/img/$'
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
     | '/vodic-za-farmerke/$slug'
+    | '/de/'
+    | '/en/'
     | '/vodic-za-farmerke/'
+    | '/de/produkt/$slug'
+    | '/en/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -703,14 +811,23 @@ export interface RootRouteChildren {
   WideFlareRoute: typeof WideFlareRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiStatusObavestenjaRoute: typeof ApiStatusObavestenjaRoute
+  DeGroessenUndBestellungRoute: typeof DeGroessenUndBestellungRoute
+  DeProduktionRoute: typeof DeProduktionRoute
+  DeShopRoute: typeof DeShopRoute
   EnManufacturingRoute: typeof EnManufacturingRoute
   EnPrivateLabelRoute: typeof EnPrivateLabelRoute
+  EnShopRoute: typeof EnShopRoute
+  EnSizesAndOrderingRoute: typeof EnSizesAndOrderingRoute
   ImgSplatRoute: typeof ImgSplatRoute
   PorudzbinaNumberRoute: typeof PorudzbinaNumberRoute
   ProizvodSlugRoute: typeof ProizvodSlugRoute
   RadnjaSlugRoute: typeof RadnjaSlugRoute
   VodicZaFarmerkeSlugRoute: typeof VodicZaFarmerkeSlugRoute
+  DeIndexRoute: typeof DeIndexRoute
+  EnIndexRoute: typeof EnIndexRoute
   VodicZaFarmerkeIndexRoute: typeof VodicZaFarmerkeIndexRoute
+  DeProduktSlugRoute: typeof DeProduktSlugRoute
+  EnProductSlugRoute: typeof EnProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1030,6 +1147,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStatusObavestenjaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/de/': {
+      id: '/de/'
+      path: '/de'
+      fullPath: '/de/'
+      preLoaderRoute: typeof DeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de/groessen-und-bestellung': {
+      id: '/de/groessen-und-bestellung'
+      path: '/de/groessen-und-bestellung'
+      fullPath: '/de/groessen-und-bestellung'
+      preLoaderRoute: typeof DeGroessenUndBestellungRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de/produktion': {
+      id: '/de/produktion'
+      path: '/de/produktion'
+      fullPath: '/de/produktion'
+      preLoaderRoute: typeof DeProduktionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de/shop': {
+      id: '/de/shop'
+      path: '/de/shop'
+      fullPath: '/de/shop'
+      preLoaderRoute: typeof DeShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/manufacturing': {
       id: '/en/manufacturing'
       path: '/en/manufacturing'
@@ -1042,6 +1194,20 @@ declare module '@tanstack/react-router' {
       path: '/en/private-label'
       fullPath: '/en/private-label'
       preLoaderRoute: typeof EnPrivateLabelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/shop': {
+      id: '/en/shop'
+      path: '/en/shop'
+      fullPath: '/en/shop'
+      preLoaderRoute: typeof EnShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/sizes-and-ordering': {
+      id: '/en/sizes-and-ordering'
+      path: '/en/sizes-and-ordering'
+      fullPath: '/en/sizes-and-ordering'
+      preLoaderRoute: typeof EnSizesAndOrderingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/img/$': {
@@ -1084,6 +1250,20 @@ declare module '@tanstack/react-router' {
       path: '/vodic-za-farmerke/$slug'
       fullPath: '/vodic-za-farmerke/$slug'
       preLoaderRoute: typeof VodicZaFarmerkeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de/produkt/$slug': {
+      id: '/de/produkt/$slug'
+      path: '/de/produkt/$slug'
+      fullPath: '/de/produkt/$slug'
+      preLoaderRoute: typeof DeProduktSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/product/$slug': {
+      id: '/en/product/$slug'
+      path: '/en/product/$slug'
+      fullPath: '/en/product/$slug'
+      preLoaderRoute: typeof EnProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -1148,14 +1328,23 @@ const rootRouteChildren: RootRouteChildren = {
   WideFlareRoute: WideFlareRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiStatusObavestenjaRoute: ApiStatusObavestenjaRoute,
+  DeGroessenUndBestellungRoute: DeGroessenUndBestellungRoute,
+  DeProduktionRoute: DeProduktionRoute,
+  DeShopRoute: DeShopRoute,
   EnManufacturingRoute: EnManufacturingRoute,
   EnPrivateLabelRoute: EnPrivateLabelRoute,
+  EnShopRoute: EnShopRoute,
+  EnSizesAndOrderingRoute: EnSizesAndOrderingRoute,
   ImgSplatRoute: ImgSplatRoute,
   PorudzbinaNumberRoute: PorudzbinaNumberRoute,
   ProizvodSlugRoute: ProizvodSlugRoute,
   RadnjaSlugRoute: RadnjaSlugRoute,
   VodicZaFarmerkeSlugRoute: VodicZaFarmerkeSlugRoute,
+  DeIndexRoute: DeIndexRoute,
+  EnIndexRoute: EnIndexRoute,
   VodicZaFarmerkeIndexRoute: VodicZaFarmerkeIndexRoute,
+  DeProduktSlugRoute: DeProduktSlugRoute,
+  EnProductSlugRoute: EnProductSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
-import { Layout } from "./Layout";
+import { IntlLayout } from "./intl/IntlLayout";
 import { EcoProduction } from "./EcoProduction";
 import { Button } from "./ui/button";
 import { BRAND, MANUFACTURING } from "@/lib/brand";
@@ -9,14 +9,12 @@ import { ENGLISH_HISTORY, ENGLISH_EXPORT, type EnglishB2BPage } from "@/lib/b2b-
 export function EnglishB2B({ page }: { page: EnglishB2BPage }) {
   const privateLabel = page === "privateLabel";
   return (
-    <Layout>
+    <IntlLayout lang="en">
       <article lang="en">
         <header className="container-x py-12 md:py-20">
-          <nav aria-label="Business pages and language" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <nav aria-label="Business pages" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <Link to="/en/manufacturing" aria-current={!privateLabel ? "page" : undefined} className="underline underline-offset-4">Manufacturing</Link>
             <Link to="/en/private-label" aria-current={privateLabel ? "page" : undefined} className="underline underline-offset-4">Private label</Link>
-            <Link to={privateLabel ? "/private-label" : "/proizvodnja"} lang="sr" hrefLang="sr" className="text-muted-foreground">Srpski</Link>
-            <span aria-current="true">English</span>
           </nav>
           <p className="mt-12 text-sm text-muted-foreground">EXIT Denim · Novi Pazar, Serbia · Since {BRAND.foundedYear}</p>
           <h1 className="mt-5 text-4xl md:text-6xl max-w-4xl leading-tight">{privateLabel ? "Private-label denim for your brand." : "EXIT Denim. Manufacturing in Serbia."}</h1>
@@ -43,6 +41,6 @@ export function EnglishB2B({ page }: { page: EnglishB2BPage }) {
           <address className="mt-8 not-italic text-sm leading-relaxed text-muted-foreground">{BRAND.name} · {BRAND.legalName}<br />{BRAND.streetAddress}, {BRAND.city}, Serbia<br />Tax ID (PIB): {BRAND.taxId} · Company registration: {BRAND.registrationId}<br /><a href={`tel:${BRAND.phone}`} className="underline underline-offset-4">{BRAND.phoneLabel}</a></address>
         </section>
       </article>
-    </Layout>
+    </IntlLayout>
   );
 }

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -15,6 +16,7 @@ import { CartProvider } from "@/hooks/useCart";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SpinWheel } from "@/components/SpinWheel";
 import { CookieBanner } from "@/components/CookieBanner";
+import { hreflangLinks, langOf } from "@/lib/intl";
 import { BRAND } from "@/lib/brand";
 import { Layout } from "@/components/Layout";
 
@@ -85,7 +87,7 @@ const SUPABASE_ORIGIN = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SHARE_IMAGE = `${BRAND.url}/media/exit-denim-social.webp`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -106,6 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "DCaQQtJo89Yh-fBlqH3zmXiNmuE9PQyNuRxoXLYY_DA" },
     ],
     links: [
+      ...hreflangLinks(matches[matches.length - 1]?.pathname ?? ""),
       ...(SUPABASE_ORIGIN ? [{ rel: "preconnect", href: SUPABASE_ORIGIN }] : []),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -125,8 +128,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useRouterState({ select: (s) => langOf(s.location.pathname) });
   return (
-    <html lang="sr-Latn">
+    <html lang={lang === "sr" ? "sr-Latn" : lang}>
       <head>
         <HeadContent />
       </head>

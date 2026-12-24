@@ -1,10 +1,22 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { STORAGE_KEY, isConsentRequiredRegion, loadGoogleAds, saveConsent, updateConsent } from "@/lib/google-ads";
+import { langOf } from "@/lib/intl";
+import { INTL_TEXT } from "@/lib/intl-text";
 import { Button } from "@/components/ui/button";
+
+const SR = {
+  label: "Podešavanja kolačića",
+  text: "Koristimo Google Ads kolačiće da merimo porudžbine sa oglasa i prikazujemo relevantnije oglase. Izbor možete promeniti bilo kad.",
+  more: "Više o privatnosti",
+  yes: "Prihvati",
+  no: "Odbij",
+};
 
 export function CookieBanner() {
   const [open, setOpen] = useState(false);
+  const lang = useRouterState({ select: (s) => langOf(s.location.pathname) });
+  const t = lang === "sr" ? SR : INTL_TEXT[lang].cookies;
 
   useEffect(() => {
     void loadGoogleAds();
@@ -32,14 +44,14 @@ export function CookieBanner() {
   const choose = (d: "granted" | "denied") => { saveConsent(d); setOpen(false); };
 
   return (
-    <div role="dialog" aria-label="Podešavanja kolačića" className="exit-cookie-banner fixed left-3 right-3 md:right-auto bottom-3 z-[60] max-w-sm rounded-lg border border-border bg-background p-4 text-foreground">
+    <div role="dialog" aria-label={t.label} className="exit-cookie-banner fixed left-3 right-3 md:right-auto bottom-3 z-[60] max-w-sm rounded-lg border border-border bg-background p-4 text-foreground">
       <p className="text-sm">
-        Koristimo Google Ads kolačiće da merimo porudžbine sa oglasa i prikazujemo relevantnije oglase. Izbor možete promeniti bilo kad.{" "}
-        <Link to="/privatnost" className="underline">Više o privatnosti</Link>
+        {t.text}{" "}
+        <Link to="/privatnost" className="underline">{t.more}</Link>
       </p>
       <div className="mt-3 flex gap-2">
-        <Button className="flex-1 h-10" onClick={() => choose("granted")}>Prihvati</Button>
-        <Button variant="outline" className="flex-1 h-10" onClick={() => choose("denied")}>Odbij</Button>
+        <Button className="flex-1 h-10" onClick={() => choose("granted")}>{t.yes}</Button>
+        <Button variant="outline" className="flex-1 h-10" onClick={() => choose("denied")}>{t.no}</Button>
       </div>
     </div>
   );

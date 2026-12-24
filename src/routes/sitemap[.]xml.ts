@@ -4,6 +4,7 @@ import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
 import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
 import { CITY_PAGES, cityPath, storePath } from "@/lib/gradovi";
 import { storeMedia } from "@/lib/radnje-foto";
+import { INTL_PATHS, intlProductPath } from "@/lib/intl";
 import { GUIDE_ITEMS, GUIDE_PHOTOS, GUIDE_UPDATED, guideImage, guidePath } from "@/lib/vodic";
 import hero from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
@@ -42,7 +43,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/postani-partner", changefreq: "monthly", priority: "0.8" },
           { path: "/proizvodnja", changefreq: "monthly", priority: "0.6" },
           { path: "/private-label", changefreq: "monthly", priority: "0.8" },
-          { path: "/en/manufacturing", changefreq: "monthly", priority: "0.6" },
+          ...[...Object.values(INTL_PATHS.en), ...Object.values(INTL_PATHS.de)].map((path) => ({
+            path,
+            changefreq: "weekly" as const,
+            priority: "0.6",
+          })),
           { path: "/en/private-label", changefreq: "monthly", priority: "0.8" },
           { path: "/media-kit", changefreq: "monthly", priority: "0.5" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
@@ -112,6 +117,14 @@ export const Route = createFileRoute("/sitemap.xml")({
               lastmod: p.updated_at?.slice(0, 10),
               images,
             });
+            for (const lang of ["en", "de"] as const) {
+              entries.push({
+                path: intlProductPath(lang, p.slug),
+                changefreq: "weekly",
+                priority: "0.5",
+                lastmod: p.updated_at?.slice(0, 10),
+              });
+            }
           }
         } catch (e) {
           console.error("[sitemap] proizvodi nisu učitani:", e);
