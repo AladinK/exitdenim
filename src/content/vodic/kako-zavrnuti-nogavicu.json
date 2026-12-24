@@ -1,0 +1,114 @@
+{
+  "slug": "kako-zavrnuti-nogavicu",
+  "section": "stil",
+  "q": "Kako zavrnuti nogavicu?",
+  "title": "Kako zavrnuti nogavicu na farmerkama",
+  "description": "Nogavicu zavrnite jednom 3–4 cm ili dvaput po 2 cm, do vrha obuće ili malo iznad. Koraci, koji preklop ide uz koji kroj i kada je bolje skratiti.",
+  "answer": "Nogavicu zavrnite na jedan od dva načina: jedan preklop od 3–4 cm ili dva uska od oko 2 cm. Preklop treba da stane na vrhu patike ili čizme, najviše prst-dva iznad članka. Obe nogavice merite od poda, stojeći u obući koju nosite.",
+  "key": [
+    "Dva preklopa po 2 cm skrate nogavicu za oko 4 cm",
+    "Debeo teksas drži jedan preklop, tanji traži dva",
+    "Zavrnuto dno se spušta pre svakog pranja"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Obujte se",
+        "d": "visina đona menja gde nogavica staje"
+      },
+      {
+        "t": "Spustite nogavicu do kraja",
+        "d": "poravnajte bočni šav sa člankom"
+      },
+      {
+        "t": "Presavijte porub",
+        "d": "jednom 3–4 cm ili usko oko 2 cm"
+      },
+      {
+        "t": "Ponovite ako je usko",
+        "d": "drugi preklop pokrije ivicu prvog"
+      },
+      {
+        "t": "Uporedite obe noge",
+        "d": "ista visina od poda, pa malo prošetajte"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Koji preklop za koji kroj",
+      "p": [
+        "Širina dna određuje kako se preklop ponaša. Na užem dnu stoji mirno, na širokom ume da padne na jednu stranu."
+      ],
+      "table": {
+        "head": ["Kroj", "Preklop", "Napomena"],
+        "rows": [
+          ["Regular Slim", "dva uska", "najurednije uz niske patike"],
+          ["Relaxed, ravna nogavica", "jedan širi", "drži oblik zbog težine teksasa"],
+          ["Slim", "jedan ili dva uska", "ne zatežite oko članka"],
+          ["Bootcut", "bez zavrtanja", "preklop poništi širenje dna"],
+          ["Cropped", "bez zavrtanja", "nogavica je već kratka"]
+        ]
+      }
+    },
+    {
+      "h": "Gde preklop treba da stane",
+      "p": [
+        "Ako vam se uz niske patike vidi traka čarape ili kože od prst-dva, dužina je dobra. Kod čizama preklop spustite do ivice sare, bez razmaka. Što više zavrćete, noga izgleda kraće, pa niži muškarci neka ostanu na jednom uskom preklopu.",
+        "Boja naličja je takođe deo izgleda. Tamnoplavi teksas iznutra je svetliji i pravi vidljivu traku. Kod crnih farmerki proverite naličje pre izlaska, jer ume da bude sivo ili belo."
+      ]
+    },
+    {
+      "h": "Kad zavrtanje nije rešenje",
+      "p": ["Preklop je stil, a za stvarno predugačke farmerke služi samo privremeno."],
+      "list": [
+        "Ako zavrćete više od 5–6 cm, nogavicu treba skratiti.",
+        "Na poslu i uz sako spustite nogavicu. Preklop pripada patikama i čizmama.",
+        "Na kiši i snegu preklop skuplja vodu i blato.",
+        "Posle radionice ili plaže istresite ga, jer u njemu ostaju pesak i opiljci."
+      ]
+    },
+    {
+      "h": "Pranje i trag od preklopa",
+      "p": [
+        "Pre pranja nogavicu odmotajte, inače se na ivici prevoja teksas više tare i s vremenom ostaje svetla linija. Ako nameravate da skraćujete, imajte na umu da posle krojača zamena za drugi EXIT broj više nije moguća. Dok traje rok za zamenu, isprobajte ga zavrnutog po kući, sa etiketom, i tek onda [odlučite o dužini](/vodic-za-farmerke/mogu-li-da-skratim-farmerke)."
+      ]
+    },
+    {
+      "h": "Najčešće greške",
+      "p": [
+        "Prva je nejednaka visina. Merite od poda, ne od poruba, jer jedan kuk često stoji malo niže. Druga je previše slojeva: tri ili četiri preklopa naprave tvrd prsten koji udara o članak. Treća je zavrtanje do pola lista, zbog kog nogavica stegne nogu čim sednete. Uz široke farmerke nemojte praviti uzak preklop, jer se teška tkanina otvori već posle nekoliko koraka."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je moderno zavrtati nogavice?",
+      "a": "Uredan, uzak preklop uz patike ili čizme nosi se godinama i ne upada u oči. Datirano izgleda previsoko zavrnuta uska nogavica koja steže list. Ako sumnjate, spustite nogavicu i skratite je na pravu meru."
+    },
+    {
+      "q": "Kako da zavrnuta nogavica ne spada?",
+      "a": "Napravite dva uska preklopa umesto jednog i pritisnite ivicu prstima na oba šava. Kod mekšeg teksasa pomaže i par šavova rukom na bočnom šavu, koje pre pranja lako isečete."
+    }
+  ],
+  "related": [
+    "mogu-li-da-skratim-farmerke",
+    "kolika-treba-da-bude-duzina-nogavice",
+    "koje-patike-idu-uz-farmerke",
+    "sta-znaci-cropped"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "model-sedi",
+  "sources": []
+}

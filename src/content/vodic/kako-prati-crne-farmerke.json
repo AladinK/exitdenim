@@ -1,0 +1,100 @@
+{
+  "slug": "kako-prati-crne-farmerke",
+  "section": "odrzavanje",
+  "q": "Kako prati crne farmerke?",
+  "title": "Kako prati crne farmerke da ne posive",
+  "description": "Crne farmerke perite na naličje, hladnom vodom, sa deterdžentom za tamno i tamnim vešom, u bubnju koji nije pun, pa sušite u hladu da ne posive.",
+  "answer": "Crne farmerke se peru izvrnute na naličje, hladnom vodom, na blagom programu, sa tečnim deterdžentom za tamno rublje i samo sa tamnim stvarima. Bubanj ne punite do vrha, a sušite ih u hladu. Crni teksas brže pokazuje bledenje od plavog, zato ga perite što ređe.",
+  "key": [
+    "Prvo posive šavovi, ivice džepova i kolena",
+    "Beličast trag je često deterdžent, a ne izbledela boja",
+    "Isprano crno vraća samo farbanje, pranje ne može"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": ["hladna voda, naličje", "deterdžent za tamno", "mesta u bubnju", "sušenje u hladu"],
+    "bad": [
+      "prašak za belo",
+      "pun bubanj i dug program",
+      "peškiri u istom pranju",
+      "satima na jakom suncu"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto se na crnom sve vidi",
+      "p": [
+        "Kad plave farmerke izgube malo boje, postanu svetlije plave i to izgleda prirodno. Kad crne izgube isto toliko, postanu sive ili povuku na braon. Zato isti broj pranja na crnom paru ostavi jači utisak.",
+        "Bledenje ne ide ravnomerno. Prvo popuste mesta koja su izdignuta i taru se: ivice džepova, šav sa strane, porub i preklop kod rajsferšlusa. Naličje štiti baš ta mesta, jer se u bubnju tare unutrašnja strana."
+      ]
+    },
+    {
+      "h": "Pranje korak po korak",
+      "p": [],
+      "list": [
+        "Zatvorite rajsferšlus i dugme, ispraznite džepove, izvrnite na naličje.",
+        "Stavite ih sa crnim i tamnosivim stvarima. Peškire i dukseve sa dlakom ostavite za drugo pranje, jer se dlačice hvataju za crno.",
+        "Ostavite mesta da pesnica stane iznad veša. U nabijenom bubnju tkanina ostaje presavijena i na pregibu nastane svetla crta.",
+        "Sipajte tečni deterdžent za tamno, po meri sa pakovanja ili malo ispod.",
+        "Izvadite ih čim program stane i ispravite nabore rukom."
+      ]
+    },
+    {
+      "h": "Izbledele su ili je ostao deterdžent",
+      "p": [
+        "Pre nego što zaključite da je boja otišla, uradite malu probu. Čistom vlažnom krpom pređite preko sivog mesta i pustite da se osuši. Ako je trag nestao, to je bio ostatak deterdženta. Pomaže još jedno ispiranje bez ičega i manja mera sledeći put.",
+        "Ako je mesto i posle toga sivo, boja je izgubljena. Farba za tekstil može da je vrati, ali računajte da konac od poliestera obično ne primi istu boju kao pamuk, pa se štep posle izdvaja.",
+        "Trag od dezodoransa ili praška najčešće je beo i ima oštru ivicu. Izgubljena boja je siva i postepeno prelazi u crnu."
+      ]
+    },
+    {
+      "h": "Šta ne pomaže",
+      "p": [
+        "Sirće i so ne zaključavaju crnu boju u gotovim farmerkama, iako se taj savet stalno ponavlja. Objašnjenje je na strani [kako da farmerke ne izblede](/vodic-za-farmerke/kako-da-farmerke-ne-izblede).",
+        "Ako vam crne trebaju za posao ili izlazak, praktično je imati dva para: jedan za svaki dan, drugi koji se retko pere. Modele možete pogledati među [crnim farmerkama](/crne-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li crne i tamnoplave farmerke zajedno u mašinu?",
+      "a": "Mogu kad su obe već nekoliko puta oprane i ne puštaju boju. Nov tamnoplavi par perite odvojeno, jer indigo može da promeni ton svetlijem sivom i vešu sa belim detaljima."
+    },
+    {
+      "q": "Zašto su crne farmerke postale braonkaste?",
+      "a": "Crna boja vremenom gubi dubinu, a ton koji ostane može da vuče na braon ili sivo, zavisno od boje kojom je tkanina farbana. Sunce i vruća voda to ubrzavaju, a hladno pranje na naličje usporava."
+    }
+  ],
+  "related": [
+    "kako-da-farmerke-ne-izblede",
+    "koji-deterdzent-je-najbolji-za-farmerke",
+    "kako-prati-tamnoplave-farmerke",
+    "da-li-crne-farmerke-idu-uz-crnu-majicu"
+  ],
+  "links": [
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    },
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": "crne-majica",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Iowa State University Extension",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    }
+  ]
+}

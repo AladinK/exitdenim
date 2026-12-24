@@ -1,0 +1,113 @@
+{
+  "slug": "da-li-je-tezi-denim-kvalitetniji",
+  "section": "materijal",
+  "q": "Da li je teži denim kvalitetniji?",
+  "title": "Da li je teži teksas kvalitetniji od lakšeg",
+  "description": "Teži teksas nije automatski kvalitetniji. Čvršći je i topliji, ali i krući. Kvalitet više zavisi od tkanja, šavova i kroja nego od unci.",
+  "answer": "Teži denim nije automatski kvalitetniji od lakšeg. Veća težina donosi čvrstinu i toplotu, ali i krutost i duže privikavanje. O kvalitetu više govore gustina tkanja, šavovi i kroj koji ne zateže. Za većinu muškaraca najpraktičniji je teksas od oko 11 do 14 oz.",
+  "key": [
+    "Preko 16 oz teksas se obično računa u teške",
+    "Tesne farmerke od 15 oz mogu pući pre komotnih od 12 oz",
+    "Težak teksas ume da bude neprijatan u kolima leti"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Lakši, do 12 oz",
+      "items": [
+        "mekan od prvog dana",
+        "prijatniji leti",
+        "brže se suši",
+        "ranije se istanji na trenju"
+      ]
+    },
+    "right": {
+      "t": "Teži, preko 14 oz",
+      "items": ["krut dok se ne razgazi", "topliji zimi", "dugo se suši", "jači otpor habanju"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Šta teži teksas stvarno donosi",
+      "p": [
+        "U težoj tkanini ima više pamuka po površini, najčešće zato što su niti deblje. Takav teksas se teže probije, a tragovi nošenja na butinama i kolenima budu izraženiji. Zato ga vole ljubitelji sirovog denima i oni koji rade fizički posao napolju.",
+        "Tu čvrstinu plaćate udobnošću. Prvih nedelja koleno se teško savija, pojas žulja, a posle pranja nogavica dugo ostaje vlažna oko šavova."
+      ]
+    },
+    {
+      "h": "Kad lakši par traje duže",
+      "p": [
+        "Farmerke najčešće stradaju u međunožju, od trenja i zatezanja. Tu kroj odlučuje koliko i tkanina. Srednji teksas sa dovoljno mesta u butini može da nadživi teški koji se na svakom koraku napinje. Zašto se to dešava, opisano je na strani [zašto se farmerke cepaju između nogu](/vodic-za-farmerke/zasto-se-farmerke-cepaju-izmedju-nogu)."
+      ]
+    },
+    {
+      "h": "Šta da gledate umesto broja unci",
+      "p": ["Pre nego što platite više samo zbog težine, proverite ovim redom:"],
+      "list": [
+        "Kroj: čučnite i sedite. Ako vuče u preponama, ostavite ih.",
+        "Gustinu: kroz jedan sloj tkanine ne bi trebalo da prolazi jasno svetlo.",
+        "Šavove: povucite nogavicu levo i desno od šava. Rupice oko konca ne smeju da se otvaraju.",
+        "Vraćanje: zategnite tkaninu preko kolena i pustite. Treba da se smiri, a ne da ostane mehur."
+      ]
+    },
+    {
+      "h": "Kako su teške farmerke stekle takav ugled",
+      "p": [
+        "Radne pantalone su nekad morale da izdrže rudnik, njivu i štalu, pa se debljina s pravom vezivala za trajnost. Danas većina muškaraca u farmerkama sedi, vozi i hoda po gradu. Tu se habanje dešava na dva-tri mesta, a ostatak nogavice ostane skoro nov. Dodatna težina po celoj površini tada malo pomaže, dok je dobro prošiveno međunožje mnogo važnije."
+      ]
+    },
+    {
+      "h": "Koju težinu za koju potrebu",
+      "p": [
+        "Ovo je praktična podela, a ne pravilo. Ako kupujete prvi ozbiljan par, krenite od sredine tabele, pa idite u težu ili lakšu stranu kad vidite šta vam smeta."
+      ],
+      "table": {
+        "head": ["Potreba", "Težina", "Zašto"],
+        "rows": [
+          ["Vrelo leto", "8–10 oz", "propušta više vazduha"],
+          ["Jedan par za sve", "11–13 oz", "dovoljno čvrst, a ne umara"],
+          ["Rad napolju, hladni dani", "13–15 oz", "bolje trpi grebanje i vetar"],
+          ["Ljubitelji teškog denima", "preko 16 oz", "jaki tragovi nošenja, dugo razgazivanje"]
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su skuplje farmerke uvek od težeg teksasa?",
+      "a": "Nisu. Cenu dižu ime brenda, obrada, uvoz i zakup radnje. Ima skupih farmerki od tankog, veoma rastegljivog teksasa, zato tražite podatak o težini u opisu."
+    },
+    {
+      "q": "Da li se težak teksas manje skuplja?",
+      "a": "Ne mora. Skupljanje zavisi od toga da li je tkanina skupljena pre šivenja i od načina pranja i sušenja, a ne od broja unci."
+    }
+  ],
+  "related": [
+    "sta-znaci-12-oz",
+    "kako-prepoznati-kvalitetne-farmerke",
+    "koliko-dugo-traju-dobre-farmerke",
+    "koji-kroj-farmerki-da-odaberem"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Denimhunters: Denim Weight",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/denim-weight/"
+    },
+    {
+      "name": "Heddels: Denim Crotch Blowouts",
+      "url": "https://heddels-newsletter.beehiiv.com/p/denim-crotch-blowouts-why-they-happen-how-to-avoid-them"
+    }
+  ]
+}

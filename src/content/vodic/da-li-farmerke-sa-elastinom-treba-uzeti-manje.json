@@ -1,0 +1,99 @@
+{
+  "slug": "da-li-farmerke-sa-elastinom-treba-uzeti-manje",
+  "section": "velicine",
+  "q": "Da li farmerke sa elastinom treba uzeti manje?",
+  "title": "Farmerke sa elastinom: da li uzeti broj manje",
+  "description": "Farmerke sa 2% elastina uzmite u svom uobičajenom broju. Elastin daje popuštanje pri sedenju i čučnju, ali ne zamenjuje prostor koji daje broj.",
+  "answer": "Farmerke sa malo elastina ne treba uzimati broj manje. Dva procenta elastina, koliko ima većina EXIT farmerki, služe da tkanina popusti kad čučnete ili sednete, a ne da vas stegne u manjem broju. Uzmite isti broj koji nosite i u drugim farmerkama.",
+  "key": [
+    "Pojas je ojačan i dupliran, pa se rasteže manje od nogavice",
+    "U premalom paru elastin stalno radi i brže gubi snagu",
+    "Procenat elastina piše na ušivenoj etiketi sa sastavom"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "% elastina",
+    "min": 0,
+    "max": 6,
+    "range": [1, 3],
+    "marks": [
+      {
+        "v": 0,
+        "label": "čist pamuk"
+      },
+      {
+        "v": 2,
+        "label": "većina EXIT farmerki"
+      }
+    ],
+    "note": "Mali udeo daje udobnost, ne menja broj."
+  },
+  "blocks": [
+    {
+      "h": "Šta 2% elastina zaista radi",
+      "p": [
+        "Elastinska nit je utkana zajedno sa pamukom. Kad savijete koleno, tkanina popusti, a kad ustanete, povuče se nazad. Taj povratak je njen posao. Ako su farmerke već na mestu rastegnute do kraja, nema više šta da popusti kad se sagnete.",
+        "Zašto se elastin uopšte dodaje i kad smeta, piše u tekstu o [elastinu u farmerkama](/vodic-za-farmerke/zasto-elastin-u-farmerkama).",
+        "Na vešalici takve farmerke izgledaju kao i svake druge. Razliku osetite tek u čučnju, na stepenicama i posle dva sata za volanom."
+      ]
+    },
+    {
+      "h": "Šta se desi sa brojem manje",
+      "p": [],
+      "list": [
+        "Pojas se useče kad sednete, jer je na njemu više slojeva tkanine i manje popušta.",
+        "Prednji džepovi se otvore i vidi se postava.",
+        "Rajsferšlus se talasa ili sam klizi naniže.",
+        "Šav u međunožju trpi stalno zatezanje i tu prvi strada."
+      ]
+    },
+    {
+      "h": "Kad manji broj ima smisla",
+      "p": [
+        "Postoje dva slučaja, i nijedan nema veze sa elastinom. Prvi je kad vam je sadašnji broj stvarno velik, pa ga držite kaišem. Drugi je kad ste između brojeva, a birate komotan kroj kao što je Relaxed ili Bootcut.",
+        "Kod jako rastegljivih, uskih pantalona sa više elastina neki proizvođači sami savetuju broj manje. Držite se tada njihovog uputstva. Na teksas od oko 12 oz sa 2% elastina to ne prenosite.",
+        "Ako sumnjate na prvi slučaj, skinite kaiš i prošetajte. Farmerke koje bez njega klize niz kukove prevelike su, ma koliko elastina imale."
+      ]
+    },
+    {
+      "h": "Brza proba da vidite da li elastin ima rezerve",
+      "p": [
+        "Stojeći uhvatite tkaninu na prednjoj strani butine između dva prsta. Kod Regular Slim kroja treba da uhvatite mali nabor bez štipanja kože. Ako ne možete, a pojas je dobar, pređite na [Relaxed](/relaxed-farmerke) u istom broju.",
+        "Zatim sednite i ponovite isto iznad kolena. Tkanina koja je i tu zategnuta kao bubanj nema više šta da popusti, pa će se koleno brzo izdužiti."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko se rastežu farmerke sa 2% elastina?",
+      "a": "Toliko da osetite popuštanje u kolenu i sedištu pri čučnju, a i dalje deluju kao pravi teksas. Tačna vrednost zavisi od tkanja i težine, pa je sam procenat ne otkriva."
+    },
+    {
+      "q": "Da li farmerke od 100% pamuka uzimati veće?",
+      "a": "Ni njih ne uzimajte automatski veće. Čist pamuk je na početku čvršći i popusti nošenjem. Uzmite broj koji zakopčavate bez muke, a kroj sa dovoljno mesta za čučanj."
+    },
+    {
+      "q": "Da li elastin vremenom popusti?",
+      "a": "Da, naročito od vrućeg sušenja i stalnog prevelikog zatezanja. Pranje na nižoj temperaturi, sušenje na vazduhu i pravi broj mu produžavaju vek."
+    }
+  ],
+  "related": [
+    "zasto-elastin-u-farmerkama",
+    "da-li-se-farmerke-rasire-nosenjem",
+    "sta-ako-sam-izmedju-dve-velicine",
+    "kako-da-znam-da-mi-je-kroj-preuzak"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": null,
+  "sources": []
+}

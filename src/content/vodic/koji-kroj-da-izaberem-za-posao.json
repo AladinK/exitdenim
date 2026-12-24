@@ -1,0 +1,125 @@
+{
+  "slug": "koji-kroj-da-izaberem-za-posao",
+  "section": "krojevi",
+  "q": "Koji kroj da izaberem za posao?",
+  "title": "Farmerke za posao: koji kroj i boju izabrati",
+  "description": "Za posao izaberite tamnoplave ili crne farmerke u Regular Slim kroju, bez oštećenja i posvetljenja. Gde farmerke ne prolaze, uzmite chino.",
+  "answer": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Relaxed.",
+  "key": [
+    "Boja i čistoća tkanine presuđuju pre kroja.",
+    "Porub na cipeli, bez gomile nabora.",
+    "Uz kaiš i cipele iste boje sve odmah deluje urednije."
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Farmerke",
+        "v": "tamne, Regular Slim",
+        "w": "uredno dno, a mesta u butini za sedenje"
+      },
+      {
+        "k": "Košulja",
+        "v": "bela ili svetloplava",
+        "w": "jasan kontrast sa tamnim teksasom"
+      },
+      {
+        "k": "Preko",
+        "v": "sako ili tanak džemper",
+        "w": "farmerke sa njim deluju ozbiljnije"
+      },
+      {
+        "k": "Obuća",
+        "v": "cipele ili čiste patike",
+        "w": "jednobojne, bez velikih natpisa"
+      },
+      {
+        "k": "Kaiš",
+        "v": "kožni, boja cipela",
+        "w": "povezuje gornji i donji deo"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Najpre pogledajte kakav je posao",
+      "p": [],
+      "table": {
+        "head": ["Posao", "Kroj", "Boja"],
+        "rows": [
+          ["Kancelarija", "Regular Slim ili chino", "tamnoplava ili crna"],
+          ["Sastanci sa klijentima", "chino ili tamne farmerke uz sako", "tamnoplava, crna"],
+          ["Prodaja, lokal", "Regular Slim ili Relaxed", "crna"],
+          ["Teren i vožnja", "Relaxed", "tamnoplava"],
+          ["Magacin, montaža", "cargo", "tamnija, manje se vidi prljavština"]
+        ]
+      }
+    },
+    {
+      "h": "Po čemu se poslovne farmerke prepoznaju",
+      "p": [
+        "Kad neko kaže da farmerke nisu za posao, obično misli na izbledele, pohabane ili preduge. Ovo tražite na svom paru:"
+      ],
+      "list": [
+        "Jedna boja po celoj nogavici, bez belih butina.",
+        "Bez rupa, zakrpa i velikog natpisa na džepu.",
+        "Konac koji se ne ističe jako u odnosu na teksas.",
+        "Nogavica skraćena po vama, sa najviše jednim blagim naborom.",
+        "Kolena koja nisu ispupčena od prethodnih pet dana."
+      ]
+    },
+    {
+      "h": "Osam sati na stolici",
+      "p": [
+        "Na poslu više sedite nego što stojite, pa kroj birajte na stolici. Vrlo uske farmerke već do podne počnu da stežu iza kolena i u preponama. Pojas proverite posle ručka, kad je najtešnji.",
+        "Držite dva para i menjajte ih. Teksas koji odmori dan ili dva vrati deo oblika, a vi ređe perete, pa tamna boja duže ostaje tamna."
+      ]
+    },
+    {
+      "h": "Cipele ili patike uz radne farmerke",
+      "p": [
+        "Sa cipelama ne možete da pogrešite. Derbi, jednostavna gležnjača ili mokasina idu uz tamni teksas, a nogavica koja se blago sužava lepo se spusti na njih. Vrlo sjajne crne cipele ostavite za odelo.",
+        "Patike prolaze tamo gde ih nose i nadređeni. Neka budu jednobojne, bele ili tamne, sa čistim đonom. Patike za trčanje uz košulju izgledaju kao da ste se presvukli dopola. Čarape neka budu tamne i dovoljno visoke, jer se nogavica podigne čim sednete za sto."
+      ]
+    },
+    {
+      "h": "Kad je bolje uzeti chino",
+      "p": [
+        "Pravilnik koji zabranjuje farmerke, prvi razgovor za posao ili događaj na kome su drugi u odelu: tu uzmite [chino](/chino). Glatka tkanina izgleda formalnije, a kroj može da ostane isti. Za sve ostalo dovoljne su [tamnoplave farmerke](/tamnoplave-farmerke). Prvih dana u novoj firmi obucite se za stepenik ozbiljnije, pa posmatrajte kolege."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li mogu farmerke na razgovor za posao?",
+      "a": "U zanatu, prodaji i tehničkim firmama obično mogu, ako su tamne i čiste, uz košulju i cipele. Za banku, advokatsku kancelariju ili državnu službu sigurnije su chino ili pantalone od štofa."
+    },
+    {
+      "q": "Da li su crne farmerke formalnije od tamnoplavih?",
+      "a": "Uveče i uz crne cipele jesu. Preko dana tamnoplave deluju manje strogo i slažu se i sa braon kaišem i cipelama. Ako crna izbledi u sivo, prednost nestaje."
+    }
+  ],
+  "related": [
+    "sta-je-regular-slim",
+    "sta-su-chino-pantalone",
+    "da-li-farmerke-idu-uz-sako",
+    "koje-cipele-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "chino-kombinacija",
+  "sources": []
+}

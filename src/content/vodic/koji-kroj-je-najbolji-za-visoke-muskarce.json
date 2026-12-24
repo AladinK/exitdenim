@@ -1,0 +1,97 @@
+{
+  "slug": "koji-kroj-je-najbolji-za-visoke-muskarce",
+  "section": "krojevi",
+  "q": "Koji kroj je najbolji za visoke muškarce?",
+  "title": "Farmerke za visoke muškarce: koji kroj izabrati",
+  "description": "Visokim muškarcima najbolje stoje ravna nogavica (Relaxed) i Bootcut, a vitkima i Regular Slim. Dužinu nogavice proverite pre kupovine.",
+  "answer": "Za visoke muškarce najbolje su farmerke ravne nogavice (Relaxed) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj.",
+  "key": [
+    "Merite unutrašnji šav farmerki koje vam već dobro stoje.",
+    "Cropped preskočite, osim ako namerno želite otkriven članak.",
+    "Veći broj struka nije rešenje za kratku nogavicu."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["relaxed", "bootcut", "regular-slim"],
+    "focus": "relaxed",
+    "note": "Što je noga duža, to se širina nogavice lakše nosi."
+  },
+  "blocks": [
+    {
+      "h": "Zašto širina prija dugoj nozi",
+      "p": [
+        "Duga noga u vrlo uskoj nogavici izgleda još duža i tanja, a stopalo deluje veliko. Kad je nogavica ravna, linija od kolena do cipele ostaje mirna i cela figura dobija ravnotežu.",
+        "Bootcut radi sličan posao na drugi način: malo proširenje pri dnu prekrije deo cipele. Ako nosite obuću broj 45 ili veću, to se odmah primeti."
+      ]
+    },
+    {
+      "h": "Tri kroja, tri visoka čoveka",
+      "p": [],
+      "table": {
+        "head": ["Građa", "Kroj za početak", "Na šta da pazite"],
+        "rows": [
+          ["Visok i krupan", "Relaxed", "da pojas ne zjapi pozadi"],
+          ["Visok, nosi čizme", "Bootcut", "porub mora da stigne do pete"],
+          ["Visok i vitak", "Regular Slim", "da se dno ne popne na list kad sednete"]
+        ]
+      }
+    },
+    {
+      "h": "Dužinu proverite ovim redom",
+      "p": ["Uzmite farmerke koje su vam baš dobre po dužini, pa uradite sledeće:"],
+      "list": [
+        "Položite ih na ravan sto i zategnite jednu nogavicu.",
+        "Izmerite unutrašnji šav, od međunožja do kraja poruba.",
+        "Uporedite broj sa dužinom na strani modela. Gde dužina nije upisana, pitajte prodavca pre porudžbine.",
+        "Kad paket stigne, obujte cipele i sedite. Nogavica se tada podigne, pa se vidi da li ima rezerve."
+      ]
+    },
+    {
+      "h": "Obuća i gornji deo na visokom čoveku",
+      "p": [
+        "Tanak, ravan đon ispod široke nogavice nestane, pa stopalo izgleda sitno. Čizma, cipela ili patika sa malo punijim đonom drži liniju do poda.",
+        "Gore pazite na dužinu majice. Kratka majica na visokom čoveku još više izduži noge. Deblji duks, teksas košulja ili jakna do kukova ublaže taj utisak. Kaiš druge boje takođe preseče dugu liniju, dok kaiš u boji farmerki nju produžava."
+      ]
+    },
+    {
+      "h": "Šta ne pomaže kad je nogavica kratka",
+      "p": [
+        "Kupovina dva broja većih farmerki daje širok struk, a dobitak u dužini ne možete da pogodite unapred. Neki brendovi zato pišu i dužinu, na primer L34 kod Levi's. Kod EXIT-a se bira samo broj struka, pa dužinu proverite za konkretan model.",
+        "Krojač može da otpusti porub, ali na teksasu obično ostane svetla linija starog prevoja. Bolje je naći model koji je od početka dovoljno dug. Izbor je na strani [za visoke muškarce](/farmerke-za-visoke-muskarce), gde je na fotografijama čovek visok 195 cm."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li visok muškarac može da nosi Slim farmerke?",
+      "a": "Može, ako je uže građe i ako nogavica stiže do cipele. Ako su butine jače ili vam se dno penje kad sednete, Regular Slim je praktičniji izbor."
+    },
+    {
+      "q": "Koliko nogavica sme da se podigne kad sednem?",
+      "a": "Svaka se podigne nekoliko centimetara, jer koleno povuče tkaninu. Dok stojite, porub zato treba da leži na cipeli. Ako tada jedva dodiruje gornju ivicu cipele, pri sedenju ćete videti celu čarapu."
+    }
+  ],
+  "related": [
+    "sta-je-relaxed-kroj",
+    "sta-je-bootcut-kroj",
+    "kako-da-izmerim-duzinu-nogavice",
+    "kolika-treba-da-bude-duzina-nogavice"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-visoke-muskarce",
+      "label": "Farmerke za visoke"
+    },
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/farmerke-za-visoke-muskarce",
+  "photo": "model-ravne",
+  "sources": []
+}

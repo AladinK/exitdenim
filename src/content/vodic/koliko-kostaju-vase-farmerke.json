@@ -1,0 +1,105 @@
+{
+  "slug": "koliko-kostaju-vase-farmerke",
+  "section": "kupovina",
+  "q": "Koliko koštaju vaše farmerke?",
+  "title": "Cena muških farmerki EXIT Denim",
+  "description": "EXIT farmerke koštaju od 5.990 din, sa besplatnom dostavom u Srbiji. Pogledajte šta menja cenu, kada se isplati paket i kako da uporedite dva para.",
+  "answer": "EXIT farmerke koštaju od 5.990 din. {{CENE}} Dostava se ne doplaćuje, pa je cena uz model ujedno i iznos koji dajete kuriru kad uzmete jedan par.",
+  "key": [
+    "Cena je ista za sve brojeve jednog modela, od 31 do 40",
+    "Dva ili tri para zajedno koštaju manje nego zasebno",
+    "Na kasi pre slanja vidite konačan iznos"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "od 5.990 din",
+        "small": "jedan par farmerki"
+      },
+      {
+        "big": "0 din",
+        "small": "dostava u Srbiji"
+      },
+      {
+        "big": "2 ili 3 para",
+        "small": "niža cena po paru u paketu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta pravi razliku u ceni",
+      "p": [
+        "Broj ne menja cenu: par u broju 40 košta isto kao u broju 31, iako u njega ide više platna. Razliku pravi rad na modelu."
+      ],
+      "list": [
+        "Čist, jednobojan model prolazi kroz manje završne obrade.",
+        "Cepanje i pohabana obrada su dodatni posao posle šivenja.",
+        "Cargo ima bočne džepove, a svaki džep znači još krojenja i šavova."
+      ]
+    },
+    {
+      "h": "Kad se isplati uzeti više pari",
+      "p": [
+        "{{PAKETI}}",
+        "Parovi ne moraju da budu isti. Možete da uzmete tamnoplave i crne, svaki u svom kroju i broju. Ako tek slažete ormar, pročitajte [koliko pari farmerki muškarcu treba](/vodic-za-farmerke/koliko-pari-farmerki-muskarac-treba-da-ima)."
+      ]
+    },
+    {
+      "h": "Kako da uporedite cenu sa drugim farmerkama",
+      "p": [
+        "Dva para sa sličnom cenom ne moraju da vrede isto. Pre nego što presudite po cifri, pogledajte četiri stvari:"
+      ],
+      "list": [
+        "Sastav: koliko je pamuka, a koliko elastina i poliestera.",
+        "Težinu teksasa, jer tanje platno brže popusti na međunožju.",
+        "Šavove na međunožju i ugao džepova, gde se farmerke prvo troše.",
+        "Šta ide uz cenu: dostava, zamena broja i ko je plaća."
+      ]
+    },
+    {
+      "h": "Kad vam je bitan svaki dinar",
+      "p": [
+        "Uzmite jedan jednobojan par koji ide i na posao i u grad, najbolje [tamnoplavi ili crni](/vodic-za-farmerke/koju-boju-farmerki-prvo-kupiti). Model sa cepanjem ostavite za drugi par, jer ga nećete moći svuda."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li veći broj farmerki košta više?",
+      "a": "Ne. Jedan model ima jednu cenu u svim brojevima, od 31 do 40. Ako vam treba 38 ili 40, plaćate isto kao neko ko nosi 32."
+    },
+    {
+      "q": "Da li se na cenu dodaje poštarina?",
+      "a": "Ne. Dostava u Srbiji je uračunata, i za jedan par i za više njih. U zbiru na kasi pored dostave piše „Besplatna“."
+    },
+    {
+      "q": "Gde piše cena određenog modela?",
+      "a": "Na kartici modela u katalogu i odmah ispod naziva na strani modela. Kad izaberete dva ili tri para, tu vidite i cenu celog paketa."
+    }
+  ],
+  "related": [
+    "da-li-imate-popust",
+    "koliko-kosta-dostava",
+    "kako-prepoznati-kvalitetne-farmerke",
+    "koliko-pari-farmerki-muskarac-treba-da-ima"
+  ],
+  "links": [
+    {
+      "to": "/katalog",
+      "label": "Svi modeli i cene"
+    },
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT ili Levi's"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "polica",
+  "sources": []
+}

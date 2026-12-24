@@ -1,0 +1,112 @@
+{
+  "slug": "da-li-treba-peglati-farmerke",
+  "section": "odrzavanje",
+  "q": "Da li treba peglati farmerke?",
+  "title": "Da li se peglaju farmerke i na kojoj temperaturi",
+  "description": "Farmerke obično ne treba peglati ako ih mokre istresete i ispravite. Kad treba, peglajte sa naličja, srednje toplom peglom, dok su malo vlažne.",
+  "answer": "Farmerke uglavnom ne treba peglati: ako ih mokre istresete i okačite ravno, nabori se sami isprave. Kad želite uredniji izgled, peglajte ih sa naličja, srednje toplom peglom, dok su još malo vlažne. Kod teksasa sa elastinom ne idite na najjaču temperaturu i peglu ne držite na mestu.",
+  "key": [
+    "Tačke u znaku pegle na etiketi: više tačaka, toplija pegla",
+    "Oštra ivica po sredini nogavice ne ide uz farmerke",
+    "Našivke, štampu i kožnu etiketu zaobiđite"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "°C",
+    "min": 80,
+    "max": 220,
+    "range": [110, 150],
+    "marks": [
+      {
+        "v": 110,
+        "label": "jedna tačka"
+      },
+      {
+        "v": 150,
+        "label": "dve tačke"
+      },
+      {
+        "v": 200,
+        "label": "tri tačke"
+      }
+    ],
+    "note": "Broj tačaka potražite na etiketi u pojasu."
+  },
+  "blocks": [
+    {
+      "h": "Kada pegla ima smisla",
+      "p": [
+        "Za svaki dan nema potrebe. Teksas je dovoljno težak da ga sopstvena težina ispravi dok visi. Pegla pomaže u tri slučaja: kad su farmerke dugo stajale složene, kad se porub posle pranja uvrnuo i kad ih nosite uz košulju ili sako, pa nabori kvare sliku."
+      ]
+    },
+    {
+      "h": "Kako se to radi",
+      "p": [],
+      "list": [
+        "Pogledajte znak pegle na etiketi. Precrtana pegla znači da se ne pegla.",
+        "Izvrnite farmerke na naličje i zatvorite rajsferšlus.",
+        "Ako su suve, poprskajte ih vodom i sačekajte par minuta.",
+        "Krenite od pojasa i džepova, pa niz nogavicu. Peglu spuštajte i pomerajte, nemojte da je vučete ukoso, jer se tkanina tako krivi.",
+        "Bočne šavove složite jedan na drugi, a prednju stranu ostavite bez ivice.",
+        "Okačite ih deset minuta da se ohlade i osuše pre oblačenja."
+      ]
+    },
+    {
+      "h": "Koliko toplo",
+      "p": [
+        "Po tumačenju oznaka koje daje Bosch, jedna tačka znači do 110 °C, dve do 150 °C, tri do 200 °C. Udruženje GINETEX, koje te znake vodi, na svojoj strani navodi nešto više granice: 120, 160 i 210 °C. Razlika je mala i pravilo je isto: za teksas sa elastinom ostanite na jednoj ili dve tačke.",
+        "Čist pamuk trpi i vreliju peglu, ali na tamnom licu ona ostavlja sjajan trag. Zato se ide sa naličja. Ako baš morate preko lica, stavite između tanku pamučnu krpu."
+      ]
+    },
+    {
+      "h": "Para umesto pegle",
+      "p": [
+        "Ručni parni aparat ili pegla koju držite par centimetara od tkanine često završe posao brže. Para opusti nabore bez pritiska, pa nema sjaja. Pomaže i kupatilo: okačite farmerke dok se tuširate, pa ih rukom zagladite.",
+        "Ako vam trebaju pantalone sa oštrom ivicom, za to su pogodnije chino. Njih možete da ispeglate na ivicu, a šta još traže piše u odgovoru [kako prati chino pantalone](/vodic-za-farmerke/kako-prati-chino-pantalone). Uz sako birajte [tamnoplave farmerke](/tamnoplave-farmerke) bez oštećenja i samo zagladite porub.",
+        "Držite ruku dalje od mlaza i ne puštajte paru na farmerke dok su na vama, jer opekotina nastane za tren."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako ispraviti uvrnut porub na farmerkama?",
+      "a": "Pokvasite ga, ispravite prstima, pokrijte pamučnom krpom i kratko pritisnite srednje toplom peglom. Sledeći put ga ispravite dok su farmerke još mokre, jer se uvrne baš dok se suši."
+    },
+    {
+      "q": "Kako skinuti sjaj od pegle sa farmerki?",
+      "a": "Držite vlažnu krpu preko mesta i pustite paru, pa četkom prođite u pravcu niti. Blag sjaj se tako smanji. Ako su vlakna sagorela, trag ostaje."
+    }
+  ],
+  "related": [
+    "kako-prati-chino-pantalone",
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "da-li-farmerke-idu-uz-sako",
+    "kako-cuvati-farmerke-u-ormaru"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "model-kosulja",
+  "sources": [
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Bosch: Washing symbols (PDF)",
+      "url": "https://media3.bosch-home.com/Documents/18042772_210624_washingsymbols.pdf"
+    },
+    {
+      "name": "GINETEX: Care symbols",
+      "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    }
+  ]
+}

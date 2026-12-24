@@ -1,0 +1,96 @@
+{
+  "slug": "sta-su-cargo-pantalone",
+  "section": "krojevi",
+  "q": "Šta su cargo pantalone?",
+  "title": "Cargo pantalone (džeparke): šta su",
+  "description": "Cargo pantalone ili džeparke imaju velike džepove sa strane na nogavici. Potiču iz vojske, a danas se nose uz majicu i patike.",
+  "answer": "Cargo pantalone su ležerne pantalone sa velikim džepovima našivenim sa strane, na nogavicama. Kod nas se zovu i džeparke ili kargo pantalone. Potiču od vojne uniforme, a danas se nose uz majicu, duks i patike. Ime opisuje džepove, dok kroj može da bude i ravan i širok.",
+  "key": [
+    "Veliki bočni džepovi ušli su u britansku vojnu uniformu 1938.",
+    "Džep sa mehom prima više od ravnog našivenog džepa",
+    "Težak telefon vuče nogavicu ako je džep nizak ili pantalone prevelike"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular-slim", "relaxed", "cargo"],
+    "focus": "cargo",
+    "note": "Cargo se prepoznaje po velikom džepu sa strane."
+  },
+  "blocks": [
+    {
+      "h": "Od vojske do ulice",
+      "p": [
+        "Britanska vojska je 1938. uvela borbenu uniformu sa velikim džepovima za zavoje i mape. Američki padobranci su ideju preuzeli u Drugom svetskom ratu i u iste džepove trpali hranu i municiju. Početkom dvehiljaditih džeparke su bile velika moda, a dvadesetih godina ovog veka su se vratile."
+      ]
+    },
+    {
+      "h": "Šta gledati na džepovima",
+      "p": ["Džep je razlog zbog kog ih kupujete, pa ga pregledajte pre boje."],
+      "list": [
+        "Meh ili nabor sa strane: takav džep se otvori kad stavite nešto, ravan se zategne.",
+        "Preklop sa dugmetom ili čičkom, da ključevi ne ispadnu dok sedite.",
+        "Položaj na boku butine. Džep spušten do kolena udara o nogu pri svakom koraku.",
+        "Ojačan šav u gornjim uglovima, jer se džep tu prvo cepa."
+      ]
+    },
+    {
+      "h": "Cargo, farmerke ili radne pantalone",
+      "p": ["Na prvi pogled liče, a namena im je različita."],
+      "table": {
+        "head": ["", "Cargo", "Farmerke", "Radne pantalone"],
+        "rows": [
+          ["Tkanina", "pamučno platno ili keper", "teksas", "ojačana mešavina"],
+          ["Džepovi", "veliki, na boku", "klasičnih pet", "mnogo, za alat"],
+          ["Gde se nose", "grad, put, priroda", "skoro svuda", "gradilište, radionica"]
+        ]
+      }
+    },
+    {
+      "h": "Dno nogavice menja ceo izgled",
+      "p": [
+        "Pogledajte kako se nogavica završava, jer se modeli tu najviše razlikuju. Ravno dno pada na obuću kao kod farmerki i traži tačnu dužinu. Gumica ili učkur skupljaju tkaninu iznad patike, pa par centimetara viška ne smeta.",
+        "Za rad i prirodu je skupljeno dno praktično: nogavica se ne vuče po blatu i ne zapinje. Za grad je to samo stvar ukusa. Uz čizme birajte ravno i dovoljno široko dno, da može da pređe preko sare."
+      ]
+    },
+    {
+      "h": "Kako da pogodite veličinu",
+      "p": [
+        "Mnoge džeparke su bez elastina, pa ne popuste kao rastegljive farmerke. Zato pročitajte sastav uz model i, ako ste između dva broja, uzmite veći. Probajte ih sa telefonom u bočnom džepu i popnite se uz stepenice. Ako vam telefon lupa o koleno, džep je prenizak ili su vam pantalone široke. Za kombinacije koje ne vuku na uniformu pogledajte [kako se nose cargo pantalone](/vodic-za-farmerke/kako-nositi-cargo-pantalone)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li cargo pantalone mogu na posao?",
+      "a": "Mogu tamo gde se nose patike i duks: magacin, teren, servis, neformalna kancelarija. Za sastanke i mesta gde se očekuje košulja uzmite chino. Tamna boja i ravni, prazni džepovi čine da džeparke izgledaju mirnije."
+    },
+    {
+      "q": "Šta da nosim u bočnim džepovima?",
+      "a": "Lagane i ravne stvari: telefon, novčanik, rukavice, dokumenta. Teške ključeve raspodelite na dve strane. Pun džep izboči nogavicu i vuče pojas naniže, pa vam brzo zatreba kaiš."
+    }
+  ],
+  "related": [
+    "kako-nositi-cargo-pantalone",
+    "kako-odrzavati-cargo-pantalone",
+    "sta-je-relaxed-kroj",
+    "sta-su-chino-pantalone"
+  ],
+  "links": [
+    {
+      "to": "/cargo",
+      "label": "Cargo pantalone"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed, ako hoćete širinu bez džepova"
+    }
+  ],
+  "models": "/cargo",
+  "photo": "model-cargo",
+  "sources": [
+    {
+      "name": "Wikipedia: Cargo pants",
+      "url": "https://en.wikipedia.org/wiki/Cargo_pants"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "da-li-su-farmerke-dobre-za-zimu",
+  "section": "materijal",
+  "q": "Da li su farmerke dobre za zimu?",
+  "title": "Farmerke za zimu: da li su dovoljno tople",
+  "description": "Farmerke mogu zimi, ali same ne greju mnogo. Teksas od 12 oz i više, malo mesta u nogavici i tanak termo veš rešavaju većinu hladnih dana.",
+  "answer": "Farmerke su dobre za zimu kad ispod ima mesta za tanak termo veš, a teksas je težak 12 oz ili više. Sam teksas štiti od laganog vetra, ali nije postavljen i ne greje kao vuna. Najveći problem je vlaga: mokar pamuk brzo hladi nogu.",
+  "key": [
+    "Tesne farmerke zimi su hladnije od komotnih",
+    "Termo veš probajte pre nego što izaberete broj",
+    "So sa trotoara ostavlja bele tragove na porubu"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Prvi sloj",
+        "v": "tanak termo veš",
+        "w": "odvodi znoj i drži vazduh uz kožu"
+      },
+      {
+        "k": "Farmerke",
+        "v": "12 oz ili teže, komotnije",
+        "w": "mesto za sloj ispod, bez stezanja"
+      },
+      {
+        "k": "Čarape",
+        "v": "vunene ili deblje pamučne",
+        "w": "pokriju članak kad sednete"
+      },
+      {
+        "k": "Obuća",
+        "v": "čizme ili duboke cipele",
+        "w": "nogavica ostaje dalje od snega"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto kroj greje više nego što mislite",
+      "p": [
+        "Toplotu ne pravi tkanina, nego vazduh koji ona zadrži. Kad farmerke priljube uz butinu, tog sloja nema i hladnoća se oseti odmah. Malo prostora u nogavici zimi radi u vašu korist. Preširok par, opet, pušta vetar odozdo, pa je srednja mera najpametnija."
+      ]
+    },
+    {
+      "h": "Do koje temperature su dovoljne",
+      "p": ["Koliko se krećete važi koliko i termometar. Ovo je polazna tačka."],
+      "table": {
+        "head": ["Napolju", "Kako da se obučete"],
+        "rows": [
+          ["5 do 12 °C", "samo farmerke, duža jakna"],
+          ["0 do 5 °C", "farmerke i deblje čarape, termo veš ako stojite"],
+          ["−10 do 0 °C", "tanak termo veš ispod, komotniji kroj"],
+          ["mokar sneg, ispod −10 °C", "skijaške ili postavljene pantalone za duži boravak"]
+        ]
+      }
+    },
+    {
+      "h": "Broj i termo veš",
+      "p": [
+        "Tanak termo veš obično stane u kroj kao što je Regular Slim ili [Relaxed](/relaxed-farmerke). U uskom kroju će se tkanina zategnuti preko kolena, pa ćete i hodati i sedeti teže. Ako znate da ćete ga nositi od decembra do marta, obucite ga i na probi. Nemojte zbog njega automatski uzimati veći broj, jer će pojas u aprilu biti prevelik."
+      ]
+    },
+    {
+      "h": "Kola, kancelarija, ulica",
+      "p": [
+        "Većina zimskih dana nije šetnja po planini, nego smenjivanje parkinga, grejane prostorije i čekanja na semaforu. Za takav dan su obične farmerke bez termo veša često prijatnije, jer se u toplom ne znojite, a znoj kasnije na vetru hladi. Ako posao obavljate napolju, gradilište, pijaca ili dostava, računajte na sloj ispod i na rezervne čarape."
+      ]
+    },
+    {
+      "h": "Boja, sneg i so",
+      "p": [
+        "Crna, siva i tamnoplava trpe bljuzgavicu bolje od svetlih i lakše se slažu sa zimskom jaknom. Izaberite [crne farmerke](/crne-farmerke) ako nosite uglavnom crne čizme, a tamnoplave uz braon obuću.",
+        "Zimska šteta nastaje na poslednjih deset centimetara nogavice."
+      ],
+      "list": [
+        "Skratite ili zavrnite nogavicu tako da ne dodiruje mokar trotoar.",
+        "Belu so skinite vlažnom krpom čim se osuši, ne čekajte sledeće pranje.",
+        "Mokre farmerke okačite u sobi, a ne pravo na vreo radijator.",
+        "Neka se potpuno osuše pre oblačenja. Pamuk oko šavova ostaje vlažan najduže."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li postoje postavljene farmerke za zimu?",
+      "a": "Postoje, sa flisom ili flanelom iznutra. Tople su, ali kabaste i u zatvorenom ume da vam bude prevruće. Termo veš je prilagodljiviji, jer ga skinete kad otopli."
+    },
+    {
+      "q": "Da li je teksas nepromočiv?",
+      "a": "Nije. Običan pamučni teksas upija vodu i dugo se suši. Kratku susnežicu ćete preživeti, ali za duži boravak po kiši ili mokrom snegu treba vam pravi nepromokavi sloj."
+    }
+  ],
+  "related": [
+    "da-li-su-farmerke-dobre-za-leto",
+    "sta-znaci-12-oz",
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "kakve-farmerke-nositi-uz-duks"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Denimhunters: Denim Weight",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/denim-weight/"
+    }
+  ]
+}

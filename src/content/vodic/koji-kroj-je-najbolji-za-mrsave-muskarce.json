@@ -1,0 +1,98 @@
+{
+  "slug": "koji-kroj-je-najbolji-za-mrsave-muskarce",
+  "section": "krojevi",
+  "q": "Koji kroj je najbolji za mršave muškarce?",
+  "title": "Farmerke za mršave muškarce: koji kroj izabrati",
+  "description": "Mršavim muškarcima najbolje stoji Regular Slim: noga dobija oblik, a tkanina ne visi. Slim je opcija za užu nogu, a Relaxed ako želite volumen.",
+  "answer": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Relaxed dodaje volumen, pod uslovom da vam struk stoji tačno.",
+  "key": [
+    "Najpre pogodite struk, pa onda birajte širinu.",
+    "Čvršći teksas drži oblik i ne lepi se za tanku nogu.",
+    "Skinny tanku nogu čini još tanjom."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular-slim", "slim", "relaxed"],
+    "focus": "regular-slim",
+    "note": "Regular Slim za početak, Slim za užu liniju, Relaxed za više širine."
+  },
+  "blocks": [
+    {
+      "h": "Šta tanka noga traži od farmerki",
+      "p": [
+        "Tankoj nozi ne odgovaraju dve krajnosti: kroj koji se zalepi i naglasi koliko je tanka, i kroj koji visi kao da je kupljen za nekog krupnijeg. Dobre farmerke stoje između: prate nogu, ali tkanina ima svoj oblik.",
+        "Tu mnogo znači i materijal. Teksas od oko 12 oz stoji čvršće, pa sam gradi liniju. Tanka, meka i vrlo rastegljiva tkanina samo ponovi oblik noge."
+      ]
+    },
+    {
+      "h": "Izaberite prema tome šta želite",
+      "p": [],
+      "table": {
+        "head": ["Želite da…", "Kroj", "Obuća"],
+        "rows": [
+          ["izgledate uredno, bez viška", "Regular Slim", "niske patike ili cipele"],
+          ["istaknete vitku liniju", "Slim", "tanji đon, uže čizme"],
+          ["delujete krupnije", "Relaxed", "masivnije patike"]
+        ]
+      }
+    },
+    {
+      "h": "Kad Relaxed stoji dobro, a kad ne",
+      "p": [
+        "Širok kroj na mršavom čoveku izgleda namerno samo ako pojas stoji gde treba. Kad se pojas pod kaišem nabere, odmah se vidi da je broj veliki. Zato uzmite svoj broj, nikako veći „da bude šire“. Širinu daje [Relaxed kroj](/relaxed-farmerke), a ne broj."
+      ],
+      "list": [
+        "Pojas leži ravno i bez kaiša.",
+        "Šav na bočnim stranama ide pravo, ne uvrće se ka napred.",
+        "Porub dodiruje cipelu i ne gomila se na njoj.",
+        "Gornji deo ima malo strukture: deblja majica, teksas košulja ili duks."
+      ]
+    },
+    {
+      "h": "Sitnice koje tankoj nozi dodaju oblik",
+      "p": [
+        "Veliki, ravno postavljeni zadnji džepovi popune prostor na zadnjici. Mali džepovi razmaknuti ka bokovima rade suprotno. Blago posvetljenje na prednjoj strani butine takođe daje utisak punoće.",
+        "Malo dužu nogavicu možete i da zavrnete. Jedan uzak preklop na dnu doda malo težine i smiri nogavicu iznad patike. Kaiš birajte srednje širine: preširok na uskom struku deluje preteško."
+      ]
+    },
+    {
+      "h": "Ako vam je i najmanji broj širok",
+      "p": [
+        "EXIT brojevi počinju od 31 i prate Levi's. Ako nosite W29 ili W30, vaš broj ne šijemo, i bolje je da potražite drugi brend nego da nosite 31 na kaiš. Ako struk odstupa sasvim malo, krojač može da ga suzi na zadnjem šavu, ali tek kad ste sigurni da par zadržavate."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li svetle farmerke čine mršave noge punijim?",
+      "a": "Donekle. Svetlija boja i blaga posvetljenja na butini vizuelno šire nogu, a crna je sužava. Razlika je mala, pa boju birajte prema ormaru, a oblik rešite krojem."
+    },
+    {
+      "q": "Mogu li mršavi muškarci da nose cargo pantalone?",
+      "a": "Mogu. Bočni džepovi dodaju širinu baš na butini. Pazite samo da džepovi budu ravni i da ih ne prepunite, jer na tankoj nozi teški džepovi povuku celu nogavicu."
+    }
+  ],
+  "related": [
+    "sta-je-regular-slim",
+    "sta-je-slim-fit",
+    "koja-je-razlika-izmedju-slim-i-skinny",
+    "kako-farmerke-da-izgledaju-skuplje"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/slim-farmerke",
+      "label": "Slim farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "teksas-teksas",
+  "sources": []
+}

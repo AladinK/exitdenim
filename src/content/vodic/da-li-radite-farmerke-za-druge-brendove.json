@@ -1,0 +1,97 @@
+{
+  "slug": "da-li-radite-farmerke-za-druge-brendove",
+  "section": "kupovina",
+  "q": "Da li radite farmerke za druge brendove?",
+  "title": "Private label: izrada farmerki za vaš brend",
+  "description": "Da, EXIT u Novom Pazaru šije farmerke i pantalone pod tuđim brendom. Količina, cena i rok dogovaraju se posebno. Evo šta da pripremite za upit.",
+  "answer": "EXIT Denim izrađuje farmerke i pantalone za druge brendove, u svojoj proizvodnji u Novom Pazaru. To je private label: proizvod nosi vaše ime, a mi ga šijemo i završno obrađujemo. Najmanja količina, cena i rok nemaju javni cenovnik, dogovaraju se za svaku kolekciju.",
+  "key": [
+    "Proizvodimo u proseku oko 5.000 komada mesečno",
+    "U firmi radi 35 ljudi, a brend postoji od 1991.",
+    "Izvozimo u zemlje EU i bivše Jugoslavije"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Izrada za vaš brend",
+      "items": ["Vaše ime na proizvodu", "Model po dogovoru", "Količina se dogovara"]
+    },
+    "right": {
+      "t": "Veleprodaja EXIT-a",
+      "items": ["Gotovi EXIT modeli", "Naša etiketa", "Poznat minimum: 60 kom"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Šta da pošaljete uz prvi upit",
+      "p": [
+        "Što je upit precizniji, to je ponuda bliža stvarnoj ceni. Uz opis kolekcije pripremite:"
+      ],
+      "list": [
+        "krojeve koje želite, a najbolje je i par koji vam služi kao uzor",
+        "sastav i težinu platna, ili bar da li tražite elastin",
+        "brojeve i okvirnu količinu po modelu",
+        "obradu: čist tamni teksas, posvetljen, pohaban",
+        "etikete, dugmad i pakovanje, ako su vam bitni",
+        "mesec u kom roba treba da bude kod vas"
+      ]
+    },
+    {
+      "h": "Šta najviše menja cenu",
+      "p": [
+        "Male serije nose isti posao oko krojenja i podešavanja kao veće, pa je komad skuplji. Obrada je druga velika stavka: jednobojne farmerke traže manje rada nego pohabane. Treća je oprema, jer se posebna dugmad i nitne poručuju samo za vas."
+      ]
+    },
+    {
+      "h": "O završnoj obradi",
+      "p": [
+        "U proizvodnji koristimo laser španske kompanije Jeanologia. Njime se na teksasu dobijaju svetlija mesta i šare na tačno zadatom mestu, pa se isti izgled ponavlja kroz seriju. Kako to radi piše na strani o [laserskoj obradi](/vodic-za-farmerke/sta-je-lasersko-obradjivanje-farmerki). Ne ide svaki model kroz istu obradu."
+      ]
+    },
+    {
+      "h": "Kad je bolje krenuti od veleprodaje",
+      "p": [
+        "Ako tek otvarate butik i još ne znate šta vaši kupci nose, gotovi modeli su manji rizik. Vidite koji se krojevi i brojevi traže, pa posle sa tim podacima naručite nešto svoje. Uslovi za to su na strani o [prodaji na veliko](/vodic-za-farmerke/da-li-prodajete-na-veliko)."
+      ]
+    },
+    {
+      "h": "Kako počinje dogovor",
+      "p": [
+        "Javite se preko strane [Izrada za vaš brend](/private-label) ili direktno telefonom. Količine, cena i rokovi potvrđuju se pre početka saradnje, tako da znate na čemu ste pre prvog komada."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja je minimalna količina za private label farmerke?",
+      "a": "Nema objavljenog minimuma. Zavisi od broja modela, platna i obrade, pa pošaljite okvirne količine i dobićete odgovor za svoju kolekciju."
+    },
+    {
+      "q": "Da li radite i za brendove iz inostranstva?",
+      "a": "Da. Izvoz je usmeren na zemlje Evropske unije i bivše Jugoslavije, a strana za ovu vrstu saradnje postoji i na engleskom."
+    }
+  ],
+  "related": [
+    "da-li-prodajete-na-veliko",
+    "sta-je-lasersko-obradjivanje-farmerki",
+    "da-li-su-vase-farmerke-domace",
+    "kako-prepoznati-kvalitetne-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/private-label",
+      "label": "Izrada za vaš brend"
+    },
+    {
+      "to": "/proizvodnja",
+      "label": "O proizvodnji"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Kontakt"
+    }
+  ],
+  "models": null,
+  "photo": "laser",
+  "sources": []
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "da-li-cu-dobiti-potvrdu-porudzbine",
+  "section": "kupovina",
+  "q": "Da li ću dobiti potvrdu porudžbine?",
+  "title": "Potvrda porudžbine: ekran, broj i e-mail",
+  "description": "Potvrdu sa brojem porudžbine vidite na sajtu čim je pošaljete. Na e-mail stiže samo ako ga upišete na kasi, jer to polje nije obavezno.",
+  "answer": "Potvrda porudžbine pojavljuje se na sajtu čim je pošaljete: strana „Porudžbina je primljena“ sa brojem, modelima, veličinama i iznosom. Potvrda na e-mail stiže samo ako ste ga upisali na kasi. Bez e-maila porudžbina je jednako važeća, samo sačuvajte njen broj.",
+  "key": [
+    "Broj porudžbine važi i kad niste ostavili e-mail",
+    "Uz e-mail stiže i obaveštenje kad je paket poslat",
+    "Bez broja na ekranu porudžbina verovatno nije prošla"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Upisali ste e-mail",
+      "items": ["Broj na ekranu", "Potvrda u sandučetu", "Javljamo kad paket krene"]
+    },
+    "right": {
+      "t": "Bez e-maila",
+      "items": ["Broj na ekranu", "Status gledate na sajtu", "Kurir zove na telefon"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Šta piše u potvrdi",
+      "p": ["Pročitajte je odmah, dok paket još nije spakovan. Obratite pažnju na:"],
+      "list": [
+        "broj uz svaki model, naročito ako ste uzeli dva para",
+        "ulicu, broj stana i mesto",
+        "ukupan iznos koji ćete dati kuriru",
+        "broj porudžbine, koji će vam trebati za svako pitanje"
+      ]
+    },
+    {
+      "h": "Kad e-mail ne stigne",
+      "p": [
+        "Pogledajte neželjenu poštu i karticu „Promocije“ ako koristite Gmail. Drugi mogući razlog je slovna greška u adresi. Nemojte zbog toga da poručujete ponovo, jer će stići dva paketa: bitno je da ste videli broj na sajtu.",
+        "Umesto e-maila možete da koristite stranu porudžbine. Na njoj upišete telefon ili e-mail kojim ste poručili i vidite trenutni status."
+      ]
+    },
+    {
+      "h": "Ako ste pogrešili broj ili adresu",
+      "p": [
+        "Javite se što pre preko strane [Kontakt](/kontakt) i navedite broj porudžbine. Dok paket nije poslat, ispravka je jednostavna. Kad je već krenuo, pogrešnu veličinu menjamo posle prijema, a to je opisano na strani [šta ako veličina ne odgovara](/vodic-za-farmerke/sta-ako-mi-velicina-ne-odgovara)."
+      ]
+    },
+    {
+      "h": "Kako da znate da porudžbina nije prošla",
+      "p": [
+        "Umesto broja videćete poruku da porudžbina trenutno nije upisana. Podaci u obrascu ostaju, pa možete da probate ponovo ili da je pošaljete kao gotovu poruku na WhatsApp. Sve dok nemate broj, kod nas nije upisana."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li me neko zove da potvrdi porudžbinu?",
+      "a": "Nije pravilo. Porudžbina je primljena čim dobijete broj i ne morate da čekate poziv. Telefon ipak držite uz sebe, zbog kurira."
+    },
+    {
+      "q": "Kako da otkažem porudžbinu?",
+      "a": "Pišite ili pozovite dok paket nije poslat i navedite broj porudžbine. Posle prijema i dalje imate zakonskih 14 dana za odustanak, a slanje robe nazad tada plaćate vi."
+    }
+  ],
+  "related": [
+    "kada-stize-porudzbina",
+    "kako-da-porucim",
+    "da-li-moram-da-napravim-nalog",
+    "da-li-treba-oprati-farmerke-pre-prvog-nosenja"
+  ],
+  "links": [
+    {
+      "to": "/kontakt",
+      "label": "Kontakt"
+    },
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi kupovine"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": null,
+  "sources": []
+}

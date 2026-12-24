@@ -1,0 +1,112 @@
+{
+  "slug": "kako-nositi-siroke-farmerke",
+  "section": "stil",
+  "q": "Kako nositi široke farmerke?",
+  "title": "Kako nositi široke farmerke, a da ne vise",
+  "description": "Široke farmerke nosite tačno u struku, sa kraćim gornjim delom i patikama debljeg đona. Dno ne sme da se vuče. Saveti za niže i više muškarce i jaču građu.",
+  "answer": "Široke farmerke nosite u svom broju, tačne u struku i široke tek od butine naniže. Gore obucite majicu ili duks normalne širine koji staje kod pojasa, a na noge krupnije patike ili čizme. Nogavica treba da legne na obuću i ne sme da dodiruje pod.",
+  "key": [
+    "Širinu daje kroj, a ne dva broja veći struk",
+    "Kratka jakna je bolja od duge",
+    "Nogavica koja dira pod brzo se pohaba na peti"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "struk drži i bez kaiša",
+      "dno leži na patici",
+      "majica staje kod pojasa",
+      "nogavica pada pravo"
+    ],
+    "bad": [
+      "pojas stegnut u nabore",
+      "dno se vuče po podu",
+      "duks do pola butine",
+      "tanke patike nestaju ispod"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Prvo broj, pa širina",
+      "p": [
+        "Najčešća greška je kupovina dva broja većih farmerki da bi bile „široke“. Tada se pojas skuplja pod kaišem, zadnji džepovi padnu nisko, a međunožje visi. [Relaxed](/relaxed-farmerke) je u svom broju već širok tamo gde treba, a u struku stoji kao i svaki drugi kroj.",
+        "Probajte ovako: zakopčajte ih, izvadite kaiš i napravite nekoliko koraka. Ako ostanu na mestu, broj je dobar, a sve šire od toga dolazi od kroja."
+      ]
+    },
+    {
+      "h": "Šta obući gore",
+      "p": ["Pošto je dole mnogo tkanine, gore treba jasna ivica."],
+      "list": [
+        "Majica od gušćeg pamuka, ravnog kraja, dužine do pola rajsferšlusa.",
+        "Duks sa rebrastim porubom koji stoji na pojasu, a ne na butinama.",
+        "Kratka jakna: teksas, bomber ili radna jakna do kukova.",
+        "Košulja preko bele majice, otkopčana. Zakopčana i duga pravi šator.",
+        "Zimi kaput neka bude ravan i dug bar do kolena. Jakna do pola butine preseca nogu na najgorem mestu."
+      ]
+    },
+    {
+      "h": "Prilagodite prema građi",
+      "p": [
+        "Pravila nisu ista za svakoga, jer ista širina na različitoj visini zauzme drugačiji deo figure."
+      ],
+      "table": {
+        "head": ["Građa", "Šta pomaže", "Šta izbegavati"],
+        "rows": [
+          ["Niži", "jedna boja od struka do obuće, tačna dužina", "gomila nabora na patici"],
+          [
+            "Visoki",
+            "Relaxed ili Bootcut, puna dužina",
+            "nogavica koja slučajno stane iznad članka"
+          ],
+          ["Jača građa", "tamna boja, ravna majica", "preširok duks preko širokih farmerki"],
+          ["Mršavi", "čvršći teksas, slojevi gore", "mekana tkanina koja se lepi"]
+        ]
+      }
+    },
+    {
+      "h": "Obuća i vožnja",
+      "p": [
+        "Krupnija patika ili čizma sa debljim đonom popuni dno nogavice. Niska platnena patika ume da nestane, pa stopala izgledaju mala.",
+        "Za volanom proverite da teksas ne upada između pete i papučice. Ako smeta, zavrnite nogavicu jednom pre polaska. Dugačko dno se i u hodu gazi i troši na peti, pa ga na vreme [skratite](/vodic-za-farmerke/mogu-li-da-skratim-farmerke), tek pošto ste sigurni da broj odgovara.",
+        "Boja obuće neka prati farmerke kad želite mirniji izgled: crna čizma uz crni teksas, bela patika uz svetloplavi."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li niži muškarci da nose široke farmerke?",
+      "a": "Mogu, uz tačnu dužinu i umerenu širinu. Tamne farmerke, obuća slične boje i majica koja ne prelazi pola rajsferšlusa drže nogu dužom. Najviše smeta višak tkanine nagomilan na patici."
+    },
+    {
+      "q": "Da li široke farmerke idu za posao?",
+      "a": "U ležernoj firmi idu tamnoplave ili crne Relaxed farmerke bez izbeljenih šara, sa uvučenom košuljom ili tanjim džemperom i kožnim cipelama debljeg đona. Tamo gde se nosi sako, sigurniji je Regular Slim ili ravna nogavica."
+    },
+    {
+      "q": "Da li se široke farmerke nose sa kaišem?",
+      "a": "Mogu da se nose, ali kaiš ne treba da drži farmerke umesto struka. Ako bez njega spadaju, broj je prevelik. Uzmite manji broj, a širinu nogavice će zadržati kroj."
+    }
+  ],
+  "related": [
+    "sta-je-relaxed-kroj",
+    "kakve-farmerke-nositi-uz-duks",
+    "kako-da-znam-da-mi-je-kroj-presirok",
+    "koje-patike-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/wide-flare",
+      "label": "Široke farmerke"
+    },
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "model-ravne",
+  "sources": []
+}

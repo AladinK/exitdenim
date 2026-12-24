@@ -1,0 +1,112 @@
+{
+  "slug": "da-li-je-u-redu-nositi-farmerke-i-teksas-jaknu-zajedno",
+  "section": "stil",
+  "q": "Da li je u redu nositi farmerke i teksas jaknu zajedno?",
+  "title": "Teksas jakna i farmerke zajedno: kako nositi",
+  "description": "Teksas jakna i farmerke idu zajedno ako se nijanse jasno razlikuju: svetla jakna uz tamnoplave ili crne farmerke. Između ih odvojite belom majicom.",
+  "answer": "Farmerke i teksas jakna mogu zajedno kada se nijanse razlikuju bar za dva tona, na primer svetloplava jakna i tamnoplave ili crne farmerke. Između njih obucite belu ili sivu majicu i dodajte kožnu obuću. Skoro iste plave deluju kao kombinezon.",
+  "key": [
+    "Najlakši spoj: plava jakna i crne farmerke",
+    "Tamnije dole, svetlije gore",
+    "Teksas košulja, jakna i farmerke su već jedan sloj previše"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Jakna",
+        "v": "srednje ili svetloplava, do kukova",
+        "w": "jasno svetlija od farmerki"
+      },
+      {
+        "k": "Majica",
+        "v": "bela ili siva, bez printa",
+        "w": "prekida plavo na sredini"
+      },
+      {
+        "k": "Farmerke",
+        "v": "crne ili tamnoplave",
+        "w": "tamniji donji deo smiruje celinu"
+      },
+      {
+        "k": "Obuća",
+        "v": "braon čizme ili bele patike",
+        "w": "koža unosi drugu površinu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kombinacije nijansi",
+      "p": ["Stanite metar od ogledala. Ako razliku tražite, premala je."],
+      "table": {
+        "head": ["Jakna", "Farmerke", "Rezultat"],
+        "rows": [
+          ["Svetloplava", "crne", "najsigurnije, teško je pogrešiti"],
+          ["Svetloplava", "tamnoplave", "jasna razlika, za svaki dan"],
+          ["Crna", "sive ili svetloplave", "dobro za grad i veče"],
+          ["Tamnoplava", "svetloplave", "ide, ali traži tamniju obuću"],
+          ["Tamnoplava", "tamnoplave", "samo ako su kupljene kao komplet"]
+        ]
+      }
+    },
+    {
+      "h": "Šta ide između i preko",
+      "p": [
+        "Sredina je mesto gde se kombinacija rešava. Bela majica napravi pauzu između dva teksasa, a siv duks sa kapuljačom ispod jakne je topliji i još opušteniji. Preko svega zimi obucite vuneni kaput, tako da se od jakne vidi samo okovratnik.",
+        "Teksas košulja je tanja i mekša od jakne, pa se uz farmerke nosi lakše. Važi isto pravilo o razlici u tonu. Ako je košulja uvučena, braon kaiš odvaja gornji i donji deo."
+      ]
+    },
+    {
+      "h": "Četiri stvari koje kombinaciju pokvare",
+      "p": ["Kad je razlika u boji dobra, kombinaciju najčešće pokvari oblik ili previše detalja."],
+      "list": [
+        "Jakna koja pada preko zadnjice. Teksas jakna treba da stane oko kuka.",
+        "Rupe i na jakni i na kolenima. Najviše jedan komad sme da bude oštećen, a najbolje nijedan.",
+        "Žut, debeo konac na oba komada, uz dve različite plave.",
+        "Preširoka jakna preko širokih farmerki. Jedno od to dvoje neka stoji bliže telu."
+      ]
+    },
+    {
+      "h": "Gde i kad je obući",
+      "p": [
+        "Za vikend, svirku, put i kafanu je kombinacija prirodna. U ležernoj kancelariji nosite [crne farmerke](/crne-farmerke) i plavu jaknu, pa jaknu okačite na stolicu. Na slavi i krštenju zamenite jaknu sakoom ili džemperom, a pomoći će vam odgovor [da li farmerke idu uz sako](/vodic-za-farmerke/da-li-farmerke-idu-uz-sako). Ispod pet-šest stepeni teksas jakna bez postave nije dovoljna sama. Dodajte joj debeo duks ili prsluk, umesto da preko nje navlačite jaknu iste dužine."
+      ]
+    },
+    {
+      "h": "Pranje, ako hoćete da par ostane par",
+      "p": [
+        "Kad ste kupili jaknu i farmerke u istoj nijansi, perite ih uvek zajedno. Farmerke se obično peru češće, pa posle nekoliko meseci jakna ostane tamnija. Tada ih nosite odvojeno i svaki komad dobija nove kombinacije."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja jakna ide uz farmerke osim teksas jakne?",
+      "a": "Bomber, kožna i radna jakna do kukova idu uz sve krojeve. Uz tamnoplave farmerke uzmite crnu, maslinastu ili braon, a uz crne sivu ili maslinastu. Duža parka je za zimu i put."
+    },
+    {
+      "q": "Da li crna teksas jakna ide uz crne farmerke?",
+      "a": "Ide ako su oba komada jednako crna. Kada je jedan izbledeo, razlika izgleda slučajno. Tada obucite sivu majicu i sive ili plave farmerke, a crni komad ostavite kao jedini."
+    }
+  ],
+  "related": [
+    "koju-boju-farmerki-prvo-kupiti",
+    "da-li-farmerke-idu-uz-sako",
+    "sta-obuci-uz-farmerke",
+    "sta-je-teksas-a-sta-denim"
+  ],
+  "links": [
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": "teksas-kosulja",
+  "sources": []
+}

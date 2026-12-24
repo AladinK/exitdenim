@@ -1,0 +1,96 @@
+{
+  "slug": "koje-velicine-imate",
+  "section": "kupovina",
+  "q": "Koje veličine imate?",
+  "title": "Brojevi muških farmerki: 31 do 40",
+  "description": "EXIT farmerke šijemo u brojevima 31, 32, 33, 34, 36, 38 i 40, po Levi's broju struka. Nema 35, 37 i 39: pogledajte šta tada da uzmete.",
+  "answer": "EXIT farmerke se šiju u veličinama 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's broj struka, takozvani W, pa ko nosi Levi's W33 uzima EXIT 33. Brojeve 35, 37 i 39 ne šijemo. Na strani modela vidi se šta je trenutno na stanju.",
+  "key": [
+    "Od 31 do 34 ide svaki broj, od 34 naviše svaki drugi",
+    "Birate samo broj struka, dužina se ne bira posebno",
+    "Rasprodat broj ne može da se izabere na strani modela"
+  ],
+  "visual": {
+    "kind": "sizes",
+    "focus": ["31", "32", "33", "34", "36", "38", "40"],
+    "note": "Od broja 34 naviše skače se za dva broja."
+  },
+  "blocks": [
+    {
+      "h": "Koji EXIT broj odgovara vašem starom paru",
+      "p": ["Pogledajte etiketu farmerki koje vam sada dobro stoje i nađite oznaku W."],
+      "table": {
+        "head": ["Levi's", "EXIT"],
+        "rows": [
+          ["W31", "31"],
+          ["W32", "32"],
+          ["W33", "33"],
+          ["W34", "34"],
+          ["W36", "36"],
+          ["W38", "38"],
+          ["W40", "40"]
+        ]
+      }
+    },
+    {
+      "h": "Ako nosite 35, 37 ili 39",
+      "p": [
+        "Tu presuđuju građa i kroj. Ko ima stomak ili voli da mu pojas bude labaviji, kreće od većeg suseda. Ko nosi farmerke tesno u struku, proba manji, jer elastin malo popusti. Detaljnije piše na strani [šta ako ste između dve veličine](/vodic-za-farmerke/sta-ako-sam-izmedju-dve-velicine)."
+      ]
+    },
+    {
+      "h": "Zašto metar oko stomaka vara",
+      "p": [
+        "Broj na farmerkama je oznaka, a ne obim vašeg struka u centimetrima. Pojas uz to ne stoji u visini pupka, nego niže. Ko meri stomak i pretvara centimetre u inče, obično dobije broj veći nego što nosi."
+      ],
+      "list": [
+        "Prvo pogledajte etiketu starog para.",
+        "Ako je nema, upišite visinu i težinu u „Ne znam svoj broj“.",
+        "Ako se dva odgovora razlikuju, pitajte nas pre poručivanja."
+      ]
+    },
+    {
+      "h": "Kad vašeg broja nema",
+      "p": [
+        "Zaliha se razlikuje od modela do modela. U pretragu na sajtu ukucajte samo broj, na primer 36, i dobićete modele koji ga imaju. Nemojte da uzimate broj manji „pa će se raširiti“: par koji je tesan od početka ostaje tesan u međunožju."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li imate farmerke veće od broja 40?",
+      "a": "Ne, 40 je trenutno najveći broj koji šijemo, a 31 najmanji. Između njih nema 35, 37 ni 39."
+    },
+    {
+      "q": "Šta znači L na Levi's etiketi?",
+      "a": "L je dužina unutrašnje strane nogavice u inčima, a W broj struka. Kod nas birate samo broj struka, a predugačku nogavicu skraćuje krojač."
+    },
+    {
+      "q": "Da li su brojevi isti za chino i cargo?",
+      "a": "Raspon je isti, od 31 do 40. Kako kroj pada može da se razlikuje, pa pogledajte savetnik na strani baš tog modela."
+    }
+  ],
+  "related": [
+    "sta-ako-mi-velicina-ne-odgovara",
+    "sta-ako-sam-izmedju-dve-velicine",
+    "sta-znace-brojevi-31-32-33-na-farmerkama",
+    "gde-je-kalkulator-velicine"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj i kroj"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT ili Levi's"
+    },
+    {
+      "to": "/katalog",
+      "label": "Katalog"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "polica",
+  "sources": []
+}

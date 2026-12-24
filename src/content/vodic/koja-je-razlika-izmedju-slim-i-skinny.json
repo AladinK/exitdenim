@@ -1,0 +1,115 @@
+{
+  "slug": "koja-je-razlika-izmedju-slim-i-skinny",
+  "section": "krojevi",
+  "q": "Koja je razlika između Slim i Skinny?",
+  "title": "Slim ili Skinny farmerke: u čemu je razlika",
+  "description": "Skinny prijanja uz nogu od kuka do članka, a Slim je uzak, ali ostavlja malo prostora i pada sam. Razliku proverite prstima na listu.",
+  "answer": "Razlika između Slim i Skinny kroja je u prostoru između tkanine i noge. Skinny prijanja celom dužinom, i na listu i na članku. Slim prati nogu, ali se ne lepi, pa nogavica pada svojom težinom. Zato je Slim uredniji i lakši za ceo dan.",
+  "key": [
+    "Razlika se najbolje vidi na listu, a ne na butini.",
+    "Skinny obično traži više elastina da biste se savili.",
+    "Oznake nisu iste kod svih brendova, zato probajte."
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Slim",
+      "items": [
+        "uzak, ali se ne lepi",
+        "na listu ima malo mesta",
+        "nogavica pada sama",
+        "ide uz cipele i patike"
+      ]
+    },
+    "right": {
+      "t": "Skinny",
+      "items": [
+        "pripijen do članka",
+        "na listu nema mesta",
+        "nabira se iznad patike",
+        "oblik zavisi od elastina"
+      ]
+    },
+    "note": "Oba su uska, ali Slim ostavlja malo prostora."
+  },
+  "blocks": [
+    {
+      "h": "Uporedite ih deo po deo",
+      "p": [],
+      "table": {
+        "head": ["Deo", "Slim", "Skinny"],
+        "rows": [
+          ["Butina", "prati nogu", "zategnuta"],
+          ["Koleno", "blago suženo", "uz koleno"],
+          ["List", "tkanina se odvaja", "tkanina prijanja"],
+          ["Dno", "usko, lako prelazi preko pete", "vrlo usko, navlači se"],
+          ["Skidanje", "normalno", "često izvrnete nogavicu"]
+        ]
+      }
+    },
+    {
+      "h": "Proba prstima na listu",
+      "p": [
+        "Stanite opušteno i uhvatite tkaninu na zadnjoj strani lista. Ako među prstima ostane mali nabor koji lako povučete, to je Slim. Kad jedva uhvatite materijal ili odmah osetite kožu, na vama je Skinny, šta god pisalo na etiketi.",
+        "To radi i sa farmerkama koje već imate. Na jakim listovima i Slim model može da izgleda kao Skinny. Kroj na vešalici i kroj na vašoj nozi nisu uvek isti."
+      ]
+    },
+    {
+      "h": "Zašto mi ne šijemo Skinny",
+      "p": [
+        "Muškarac u farmerkama vozi, čuči pored gume, penje se uz stepenice i sedi osam sati. Kad kroj nigde nema prostora, sve to mora da izdrži rastezanje tkanine.",
+        "Zato od užih krojeva imamo [Slim](/slim-farmerke) za užu građu i Regular Slim za one kojima treba mesta u butini."
+      ]
+    },
+    {
+      "h": "Kako svaki izgleda posle nekoliko sati",
+      "p": [
+        "Ujutru, tek obučeni, oba kroja mogu da izgledaju skoro isto. Posle nekoliko sati sedenja Skinny ostane podignut na listu i zgužvan iza kolena, pa ga morate povući naniže. Slim uglavnom sam sklizne na mesto kad ustanete.",
+        "Isto važi za džepove. Iz pripijenih farmerki teško izvadite ključeve dok sedite, a kod Slim kroja ruka ipak uđe. Ako telefon uvek nosite u prednjem džepu, probajte farmerke sa telefonom u njemu."
+      ]
+    },
+    {
+      "h": "Šta uzeti ako se dvoumite",
+      "p": [],
+      "list": [
+        "Noge su vam tanke i volite uzak izgled: Slim.",
+        "Nosili ste Skinny, a sad vas nervira: Regular Slim je prirodan sledeći korak.",
+        "Bavite se sportom ili puno vozite: Regular Slim ili Relaxed.",
+        "Nosite Levi's 511 ili 512: po opisu kroja najbliži im je naš Slim, u istom broju."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je Super Slim isto što i Skinny?",
+      "a": "Najčešće jeste ili je vrlo blizu. Super Slim, Extra Slim i slični nazivi nemaju zajednički standard, pa isti naziv kod dva brenda znači različitu širinu. Verujte probi na listu, a ne imenu."
+    },
+    {
+      "q": "Da li za Slim kroj treba uzeti veći broj?",
+      "a": "Uzmite svoj uobičajeni broj. Ako ste tačno između dva, kod užeg kroja idite na veći. Kad vas u svom broju steže samo butina, bolji potez je Regular Slim."
+    }
+  ],
+  "related": [
+    "sta-je-slim-fit",
+    "sta-je-skinny-kroj",
+    "da-li-su-uske-farmerke-izasle-iz-mode",
+    "zasto-elastin-u-farmerkama"
+  ],
+  "links": [
+    {
+      "to": "/slim-farmerke",
+      "label": "Slim farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT i Levi's krojevi"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "majice-farmerke",
+  "sources": []
+}

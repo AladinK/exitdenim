@@ -1,0 +1,103 @@
+{
+  "slug": "da-li-da-biram-broj-po-obimu-struka-u-centimetrima",
+  "section": "velicine",
+  "q": "Da li da biram broj po obimu struka u centimetrima?",
+  "title": "Broj farmerki po obimu struka u cm: da ili ne",
+  "description": "Broj farmerki ne birajte deljenjem obima struka sa 2,54. Metar oko stomaka obično daje prevelik broj. Sigurniji je broj sa farmerki koje nosite.",
+  "answer": "Broj farmerki ne birajte tako što obim struka u centimetrima podelite sa 2,54. Struk se obično meri u visini pupka, a farmerke stoje niže, pa račun najčešće ispadne prevelik. Pouzdaniji su broj sa para koji vam dobro stoji ili kalkulator po visini i težini.",
+  "key": [
+    "Primer: 94 cm oko stomaka daje „37“, a čovek možda godinama nosi 34",
+    "Metar koristi kad merite farmerke na stolu, ne telo",
+    "Ako ipak merite sebe, merite tamo gde vam pojas zaista stoji"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Metar oko stomaka",
+      "items": ["meri se u visini pupka", "menja se posle ručka", "zavisi koliko zategnete"]
+    },
+    "right": {
+      "t": "Broj sa farmerki",
+      "items": ["odnosi se na mesto pojasa", "već je isproban na vama", "isti je ujutru i uveče"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Gde račun greši",
+      "p": [
+        "Levi's u svom uputstvu kaže da se prirodni struk meri malo iznad pupka. Većina muških farmerki tamo ne dolazi: pojas im leži niže, na kukovima ili tik iznad njih. Kod muškarca sa stomakom razlika između ta dva mesta ume da bude više santimetara.",
+        "Drugi razlog je sama oznaka. NPR je 2010. preneo merenje časopisa Esquire: jedne muške pantalone obeležene kao 36 imale su u struku 41 inč. Kad je gotov par širi nego što piše, broj koji ste izračunali iz obima tela ispada još više prevelik.",
+        "Treći razlog je ruka koja drži metar. Neko ga opusti, neko zategne, neko meri preko duksa. Dva-tri santimetra greške na metru su već ceo broj na farmerkama."
+      ]
+    },
+    {
+      "h": "Jedan primer, korak po korak",
+      "p": ["Zamislite muškarca koji oko stomaka izmeri 94 cm."],
+      "list": [
+        "Račun: 94 podeljeno sa 2,54 daje 37.",
+        "Broja 37 kod nas nema, pa on poruči 38.",
+        "Na etiketi farmerki koje nosi svaki dan piše 34.",
+        "Par 38 mu spada, a kriv je način merenja, ne farmerke."
+      ]
+    },
+    {
+      "h": "Kada metar ipak pomaže",
+      "p": [
+        "Metar je odličan kad meri pantalone. Zakopčajte par koji volite, položite ga ravno, izmerite pojas od ivice do ivice i udvostručite. Taj broj možete da uporedite sa drugim parom ako prodavac objavljuje mere gotovog proizvoda. Isti postupak važi i za [dužinu nogavice](/vodic-za-farmerke/kako-da-izmerim-duzinu-nogavice).",
+        "Pazite da poredite isto sa istim. Pojas nošenog para je već popustio, pa će izmeriti nešto više nego kad je bio nov."
+      ]
+    },
+    {
+      "h": "A polje za struk u našem kalkulatoru",
+      "p": [
+        "Kalkulator na strani modela traži samo visinu i težinu. Pod „Preciznije“ postoji i dugme „Znam obim struka“, za one koji su već merili. Ako ga koristite, metar držite na mestu gde nosite farmerke, ne preko pupka. Kad se taj predlog razlikuje od broja koji inače nosite, verujte broju koji nosite ili nam pošaljite poruku na [WhatsApp ili Viber](/kontakt) pre porudžbine."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Imam 90 cm struka, koji broj farmerki nosim?",
+      "a": "Samo iz tog podatka se ne može reći pouzdano. Po oznaci bi to bilo oko 35, ali mnogi sa tim obimom nose 33 ili 34, jer pojas stoji ispod mesta merenja. Pogledajte etiketu ili unesite visinu i težinu u kalkulator."
+    },
+    {
+      "q": "Kako se meri obim struka za pantalone?",
+      "a": "Stanite opušteno, bez uvlačenja stomaka, i obavijte metar vodoravno tamo gde vam pojas obično leži. Metar treba da nalegne, a da ne pravi udubljenje. Izmerite dva puta."
+    },
+    {
+      "q": "Šta ako nemam nijedne farmerke sa brojem?",
+      "a": "Koristite visinu i težinu. Ako ste blizu granice između dva broja, napišite nam i kakve su vam butine i da li nosite košulju u pantalonama, jer i to utiče na izbor."
+    }
+  ],
+  "related": [
+    "kako-da-odaberem-pravu-velicinu",
+    "gde-je-kalkulator-velicine",
+    "da-li-su-velicine-iste-kod-svih-brendova",
+    "koji-kroj-je-najbolji-za-muskarce-sa-stomakom"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Broj po visini i težini"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Pitajte nas za broj"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Levi's Help Center: Product Size Guide",
+      "url": "https://help.levi.com/hc/en-us/articles/360025097092-Levi-s-Product-Size-Guide"
+    },
+    {
+      "name": "NPR: Pants: When An Inch Is Almost Never An Inch",
+      "url": "https://www.npr.org/sections/talk/2010/09/08/129724543/pants-when-an-inch-is-almost-never-an-inch"
+    },
+    {
+      "name": "Levi's: How to Measure Jeans",
+      "url": "https://www.levi.com/GB/en_GB/blog/article/how-to-measure-jeans"
+    }
+  ]
+}

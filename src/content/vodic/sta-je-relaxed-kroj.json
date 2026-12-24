@@ -1,0 +1,102 @@
+{
+  "slug": "sta-je-relaxed-kroj",
+  "section": "krojevi",
+  "q": "Šta je Relaxed kroj?",
+  "title": "Relaxed fit farmerke: šta znači Relaxed kroj",
+  "description": "Relaxed je komotan kroj sa više mesta u sedištu, butini i nogavici. Pojas ostaje vaš broj, a dodatna širina je samo u nozi.",
+  "answer": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno.",
+  "key": [
+    "Kod EXIT-a je u ovoj grupi i ravna nogavica",
+    "Prevelik broj i Relaxed kroj nisu isto",
+    "Najlakše se slaže sa patikama debljeg đona"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "pojas drži i bez kaiša",
+      "tkanina pada niz butinu bez zatezanja",
+      "sedište prati telo",
+      "porub leži na obući"
+    ],
+    "bad": [
+      "pojas se nabira pod kaišem",
+      "sedište visi ispod zadnjice",
+      "nisko međunožje skraćuje korak",
+      "peta gazi nogavicu"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Komotno i preveliko su dve stvari",
+      "p": [
+        "Relaxed je krojen tako da pojas bude vaš, a noga slobodna. Kod prevelikog broja širina dođe na pogrešno mesto, u struk i sedište. Razlika se vidi odmah. Pravi Relaxed ima ravan pojas i zadnje džepove na sredini zadnjice, a prevelike farmerke se skupljaju ispod kaiša kao zavesa."
+      ]
+    },
+    {
+      "h": "Šta dobijate, a šta gubite",
+      "p": ["Komotan kroj nije najbolji za sve, pa pogledajte obe strane."],
+      "table": {
+        "head": ["", "Relaxed"],
+        "rows": [
+          ["Čučanj i vožnja", "tkanina se pomeri sa nogom, ne vuče u preponama"],
+          ["Unutrašnja strana butine", "manje pritiska, trenje ipak ostaje"],
+          ["Vrućina", "vazduh prolazi kroz nogavicu"],
+          ["Uz sako", "teže, izgleda ležerno"],
+          ["Uz tanke patike", "dno ume da ih prekrije"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da izgleda uredno",
+      "p": ["Široka nogavica traži da ostalo bude mirno. Nekoliko stvari pravi razliku:"],
+      "list": [
+        "Tamnoplava ili crna boja bez oštećenja drži kroj na strani urednog.",
+        "Porub neka dodiruje obuću, bez gomile nabora iznad nje.",
+        "Majica neka padne do sredine šlica. Duža vizuelno skraćuje noge.",
+        "Obuća neka ima malo više mase: krupnija patika, radna cipela ili čizma."
+      ]
+    },
+    {
+      "h": "Kome Relaxed najviše olakšava dan",
+      "p": [
+        "Vozači, majstori, magacioneri i svi koji često ustaju i sedaju osetiće razliku već prvog dana, jer farmerke ne moraju da se nameštaju posle svakog pokreta. Isto važi za muškarce kojima je do sada struk bio dobar, a butina tesna.",
+        "Ko prelazi sa uskih farmerki, prvih dana ima utisak da je uzeo pogrešan broj. Dajte sebi nekoliko dana i proverite samo pojas i dužinu. Ako su oni dobri, ostalo je navika. Prelaz je lakši preko ravne nogavice, koja je najmirnija u ovoj grupi."
+      ]
+    },
+    {
+      "h": "Koji broj uzeti",
+      "p": [
+        "Krenite od broja koji nosite na Levi's farmerkama. Kad ste između dva broja, ovde može i manji, ali samo ako se pojas zakopča bez uvlačenja stomaka. Ako vam uopšte nije jasno da li je par komotan ili prevelik, uporedite ga sa [znacima da je kroj preširok](/vodic-za-farmerke/kako-da-znam-da-mi-je-kroj-presirok)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja je razlika između Relaxed i Baggy farmerki?",
+      "a": "Relaxed je komotan, ali i dalje prati oblik noge. Baggy je mnogo širi, često sa spuštenim sedištem i nogavicom koja se slaže na patici. Relaxed možete da nosite na većinu poslova, a Baggy je stvar uličnog stila."
+    },
+    {
+      "q": "Da li Relaxed stoji mršavim muškarcima?",
+      "a": "Može, ako je struk tačan i dužina uredna. Tada kroj doda malo mase nogama. Kad je i pojas širok, noga se izgubi u tkanini. Za prvi pokušaj je lakša ravna nogavica nego najširi model."
+    }
+  ],
+  "related": [
+    "sta-je-regular-odnosno-ravan-kroj",
+    "kako-da-znam-da-mi-je-kroj-presirok",
+    "koji-kroj-je-najbolji-za-muskarce-sa-stomakom",
+    "kako-nositi-siroke-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "model-sedi",
+  "sources": []
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "koji-kroj-farmerki-da-odaberem",
+  "section": "krojevi",
+  "q": "Koji kroj farmerki da odaberem?",
+  "title": "Koji kroj farmerki da odaberem: vodič za muškarce",
+  "description": "Kroj birajte po butini, pa po dnu nogavice. Regular Slim je najsigurniji početak, Relaxed daje više mesta, a Bootcut ide uz čizme.",
+  "answer": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Relaxed, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped.",
+  "key": [
+    "Butina i sedište odlučuju o udobnosti, dno nogavice o izgledu",
+    "Broj rešava struk, kroj rešava nogu: to su dve odluke",
+    "Probajte sedeći, ne samo pred ogledalom"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular-slim", "relaxed", "bootcut", "cropped", "slim"],
+    "focus": "regular-slim",
+    "note": "Gledajte dva mesta: širinu u butini i širinu na dnu."
+  },
+  "blocks": [
+    {
+      "h": "Krenite od onoga što vam sada smeta",
+      "p": [
+        "Obucite farmerke koje najčešće nosite i sedite na stolicu. Mesto na kome vas stežu ili žuljaju govori više od svakog opisa kroja. Zatim nađite svoj slučaj u tabeli."
+      ],
+      "table": {
+        "head": ["Šta vam smeta", "Šta da probate", "Zašto"],
+        "rows": [
+          [
+            "Steže u butini, a struk je dobar",
+            "Regular Slim ili Relaxed",
+            "isti broj, više tkanine oko noge"
+          ],
+          [
+            "Nogavica leprša oko lista",
+            "Regular Slim",
+            "sužava se ka dnu, a butina ostaje slobodna"
+          ],
+          ["Nogavica ne prelazi preko čizme", "Bootcut", "dno se širi od kolena"],
+          ["Uvek se gomila na patici", "Cropped", "kraća je već u kroju"],
+          ["Sve vam je široko i visi", "Slim", "prati nogu, dobar za užu građu"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto veći broj ne popravlja pogrešan kroj",
+      "p": [
+        "Veći broj širi i pojas i sedište, a ne samo butinu. Ako vam je struk dobar, zadržite broj i promenite kroj. Veći broj tražite tek kad steže i pojas.",
+        "EXIT brojevi prate Levi's oznaku W. Ako svoj broj ne znate, prođite kroz [Moj kroj](/moj-kroj) sa visinom i težinom."
+      ]
+    },
+    {
+      "h": "Tri provere kad ih obučete",
+      "p": [
+        "Ogledalo vara jer pred njim svi stojimo mirno i pravo. Uradite ovo pre nego što odlučite:"
+      ],
+      "list": [
+        "Sedite i nagnite se napred, kao kad vezujete pertle. Pojas ne sme da se urezuje u stomak.",
+        "Podignite koleno kao da ulazite u kombi. Tkanina treba da klizi preko butine.",
+        "Stanite u obući koju stvarno nosite i pogledajte gde pada porub."
+      ]
+    },
+    {
+      "h": "Kad su vam dva kroja podjednako dobra",
+      "p": [
+        "Pogledajte šta već imate u ormaru. Uz košulje i uže jakne lakše se slaže Regular Slim, uz širi duks i krupne patike Relaxed. Ako kupujete prvi par posle dugo vremena, uzmite tamnu boju i kroj u sredini, pa sledeći put idite šire ili uže."
+      ]
+    },
+    {
+      "h": "Šta kroj ne može da reši",
+      "p": [
+        "Dužina se rešava posebno. Isti kroj na dvojici muškaraca različite visine padne drugačije, pa višak na dnu nije dokaz da ste pogrešili model. Naše nogavice pune dužine krojene su duže, pa će ispod 185 cm visine verovatno praviti nabore. Tada birate između Cropped kroja i skraćivanja.",
+        "Ni boja ne menja prostor u nozi. Crne farmerke deluju uže od svetloplavih, a mogu da budu skrojene potpuno isto."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li kroj zavisi od godina?",
+      "a": "Ne zavisi. I sa 25 i sa 55 godina gledaju se ista mesta: butina, sedište i dno. Godine obično menjaju boju i obradu koju muškarac voli, a ne to koliko mu mesta treba da sedne."
+    },
+    {
+      "q": "Može li krojač da promeni kroj farmerki?",
+      "a": "Delimično. Krojač može da suzi nogavicu od kolena naniže i da skrati dužinu. Proširiti butinu uglavnom ne može, jer u šavu nema dovoljno rezerve. Zato birajte kroj koji vam je dobar u butini, a donji deo krojač lako dotera."
+    }
+  ],
+  "related": [
+    "sta-je-regular-slim",
+    "sta-je-relaxed-kroj",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "kako-da-odaberem-pravu-velicinu"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj kroj i broj"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "kontejneri",
+  "sources": []
+}

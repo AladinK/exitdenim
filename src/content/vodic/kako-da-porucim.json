@@ -1,0 +1,103 @@
+{
+  "slug": "kako-da-porucim",
+  "section": "kupovina",
+  "q": "Kako da poručim?",
+  "title": "Kako poručiti farmerke preko sajta",
+  "description": "Na strani modela izaberite broj i koliko pari želite, pa dodirnite „Naruči odmah“. Na kasi upišite ime, telefon i adresu. Nalog ne treba.",
+  "answer": "Farmerke na sajtu exit.fashion poručujete u nekoliko koraka: na strani modela izaberete broj, zatim jedan, dva ili tri para, pa dodirnete „Naruči odmah“. Na kasi upišete ime, telefon i adresu i pošaljete porudžbinu. Plaćate kuriru kad paket stigne.",
+  "key": [
+    "Na strani modela uvek je otvoren samo jedan korak",
+    "Pogrešan izbor ispravljate dugmetom „Promeni“",
+    "Obavezni su samo ime, telefon, adresa i mesto"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Izaberite broj",
+        "d": "Brojevi kojih nema ne mogu da se izaberu"
+      },
+      {
+        "t": "Koliko pari želite?",
+        "d": "Uz 2 i 3 para odmah vidite uštedu"
+      },
+      {
+        "t": "Proverite i poručite",
+        "d": "Slika, broj, ukupan iznos"
+      },
+      {
+        "t": "Upišite podatke",
+        "d": "Ime, telefon i adresa"
+      },
+      {
+        "t": "Pošaljite porudžbinu",
+        "d": "Dobijate broj porudžbine"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Na strani modela",
+      "p": [
+        "Dodirnite svoj broj i strana sama prelazi na sledeći korak. Ako ga ne znate, otvorite „Ne znam svoj broj“, podesite visinu i težinu i uzmite predloženi. Kad ste broj već birali na drugom modelu, sajt ga pamti i piše „kao prošli put“.",
+        "Za dva ili tri para sajt predlaže i ostale modele. Tražite „Drugi predlog“ ako vam se neki ne sviđa. Modeli van ponude paketa nemaju ovaj korak."
+      ]
+    },
+    {
+      "h": "„Naruči odmah“ ili „Dodaj u korpu“",
+      "p": [],
+      "table": {
+        "head": ["Dugme", "Kad ga koristite"],
+        "rows": [
+          ["Naruči odmah", "znate šta želite i idete pravo na kasu"],
+          ["Dodaj u korpu", "gledate još modela i poručujete sve zajedno"]
+        ]
+      }
+    },
+    {
+      "h": "Na kasi",
+      "p": [
+        "Upišite ime i prezime, telefon, ulicu i broj, pa mesto. E-mail i napomena za kurira nisu obavezni. Pre slanja još jednom pročitajte brojeve u pregledu, jer je tu greška najlakša za ispravljanje.",
+        "Poslednje dugme zove se „Poruči“, sa napomenom da plaćate pouzećem. Dok ga ne dodirnete, ništa niste poručili. [Šta stiže posle toga](/vodic-za-farmerke/da-li-cu-dobiti-potvrdu-porudzbine) piše na posebnoj strani."
+      ]
+    },
+    {
+      "h": "Kad nešto zapne",
+      "p": [],
+      "list": [
+        "Broj ne može da se dodirne: trenutno ga nema u tom modelu, pa pogledajte isti kroj u drugoj boji.",
+        "Kasa vas vraća na polje: ispod njega piše šta treba ispraviti, na primer broj telefona.",
+        "Porudžbina nije upisana: ponudiće vam se da je već popunjenu pošaljete na WhatsApp."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Šta ako ne umem sam da poručim preko sajta?",
+      "a": "Pozovite ili pišite na WhatsApp ili Viber +381 65 371 6716 i recite koji model gledate i gde ste zastali. Objasnićemo vam sledeći korak."
+    },
+    {
+      "q": "Kako da poručim dva različita broja?",
+      "a": "Dodajte prvi model u korpu, pa drugi u broju koji treba. Svaka stavka ima svoj broj i možete da ga promenite i u korpi."
+    }
+  ],
+  "related": [
+    "da-li-moram-da-napravim-nalog",
+    "kako-se-placa",
+    "koje-velicine-imate",
+    "gde-je-kalkulator-velicine"
+  ],
+  "links": [
+    {
+      "to": "/katalog",
+      "label": "Izaberite model"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj kroj"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "model-ravne",
+  "sources": []
+}

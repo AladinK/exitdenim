@@ -1,0 +1,100 @@
+{
+  "slug": "sta-je-tapered-fit",
+  "section": "krojevi",
+  "q": "Šta je Tapered Fit?",
+  "title": "Tapered fit: šta znači i kome odgovara",
+  "description": "Tapered fit je kroj sa nogavicom suženom od kolena do članka i najčešće slobodnom butinom. U EXIT ponudi najbliži mu je Regular Slim.",
+  "answer": "Tapered fit je kroj kod kog se nogavica vidno sužava od kolena ka članku, dok je butina najčešće slobodna. Reč „tapered“ znači „sužen“. EXIT nema kroj pod tim imenom, a najbliži mu je Regular Slim, sa prostorom u butini i užim dnom.",
+  "key": [
+    "Tapered govori o obliku nogavice, a ne o tome koliko su farmerke uske u butini",
+    "Slim Taper je uži od običnog tapered kroja",
+    "Suženo dno drži nogavicu iznad patike i kad je malo duža"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular", "tapered", "slim"],
+    "focus": "tapered",
+    "note": "Gore slobodan kao Regular, dole uzak skoro kao Slim."
+  },
+  "blocks": [
+    {
+      "h": "Šta tačno znači „tapered“",
+      "p": [
+        "Zamislite nogavicu kao levak: najšira je gore, najuža kod članka. Levi's svoje taper modele opisuje upravo tako, kao farmerke koje se sužavaju od kolena do članka. Koliko ima mesta u butini, ta reč sama ne kaže. Zato postoje i komotni i prilično uski tapered modeli.",
+        "Neki brendovi tapered prave i sa spuštenim međunožjem. To zavisi od modela i nije pravilo, a imajte na umu da nisko međunožje skraćuje korak."
+      ]
+    },
+    {
+      "h": "Kako se nazivi čitaju na etiketi",
+      "p": ["Dve reči zajedno daju celu sliku: jedna je za gore, druga za dole."],
+      "table": {
+        "head": ["Na etiketi", "Butina", "Dno"],
+        "rows": [
+          ["Regular Taper", "umereno mesta", "suženo"],
+          ["Slim Taper", "blizu noge", "usko"],
+          ["Relaxed Taper", "mnogo mesta", "suženo, vidljiv kontrast"],
+          ["Straight", "zavisi od modela", "bez sužavanja"]
+        ]
+      }
+    },
+    {
+      "h": "Kome tapered olakšava kupovinu",
+      "p": [
+        "Ovaj oblik rešava čest problem: butina traži prostor, a donji deo noge u širokoj nogavici izgleda kao u džaku. Dobar je i kad:"
+      ],
+      "list": [
+        "nosite patike i hoćete da se vide cele",
+        "imate jake butine, a tanke listove",
+        "ne volite da vam nogavica udara o nogu dok vozite bicikl"
+      ]
+    },
+    {
+      "h": "Kad tapered nije dobar izbor",
+      "p": [
+        "Suženo dno ne trpi svaku obuću. Preko široke sare ne može da pređe, a uz vrlo krupnu patiku stopalo izgleda veće nego što jeste. Slično je i sa jakim listovima: nogavica se zakači i ostane podignuta.",
+        "Naglašena razlika između široke butine i uskog dna vuče pogled ka kukovima. Ako vam to ne prija, uzmite blaže sužen model ili sasvim ravnu nogavicu. Ona će butinu i list prikazati kao jednu liniju."
+      ]
+    },
+    {
+      "h": "Može li krojač da napravi tapered od ravnih farmerki",
+      "p": [
+        "Može, i to je jedna od lakših prepravki. Nogavica se suzi po šavu, od kolena naniže. Tražite da vam prvo pribode iglama, pa čučnite i podignite nogu. Ako stopalo jedva prolazi kroz dno, suženje je preterano.",
+        "Druga strana posla je izgled: duž starog šava na tamnom teksasu ponekad ostane svetlija linija. Ako nećete prepravke, uzmite [Regular Slim](/regular-slim-farmerke), koji je već tako skrojen."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su tapered i carrot fit isto?",
+      "a": "Srodni su. Carrot, „šargarepa“, je naglašena verzija: vrlo široka butina i jako usko dno. Tapered je blaži i nosi se svuda, dok carrot ostaje modni kroj koji se odmah primeti."
+    },
+    {
+      "q": "Koji je EXIT kroj najbliži modelu Levi's 502 Taper?",
+      "a": "Regular Slim. Oba imaju više mesta u butini i sedištu, a nogavica se blago sužava ka dnu. Poređenje je po opisu kroja, ne po merama u centimetrima. Broj struka uzimate isti kao na Levi's etiketi."
+    }
+  ],
+  "related": [
+    "sta-je-regular-slim",
+    "sta-je-regular-odnosno-ravan-kroj",
+    "koji-kroj-je-najbolji-za-jace-butine",
+    "koje-patike-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim, najbliži tapered kroju"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "Koji EXIT kroj odgovara vašem Levi's modelu"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "patike",
+  "sources": [
+    {
+      "name": "Levi's vodič kroz muške krojeve",
+      "url": "https://www.levis.com.au/fitguide-men"
+    }
+  ]
+}

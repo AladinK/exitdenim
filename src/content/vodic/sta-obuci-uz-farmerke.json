@@ -1,0 +1,116 @@
+{
+  "slug": "sta-obuci-uz-farmerke",
+  "section": "stil",
+  "q": "Šta obući uz farmerke?",
+  "title": "Šta obući uz farmerke: muške kombinacije",
+  "description": "Uz tamnoplave farmerke obucite belu ili sivu majicu, svetloplavu košulju ili siv džemper. Evo gotovih kombinacija za posao, kafanu, slavu i vožnju.",
+  "answer": "Uz farmerke obucite jednobojan gornji deo koji je jasno svetliji ili jasno tamniji od teksasa: belu majicu, svetloplavu košulju, sivi duks ili bordo džemper. Tamnoplave farmerke podnose sve to. Za posao dodajte sako i kožne cipele, za vikend patike i jaknu.",
+  "key": [
+    "Najviše tri boje na sebi, računajući i obuću",
+    "Šara ide na jedan komad: ili košulja ili jakna",
+    "Majica koja se nosi preko pojasa staje na pola rajsferšlusa"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Farmerke",
+        "v": "tamnoplave Regular Slim",
+        "w": "podnose i patike i cipele"
+      },
+      {
+        "k": "Gore",
+        "v": "bela majica ili svetloplava košulja",
+        "w": "jasna razlika prema tamnom teksasu"
+      },
+      {
+        "k": "Sloj",
+        "v": "siv ili bordo džemper",
+        "w": "greje, a ne menja kombinaciju"
+      },
+      {
+        "k": "Obuća",
+        "v": "bele patike ili braon cipele",
+        "w": "ona odlučuje koliko ste svečani"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Krenite od boje farmerki",
+      "p": [
+        "Od boje teksasa zavisi šta se gore ističe, a šta se stapa sa farmerkama. Ovi spojevi uvek idu zajedno."
+      ],
+      "table": {
+        "head": ["Farmerke", "Gornji deo", "Obuća"],
+        "rows": [
+          ["Tamnoplave", "bela, siva, svetloplava, bordo", "braon cipele ili bele patike"],
+          ["Crne", "bela, siva, maslinasta, crna", "crne čizme ili bele patike"],
+          ["Sive", "teget, crna, bela", "crne ili bele patike"],
+          ["Svetloplave", "bela, teget, maslinasta", "bele patike, braon čizme"]
+        ]
+      }
+    },
+    {
+      "h": "Šta obući za određenu priliku",
+      "p": [
+        "Isti par tamnoplavih farmerki prolazi kroz celu nedelju. Menjaju se samo gornji deo i obuća."
+      ],
+      "list": [
+        "Kancelarija bez odela: svetloplava košulja u pantalonama, siv džemper, braon cipele.",
+        "Kafana: tamna košulja ili gusta siva majica i braon čizme. Na tamnoj tkanini se kap masnoće sa roštilja manje vidi.",
+        "Slava kod prijatelja: bela košulja, sako ili džemper, cipele. U mnogim kućama se izuvate na vratima, pa obratite pažnju na čarape.",
+        "Duža vožnja: majica i duks na rajsferšlus. Debela jakna ide na zadnje sedište, jer u njoj sigurnosni pojas ne leži uz telo.",
+        "Vikend: jednobojan duks, patike i kratka jakna."
+      ]
+    },
+    {
+      "h": "Pazite na dužinu gornjeg dela",
+      "p": [
+        "Majica koja pokriva celu zadnjicu skraćuje noge, a ona koja jedva dohvata pojas otkriva leđa čim se sagnete. Dobra sredina je oko pola rajsferšlusa.",
+        "Košulja sa zaobljenim, dugim krajevima krojena je da se nosi u pantalonama. Ako je dole ravno sečena i kraća, slobodno je nosite preko. Uz širi kroj birajte kraću jaknu, a detalje imate u tekstu [kako nositi široke farmerke](/vodic-za-farmerke/kako-nositi-siroke-farmerke)."
+      ]
+    },
+    {
+      "h": "Kombinacije koje najčešće ne uspeju",
+      "p": [
+        "Farmerke sa jakim pranjem i košulja sa krupnim karoom se tuku, jer oba komada traže pažnju. Teget majica na tamnoplavom teksasu izgleda kao promašen pokušaj iste boje: uzmite sivu ili belu. Trenerka gore i kožne cipele dole ne idu zajedno ni uz jedan kroj."
+      ]
+    },
+    {
+      "h": "Ako ne želite da birate svako jutro",
+      "p": [
+        "Kupujte gornje delove u četiri boje: bela, siva, teget i svetloplava. Svaki se slaže sa tamnoplavim i sa crnim farmerkama, a jedini izuzetak je teget na tamnoplavom teksasu. Dve majice, dve košulje, džemper i duks u tim bojama daju dovoljno kombinacija za dve radne nedelje. Bordo, maslinastu i karo dodajte tek kad osnovu već imate, kao jedan komad koji menja utisak."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja boja košulje ide uz plave farmerke?",
+      "a": "Bela i svetloplava idu uz svaku nijansu plavog teksasa. Uz tamnoplave farmerke dobro stoje i bordo, maslinasta i siva. Teget košulju ostavite za crne, sive ili svetle farmerke, da se gornji i donji deo razlikuju."
+    },
+    {
+      "q": "Da li se košulja uvlači u farmerke?",
+      "a": "Uvucite je kad nosite sako, kožni kaiš ili idete na posao. Preko farmerki se nosi kraća košulja ravnog kraja, od lana, flanela ili teksasa, uz patike. Poluuvučena košulja na slavi ili sastanku izgleda nemarno."
+    }
+  ],
+  "related": [
+    "koju-boju-farmerki-prvo-kupiti",
+    "koje-patike-idu-uz-farmerke",
+    "koje-cipele-idu-uz-farmerke",
+    "koji-kroj-farmerki-da-odaberem"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "teksas-hod",
+  "sources": []
+}

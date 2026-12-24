@@ -1,0 +1,116 @@
+{
+  "slug": "kako-nositi-cargo-pantalone",
+  "section": "stil",
+  "q": "Kako nositi cargo pantalone?",
+  "title": "Kako nositi muške cargo pantalone (džeparke)",
+  "description": "Cargo pantalone nosite uz jednobojnu majicu ili duks, kratku jaknu i patike ili čizme. Džepove ne punite do kraja. Kombinacije po boji i prilici.",
+  "answer": "Cargo pantalone nosite sa jednostavnim gornjim delom: jednobojnom majicom, duksom ili kratkom jaknom, uz patike ili čizme. Bočni džepovi su već dovoljan detalj, pa preskočite printove i dodatne džepove gore. U gradu ih držite poluprazne, da nogavica pada pravo.",
+  "key": [
+    "Teške stvari u prednje džepove, lake u bočne",
+    "Maslinasta traži belu, sivu, crnu ili teget",
+    "Košulja ide uz cargo, sako i kravata ne"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Majica",
+        "v": "bela ili siva, bez printa",
+        "w": "mirna naspram bočnih džepova"
+      },
+      {
+        "k": "Jakna",
+        "v": "crna ili teget, do kukova",
+        "w": "ne prekriva džepove"
+      },
+      {
+        "k": "Cargo",
+        "v": "maslinaste ili crne",
+        "w": "boje koje trpe rad i put"
+      },
+      {
+        "k": "Obuća",
+        "v": "krupnije patike ili čizme",
+        "w": "prate opušteniju nogavicu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Boje koje idu zajedno",
+      "p": [
+        "Cargo najčešće nosite u zemljanim bojama. Gornji deo zato neka bude neutralan.",
+        "Najlakša prva kombinacija je crni cargo i siva majica. Bež traži najviše pažnje, jer se na njemu brzo vide prljave ivice džepova."
+      ],
+      "table": {
+        "head": ["Cargo", "Gornji deo", "Obuća"],
+        "rows": [
+          ["Maslinaste", "bela, siva, crna, teget", "bele patike, braon čizme"],
+          ["Crne", "siva, bela, maslinasta", "crne ili sive patike"],
+          ["Bež", "teget, bela, tamnozelena", "bele patike, prevrnuta koža"],
+          ["Sive", "crna, bela, bordo", "crne ili bele patike"]
+        ]
+      }
+    },
+    {
+      "h": "Šta gde staviti u džepove",
+      "p": [
+        "Džep na butini se klati u hodu, i to utoliko više što je teži. Raspored zato menja i izgled i udobnost."
+      ],
+      "list": [
+        "Telefon: u prednji džep. Na butini udara o koleno dok se penjete uz stepenice.",
+        "Novčanik: u prednji ili zadnji džep sa dugmetom, u gužvi obavezno napred.",
+        "Rukavice, maramice, račun, punjač: u bočni džep.",
+        "Metar, ključ i alat: samo na poslu, ne u kafani.",
+        "Pre sedanja u auto ispraznite džep na strani menjača, jer stvari pritiskaju butinu."
+      ]
+    },
+    {
+      "h": "Od radionice do kafane",
+      "p": [
+        "Za posao na terenu, pecanje i put cargo je logičan izbor: opušten je u butini i ima gde da se odloži sitnica. Tu ga nosite uz staru majicu i čizme.",
+        "Za grad je potrebna mala promena. Uzmite crne ili tamnosive, gustu majicu ili tanak džemper i čiste patike. Košulja od čvršćeg pamuka ili flanela, otkopčana preko majice, takođe ide. Na slavu i u crkvu obucite radije [chino](/chino) ili tamne farmerke.",
+        "Za hladnije dane pod jaknu obucite duks bez prednjeg džepa. Toliko džepova na jednom mestu deluje kao radni prsluk."
+      ]
+    },
+    {
+      "h": "Tri stvari koje kvare utisak",
+      "p": [
+        "Prva je maskirni uzorak na pantalonama uz još jedan vojnički komad. Druga je duga jakna, jer pokrije pola džepa i napravi grumen na boku. Treća je predugačka nogavica: opušten kroj i nabori na dnu zajedno izgledaju neuredno. Pre pranja ispraznite i zatvorite džepove, a ostalo piše u uputstvu [kako održavati cargo pantalone](/vodic-za-farmerke/kako-odrzavati-cargo-pantalone)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su cargo pantalone za starije od 40?",
+      "a": "Jesu. Birajte jednu tamniju boju, džepove koji leže uz nogu i normalnu širinu, uz jednobojnu majicu ili džemper. Viseći kaiševi, učkuri i veliki natpisi su ono što izgleda mladalački na silu."
+    },
+    {
+      "q": "Mogu li cargo pantalone u kancelariju?",
+      "a": "Mogu samo tamo gde kolege dolaze u duksu i patikama. U firmi u kojoj se nosi košulja uzmite chino: jednako je udoban, a nema džepove koji podsećaju na teren."
+    },
+    {
+      "q": "Da li cargo pantalone treba nositi sa kaišem?",
+      "a": "Treba ako nešto nosite u džepovima, jer težina vuče pojas naniže. Platneni ili mat kožni kaiš se slaže bolje od tankog i sjajnog."
+    }
+  ],
+  "related": [
+    "sta-su-cargo-pantalone",
+    "kakve-farmerke-nositi-uz-duks",
+    "kako-nositi-chino-pantalone",
+    "kako-odrzavati-cargo-pantalone"
+  ],
+  "links": [
+    {
+      "to": "/cargo",
+      "label": "Cargo pantalone"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    }
+  ],
+  "models": "/cargo",
+  "photo": "model-cargo",
+  "sources": []
+}

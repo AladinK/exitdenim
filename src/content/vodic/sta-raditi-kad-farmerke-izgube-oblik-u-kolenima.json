@@ -1,0 +1,94 @@
+{
+  "slug": "sta-raditi-kad-farmerke-izgube-oblik-u-kolenima",
+  "section": "odrzavanje",
+  "q": "Šta raditi kad farmerke izgube oblik u kolenima?",
+  "title": "Farmerke se razvukle u kolenima: šta raditi",
+  "description": "Kolena koja vise na farmerkama obično vrati hladno pranje i sušenje na vazduhu. Ako ostanu ispupčena i posle toga, elastin je popustio i nema povratka.",
+  "answer": "Farmerke koje su se razvukle u kolenima operite na naličje do 30 °C, zagladite kolena rukom i osušite ih ravno na vazduhu. Voda opusti pamuk, a elastin skupi tkaninu nazad. Ako kolena vise i posle dva pranja, elastin je oslabio i oblik se više ne vraća u potpunosti.",
+  "key": [
+    "Preuzak kroj najbrže izvuče kolena, jer teksas nema gde",
+    "Dan odmora na vešalici vrati deo oblika i bez pranja",
+    "Vreo vazduh kratko stegne tkaninu, a dugoročno škodi"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "ravna su posle pranja",
+      "ispupče se tek posle više dana",
+      "prstima razvučeno mesto se vrati"
+    ],
+    "bad": [
+      "vise i odmah posle sušenja",
+      "talasasta površina na kolenu",
+      "bele končaste niti vire iz tkanine",
+      "nabori ostaju i kad stojite"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto baš koleno",
+      "p": [
+        "Kad sednete, koža i tkanina na kolenu moraju da pređu duži put nego kad stojite. Teksas se tu istegne i satima ostane tako, u autu, za stolom, na klupi. Čist pamuk se sporo vraća. Elastin je dodat da ga povuče nazad, ali i njemu treba odmor između dva nošenja."
+      ]
+    },
+    {
+      "h": "Brza provera",
+      "p": ["Uhvatite tkaninu na kolenu sa dva prsta, razvucite je popreko i pustite."],
+      "list": [
+        "Vrati se odmah: elastin je zdrav, dovoljno je pranje.",
+        "Vraća se polako: pomoći će pranje i nekoliko dana odmora.",
+        "Ostane talas: elastin je popustio na tom mestu.",
+        "Čuje se pucketanje ili vire tanke niti: elastin je pukao, dalje istezanje samo širi oštećenje."
+      ]
+    },
+    {
+      "h": "Kako da kolena vratite u ravan",
+      "p": [
+        "Operite farmerke hladno ili na 30 °C, bez omekšivača. Dok su mokre, položite ih na peškir, kolena zagladite od sredine ka šavovima i ostavite tako dok ne prestanu da kaplju. Sušenje završite na ravnom ili okačene za pojas. Nemojte da ih kačite preko štrika baš na kolenima.",
+        "Kad nemate vremena za pranje, poprskajte kolena vodom, zagladite ih dlanom i ostavite farmerke na ravnom preko noći. Para iz pegle, sa naličja i bez pritiskanja, takođe malo pomogne. To je privremeno rešenje, do sledećeg sedenja.",
+        "Mašina za sušenje ume da stegne kolena za jedan dan, pa deluje kao rešenje. Toplota pritom slabi elastin, i sledeći put će se razvući ranije."
+      ]
+    },
+    {
+      "h": "Kako da se ne ponovi",
+      "p": [
+        "Dva para koja menjate svaki drugi dan traju duže u obliku nego jedan koji nosite svakodnevno. Kad dugo sedite ili vozite, pre polaska povucite nogavice malo nagore na butinama, da tkanina na kolenu ne bude napeta.",
+        "Pogledajte i kroj. Ako vas farmerke stežu u butini, svaki čučanj povuče platno preko kolena i ono popusti. Tu više mesta pomaže više od svakog pranja: [Regular Slim](/regular-slim-farmerke) ili [Relaxed](/relaxed-farmerke) rasporede istezanje na veću površinu. Znake za proveru imate u odgovoru [kako da znam da mi je kroj preuzak](/vodic-za-farmerke/kako-da-znam-da-mi-je-kroj-preuzak)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Može li krojač da popravi razvučena kolena?",
+      "a": "Može da suzi nogavicu, pa se višak manje vidi, ali ne može da vrati elastičnost. Isplati se samo ako su farmerke inače u dobrom stanju i ako nogavica ima dovoljno širine."
+    },
+    {
+      "q": "Da li farmerke bez elastina manje vise u kolenima?",
+      "a": "Ne nužno. Čvrst čist pamuk se teže istegne, ali se i sporije vraća, pa kolena dobiju stalan oblik noge. Kod širokog kroja se to manje primećuje."
+    }
+  ],
+  "related": [
+    "da-li-se-farmerke-rasire-nosenjem",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "zasto-elastin-u-farmerkama",
+    "kako-susiti-farmerke-da-se-ne-skupe"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "model-sedi",
+  "sources": [
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    }
+  ]
+}

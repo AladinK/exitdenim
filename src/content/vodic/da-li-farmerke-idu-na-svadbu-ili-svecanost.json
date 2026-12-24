@@ -1,0 +1,110 @@
+{
+  "slug": "da-li-farmerke-idu-na-svadbu-ili-svecanost",
+  "section": "stil",
+  "q": "Da li farmerke idu na svadbu ili svečanost?",
+  "title": "Da li farmerke idu na svadbu, slavu i krštenje",
+  "description": "Farmerke na svadbu idu samo ako su domaćini rekli da je ležerno. Kum i stari svat nose odelo. Za slavu i krštenje tamne farmerke uz sako obično prolaze.",
+  "answer": "Farmerke na svadbu idu samo ako je proslava ležerna i ako to znate od domaćina. Tada obucite tamnoplave ili crne, bez cepanja, uz sako, belu košulju i kožne cipele. Na klasičnoj svadbi u restoranu sigurnije su odelo ili pantalone sa sakoom.",
+  "key": [
+    "Kad niste sigurni, pozovite mladoženju ili kuma",
+    "Kad kite svatove, cvet ide na rever, pa sako dobro dođe",
+    "Nov teksas ne oblačite prvi put baš na svadbu"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "domaćin je rekao „opušteno“",
+      "tamne, čiste, jednobojne",
+      "sako, košulja i kožne cipele",
+      "dužina bez gomile nabora"
+    ],
+    "bad": [
+      "vi ste kum ili stari svat",
+      "cepane ili jako isprane",
+      "patike za trčanje",
+      "majica umesto košulje"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Po prilici: šta obično prolazi",
+      "p": [
+        "Običaji se razlikuju od kraja do kraja i od kuće do kuće. Ovo je razuman polazni stav, a reč domaćina je važnija od tabele."
+      ],
+      "table": {
+        "head": ["Prilika", "Farmerke", "Sigurniji izbor"],
+        "rows": [
+          ["Svadba u restoranu", "samo ako je najavljeno ležerno", "odelo ili pantalone i sako"],
+          ["Svadba u dvorištu, na selu", "tamne, uz sako, posle dogovora", "chino i sako"],
+          ["Slava kod kuće", "tamne, uz košulju ili džemper", "chino i košulja"],
+          ["Krštenje", "tamne, uz sako", "teget chino i sako"],
+          ["Matura, jubilej", "zavisi od mesta", "pantalone i sako"],
+          ["Sahrana, parastos", "crne samo ako drugog nema", "tamne pantalone, tamna jakna"]
+        ]
+      }
+    },
+    {
+      "h": "Ako ste kum, stari svat ili mladoženjin brat",
+      "p": [
+        "Tada niste običan gost. Stojite uz mladence u crkvi ili opštini i na većini slika. Obucite odelo, osim ako su vam mladenci izričito rekli drugačije. Dogovorite i boju, da neko ne bude u bež dok su ostali u tamnom.",
+        "Za crkvu birajte duge pantalone i košulju. Farmerke sa rupama i kratke pantalone tamo deluju nepristojno i kad niko ništa ne kaže."
+      ]
+    },
+    {
+      "h": "Kako da farmerke na svadbi izgledaju svečano",
+      "p": ["Ako ste dobili zeleno svetlo, složite ostatak kao da nosite prave pantalone."],
+      "list": [
+        "Farmerke: tamnoplave ili crne, Regular Slim ili ravna nogavica, bez izbeljenih delova.",
+        "Košulja: bela, ispeglana, uvučena. Rezervnu ostavite u kolima, jer se u kolu znoji.",
+        "Sako: siv ili braon uz plavi teksas, siv uz crni.",
+        "Cipele: tamnobraon ili crne, sa đonom koji ne kliza na parketu.",
+        "Kaiš u boji cipela, džepovi prazni. Kovertu nosite u unutrašnjem džepu sakoa."
+      ]
+    },
+    {
+      "h": "Dan je dug, pa mislite na sedenje i kolo",
+      "p": [
+        "Svadba često počne okupljanjem pre podne i završi iza ponoći. Isprobajte celu kombinaciju kod kuće: sednite, čučnite i podignite ruke. Ako se pojas useca dok sedite praznog stomaka, posle ručka će biti gore. [Regular Slim](/regular-slim-farmerke) sa malo elastina tu je zahvalniji od uskog kroja.",
+        "Farmerke operite nekoliko dana ranije i osušite na vazduhu. Potpuno nov tamni teksas ume da oboji svetlu postavu sakoa ili stolicu, pa ga pre svečanosti obavezno jednom operite."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Šta obući na svadbu ako nemam odelo?",
+      "a": "Teget ili sive pantalone, ili chino, uz sako druge boje, belu košulju i kožne cipele. To izgleda namerno i uklapa se među odela. Ako ni sako nemate, iznajmljeno odelo je bolje rešenje od farmerki i jakne."
+    },
+    {
+      "q": "Da li crne farmerke mogu da zamene pantalone od odela?",
+      "a": "Izdaleka liče, izbliza ne: teksas ima vidljiv štep, zakivke i spoljne džepove. Uz sako od crnog odela razlika u crnoj je naročito uočljiva. Zato uz njih uzmite siv sako."
+    }
+  ],
+  "related": [
+    "da-li-farmerke-idu-uz-sako",
+    "kako-nositi-chino-pantalone",
+    "koje-cipele-idu-uz-farmerke",
+    "da-li-treba-oprati-farmerke-pre-prvog-nosenja"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    }
+  ],
+  "models": "/farmerke-bez-cepanja",
+  "photo": "kosulja",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    }
+  ]
+}

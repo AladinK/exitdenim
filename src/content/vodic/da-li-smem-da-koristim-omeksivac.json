@@ -1,0 +1,119 @@
+{
+  "slug": "da-li-smem-da-koristim-omeksivac",
+  "section": "odrzavanje",
+  "q": "Da li smem da koristim omekšivač?",
+  "title": "Omekšivač i farmerke: da ili ne",
+  "description": "Farmerkama omekšivač nije potreban, a neki denim brendovi ga izričito ne savetuju, pogotovo za tamni teksas. Ako ga ipak sipate, neka bude malo i retko.",
+  "answer": "Omekšivač na farmerkama smete da koristite ako etiketa to ne zabranjuje, ali vam nije potreban. Mišljenja se razlikuju: P&G, koji ga proizvodi, tvrdi da ne škodi teksasu, dok ga Primark i neki denim brendovi ne preporučuju. Kod farmerki sa elastinom je sigurnije bez njega.",
+  "key": [
+    "Teksas omekša sam posle nekoliko nošenja",
+    "Krutost najčešće pravi višak deterdženta, a ne tkanina",
+    "Sirće i varikina nikad ne idu u isto pranje, gas je otrovan"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Bez omekšivača",
+      "items": [
+        "elastin ostaje bez naslaga",
+        "tkanina bolje upija znoj",
+        "boja ostaje jasnija",
+        "prvih sat vremena kruće"
+      ]
+    },
+    "right": {
+      "t": "Sa malo omekšivača",
+      "items": [
+        "mekše odmah posle sušenja",
+        "jači miris",
+        "naslage posle više pranja",
+        "tkanina može da deluje mlitavo"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Ko šta tvrdi i zašto",
+      "p": [
+        "Kompanija P&G prodaje omekšivače i na svojoj strani o teksasu piše da farmerkama ne škode. Primark u svom uputstvu kaže suprotno: omekšivač menja opip teksasa i boja deluje mutnije. AGOLDE, marka farmerki, takođe ga ne savetuje za tamni teksas.",
+        "Nezavisan dokaz da mala mera omekšivača uništava farmerke nismo našli, pa to nećemo ni tvrditi. Korist je ipak mala, jer teksas omekša i sam, a kod modela sa elastinom nema razloga da rizikujete."
+      ]
+    },
+    {
+      "h": "Kako omekšivač radi",
+      "p": [
+        "On ostavlja tanak sloj na vlaknu, pa prsti lakše klize i tkanina deluje mekše. Taj sloj se sa svakim pranjem pomalo nakuplja. Peškir posle toga slabije upija, a slično je i sa farmerkama leti: znoj duže stoji na koži.",
+        "Čvrst teksas uz to dobija deo izgleda baš od svoje krutosti. Kad ga previše omekšate, nogavica pada mekše i brže se nabora oko kolena."
+      ]
+    },
+    {
+      "h": "Kako do mekših farmerki bez njega",
+      "p": [],
+      "list": [
+        "Smanjite meru deterdženta i uključite dodatno ispiranje. To najčešće reši krutost.",
+        "Pre kačenja ih snažno istresite nekoliko puta.",
+        "Osušene protrljajte rukama po dužini nogavice, kao kad perete ruke.",
+        "Obucite ih i nosite pola sata po kući. Toplota tela i pokret urade ostatak.",
+        "Ne sušite ih na radijatoru: tu postanu tvrde kao karton.",
+        "Ako ništa ne pomogne, proverite kamenac u mašini. Kod tvrde vode je on čest uzrok grubog veša."
+      ]
+    },
+    {
+      "h": "Ako ga ipak sipate",
+      "p": [
+        "Uzmite pola čepa, u pregradu za omekšivač, nikad direktno na tkaninu, jer tu ostane masna mrlja. Ne koristite ga pri svakom pranju. Preskočite ga kod crnih farmerki i kod modela koji se dosta rastežu.",
+        "Često se savetuje sirće umesto omekšivača. U samom ispiranju ono ne fiksira boju, a sa varikinom pravi otrovan gas, pa ih nikad ne držite u istom pranju. Zašto elastin traži više pažnje od pamuka, objasnili smo kod pitanja [čemu elastin u farmerkama](/vodic-za-farmerke/zasto-elastin-u-farmerkama)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zašto su mi farmerke tvrde posle pranja?",
+      "a": "Dok se suše bez pokreta, vlakna se slepe u položaju u kom vise, a tvrda voda i ostatak deterdženta to pojačaju. Istresite ih i nosite malo: tvrdoća obično nestane za pola sata."
+    },
+    {
+      "q": "Kako skinuti mrlju od omekšivača sa farmerki?",
+      "a": "Pokvasite mesto, utrljajte malo tečnog deterdženta, ostavite desetak minuta i operite na uobičajenoj temperaturi, bez omekšivača. Ne sušite u mašini dok mrlja ne nestane."
+    }
+  ],
+  "related": [
+    "koji-deterdzent-je-najbolji-za-farmerke",
+    "zasto-elastin-u-farmerkama",
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "sta-raditi-kad-farmerke-izgube-oblik-u-kolenima"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "kombinacija",
+  "sources": [
+    {
+      "name": "P&G: Ultimate Denim Care Guide",
+      "url": "https://us.pg.com/blogs/ultimate-denim-care-guide/"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "AGOLDE: What is dye transfer",
+      "url": "https://help.agolde.com/en-US/what-is-dye-transfer-and-how-to-care-for-dark-wash-denim-4438140"
+    },
+    {
+      "name": "Iowa State University Extension",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    },
+    {
+      "name": "Washington State Department of Health: Dangers of Mixing Bleach",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+    }
+  ]
+}

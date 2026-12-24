@@ -1,0 +1,113 @@
+{
+  "slug": "koju-boju-farmerki-prvo-kupiti",
+  "section": "stil",
+  "q": "Koju boju farmerki prvo kupiti?",
+  "title": "Koju boju farmerki prvo kupiti: plave ili crne",
+  "description": "Prvo kupite tamnoplave farmerke, jednobojne, bez šara. Idu uz patike i cipele, uz majicu i sako. Kada su crne bolji prvi izbor i šta kupiti drugo.",
+  "answer": "Prve farmerke neka budu tamnoplave, jednobojne, bez cepanja i svetlih šara na butini. Tamnoplavi teksas ide uz belu, sivu, svetloplavu i braon, pa ga nosite i na posao i u kafanu. Drugi par neka bude crni, a svetloplavi ostavite za treće mesto.",
+  "key": [
+    "Crne su bolji prvi par ako vam je ormar crn i siv",
+    "Svetloplave se najteže spajaju sa sakoom",
+    "Boju gledajte na dnevnom svetlu, pored prozora"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Tamnoplave prve",
+      "items": [
+        "idu uz braon i crnu kožu",
+        "slažu se sa sakoom",
+        "blede u lepšu plavu",
+        "manje se vide dlake"
+      ]
+    },
+    "right": {
+      "t": "Crne prve",
+      "items": [
+        "ormar vam je crn i siv",
+        "izlazite češće uveče",
+        "nosite crnu obuću",
+        "tražite strožiji izgled"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Zašto tamnoplave pobeđuju",
+      "p": [
+        "Plavi teksas je jedna od retkih tkanina koja prirodno stoji i pored radne čizme i pored sakoa. Tamna nijansa pri tome sakrije sitne mrlje, a kad vremenom posvetli, i dalje izgleda namerno. Crna farmerka koja izbledi prelazi u sivu i odmah odaje starost.",
+        "Treći razlog je obuća. Uz tamnoplavi teksas nosite braon, crne i bele cipele ili patike, dakle ono što verovatno već imate.",
+        "Četvrti je to što pokrivaju više prilika. Ako su vam farmerke jedini uredan par pantalona, plave će na slavi i na poslu proći lakše od crnih, koje mnogi vezuju za izlazak."
+      ]
+    },
+    {
+      "h": "Šta svaka boja može, a šta ne",
+      "p": ["Svaka boja ima posao koji radi najbolje i jednu manu sa kojom treba računati."],
+      "table": {
+        "head": ["Boja", "Najbolja za", "Slaba strana"],
+        "rows": [
+          ["Tamnoplava", "posao, slava, grad, put", "nova pušta boju na svetlu odeću"],
+          ["Crna", "izlazak, kafana, hladni meseci", "bledi pranjem, hvata dlake"],
+          ["Siva", "posao uz teget i crno", "bleda pored sivog gornjeg dela"],
+          ["Svetloplava", "leto, vikend, patike", "vidi se svaka mrlja"]
+        ]
+      }
+    },
+    {
+      "h": "Kad početi od crnih",
+      "p": ["Pravilo ima izuzetke. Crne kupite prve ako se prepoznajete u bar dve stavke."],
+      "list": [
+        "Većina majica i jakni vam je crna, siva ili bela.",
+        "Imate crne cipele i crn kaiš, a ništa braon.",
+        "Na poslu već nosite plavu uniformu ili teget košulju.",
+        "Farmerke vam trebaju pre svega za večernje izlaske."
+      ]
+    },
+    {
+      "h": "Kako proveriti nijansu pre kupovine",
+      "p": [
+        "Radnje imaju žuto ili plavičasto svetlo, pa tamnoplave umeju da izgledaju crno. Iznesite par do vrata ili ga stavite pored nečeg stvarno crnog. Na fotografiji na internetu gledajte krupan kadar tkanine i butinu: tu se vidi da li postoji svetla šara.",
+        "Za prvi par uzmite [Regular Slim](/regular-slim-farmerke) ili ravnu nogavicu, da jednako dobro stoji uz patike i uz cipele. Boju čuvate pranjem na naličje u hladnoj vodi, kako preporučuje i Levi's. Ceo postupak je u tekstu [kako prati tamnoplave farmerke](/vodic-za-farmerke/kako-prati-tamnoplave-farmerke).",
+        "Ako dva para deluju isto tamno, uzmite onaj bez zelenkastog ili ljubičastog odsjaja. Takav podton smeta uz teget i svetloplavo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja boja farmerki najviše sužava figuru?",
+      "a": "Tamne i jednobojne: crna i tamnoplava. Svetle šare na butinama rade suprotno, jer ističu baš najširi deo noge. Ako vam je to važno, pazite i na širinu, pošto pretesne tamne farmerke i dalje pokazuju svaki nabor."
+    },
+    {
+      "q": "Da li sive farmerke idu uz sve?",
+      "a": "Idu uz teget, crnu, belu i bordo. Problem je siv duks ili siva majica slične nijanse, jer celina liči na trenerku. Razdvojite ih jasno svetlijom ili tamnijom bojom gore."
+    },
+    {
+      "q": "Da li su svetle farmerke za starije muškarce?",
+      "a": "Jesu, ako su jednobojne i bez cepanja. Uz teget polo ili belu košulju i braon obuću izgledaju uredno u svakom dobu. Beline na kolenima i izrazito pranje su ono što treba preskočiti."
+    }
+  ],
+  "related": [
+    "koliko-pari-farmerki-muskarac-treba-da-ima",
+    "sta-obuci-uz-farmerke",
+    "kako-prati-tamnoplave-farmerke",
+    "koji-kroj-farmerki-da-odaberem"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "teksas-teksas",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    }
+  ]
+}

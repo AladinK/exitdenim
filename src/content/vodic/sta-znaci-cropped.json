@@ -1,0 +1,107 @@
+{
+  "slug": "sta-znaci-cropped",
+  "section": "krojevi",
+  "q": "Šta znači Cropped?",
+  "title": "Šta znači Cropped kod muških farmerki",
+  "description": "Cropped znači kraća nogavica, ne uži kroj. Višem muškarcu staje iznad članka, a nižem često padne kao obična puna dužina.",
+  "answer": "Cropped znači da je nogavica farmerki skrojena kraće nego kod običnih modela. Reč opisuje dužinu, a ne širinu. Na višem muškarcu Cropped staje iznad članka i otkriva patiku, a na nižem može da padne kao obična dužina, bez gomilanja na obući.",
+  "key": [
+    "Isti Cropped par izgleda drugačije na 172 i na 190 cm visine",
+    "Kraća dužina je deo kroja, a ne naknadna prepravka",
+    "EXIT savetnik ga prvi predlaže ispod 185 cm visine"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "Dužina",
+        "small": "jedino što reč Cropped opisuje"
+      },
+      {
+        "big": "< 185 cm",
+        "small": "visina za koju ga EXIT savetnik predlaže prvi"
+      },
+      {
+        "big": "Članak",
+        "small": "iznad njega staje kod viših muškaraca"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Dva razloga zbog kojih se kupuje",
+      "p": [
+        "Prvi je izgled. Visok čovek uzme Cropped da mu se vide patike i članak, što je česta letnja kombinacija. Drugi je praktičan i ređe se pominje: ko je niži, u običnim farmerkama ima višak tkanine na patici, a kraća nogavica taj višak skine bez krojača."
+      ]
+    },
+    {
+      "h": "Kako će vama stajati",
+      "p": [
+        "Gde porub završi zavisi od dužine nogu, a ona se razlikuje i kod dvojice iste visine. Tabela je zato okvirna."
+      ],
+      "table": {
+        "head": ["Vaša visina", "Šta da očekujete od Cropped nogavice"],
+        "rows": [
+          ["ispod 185 cm", "blizu obične dužine, malo ili nimalo nabora"],
+          ["185–189 cm", "kraće, dno oko članka ili iznad njega"],
+          ["od 190 cm", "jasno iznad članka, namerno kratko"]
+        ]
+      }
+    },
+    {
+      "h": "Cropped može da bude i uzak i širok",
+      "p": [
+        "Pošto naziv govori samo o dužini, širinu proverite posebno na slikama i u opisu modela. Uži Cropped deluje sportski i ide uz tanke patike. Širi otkriva obuću, a ostavlja vazduh oko lista, što prija leti.",
+        "Najčešća greška je dužina koja nije ni tamo ni ovamo. Ako porub stoji tačno na najširem delu patike, izgleda kao da su se farmerke skupile. Neka bude ili jasno iznad obuće ili mirno na njoj."
+      ]
+    },
+    {
+      "h": "Cropped, skraćene i zavrnute farmerke",
+      "p": [
+        "Sva tri rešenja otkriju obuću, ali se ponašaju različito.",
+        "Ako ste za treće rešenje, pogledajte [kako se nogavica zavrće](/vodic-za-farmerke/kako-zavrnuti-nogavicu) da preklop stoji ravno."
+      ],
+      "list": [
+        "Cropped: proporcije nogavice su planirane za tu dužinu, pa je dno na svom mestu.",
+        "Skraćene kod krojača: dužina je tačno vaša, ali za skraćen par više nema zamene broja.",
+        "Zavrnute: lako se predomislite, samo dno postane deblje i teže."
+      ]
+    },
+    {
+      "h": "Obuća i čarape",
+      "p": [
+        "Kad se članak vidi, vidi se i čarapa. Uz niske patike obujte sasvim kratke čarape ili namerno vidljive, jednobojne. Čarapa koja viri dva prsta deluje kao da je spala. Uz duboke patike i čizme porub treba da dodirne vrh obuće, jer traka gole kože između njih vizuelno skraćuje nogu.",
+        "Cropped može da se nosi i zimi. Dublja obuća pokrije članak, pa vam nije hladno."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li se kod Cropped farmerki uzima manji broj?",
+      "a": "Ne. Broj prati struk, a Cropped menja samo dužinu nogavice. Ko nosi 34 u običnim farmerkama, uzima 34 i ovde. Manji broj bi vas stezao u pojasu, a nogavicu ne bi primetno skratio."
+    },
+    {
+      "q": "Koja je razlika između Cropped farmerki i bermuda?",
+      "a": "Bermude završavaju oko kolena, a Cropped nogavica ide skoro do kraja, u blizini članka. Cropped su i dalje duge farmerke, samo malo kraće, pa mogu na mesta gde kratke pantalone ne prolaze."
+    }
+  ],
+  "related": [
+    "koji-kroj-je-najbolji-za-nize-muskarce",
+    "kako-zavrnuti-nogavicu",
+    "kolika-treba-da-bude-duzina-nogavice",
+    "mogu-li-da-skratim-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Proverite koji kroj ide uz vašu visinu"
+    }
+  ],
+  "models": "/cropped-farmerke",
+  "photo": "patike-sto",
+  "sources": []
+}

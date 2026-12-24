@@ -1,0 +1,112 @@
+{
+  "slug": "koji-kroj-je-najbolji-za-muskarce-sa-stomakom",
+  "section": "krojevi",
+  "q": "Koji kroj je najbolji za muškarce sa stomakom?",
+  "title": "Farmerke za muškarce sa stomakom: koji kroj",
+  "description": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut, sa pojasom koji ne seče dok sedite. Vrlo uske nogavice izbegavajte.",
+  "answer": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete.",
+  "key": [
+    "Probajte ih sedeći, ne samo ispred ogledala.",
+    "Vrlo nizak struk gura stomak preko pojasa.",
+    "Tamna, jednobojna tkanina izgleda najmirnije."
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "Pojas leži ravno i kad sednete",
+      "Nogavica pada bez zatezanja",
+      "Džepovi stoje priljubljeni"
+    ],
+    "bad": [
+      "Pojas se prevrće ka napolje",
+      "Dugme zateže, šlic se otvara",
+      "Višak tkanine visi na zadnjici"
+    ],
+    "note": "Presudna je proba na stolici."
+  },
+  "blocks": [
+    {
+      "h": "Gde pojas treba da stoji",
+      "p": [
+        "Muškarci sa stomakom farmerke nose na dva načina: ispod stomaka ili preko njega. Oba mogu da budu udobna, ali traže različit broj, jer obim na ta dva mesta nije isti.",
+        "Gentleman's Gazette za ovu građu preporučuje viši struk, pošto stomak tada ima mesta unutar pantalona, a kod niskog se prelije preko pojasa. U komentarima ispod teksta ima i onih kojima viši pojas pritiska stomak dok sede, pa im niži više prija. Zato probajte, pa odlučite. Šta je šta, piše u tekstu o [visokom i niskom struku](/vodic-za-farmerke/sta-znaci-visok-i-nizak-struk)."
+      ]
+    },
+    {
+      "h": "Koji kroj uz koju nogu",
+      "p": [
+        "Stomak ne govori ništa o nogama. Mnogi muškarci imaju jači struk, a sasvim tanke noge, i njima klasičan savet „uzmite što šire“ ne pomaže."
+      ],
+      "table": {
+        "head": ["Noge", "Kroj", "Zašto"],
+        "rows": [
+          ["Tanje", "Regular Slim", "nema viška tkanine oko lista"],
+          ["Jače", "Relaxed", "butina i sedište imaju mesta"],
+          ["Srednje, uz čizme", "Bootcut", "šire dno drži ravnotežu sa ramenima i stomakom"]
+        ]
+      }
+    },
+    {
+      "h": "Proba koja traje jedan minut",
+      "p": ["Uradite je kod kuće, pre nego što skinete etiketu:"],
+      "list": [
+        "Zakopčajte dugme bez uvlačenja stomaka i dišite normalno.",
+        "Sedite na nisku stolicu i ostanite tako dok ne izbrojite do trideset.",
+        "Ustanite i pogledajte da li se pojas prevrnuo ili skliznuo.",
+        "Stavite telefon i novčanik u džepove, pa napravite nekoliko koraka."
+      ]
+    },
+    {
+      "h": "Zašto veći broj nije uvek odgovor",
+      "p": [
+        "Kad pojas steže, prvo probajte broj više. To je u redu dok sedište i nogavice i dalje stoje kako treba. Kod dva broja više često pojas konačno prija, ali na zadnjici i butinama visi tkanina.",
+        "Tada se vratite broj niže i probajte Relaxed. Druga mogućnost je da zadržite veći broj, a krojač suzi samo nogavice. To je jednostavnija prepravka od diranja pojasa i sedišta."
+      ]
+    },
+    {
+      "h": "Gornji deo i kaiš",
+      "p": [
+        "Majica treba da završi nekoliko centimetara ispod pojasa. Kraća otkriva stomak kad podignete ruke, a mnogo duža skraćuje noge. Kaiš zategnite samo koliko treba da pantalone stoje. Ako morate jako da ga stežete, broj je prevelik ili pojas stoji na pogrešnom mestu.",
+        "Naš najveći broj je 40, pa za veći struk trenutno nemamo model."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su tregeri bolji od kaiša kad imam stomak?",
+      "a": "Mogu da budu, jer drže pantalone sa ramena i ne stežu struk. Najbolje rade uz pantalone koje su u pojasu malo komotnije. Uz farmerke izaberite jednostavne, u tamnoj boji."
+    },
+    {
+      "q": "Da li crne farmerke prikrivaju stomak?",
+      "a": "Tamna, ujednačena boja smanjuje kontrast i ne privlači pogled na pojas, naročito uz tamniju majicu. Ipak, dobar pojas i prava dužina nogavice više menjaju izgled od same boje."
+    }
+  ],
+  "related": [
+    "sta-znaci-visok-i-nizak-struk",
+    "sta-je-regular-slim",
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "da-li-da-biram-broj-po-obimu-struka-u-centimetrima"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "polica",
+  "sources": [
+    {
+      "name": "Gentleman's Gazette",
+      "url": "https://www.gentlemansgazette.com/low-mid-vs-high-rise/"
+    }
+  ]
+}

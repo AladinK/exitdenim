@@ -1,0 +1,111 @@
+{
+  "slug": "kako-da-odaberem-pravu-velicinu",
+  "section": "velicine",
+  "q": "Kako da odaberem pravu veličinu?",
+  "title": "Kako odabrati pravu veličinu muških farmerki",
+  "description": "Veličinu farmerki birajte po broju struka sa para koji vam dobro stoji. Ko nosi Levi's W33, uzima EXIT 33. Bez tog broja pomažu visina i težina.",
+  "answer": "Pravu veličinu farmerki najsigurnije birate po broju struka (W) sa etikete para koji vam danas dobro stoji. EXIT brojevi prate Levi's, pa uz Levi's W33 ide EXIT 33. Ako takav par nemate, broj dobijate iz visine i težine, u kalkulatoru na strani modela.",
+  "key": [
+    "Na oznaci W33 L32 za broj gledate samo 33, dužina je posebna mera",
+    "Stari broj ne važi ako ste se od tada primetno ugojili ili smršali",
+    "Prvo se bira kroj prema butinama, pa tek onda broj prema struku"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Nađite par koji volite",
+        "d": "Onaj koji sada nosite, ne onaj iz ormara od pre pet godina"
+      },
+      {
+        "t": "Pročitajte W na etiketi",
+        "d": "To je prvi broj, obično uz oznaku L za dužinu"
+      },
+      {
+        "t": "Izaberite kroj",
+        "d": "Jače butine traže Regular Slim ili Relaxed"
+      },
+      {
+        "t": "Probajte i sednite",
+        "d": "Pre skidanja etiketa i pre skraćivanja"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Krenite od farmerki koje već nosite",
+      "p": [
+        "Etiketa je ušivena sa unutrašnje strane pojasa. Ako piše W34 L32, vaš broj struka je 34, a 32 je dužina nogavice. Uzmite par koji nosite bar jednom nedeljno, jer on pokazuje kako vam farmerke stoje danas.",
+        "Ako taj par nije Levi's, broj je samo orijentir. Zašto se isti broj razlikuje od marke do marke, piše na strani o [veličinama kod raznih brendova](/vodic-za-farmerke/da-li-su-velicine-iste-kod-svih-brendova)."
+      ]
+    },
+    {
+      "h": "Broj struka ne rešava tesne butine",
+      "p": [
+        "Česta greška izgleda ovako: farmerke stežu u butini, pa se uzme dva broja veći par. Butina se oslobodi, a pojas onda zjapi i pantalone vise na kaišu. Tada broj treba da ostane gde jeste, a menja se kroj.",
+        "Isto važi i obrnuto. Ko ima tanke noge i stomak, ne treba da uzima manji broj da bi nogavica lepše pala. Pojas mora da se zakopča bez muke, a za noge se bira uži kroj."
+      ],
+      "table": {
+        "head": ["Šta osećate na probi", "Šta menjate"],
+        "rows": [
+          ["Dugme se teško zakopčava, butina je u redu", "broj veći"],
+          ["Struk leži dobro, butina steže", "isti broj, širi kroj"],
+          ["Struk zjapi pozadi, butina je u redu", "broj manji"],
+          ["Sve je dobro, nogavica je duga", "ni broj ni kroj, samo skraćivanje"]
+        ]
+      }
+    },
+    {
+      "h": "Kad nemate od čega da krenete",
+      "p": [
+        "Na strani svakog EXIT modela dodirnite „Ne znam svoj broj“ i podesite visinu i težinu. Možete da dodate i da li su vam butine jače i da li volite da farmerke sede uže ili komotnije. Isti savet, zajedno sa modelima koje imamo u tom broju, dobijate na strani [Moj kroj](/moj-kroj)."
+      ]
+    },
+    {
+      "h": "Proba kod kuće, pet minuta",
+      "p": [
+        "Što smeta posle pet minuta, smetaće i posle pet sati. Takav par ne perite i ne skraćujte, nego tražite drugi broj.",
+        "Obujte patike ili cipele uz koje ćete farmerke najčešće nositi."
+      ],
+      "list": [
+        "Zakopčajte dugme stojeći, bez uvlačenja stomaka.",
+        "Čučnite do kraja i ustanite: pojas ne treba da sklizne, a butina ne treba da vas zaustavi.",
+        "Sednite na stolicu pet minuta i obratite pažnju na prepone i stomak.",
+        "Stavite telefon i ključeve u džepove, pa prošetajte."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koji broj da uzmem ako mi se kilaža menja?",
+      "a": "Birajte prema telu kakvo je danas. Ako kroz godinu idete gore-dole, uzmite broj koji sada zakopčavate bez napora i kroj sa više mesta u butini. Kaiš pokriva mali višak u struku, a manjak ne može da pokrije ništa."
+    },
+    {
+      "q": "Da li mi treba isti broj za farmerke i chino?",
+      "a": "Krenite od istog broja, pa ga proverite kalkulatorom na strani tog modela. Chino je od tanje tkanine i drugačije pada, pa ista osoba ponekad više voli komotniji osećaj."
+    },
+    {
+      "q": "Mogu li da pogodim broj po konfekcijskoj veličini odela?",
+      "a": "Ne pouzdano. Brojevi kao 50 ili 52 pokrivaju širi raspon struka od brojeva farmerki. Odelo vam govori približno, a tačniji su W broj sa farmerki ili kalkulator."
+    }
+  ],
+  "related": [
+    "sta-ako-sam-izmedju-dve-velicine",
+    "gde-je-kalkulator-velicine",
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "koji-kroj-farmerki-da-odaberem"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT i Levi's brojevi"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "polica",
+  "sources": []
+}

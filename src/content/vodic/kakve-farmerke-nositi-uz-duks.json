@@ -1,0 +1,101 @@
+{
+  "slug": "kakve-farmerke-nositi-uz-duks",
+  "section": "stil",
+  "q": "Kakve farmerke nositi uz duks?",
+  "title": "Kakve farmerke nositi uz duks: kroj i boja",
+  "description": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke. Debeo duks traži širu nogavicu, a tanak ide i uz Regular Slim. Najlakši spoj: siv duks i tamnoplave.",
+  "answer": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega.",
+  "key": [
+    "Siv duks ide uz svaku boju teksasa",
+    "Kapuljača ispod sakoa ili kaputa mora da bude tanka",
+    "Duks sa velikim natpisom traži jednobojne farmerke"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular-slim", "regular", "relaxed", "cargo"],
+    "focus": "relaxed",
+    "note": "Što je duks kraći i ravniji, nogavica može da bude šira."
+  },
+  "blocks": [
+    {
+      "h": "Kroj farmerki prema duksu",
+      "p": [
+        "Nije svaki duks isti. Tanak duks bez kapuljače ponaša se kao džemper, a debeo sa kapuljačom doda širinu ramenima i stomaku."
+      ],
+      "table": {
+        "head": ["Duks", "Farmerke", "Zašto"],
+        "rows": [
+          ["Tanak, bez kapuljače", "Regular Slim, ravne", "uredno, može i na posao"],
+          ["Debeo, sa kapuljačom", "Relaxed, ravne", "noge ne izgledaju tanke"],
+          ["Kratak i širok", "Relaxed, cargo", "pojas se vidi, širina ima meru"],
+          ["Na rajsferšlus", "Regular Slim, Bootcut", "otkopčan pravi dve uspravne linije"]
+        ]
+      }
+    },
+    {
+      "h": "Koja boja duksa uz koje farmerke",
+      "p": [
+        "Duks je velika jednobojna površina, pa se njegova boja prva vidi.",
+        "Kod duksa sa velikim printom izvucite jednu boju iz printa i ponovite je na patikama, ne na farmerkama. Kad je duks izbledeo, ni nove tamne farmerke ga ne spašavaju, pa ga uparite sa svetlijim teksasom."
+      ],
+      "list": [
+        "Siv duks: tamnoplave ili crne farmerke. Sive farmerke uz njega podsećaju na trenerku.",
+        "Crn duks: sive, svetloplave ili crne iste zasićenosti.",
+        "Teget duks: svetloplave, sive ili crne, a tamnoplave izbegnite.",
+        "Maslinast ili bordo: tamnoplave i crne.",
+        "Bež ili krem: tamnoplave, uz bele patike."
+      ]
+    },
+    {
+      "h": "Dužina i slojevi",
+      "p": [
+        "Duks koji pada na pola butine skrati noge i sakrije kroj farmerki. Ako vam je predug, podvijte rebrasti porub ka unutra, da legne na pojas. Bela majica ispod sme da viri prst, ne pola dlana.",
+        "Preko duksa ide jakna koja je duža od njega ili iste dužine. Kad je zimska jakna debela, kapuljaču izvucite preko okovratnika. Za duži put skinite jaknu, a duks na rajsferšlus ostavite: lako ga otkopčate kad se auto zagreje."
+      ]
+    },
+    {
+      "h": "Kako da duks ne izgleda kao kućna odeća",
+      "p": [
+        "Najbrže ga popravljaju farmerke bez cepanja i čista obuća. Kožne patike ili [čizme](/vodic-za-farmerke/koje-cipele-idu-uz-farmerke) pokazuju da ste krenuli negde. Loptice na rukavima skinite aparatićem, a duks sa razvučenim laktovima ostavite za dvorište.",
+        "U kancelariju obucite tanak teget ili siv duks bez natpisa preko košulje, uz tamne farmerke koje nisu teget. Na slavu radije ponesite džemper: jednako greje, a okovratnik košulje ispod njega izgleda svečanije."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li duks ide uz uske farmerke?",
+      "a": "Ide ako je duks tanji i kraći, a građa uža. Debeo i širok duks preko uske nogavice premesti svu masu gore, pa noge izgledaju kraće i tanje. Regular Slim je sigurniji izbor za većinu dukseva."
+    },
+    {
+      "q": "Može li duks ispod sakoa uz farmerke?",
+      "a": "Može tanak, jednobojan, sa manjom kapuljačom i mekanim sakoom koji ima mesta u ramenu. Uz tamne farmerke i kožne patike ide za grad i put. Za sastanak je košulja bolja."
+    },
+    {
+      "q": "Koje patike nositi uz duks i farmerke?",
+      "a": "Bele ili sive kožne uz Regular Slim, krupnije uz Relaxed. Ako je duks u jakoj boji, patike neka budu neutralne. Jedan upadljiv komad je dovoljan."
+    }
+  ],
+  "related": [
+    "kako-nositi-siroke-farmerke",
+    "sta-je-relaxed-kroj",
+    "kako-nositi-cargo-pantalone",
+    "koje-patike-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/cargo",
+      "label": "Cargo pantalone"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "patike-sto",
+  "sources": []
+}

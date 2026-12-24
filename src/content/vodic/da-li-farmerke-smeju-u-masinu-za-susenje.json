@@ -1,0 +1,109 @@
+{
+  "slug": "da-li-farmerke-smeju-u-masinu-za-susenje",
+  "section": "odrzavanje",
+  "q": "Da li farmerke smeju u mašinu za sušenje?",
+  "title": "Farmerke u mašini za sušenje: da ili ne",
+  "description": "Farmerke u mašinu za sušenje idu samo ako to etiketa dozvoljava, na najnižoj temperaturi i dok ne budu poluvlažne. Elastinu najviše smeta toplota.",
+  "answer": "Farmerke smeju u mašinu za sušenje samo ako etiketa to dozvoljava, i tada na najnižoj temperaturi, izvrnute na naličje i izvađene dok su još malo vlažne. Farmerke sa elastinom je bolje sušiti na vazduhu: toplota slabi elastin, a pamuk može da se skupi i izbledi.",
+  "key": [
+    "Precrtan kvadrat sa krugom znači: bez mašine za sušenje",
+    "Vadite ih dok su pojas i šavovi još vlažni",
+    "Fleku skinite pre sušenja, toplota je učvrsti"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "etiketa dozvoljava sušenje",
+      "najniža temperatura",
+      "vađenje dok su poluvlažne",
+      "čist filter i mesta u bubnju"
+    ],
+    "bad": [
+      "precrtan znak na etiketi",
+      "program „ekstra suvo“",
+      "fleka koja nije skinuta",
+      "tragovi benzina ili ulja"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Pročitajte znak pre dugmeta",
+      "p": [
+        "Na etiketi tražite kvadrat sa krugom u sredini. Ako nije precrtan, sušenje u mašini je dozvoljeno, a tačke u krugu govore koliko blago: jedna je blaži program, dve su uobičajeni. Ako je znak precrtan, nema programa koji je dovoljno nežan. Kvadrat bez kruga odnosi se na sušenje na vazduhu."
+      ]
+    },
+    {
+      "h": "Šta toplota radi teksasu",
+      "p": [
+        "Prvo reaguje elastin. On je u farmerkama zastupljen sa svega par procenata, ali baš on vraća tkaninu posle čučnja. Kad oslabi, kolena i zadnjica ostaju razvučeni i pranje ih više ne vraća.",
+        "Drugo je skupljanje. Pamučno vlakno se u struji vrelog vazduha, uz stalno prevrtanje, skrati, pa nogavica i pojas mogu da budu manji nego pre. Levi's zbog skupljanja i bledenja savetuje da se mašina za sušenje izbegava.",
+        "Treće se vidi na filteru: dlačice koje skidate posle svakog sušenja su sitna vlakna sa vaše odeće.",
+        "Mašina koja suši hladnijim vazduhom, sa toplotnom pumpom, blaža je od starijih modela, ali znak sa etikete važi i za nju."
+      ]
+    },
+    {
+      "h": "Ako drugačije ne možete",
+      "p": ["Zimi, u malom stanu, mašina je ponekad jedino rešenje. Tada smanjite štetu:"],
+      "list": [
+        "Birajte najnižu temperaturu ili hladan vazduh.",
+        "Izvrnite farmerke i zatvorite rajsferšlus.",
+        "Ne stavljajte ih sa tankim majicama, jer će se one osušiti prve, a program će trajati zbog farmerki.",
+        "Stanite na pola: kad su poluvlažne, okačite ih da se dosuše na sobnoj temperaturi.",
+        "Ne puštajte ih drugi put „za svaki slučaj“."
+      ]
+    },
+    {
+      "h": "Kad mašina nije dobra ideja uopšte",
+      "p": [
+        "Ako ste farmerke čistili benzinom, alkoholom ili razređivačem, ili su natopljene motornim uljem, ne stavljajte ih u mašinu za sušenje. Isparenja i ostaci ulja mogu da se zapale. Provetrite ih napolju, operite, pa ih i posle pranja sušite na vazduhu, jer pranje ne ukloni uvek sve.",
+        "Isto važi za običnu fleku od hrane: osušena toplim vazduhom postaje mnogo tvrdoglavija. Postupak po vrstama je u odgovoru [kako ukloniti fleku](/vodic-za-farmerke/kako-ukloniti-fleku-sa-farmerki), a spor, ali bezbedan način sušenja u tekstu [kako sušiti farmerke](/vodic-za-farmerke/kako-susiti-farmerke-da-se-ne-skupe)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li mašina za sušenje može namerno da smanji farmerke?",
+      "a": "Može malo da ih skupi, ali ne birate gde. Obično strada dužina, a pojas se nošenjem opet opusti. Za prevelik struk bolje rešenje je manji broj ili krojač."
+    },
+    {
+      "q": "Da li se farmerke suše na programu za pamuk?",
+      "a": "Program za pamuk je često topliji nego što teksas sa elastinom podnosi. Izaberite blagi program ili program za farmerke, ako ga mašina ima, uz nisku temperaturu."
+    }
+  ],
+  "related": [
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "da-li-se-farmerke-skupljaju-posle-pranja",
+    "sta-raditi-kad-farmerke-izgube-oblik-u-kolenima",
+    "zasto-elastin-u-farmerkama"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/faq",
+      "label": "Česta pitanja"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Bosch: Washing symbols (PDF)",
+      "url": "https://media3.bosch-home.com/Documents/18042772_210624_washingsymbols.pdf"
+    },
+    {
+      "name": "GINETEX: Care symbols",
+      "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    }
+  ]
+}

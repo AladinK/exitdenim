@@ -1,0 +1,100 @@
+{
+  "slug": "sta-ako-sam-izmedju-dve-velicine",
+  "section": "velicine",
+  "q": "Šta ako sam između dve veličine?",
+  "title": "Između dve veličine farmerki: manja ili veća",
+  "description": "Između dve veličine farmerki uzmite veću kod Slim i Regular Slim kroja. Kod Relaxed i Bootcut može i manja, ako vam pojas ne steže kad sednete.",
+  "answer": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Relaxed i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija.",
+  "key": [
+    "Mali višak u struku sredi kaiš, a manjak ne sredi ništa",
+    "Za Levi's W35 uz uži kroj ide EXIT 36, uz komotniji 34 ili 36",
+    "Ako steže samo butina, menja se kroj, ne broj"
+  ],
+  "visual": {
+    "kind": "sizes",
+    "focus": ["34", "36"],
+    "note": "Najčešća dilema: 35 ne šijemo, pa birate 34 ili 36."
+  },
+  "blocks": [
+    {
+      "h": "Pravilo po kroju",
+      "p": [
+        "Ovo je isto pravilo koje koristimo kad nas neko pita za Levi's brojeve kojih nema u EXIT nizu."
+      ],
+      "table": {
+        "head": ["Nosite", "Slim, Regular Slim", "Relaxed, Bootcut"],
+        "rows": [
+          ["W35", "36", "34 ili 36"],
+          ["W37", "38", "36 ili 38"],
+          ["W39", "40", "38 ili 40"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto uži kroj traži veći broj",
+      "p": [
+        "Uz broj se ne menja samo pojas. I kuk i butina dobijaju malo prostora. Kod Slim kroja te rezerve nema mnogo, pa manji broj zategne na svim mestima odjednom i farmerke pucaju tamo gde se najviše traži: u međunožju.",
+        "Kod Relaxed kroja butina ima mesta u svakom slučaju. Zato manji broj tu odlučuje samo o pojasu. To je mogućnost, a ne preporuka da se uvek ide naniže. Ako u manjem broju pojas nosite otkopčan čim sednete za volan, odgovor već znate.",
+        "Zato ne važi savet da se uvek uzima manji broj jer će se farmerke razgaziti. Pojas popusti malo, a prostor u preponama koji nije skrojen ne može da se napravi nošenjem."
+      ]
+    },
+    {
+      "h": "Kad kod komotnog kroja ipak ide veći",
+      "p": [
+        "Između 34 i 36 je dvostruko veći korak nego između 33 i 34, pa manji broj lakše ispadne tesan.",
+        "Od manjeg broja odustanite ako prepoznate nešto od ovoga:"
+      ],
+      "list": [
+        "Imate stomak koji pri sedenju ide preko pojasa.",
+        "Vozite ili sedite veći deo dana.",
+        "Košulju ili termo majicu nosite uvučenu.",
+        "Volite da farmerke stoje niže na kukovima."
+      ]
+    },
+    {
+      "h": "Kako da presečete bez pogađanja",
+      "p": [
+        "Unesite visinu i težinu u [kalkulator](/moj-kroj) i pogledajte šta predlaže za „Uže“, a šta za „Komotnije“. Ako su to baš dva broja između kojih se dvoumite, odluka je kratka. Kod užeg kroja uzmite veći od njih, a kod komotnijeg odlučite po tome koliko sedite i koliko volite da pojas prianja.",
+        "{{ZAMENA}}",
+        "Broj menjajte dok nogavice nisu skraćene, jer skraćen par više ne možemo da zamenimo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Nosim Levi's 35, koji EXIT broj da uzmem?",
+      "a": "Za Slim i Regular Slim uzmite 36. Za Relaxed i Bootcut može 36 ili 34, u zavisnosti od toga koliko volite da pojas prianja. Sa stomakom birajte 36."
+    },
+    {
+      "q": "Da li krojač može da suzi struk?",
+      "a": "Može, najčešće po srednjem zadnjem šavu. Santimetar ili dva prolaze neprimetno, a kod većeg sužavanja zadnji džepovi se približe jedan drugom. Prepravku radite tek kad ste sigurni da par ostaje kod vas."
+    },
+    {
+      "q": "Da li će se manji broj razvući?",
+      "a": "Pojas malo popusti posle nekoliko nošenja, ali ne za ceo broj. Ako dugme jedva zakopčavate prvog dana, to je pogrešna veličina."
+    }
+  ],
+  "related": [
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "da-li-se-farmerke-rasire-nosenjem",
+    "sta-ako-mi-velicina-ne-odgovara",
+    "koji-kroj-je-najbolji-za-jace-butine"
+  ],
+  "links": [
+    {
+      "to": "/exit-ili-levis",
+      "label": "Levi's broj u EXIT-u"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "majice-farmerke",
+  "sources": []
+}

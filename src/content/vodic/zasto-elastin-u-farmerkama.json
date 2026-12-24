@@ -1,0 +1,113 @@
+{
+  "slug": "zasto-elastin-u-farmerkama",
+  "section": "materijal",
+  "q": "Zašto elastin u farmerkama?",
+  "title": "Elastin u farmerkama: čemu služi i koliko treba",
+  "description": "Elastin služi da farmerke popuste kad sednete ili čučnete i da se posle vrate. Dovoljno je 1–3%, a čuva se hladnijim pranjem i sušenjem na vazduhu.",
+  "answer": "Elastin se u farmerke dodaje da bi tkanina popustila pri sedenju, čučnju i vožnji, a zatim se vratila u oblik. Dovoljno je 1–3%, pa pantalone i dalje izgledaju i drže se kao pravi teksas. Kod većine EXIT farmerki to je 2% elastina uz 98% pamuka.",
+  "key": [
+    "Elastin, spandex i lycra su nazivi za istu vrstu vlakna",
+    "Rastegljivost zavisi i od tkanja, ne samo od procenta",
+    "Najveći neprijatelj elastina je vruća sušilica"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "%",
+    "min": 0,
+    "max": 6,
+    "range": [1, 3],
+    "marks": [
+      {
+        "v": 0,
+        "label": "čist pamuk"
+      },
+      {
+        "v": 2,
+        "label": "EXIT"
+      }
+    ],
+    "note": "Između 1 i 3% teksas popušta, a i dalje je teksas."
+  },
+  "blocks": [
+    {
+      "h": "Gde se oseti u toku dana",
+      "p": [
+        "Kad sednete, tkanina se zateže preko kolena, zadnjice i butina, a pojas se povuče nadole pozadi. Kod čistog pamuka taj višak dužine mora da dođe iz samog kroja. Elastin dodaje malo popuštanja po širini, pa pritisak bude manji.",
+        "Najlakše ćete ga proveriti u kabini: čučnite do kraja i ostanite tako nekoliko sekundi. Ako se tkanina u međunožju napne kao žica, problem je u broju ili kroju i nikakav elastin ga neće rešiti."
+      ]
+    },
+    {
+      "h": "Koliko procenata je dobro",
+      "p": [
+        "Procenat sa etikete gledajte kao orijentir. Dva para sa istih 2% mogu različito da popuštaju, zato probni čučanj vredi više od broja."
+      ],
+      "table": {
+        "head": ["Elastin", "Kakav je osećaj", "Za koga"],
+        "rows": [
+          ["0%", "krut, vremenom se prilagodi", "ljubitelji klasičnog teksasa i širokih krojeva"],
+          ["1–3%", "čvrst, ali popušta pri čučnju", "svakodnevno nošenje, vožnja, kancelarija"],
+          ["4% i više", "mek i vrlo rastegljiv", "ko udobnost stavlja ispred izgleda teksasa"]
+        ]
+      }
+    },
+    {
+      "h": "Mana o kojoj se retko govori",
+      "p": [
+        "Elastin je sintetičko vlakno i troši se. Kad oslabi, kolena ostanu ispupčena, a pojas se do večeri raširi. To ubrzavaju visoka temperatura, prejako centrifugiranje i premali broj koji je stalno zategnut. Zato rastegljivi teksas perite na 30 °C i sušite na vazduhu. Kako da popravite već razvučena [kolena](/vodic-za-farmerke/sta-raditi-kad-farmerke-izgube-oblik-u-kolenima), pročitajte posebno."
+      ]
+    },
+    {
+      "h": "Elastin i izbor broja",
+      "p": [
+        "Rastegljiva tkanina u kabini prašta više nego što treba. Farmerke koje su jedva zakopčane deluju prihvatljivo prvih pet minuta, a posle dva sata sedenja pojas počne da se useca. Broj zato birajte kao da elastina nema: zakopčajte bez uvlačenja stomaka, sedite i proverite da li između pojasa i stomaka staju dva prsta. Ako pojas posle toga zjapi pozadi, tek tada probajte manji broj."
+      ]
+    },
+    {
+      "h": "Šta elastin ne može",
+      "p": ["Rastegljivost često služi kao izgovor za pogrešnu kupovinu. Imajte na umu:"],
+      "list": [
+        "Ne pretvara uzak kroj u udoban za jače butine. Tu pomaže više mesta, kao u [Regular Slim i Relaxed kroju](/farmerke-za-jace-butine).",
+        "Ne zamenjuje broj više. Farmerke koje jedva zakopčate ostaju tesne.",
+        "Ne govori ništa o debljini tkanine: i vrlo tanak teksas može da ima 2%."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li se farmerke sa elastinom brže rašire?",
+      "a": "Mogu, ako je elastina mnogo ili je lošeg kvaliteta. Uz 1–3% i sušenje na vazduhu tkanina se obično vrati posle pranja. Trajno širenje češće dolazi od premalog broja."
+    },
+    {
+      "q": "Kako da znam da je elastin pukao?",
+      "a": "Tkanina se više ne vraća kad je povučete, površina postane talasasta, a iz šavova ponekad vire tanke svetle niti. Pranje to ne može da popravi."
+    }
+  ],
+  "related": [
+    "da-li-farmerke-sa-elastinom-treba-uzeti-manje",
+    "od-cega-su-napravljene-farmerke",
+    "koji-kroj-je-najbolji-za-jace-butine",
+    "da-li-se-farmerke-rasire-nosenjem"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "model-sedi",
+  "sources": [
+    {
+      "name": "Primark: nega teksasa",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Wikipedia: Denim",
+      "url": "https://en.wikipedia.org/wiki/Denim"
+    }
+  ]
+}

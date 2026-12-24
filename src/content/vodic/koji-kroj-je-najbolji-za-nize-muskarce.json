@@ -1,0 +1,110 @@
+{
+  "slug": "koji-kroj-je-najbolji-za-nize-muskarce",
+  "section": "krojevi",
+  "q": "Koji kroj je najbolji za niže muškarce?",
+  "title": "Farmerke za niže muškarce: koji kroj je najbolji",
+  "description": "Za niže muškarce najbolji su Cropped i Regular Slim: kraća nogavica i uredno dno, bez viška tkanine koji se gomila na patici.",
+  "answer": "Za niže muškarce najbolji su Cropped, jer ima kraću nogavicu, i Regular Slim sa dužinom podešenom kod krojača. Nogu vizuelno skraćuje višak tkanine na dnu, a ne širina u butini. Zato vam ne trebaju uske farmerke: dovoljno je da porub mirno legne na obuću.",
+  "key": [
+    "Nabori na patici skraćuju nogu više nego komotna butina",
+    "Ista tamna boja farmerki i obuće produžava liniju",
+    "Pojas koji stoji u struku vizuelno produžava noge"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "porub jedva dodiruje obuću",
+      "dno je uredno, bez lepršanja",
+      "pojas stoji u struku, ne na kukovima",
+      "majica završava kod šlica"
+    ],
+    "bad": [
+      "tri nabora iznad patike",
+      "peta gazi porub",
+      "međunožje visi nisko",
+      "debeo zavrnut porub"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto je dužina važnija od širine",
+      "p": [
+        "Oko prati liniju od pojasa do cipele. Kad se na dnu skupi tkanina, linija se prekine i noga izgleda kraća nego što jeste. Zato široke farmerke tačne dužine stoje bolje od uskih koje se gužvaju na patici."
+      ]
+    },
+    {
+      "h": "Krojevi po redu",
+      "p": [
+        "Krojevi pune dužine kod nas su krojeni duže, pa ćete ih ispod 185 cm verovatno skraćivati ili nositi sa naborima."
+      ],
+      "table": {
+        "head": ["Kroj", "Za nižeg muškarca", "Na šta paziti"],
+        "rows": [
+          ["Cropped", "prvi izbor zbog kraće nogavice", "dužina zavisi od vaših nogu, probajte"],
+          ["Regular Slim", "uredno dno, mesta u butini", "skratite ako se nabira"],
+          ["Relaxed, ravna nogavica", "dobro za jače butine", "dužina mora da bude tačna"],
+          ["Slim", "moguć za užu građu", "ne uzimajte ga samo zbog visine"],
+          ["Bootcut", "teže", "skraćivanjem se gubi širenje na dnu"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto vam ne trebaju uske farmerke",
+      "p": [
+        "Stari savet da niži muškarac mora da nosi najuži kroj ima manu. Pripijena nogavica naglasi razliku između širine ramena i nogu, a kad je duga, nabira se oko članka. Regular Slim daje urednu liniju i ostavlja mesta za korak.",
+        "Ako ste nižeg rasta i jačih butina, gledajte prvo prostor gore, pa tek onda dužinu. Struk ne sme da klizi: kad se pojas spusti, spusti se i međunožje i noga odmah izgleda kraća. Koliko tkanine sme da legne na obuću, pokazuje odgovor o [pravoj dužini nogavice](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice)."
+      ]
+    },
+    {
+      "h": "Kako da skratite, a da se ne vidi",
+      "p": [
+        "Prvo hodajte u farmerkama po kući, u obući koju nosite. Kad nogavica jednom ode pod makaze, drugi broj više ne možemo da vam pošaljemo u zamenu. Ako ste sigurni, dogovorite sa krojačem ovo:"
+      ],
+      "list": [
+        "Tražite da sačuva originalni porub, da dno ne izgleda prepravljeno.",
+        "Neka obeleži obe noge, jer kod mnogih nisu iste dužine.",
+        "Operite farmerke jednom pre skraćivanja, za slučaj da se malo skupe.",
+        "Ako se nogavica sužava, a skida se mnogo, neka proveri širinu novog dna."
+      ]
+    },
+    {
+      "h": "Sitnice koje dodaju visinu",
+      "p": [
+        "Držite gornji deo kratkim: duga majica preko kukova pojede pola noge. Birajte jednobojne farmerke, jer svetle fleke na butini i kolenu seku liniju. Uz crne farmerke obujte crne patike ili čizme i linija će se nastaviti do poda. Kaiš u boji koja odskače pravi suprotan efekat i deli telo na dva dela."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li niži muškarci smeju da nose široke farmerke?",
+      "a": "Smeju. Birajte ravnu nogavicu umerene širine, tačan struk i dužinu bez nabora. Kombinujte je sa kraćom jaknom ili majicom. Problem nastaje kad su široki i gornji deo i nogavica, a dno se još vuče po podu."
+    },
+    {
+      "q": "Koji Cropped broj da uzmem ako sam nižeg rasta?",
+      "a": "Broj birate po struku, kao i uvek: isti kao na Levi's farmerkama. Visina utiče samo na dužinu. Ako broj ne znate, kalkulator na strani modela ga predlaže prema visini i težini."
+    }
+  ],
+  "related": [
+    "sta-znaci-cropped",
+    "sta-je-regular-slim",
+    "mogu-li-da-skratim-farmerke",
+    "kolika-treba-da-bude-duzina-nogavice"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Kroj i broj po visini i težini"
+    }
+  ],
+  "models": "/cropped-farmerke",
+  "photo": "model-ulica",
+  "sources": []
+}

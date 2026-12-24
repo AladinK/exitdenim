@@ -1,0 +1,106 @@
+{
+  "slug": "kako-treba-da-stoje-na-zadnjici",
+  "section": "velicine",
+  "q": "Kako treba da stoje na zadnjici?",
+  "title": "Kako farmerke treba da stoje na zadnjici",
+  "description": "Farmerke na zadnjici treba da prate oblik bez zatezanja i bez viška tkanine. Vodoravne crte znače pretesno, a viseći nabori ispod džepova prevelik par.",
+  "answer": "Farmerke na zadnjici treba da prate oblik tela, bez zategnutih vodoravnih crta i bez tkanine koja visi. Zadnji džepovi stoje na sredini svake strane, a donja ivica im se završava pre butine. Kad čučnete, tkanina treba da popusti i da se vrati.",
+  "key": [
+    "Slikajte se telefonom otpozadi, u ogledalu se izvijete i slika vara",
+    "Prazan novčanik i telefon izvadite pre provere",
+    "Srednji šav treba da ide pravo, bez usecanja"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": ["Glatko ispod pojasa", "Džepovi na sredini", "Mali nabor kad stojite"],
+    "bad": [
+      "Vodoravne crte preko sedišta",
+      "Viseća tkanina ispod džepova",
+      "Džepovi razvučeni u stranu"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Pročitajte nabore",
+      "p": [
+        "Tkanina pokazuje gde je problem. Pravac nabora je važniji od njihovog broja.",
+        "Jedan ili dva blaga nabora ispod sedišta dok stojite su potrebna rezerva. Bez njih ne biste mogli da sednete, pa ne jurite potpuno glatku zadnju stranu."
+      ],
+      "table": {
+        "head": ["Nabor", "Šta znači", "Šta da uradite"],
+        "rows": [
+          ["Vodoravne crte preko sedišta", "tesno u kukovima", "veći broj ili širi kroj"],
+          [
+            "Crte koje se šire od međunožja",
+            "tesno u butini i preponama",
+            "Regular Slim ili Relaxed"
+          ],
+          ["Uspravni, mekani nabori", "ima viška tkanine", "manji broj, ako struk dozvoljava"],
+          [
+            "Tkanina visi ispod džepova",
+            "sedište predugačko ili pojas prenisko",
+            "podignite pojas, pa proverite broj"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Džepovi rade polovinu posla",
+      "p": [
+        "Mesto zadnjih džepova menja utisak više od same širine. Kad su blizu srednjeg šava i dovoljno visoko, zadnja strana izgleda uredno. Kad skliznu ka butini, sve deluje spušteno, i kod dobrog broja.",
+        "Zato farmerke ne nosite niže nego što su krojene. Dva santimetra niži pojas spusti i džepove i međunožje. Kod čistih modela bez [cepanja i ukrasa](/farmerke-bez-cepanja) linija džepova se vidi još jasnije."
+      ]
+    },
+    {
+      "h": "Ravna ili punija građa",
+      "p": [
+        "Kod ravnije zadnjice veći broj samo doda praznu tkaninu. Držite se svog struka i birajte Regular Slim, koji ima dovoljno mesta, a ne visi. Kod punije zadnjice i jačih butina Slim se zategne preko sedišta i pojas onda zjapi pozadi. Tu su Relaxed i Bootcut mirniji izbor."
+      ]
+    },
+    {
+      "h": "Provera u pokretu",
+      "p": [
+        "Tokom probe pratite međunožje. Zatezanje koje tu osetite neće proći samo od sebe, a baš na tom mestu trenje najbrže istanji teksas.",
+        "Stajanje pred ogledalom je samo pola probe."
+      ],
+      "list": [
+        "Čučnite do kraja. Pojas ne bi trebalo da otkrije donji deo leđa.",
+        "Popnite se uz dva stepenika odjednom. Tkanina ne sme da vas povuče u preponama.",
+        "Sednite u auto ili na nisku stolicu, pa ustanite. Farmerke treba da se same vrate na mesto, bez nameštanja rukama."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zašto mi farmerke vise na zadnjici?",
+      "a": "Obično je par prevelik ili ga nosite prenisko. Povucite pojas do gornjeg dela kukova i pogledajte ponovo. Ako tkanina i dalje visi, probajte manji broj ili uži kroj od postojećeg."
+    },
+    {
+      "q": "Koliko su veliki dobri zadnji džepovi?",
+      "a": "Srazmerni vama. Mali džepovi na širem telu prave utisak veće zadnjice, a preveliki na uskom je potpuno sakriju. Dovoljno je da šaka uđe bez zapinjanja."
+    },
+    {
+      "q": "Može li krojač da popravi zadnji deo farmerki?",
+      "a": "Može da suzi pojas i sedište po srednjem šavu. Ne može lako da doda prostor ni da premesti džepove bez tragova, pa takav par radije zamenite pre bilo kakve prepravke."
+    }
+  ],
+  "related": [
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "kako-da-znam-da-mi-je-kroj-presirok",
+    "zasto-se-farmerke-cepaju-izmedju-nogu"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": null,
+  "sources": []
+}

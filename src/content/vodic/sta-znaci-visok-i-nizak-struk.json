@@ -1,0 +1,121 @@
+{
+  "slug": "sta-znaci-visok-i-nizak-struk",
+  "section": "krojevi",
+  "q": "Šta znači visok i nizak struk?",
+  "title": "Visok i nizak struk farmerki: šta je razlika",
+  "description": "Visok struk stoji oko pupka, srednji između pupka i kukova, a nizak na kukovima. Meri se napred, od međunožnog šava do vrha pojasa.",
+  "answer": "Visok i nizak struk govore na kojoj visini pojas farmerki stoji na telu. Visok stoji oko pupka, srednji između pupka i kukova, a nizak na kukovima. Zavisi od dubine sedišta, odnosno razmaka od međunožnog šava do vrha pojasa, a ne od broja 32 ili 34.",
+  "key": [
+    "Broj na etiketi je širina pojasa, a ne visina struka.",
+    "Dve farmerke broja 33 mogu da stoje na različitoj visini.",
+    "Uz viši struk majica se lakše uvlači u pantalone."
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "cm",
+    "min": 17,
+    "max": 34,
+    "range": [23, 28],
+    "marks": [
+      {
+        "v": 20,
+        "label": "nizak"
+      },
+      {
+        "v": 25.5,
+        "label": "srednji"
+      },
+      {
+        "v": 31,
+        "label": "visok"
+      }
+    ],
+    "note": "Okvirne mere prednjeg dela, razlikuju se po brendu i broju."
+  },
+  "blocks": [
+    {
+      "h": "Kako da izmerite svoj par",
+      "p": ["Potreban vam je krojački metar i farmerke koje volite."],
+      "list": [
+        "Zakopčajte dugme i rajsferšlus, pa ih položite na sto licem nagore.",
+        "Nađite mesto gde se u međunožju sastaju šavovi.",
+        "Merite odatle pravo uz rajsferšlus, do gornje ivice pojasa.",
+        "Zadnju stranu merite posebno. Ona je viša, da se leđa ne otkriju kad sednete."
+      ]
+    },
+    {
+      "h": "Šta znači broj koji ste dobili",
+      "p": [
+        "Granice nisu propisane. Brend 34 Heritage srednjim strukom smatra razmak između 9 i 11 inča, to jest oko 23–28 cm, a visokim od 11 inča naviše. Kod većih brojeva sedište je obično dublje, pa istih 27 cm nije isto na broju 31 i na broju 40."
+      ]
+    },
+    {
+      "h": "Kako se svaki nosi",
+      "p": [],
+      "table": {
+        "head": ["Struk", "Prednost", "Mana"],
+        "rows": [
+          ["Nizak", "ne dodiruje stomak", "klizi pri čučnju, otkriva leđa"],
+          ["Srednji", "miran izbor za većinu", "traži tačan broj"],
+          ["Visok", "ne klizi, noge deluju duže", "može da pritisne stomak kad sedite"]
+        ]
+      }
+    },
+    {
+      "h": "Može li krojač da promeni visinu struka",
+      "p": [
+        "Spuštanje je moguće, ali traži skidanje celog pojasa i skraćivanje rajsferšlusa, pa se kod farmerki retko isplati. Podizanje praktično nije, jer iznad postojećeg pojasa nema tkanine.",
+        "Zato visinu rešite pri kupovini, a krojaču ostavite dužinu i sitno sužavanje. Najbolji putokaz je par koji već rado nosite. Izmerite mu prednji deo i taj broj zapišite pored svog broja struka. Sledeći put ćete znati oba podatka i lakše ćete uporediti dva modela."
+      ]
+    },
+    {
+      "h": "Zašto pojas beži kad čučnete",
+      "p": [
+        "Kad se savijete, zadnji deo tela traži više tkanine. Ako je sedište plitko, pojas mora da se spusti. Zatezanje kaiša tu ne pomaže mnogo, jer problem nije u obimu. Pomaže dublje sedište i više mesta pozadi, pa oni koji rade u čučnju ili dugo voze lakše nose [Relaxed](/relaxed-farmerke) nego vrlo uzak kroj.",
+        "Visinu struka gledajte i na fotografiji modela: gde je dugme u odnosu na pupak. Ako niste sigurni za naš model, pitajte nas na WhatsApp pre porudžbine, brže je od zamene."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je dubok struk isto što i visok struk?",
+      "a": "Jeste. Neko kaže dubok struk, neko visok struk ili duboko sedište, a svi misle na isti razmak od međunožja do pojasa. Suprotno su plitak ili nizak struk, kod kojih pojas stoji na kukovima."
+    },
+    {
+      "q": "Koji struk je najbolji ako nosim košulju u pantalonama?",
+      "a": "Srednji ili viši. Košulja je tada dublje uvučena i ne izlazi pri svakom sedanju. Kod niskog struka se rub košulje izvuče već posle prvog saginjanja."
+    }
+  ],
+  "related": [
+    "koji-kroj-je-najbolji-za-muskarce-sa-stomakom",
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "sta-znace-brojevi-31-32-33-na-farmerkama",
+    "sta-je-relaxed-kroj"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Pitajte nas"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "cipele-kais",
+  "sources": [
+    {
+      "name": "Gentleman's Gazette",
+      "url": "https://www.gentlemansgazette.com/low-mid-vs-high-rise/"
+    },
+    {
+      "name": "34 Heritage",
+      "url": "https://34heritage.com/blogs/news/what-does-a-men-s-pants-rise-mean-and-how-do-you-measure-it"
+    }
+  ]
+}

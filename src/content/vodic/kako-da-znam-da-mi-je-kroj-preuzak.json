@@ -1,0 +1,115 @@
+{
+  "slug": "kako-da-znam-da-mi-je-kroj-preuzak",
+  "section": "krojevi",
+  "q": "Kako da znam da mi je kroj preuzak?",
+  "title": "Preuske farmerke: kako da ih prepoznate",
+  "description": "Farmerke su preuske ako prave vodoravne nabore preko butine, seku u međunožju pri čučnju ili otvaraju džepove. Proverite ih u pet pokreta.",
+  "answer": "Farmerke su preuske ako prave vodoravne nabore preko butine ili međunožja, ako se prednji džepovi otvaraju kao uši i ako vas seku kad čučnete ili sednete. Dovoljan je i jedan od tih znakova. Obično pomaže širi kroj u istom broju.",
+  "key": [
+    "Vodoravni nabori znače zatezanje, uspravni višak tkanine.",
+    "Trag šava na koži posle sat vremena je jasan znak.",
+    "Tesno samo u struku? Tada je mali broj, a ne kroj."
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Stanite pravo",
+        "d": "nabori preko butine odmah pokazuju zatezanje"
+      },
+      {
+        "t": "Uštinite butinu",
+        "d": "ako ne možete da uhvatite tkaninu, mesta nema"
+      },
+      {
+        "t": "Čučnite do kraja",
+        "d": "ne sme da seče u preponi ni ispod kolena"
+      },
+      {
+        "t": "Sedite kao u kolima",
+        "d": "pojas ne sme da se useca u stomak"
+      },
+      {
+        "t": "Podignite koleno",
+        "d": "nogavica treba da klizi preko kolena"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Čitajte nabore kao krojač",
+      "p": [
+        "Nabor obično pokazuje odakle tkanina vuče. Kad znate smer, znate i gde nedostaje mesta."
+      ],
+      "table": {
+        "head": ["Šta vidite", "Gde je tesno", "Šta da promenite"],
+        "rows": [
+          ["zraci iz međunožja ka kukovima", "sedište i prepone", "širi kroj"],
+          ["vodoravne crte preko butine", "butina", "Regular Slim ili Relaxed"],
+          ["nogavica stoji na listu i ne pada", "list", "ravna nogavica ili Bootcut"],
+          ["prednji džepovi zjape", "kukovi", "veći broj ili širi kroj"],
+          ["dugme vuče, ostalo je dobro", "struk", "prvi veći broj"]
+        ]
+      }
+    },
+    {
+      "h": "Nabori koji su sasvim normalni",
+      "p": [
+        "Iza kolena i u pregibu prepone tkanina se lomi kod svakoga ko hoda i sedi. Nekoliko mekih nabora iznad cipele znači samo da je nogavica duža. Ne vraćajte dobar par zbog toga.",
+        "Oprez i sa fabričkim posvetljenjima na preponama: to je obrada, a ne znak da vas farmerke stežu. Pređite rukom preko njih. Ako je tkanina opuštena, sve je u redu."
+      ]
+    },
+    {
+      "h": "Hoće li se razgaziti",
+      "p": [
+        "Teksas se posle nekoliko nošenja malo opusti, najviše u pojasu i na kolenima. To rešava blagi osećaj čvrstine prvog dana. Ne rešava farmerke u kojima ne možete da čučnete. Par koji kupite u nadi da će popustiti obično ostane u ormaru."
+      ]
+    },
+    {
+      "h": "Proverite ih i posle ručka",
+      "p": [
+        "Telo se tokom dana menja. Ujutru, na prazan stomak, pojas je komotniji nego uveče. Noge posle dugog stajanja ili treninga takođe budu punije. Farmerke koje su ujutru „taman, ali baš taman“ uveče će biti tesne.",
+        "Zato ih probajte popodne, u vešu i čarapama koje inače nosite. Ostanite u njima dvadesetak minuta i radite nešto po kući. Ako ste za to vreme zaboravili da su na vama, kroj je pogođen."
+      ]
+    },
+    {
+      "h": "Šta da uradite sa preuskim parom",
+      "p": [],
+      "list": [
+        "Ako je nov: ne skidajte etiketu i ne skraćujte nogavicu, tražite zamenu.",
+        "Ako je struk dobar, tražite isti broj u širem kroju, a ne veći broj.",
+        "Ako je star i već istanjen u međunožju, neka ga krojač ojača pre nego što pukne.",
+        "Za sledeću kupovinu pogledajte [krojeve za jače butine](/farmerke-za-jace-butine)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je normalno da nove farmerke malo stežu?",
+      "a": "Blaga čvrstina u pojasu jeste i popusti posle nekoliko nošenja. Bol, trag na koži, utrnula butina ili nemogućnost da čučnete nisu normalni i tada menjajte kroj ili broj."
+    },
+    {
+      "q": "Kako da proverim farmerke ako kupujem preko interneta?",
+      "a": "Obucite ih kod kuće, na čistom podu, i uradite pokrete sa crteža. {{ZAMENA}} Etiketu i nogavicu ne dirajte dok ne odlučite."
+    }
+  ],
+  "related": [
+    "kako-da-znam-da-mi-je-kroj-presirok",
+    "koji-kroj-je-najbolji-za-jace-butine",
+    "sta-ako-mi-velicina-ne-odgovara",
+    "da-li-se-farmerke-rasire-nosenjem"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "model-sedi",
+  "sources": []
+}

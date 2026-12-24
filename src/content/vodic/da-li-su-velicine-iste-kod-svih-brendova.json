@@ -1,0 +1,109 @@
+{
+  "slug": "da-li-su-velicine-iste-kod-svih-brendova",
+  "section": "velicine",
+  "q": "Da li su veličine iste kod svih brendova?",
+  "title": "Da li su brojevi farmerki isti kod svih brendova",
+  "description": "Brojevi farmerki nisu isti kod svih brendova. Ista oznaka 36 ume da se razlikuje više santimetara. EXIT brojevi prate Levi's broj struka (W).",
+  "answer": "Veličine farmerki nisu iste kod svih brendova, iako svi koriste iste brojeve. Svako ima svoj kalup i svoju meru za, recimo, broj 34. Zato broj prenosite samo između marki za koje znate da se slažu: EXIT brojevi prate Levi's broj struka (W).",
+  "key": [
+    "Broj 34 je oznaka koju svaka marka tumači po svom kalupu",
+    "Razlika postoji i unutar iste marke, između uskog i širokog kroja",
+    "Upišite u telefon broj, marku i kroj koji vam odgovaraju"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "36",
+        "small": "inča pisalo je na etiketi"
+      },
+      {
+        "big": "41",
+        "small": "inč izmeren u struku tog para"
+      },
+      {
+        "big": "W = W",
+        "small": "EXIT broj prati Levi's broj"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kolika razlika može da bude",
+      "p": [
+        "Časopis Esquire je 2010. merio muške pantalone raznih marki, a NPR je preneo najveće odstupanje: par marke Old Navy sa oznakom 36 imao je u struku 41 inč. To je oko 104 cm umesto 91 cm. Merenje je staro i odnosi se na jedno tržište, ali dobro pokazuje da broj na etiketi nije obećanje.",
+        "Proizvođači ponekad namerno šiju šire od oznake, da se kupac obraduje manjem broju. Na engleskom se to zove „vanity sizing“."
+      ]
+    },
+    {
+      "h": "Odakle još dolazi razlika",
+      "p": [
+        "Dva para iste oznake mogu oba da budu dobro sašivena, a da vam odgovara samo jedan. Razlozi su najčešće ovi:"
+      ],
+      "list": [
+        "Visina struka: isti pojas na kukovima i na stomaku ne oseća se isto.",
+        "Tkanina: krući teksas deluje tešnje od mekog sa elastinom.",
+        "Obrada: pranje i dorada posle šivenja menjaju konačnu meru.",
+        "Kalup: jedna marka kroji za vitkiju, druga za jaču građu."
+      ]
+    },
+    {
+      "h": "Kako prenosite broj na EXIT",
+      "p": ["Ako nosite Levi's, posao je završen: isti broj. Za ostale marke koristite tabelu."],
+      "table": {
+        "head": ["Dosad ste nosili", "Kako do EXIT broja"],
+        "rows": [
+          ["Levi's W31–W34, W36, W38, W40", "uzmite isti broj"],
+          ["Levi's W35, W37, W39", "prvi veći za uži kroj, a kod komotnijeg može i prvi manji"],
+          ["Drugu marku, znate i Levi's broj", "vodite se Levi's brojem"],
+          ["Samo drugu marku", "visina i težina u kalkulatoru"],
+          ["Slovnu veličinu, S do XXL", "visina i težina u kalkulatoru"]
+        ]
+      }
+    },
+    {
+      "h": "Kad poredite dve marke kod kuće",
+      "p": [
+        "Stavite oba para jedan preko drugog, zakopčana i poravnata po pojasu. Odmah se vidi koji je širi u struku, a koji u butini. Pojas izmerite i metrom, od ivice do ivice, pa udvostručite. To je pouzdanije od etiketa. Naziv kroja uporedite na isti način, jer ni „slim“ nije svuda isti. Koji EXIT kroj je po opisu najbliži kom Levi's modelu, stoji na strani [EXIT ili Levi's](/exit-ili-levis)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je turski broj farmerki manji?",
+      "a": "Nema pravila po zemlji. Turske fabrike šiju za mnogo marki po različitim kalupima, pa dva para iz istog grada mogu da se razlikuju. Gledajte marku i model, ne poreklo."
+    },
+    {
+      "q": "Da li su evropski i američki brojevi farmerki isti?",
+      "a": "Farmerke i u Evropi najčešće nose američku oznaku u inčima, na primer 33/32. Evropski brojevi kao 48 ili 50 pripadaju konfekciji i nisu ista skala."
+    },
+    {
+      "q": "Zašto u jednoj marki nosim 33, a u drugoj 34?",
+      "a": "Zato što su im kalupi i visina struka različiti. Oba broja mogu da budu tačna. Za novu marku birajte prema njenom uputstvu, a ne prema proseku ta dva broja."
+    }
+  ],
+  "related": [
+    "da-li-su-vase-velicine-iste-u-svakoj-seriji",
+    "sta-znace-brojevi-31-32-33-na-farmerkama",
+    "kako-da-odaberem-pravu-velicinu",
+    "koja-je-razlika-izmedju-slim-i-skinny"
+  ],
+  "links": [
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT ili Levi's"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Broj po visini i težini"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "polica",
+  "sources": [
+    {
+      "name": "NPR: Pants: When An Inch Is Almost Never An Inch",
+      "url": "https://www.npr.org/sections/talk/2010/09/08/129724543/pants-when-an-inch-is-almost-never-an-inch"
+    }
+  ]
+}

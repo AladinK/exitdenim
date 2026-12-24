@@ -1,0 +1,108 @@
+{
+  "slug": "da-li-su-vase-farmerke-domace",
+  "section": "materijal",
+  "q": "Da li su vaše farmerke domaće?",
+  "title": "Domaće farmerke: gde se šiju EXIT farmerke",
+  "description": "Da. EXIT farmerke se šiju u sopstvenoj radionici u Novom Pazaru, Save Kovačevića 31b. Brend postoji od 1991, a u firmi radi 35 ljudi.",
+  "answer": "EXIT farmerke su domaće: šijemo ih u sopstvenoj radionici u Novom Pazaru, u ulici Save Kovačevića 31b. Brend postoji od 1991. godine. Firma TRI-B DOO zapošljava 35 radnika i mesečno napravi oko 5.000 komada. Na našem sajtu kupujete direktno od onoga ko ih šije.",
+  "key": [
+    "Poreklo tkanine je posebno pitanje, pitajte za svaki model",
+    "Završna obrada laserom kompanije Jeanologia, zavisno od modela",
+    "Za zamenu broja razgovarate direktno sa proizvođačem"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "1991",
+        "small": "godina nastanka brenda"
+      },
+      {
+        "big": "35",
+        "small": "zaposlenih u firmi"
+      },
+      {
+        "big": "oko 5.000",
+        "small": "komada mesečno"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta znači kad kažemo „domaće“",
+      "p": [
+        "Reč domaće ljudi koriste za tri različite stvari: gde je firma prijavljena, gde se šije i odakle dolazi tkanina. Kod nas su firma i šivenje u Novom Pazaru. To možete i da proverite: adresa, naziv firme i kontakt stoje na sajtu, a na strani [proizvodnja](/proizvodnja) je snimak laserske obrade. Poreklo same tkanine je posebno pitanje kod svakog proizvođača. Ako vam je važno, pitajte za konkretan model."
+      ]
+    },
+    {
+      "h": "Kako da proverite bilo koju domaću marku",
+      "p": [
+        "Srpsko ime na etiketi nije dokaz da je nešto sašiveno u Srbiji. Pre kupovine, i kod nas i kod drugih, pogledajte:"
+      ],
+      "list": [
+        "Zemlju porekla na ušivenoj ili papirnoj etiketi.",
+        "Naziv i adresu proizvođača, a ne samo ime prodavnice na mreži.",
+        "Da li prodavac zna da odgovori ko šije i gde je radionica.",
+        "Uslove zamene i povraćaja, napisane na sajtu, ne samo u poruci."
+      ]
+    },
+    {
+      "h": "Šta kupac ima od domaće radionice",
+      "p": ["Blizina ne čini tkaninu boljom sama od sebe. Prednosti su praktične."],
+      "table": {
+        "head": ["Situacija", "Kad kupujete od proizvođača"],
+        "rows": [
+          ["Pogrešan broj", "zamena se dogovara direktno, unutar zemlje"],
+          ["Pitanje o kroju", "odgovara neko ko poznaje model"],
+          ["Cena", "nema uvoznika između radionice i kupca"],
+          ["Butik traži robu", "dogovor ide pravo sa radionicom"]
+        ]
+      }
+    },
+    {
+      "h": "Novi Pazar i farmerke",
+      "p": [
+        "Za Novi Pazar mnogi kupci znaju upravo po farmerkama, pa se kaže i „pazarske farmerke“. Taj izraz govori odakle su, a ne kakve su. U istom gradu mogu da se nađu i odlični i slabi parovi, zato svaki proverite rukom. Na šta da gledate piše na strani [kako prepoznati kvalitetne farmerke](/vodic-za-farmerke/kako-prepoznati-kvalitetne-farmerke), a naš izbor je među [pazarskim farmerkama](/pazarske-farmerke)."
+      ]
+    },
+    {
+      "h": "Gde možete da ih vidite uživo",
+      "p": [
+        "EXIT radnje rade u Leskovcu, Loznici, Vranju, Šidu i Bačkoj Palanci, a ima ih i u Bosni i Hercegovini i Crnoj Gori. Spisak je na strani [prodajna mesta](/prodajna-mesta). Ako vam nijedna nije blizu, poručite preko sajta: dostava u Srbiji je besplatna, a plaćate kuriru kad paket stigne."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li mogu da kupim direktno u radionici u Novom Pazaru?",
+      "a": "Javite se pre dolaska na WhatsApp ili Viber, +381 65 371 6716, da ne dođete uzalud. Radionica je mesto gde se šije. Farmerke možete da probate u EXIT radnjama, a na kućnu adresu ih šaljemo preko sajta."
+    },
+    {
+      "q": "Ko stoji iza brenda EXIT Denim?",
+      "a": "Firma TRI-B DOO iz Novog Pazara. EXIT Denim je njen brend muških farmerki, chino i cargo pantalona. Farmerke se šiju u njenoj radionici, a prodaju preko sajta, u EXIT radnjama i u buticima partnera."
+    }
+  ],
+  "related": [
+    "sta-je-lasersko-obradjivanje-farmerki",
+    "kako-prepoznati-kvalitetne-farmerke",
+    "da-li-radite-farmerke-za-druge-brendove",
+    "da-li-su-velicine-iste-kod-svih-brendova"
+  ],
+  "links": [
+    {
+      "to": "/proizvodnja",
+      "label": "Naša proizvodnja"
+    },
+    {
+      "to": "/pazarske-farmerke",
+      "label": "Pazarske farmerke"
+    },
+    {
+      "to": "/prodajna-mesta",
+      "label": "EXIT radnje"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "polica",
+  "sources": []
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "koje-cipele-idu-uz-farmerke",
+  "section": "stil",
+  "q": "Koje cipele idu uz farmerke?",
+  "title": "Koje cipele idu uz farmerke: muški vodič",
+  "description": "Uz tamnoplave farmerke nosite braon kožne cipele, a uz crne farmerke crnu kožu. Derbi, mokasine i kožne čizme idu bolje od sjajnih svečanih cipela.",
+  "answer": "Uz farmerke idu kožne cipele sa malo debljim đonom: derbi, mokasine, čelzi i radne čizme. Uz tamnoplave farmerke uzmite braon, uz crne farmerke crnu kožu. Lakovane i vrlo tanke svečane cipele pripadaju odelu, jer pored grubog teksasa deluju kao deo drugog kompleta.",
+  "key": [
+    "Tamnobraon je najkorisnija boja uz plavi teksas",
+    "Bootcut pada preko sare, čizma ostaje ispod",
+    "Mokasine su za suvo vreme i kraću nogavicu"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Posao",
+        "v": "tamnobraon derbi",
+        "w": "uredan, a dovoljno grub za teksas"
+      },
+      {
+        "k": "Kafana i grad",
+        "v": "braon čelzi čizma",
+        "w": "navuče se brzo, nema pertli"
+      },
+      {
+        "k": "Leto",
+        "v": "mokasine od prevrnute kože",
+        "w": "lagane, uz nogavicu bez nabora"
+      },
+      {
+        "k": "Zima",
+        "v": "čizma sa rebrastim đonom",
+        "w": "drži na bljuzgavici"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Tipovi cipela i kad ih obuti",
+      "p": [
+        "Što je đon tanji, a koža sjajnija, to je cipela bliža odelu. Za teksas birajte suprotnu stranu te lestvice.",
+        "Derbi ima pertlanje koje se širi preko jezika, pa udobno prima i punije stopalo. Oksford je zatvoren i strožiji. Ako u radnji ne znate kako se model zove, gledajte đon: gumeni ili deblji kožni ide uz teksas."
+      ],
+      "table": {
+        "head": ["Cipela", "Kroj farmerki", "Prilika"],
+        "rows": [
+          ["Derbi", "Regular Slim, Regular", "posao, slava, ručak"],
+          ["Mokasina", "Regular Slim, Cropped", "proleće i leto"],
+          ["Čelzi čizma", "Regular Slim, Bootcut", "grad, kafana"],
+          ["Radna čizma", "Relaxed, Bootcut", "zima, vikend, put"],
+          ["Oksford", "tamne, ravne farmerke", "samo uz sako"]
+        ]
+      }
+    },
+    {
+      "h": "Boja kože prema boji teksasa",
+      "p": ["Plava i braon se dobro slažu jer je jedna hladna, a druga topla."],
+      "list": [
+        "Tamnoplave: tamnobraon ili konjak. Crne cipele su moguće, ali deluju strože.",
+        "Crne: crna koža. Od braon nijansi prolazi samo veoma tamna.",
+        "Sive: crna, tamnobraon ili bordo koža.",
+        "Svetloplave: konjak i prevrnuta koža u boji peska."
+      ]
+    },
+    {
+      "h": "Dužina nogavice odlučuje o utisku",
+      "p": [
+        "Uz cipelu nogavica treba da dodirne gornji deo i napravi najviše jedan plitak nabor. Farmerke odmerene za debele patike biće predugačke uz niske mokasine, jer je đon tanji i peta niža.",
+        "Zato kod krojača obujte cipele koje najviše nosite. EXIT ne skraćuje nogavice, a par koji je krojač već isekao ne možemo da vam zamenimo za drugi broj. Zato prvo proverite [broj i dužinu](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice)."
+      ]
+    },
+    {
+      "h": "Čizme: preko ili unutra",
+      "p": [
+        "Nogavica ide preko sare. Kod užeg dna teksas zapne za ivicu čizme i ostane podignut kad ustanete. [Bootcut](/bootcut-farmerke) to rešava blagim širenjem od kolena. Uguravanje u čizmu ima smisla u blatu i snegu, ne u gradu."
+      ]
+    },
+    {
+      "h": "Slava, izuvanje i kišni dani",
+      "p": [
+        "Na slavi vas često dočeka hodnik pun obuće. Čelzi čizma i mokasina skinu se bez saginjanja, dok visoka čizma na pertle zadržava red iza vas. Obujte tamne čarape bez rupa i istrošene pete.",
+        "Za kišu i so na trotoaru birajte gumeni đon i punu kožu. Prevrnutu kožu ostavite za suve dane ili je unapred zaštitite sprejom za prevrnutu kožu. Mokru cipelu sušite na sobnoj temperaturi, napunjenu papirom, dalje od radijatora, jer koža od jake toplote puca."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li crne cipele idu uz plave farmerke?",
+      "a": "Idu uz tamnoplave, naročito ako su i kaiš i sako tamni. Uz svetloplave farmerke crna cipela je previše teška na dnu. Ako kupujete jedan par za plavi teksas, tamnobraon će vam trebati češće."
+    },
+    {
+      "q": "Mogu li cipele od odela da se nose uz farmerke?",
+      "a": "Mogu ako su matirane, sa zaobljenim vrhom i normalnim đonom. Lakovane, izrazito špicaste i cipele sa đonom tankim kao list ostavite uz odelo. Razlika između grubog teksasa i sjajne kože odmah upada u oči."
+    }
+  ],
+  "related": [
+    "koji-kais-nositi-uz-farmerke",
+    "da-li-farmerke-idu-uz-sako",
+    "sta-je-bootcut-kroj",
+    "koje-patike-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": "cipele",
+  "sources": []
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "sta-je-raw-ili-sirovi-denim",
+  "section": "materijal",
+  "q": "Šta je raw ili sirovi denim?",
+  "title": "Raw denim: šta je sirovi teksas i kako se nosi",
+  "description": "Raw denim je teksas koji posle tkanja i šivenja nije pran ni obrađivan. Krut je i taman, pušta boju, a tragovi nošenja nastaju na vama.",
+  "answer": "Raw, odnosno sirovi denim je teksas koji pre prodaje nije pran ni omekšavan. Zato je krut, ujednačeno taman i na početku pušta boju. Tragovi na butinama i kolenima nastaju od vašeg nošenja, a ne u perionici. Zove se i dry denim, suvi teksas.",
+  "key": [
+    "„Sirov“ i „neskupljen“ nisu ista stvar",
+    "Nesanforizovan teksas može da se skupi do 10%",
+    "Prvih nedelja može da oboji svetao kauč i patike"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Sirovi (raw)",
+      "items": [
+        "krut, treba ga razgaziti",
+        "tamna, ujednačena boja",
+        "bledi tačno tamo gde ga vi trošite",
+        "jače pušta boju"
+      ]
+    },
+    "right": {
+      "t": "Opran (washed)",
+      "items": [
+        "mekši od prvog dana",
+        "boja i efekti već gotovi",
+        "manje iznenađenja posle pranja",
+        "jednostavnije održavanje"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Sirov, sanforizovan, selvedge: tri različite stvari",
+      "p": [
+        "Ovi izrazi često stoje jedan pored drugog, pa se pomešaju. Pre kupovine tražite odgovor na svaki posebno."
+      ],
+      "table": {
+        "head": ["Izraz", "Šta znači", "Šta to menja za vas"],
+        "rows": [
+          ["Raw / dry", "farmerke nisu prane posle šivenja", "krute su i tamne"],
+          [
+            "Sanforized",
+            "tkanina je mašinski skupljena pre šivenja",
+            "kasnije skupljanje je obično oko 2–3%"
+          ],
+          [
+            "Unsanforized",
+            "tkanina nije unapred skupljena",
+            "može da se skupi i do 10%, najviše u dužini"
+          ],
+          [
+            "Selvedge",
+            "tkanina ima fabrički završenu ivicu sa uskog razboja",
+            "vidi se kad zavrnete nogavicu, ne garantuje kvalitet"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kako izgleda prvih nekoliko meseci",
+      "p": [
+        "Prvog dana pantalone skoro stoje same. Pregibi iza kolena i u preponama se polako lome i baš na tim mestima boja se prvo istroši. Telefon ili novčanik u istom džepu ostaviće svoj obris. Ko očekuje udobnost odmah, biće razočaran."
+      ]
+    },
+    {
+      "h": "Pravila za nošenje i prvo pranje",
+      "p": [
+        "Oko pranja sirovog denima ljubitelji se godinama prepiru. Levi's preporučuje da se pere retko, oko tri puta godišnje, na naličje i u hladnoj vodi, ali i upozorava da nakupljena prljavština slabi tkaninu. Razuman put je sledeći:"
+      ],
+      "list": [
+        "Pre kupovine pitajte da li je teksas sanforizovan. Od toga zavisi koji broj uzimate.",
+        "Prvih nedelja ne sedajte na svetao nameštaj i sedišta.",
+        "Operite ih kad su prljave ili neprijatno mirišu, bez čekanja nekog magičnog broja meseci.",
+        "Perite ih same i sušite na vazduhu, dalje od sunca."
+      ]
+    },
+    {
+      "h": "Zašto tragovi izgledaju drugačije na svakom",
+      "p": [
+        "Osnova teksasa se kratko uranja u indigo više puta, pa boja ostane na površini niti, a sredina bela. Gde se tkanina savija i tare, plavi sloj otpada i pokazuje se svetlo jezgro. Neko nosi telefon napred, neko vozi po ceo dan, neko kleči na poslu. Zato dva ista para posle godinu dana ne liče jedan na drugi. Kod opranog teksasa taj crtež je već napravljen u obradi."
+      ]
+    },
+    {
+      "h": "Da li je sirovi denim za vas",
+      "p": [
+        "Jeste ako volite da odeća dobije vaš trag i spremni ste na nekoliko tvrdih nedelja. Nije ako vam treba jedan par koji ujutru obučete i ne mislite o njemu. Tada je praktičniji već opran, taman teksas bez efekata, kao u izboru [tamnoplavih farmerki](/tamnoplave-farmerke). Pre porudžbine u opisu modela pročitajte kakva je obrada, jer tamna boja sama po sebi ne znači da je teksas sirov."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li sirovi denim treba kvasiti pre nošenja?",
+      "a": "Kod nesanforizovanog teksasa to se često radi, da bi se skupio pre skraćivanja i nošenja. Kod sanforizovanog nije nužno. Držite se uputstva proizvođača, jer od njega zavisi i izbor broja."
+    },
+    {
+      "q": "Koliko traje razgazivanje sirovog denima?",
+      "a": "Obično nekoliko nedelja redovnog nošenja, dok pojas i pregibi ne omekšaju. Teži teksas traži više vremena. Skratićete ga ako ih nosite svaki dan po nekoliko sati, a ne samo vikendom."
+    }
+  ],
+  "related": [
+    "zasto-farmerke-pustaju-boju",
+    "sta-je-lasersko-obradjivanje-farmerki",
+    "da-li-treba-oprati-farmerke-pre-prvog-nosenja",
+    "da-li-se-farmerke-skupljaju-posle-pranja"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Levi's: What is raw denim",
+      "url": "https://www.levi.com/CH/en/blog/article/what-is-raw-denim"
+    },
+    {
+      "name": "Denimhunters: Sanforization",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/sanforization/"
+    }
+  ]
+}

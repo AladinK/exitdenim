@@ -1,0 +1,110 @@
+{
+  "slug": "sta-je-regular-odnosno-ravan-kroj",
+  "section": "krojevi",
+  "q": "Šta je Regular, odnosno ravan kroj?",
+  "title": "Regular fit: šta je ravan kroj farmerki",
+  "description": "Regular je kroj sa ravnom nogavicom: od kolena do dna širina je približno ista. Ima mesta u butini i sedištu, a ne ocrtava list.",
+  "answer": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“ i nalaze se u grupi Relaxed.",
+  "key": [
+    "Na engleskom ćete videti nazive regular, straight i straight leg",
+    "Ravna nogavica pokriva list i kad je on razvijen",
+    "Dužina se kod ravnog kroja vidi više nego kod suženog"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Ravna nogavica",
+      "items": [
+        "ista širina od kolena do dna",
+        "list se ne ocrtava",
+        "pada na vrh cipele",
+        "prelazi preko niže čizme"
+      ]
+    },
+    "right": {
+      "t": "Sužena nogavica",
+      "items": [
+        "uža od kolena naniže",
+        "prati list",
+        "dno leži bliže članku",
+        "bolja uz niske patike"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Kako da prepoznate ravnu nogavicu",
+      "p": [
+        "Složite farmerke na sto, nogavicu na nogavicu, i pogledajte liniju od kolena do poruba. Ako obe ivice idu skoro uporedo, nogavica je ravna. Ako se primiču, model je sužen, a ako se razilaze, u rukama držite Bootcut.",
+        "Ovaj pogled je pouzdaniji od etikete. Brendovi pod rečju „regular“ prodaju različite širine, pa jedan regular ume da bude uži od tuđeg slim modela."
+      ]
+    },
+    {
+      "h": "Regular, straight i Relaxed",
+      "p": [
+        "Nazivi se mešaju, a ne opisuju istu stvar: jedni govore koliko mesta ima gore, drugi kakvog je oblika nogavica."
+      ],
+      "table": {
+        "head": ["Naziv", "Na šta se odnosi", "Šta očekujete"],
+        "rows": [
+          ["Regular", "prostor u butini i sedištu", "umeren, bez stezanja"],
+          ["Straight", "oblik nogavice", "prava linija do dna"],
+          ["Relaxed", "prostor celom nogom", "komotnije nego Regular"]
+        ]
+      }
+    },
+    {
+      "h": "Kome ravan kroj najviše vredi",
+      "p": [
+        "To je kroj za čoveka koji hoće da obuče farmerke i da na njih zaboravi do večeri. Posebno je zahvalan u ovim slučajevima:"
+      ],
+      "list": [
+        "kad su vam listovi razvijeni, pa se sužena nogavica popne i ostane zakačena za list",
+        "kad dosta sedite, vozite ili klečite na poslu",
+        "kad nosite cipele ili niže čizme preko kojih nogavica treba mirno da padne"
+      ]
+    },
+    {
+      "h": "Zašto ravan kroj sporije zastari",
+      "p": [
+        "Uske i vrlo široke farmerke vežu se za godine kad su bile u modi. Ravna nogavica stoji između te dve krajnosti, pa se na starim fotografijama teško pogađa iz koje je decenije. Ako kupujete jedan par za više sezona, to je razlog da krenete od nje.",
+        "Uz nju idu i patike i cipele, a gornji deo ne mora posebno da se bira. Izbegavajte samo spoj sa veoma dugom, širokom majicom, jer tada cela pojava izgleda bezoblično."
+      ]
+    },
+    {
+      "h": "Na šta da pazite kod dužine",
+      "p": [
+        "Pravo dno nema čime da se zadrži na članku. Ako je nogavica duga, sav višak se složi na cipelu, a peta gazi porub. Zato je kod ravnog kroja skraćivanje često potrebno. Prvo ih probajte u obući koju nosite, pa tek onda idite kod krojača, jer skraćen par ne možemo da zamenimo za drugi broj. Koliko nabora je u redu, piše u odgovoru o [dužini nogavice](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je Levi's 501 regular kroj?",
+      "a": "501 ima ravnu nogavicu i ide u klasične prave krojeve. Od EXIT modela najbliža mu je, po opisu kroja, ravna nogavica iz grupe Relaxed. Broj struka ostaje isti: W34 je kod nas 34."
+    },
+    {
+      "q": "Da li ravan kroj čini noge širim?",
+      "a": "Čini ih ravnijim. Tkanina pada pravo i krije oblik kolena i lista, pa noga deluje kao jedna linija. Široko izgleda tek kad je broj prevelik ili kad se dno gomila na obući."
+    }
+  ],
+  "related": [
+    "sta-je-relaxed-kroj",
+    "sta-je-regular-slim",
+    "sta-je-bootcut-kroj",
+    "kolika-treba-da-bude-duzina-nogavice"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed i ravna nogavica"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT i Levi's krojevi uporedo"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "model-ravne",
+  "sources": []
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "kada-stize-porudzbina",
+  "section": "kupovina",
+  "q": "Kada stiže porudžbina?",
+  "title": "Rok isporuke: kad stižu poručene farmerke",
+  "description": "Porudžbinu šaljemo za 1–2 radna dana, a kod vas je ukupno za 2–5 radnih dana. Proverite kako vikend pomera rok i gde da pratite status.",
+  "answer": "Porudžbina sa sajta exit.fashion stiže okvirno za 2–5 radnih dana. Od toga nam 1–2 radna dana trebaju da paket spakujemo i pošaljemo, a kurir ga obično isporuči dan ili dva kasnije. Subota, nedelja i praznici se ne računaju u rok.",
+  "key": [
+    "Okvirne datume isporuke vidite na kasi pre slanja",
+    "Status proveravate brojem porudžbine i telefonom",
+    "Broj i adresu menjate samo dok paket nije poslat"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Porudžbina primljena",
+        "d": "Odmah dobijate njen broj"
+      },
+      {
+        "t": "Pakovanje i slanje",
+        "d": "1–2 radna dana"
+      },
+      {
+        "t": "Kurir na putu",
+        "d": "Obično dan ili dva"
+      },
+      {
+        "t": "Paket kod vas",
+        "d": "Ukupno 2–5 radnih dana"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kako vikend pomera rok",
+      "p": [
+        "Rok se broji u radnim danima, pa dan kad poručite pravi razliku. Primeri su za sedmicu bez praznika:"
+      ],
+      "table": {
+        "head": ["Poručeno", "Slanje najkasnije", "Okvirna isporuka"],
+        "rows": [
+          ["ponedeljak", "sreda", "od srede do ponedeljka"],
+          ["četvrtak", "ponedeljak", "od ponedeljka do četvrtka"],
+          ["petak", "utorak", "od utorka do petka"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da pratite porudžbinu",
+      "p": [
+        "Posle slanja otvara se strana sa brojem porudžbine i statusom. Sačuvajte broj ili slikajte ekran. Kad je kasnije ponovo otvorite, status dobijate uz telefon ili e-mail kojim ste poručili."
+      ],
+      "list": [
+        "„U pripremi“: primili smo je i čeka pakovanje.",
+        "„Potvrđena“: porudžbina je potvrđena kod nas.",
+        "„Poslata“: paket je predat i na putu je.",
+        "„Isporučena“: preuzeli ste ga."
+      ]
+    },
+    {
+      "h": "Kad vam farmerke trebaju do određenog dana",
+      "p": [
+        "Računajte sa duže strane roka, dakle pet radnih dana, i ostavite još koji dan za probu i skraćivanje nogavica. Praznik u sredini sedmice pomera sve za jedan dan. Ako je termin tesan, pitajte pre poručivanja preko [WhatsAppa ili Vibera](/vodic-za-farmerke/mogu-li-da-vas-pitam-za-savet-pre-kupovine). Tačan sat dolaska kurira ne možemo da obećamo. Datume koje vidite na kasi uzmite kao okvir."
+      ]
+    },
+    {
+      "h": "Šta ako paket kasni",
+      "p": [
+        "Prvo proverite da niste propustili poziv sa nepoznatog broja, jer kuriri često zovu pre dolaska. Ako je prošlo pet radnih dana, pošaljite nam broj porudžbine i proverićemo gde je zapelo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li kurir dostavlja subotom?",
+      "a": "Nemojte da računate na to. Naš rok je izražen u radnim danima, pa porudžbina poslata u petak najčešće stiže početkom sledeće sedmice."
+    },
+    {
+      "q": "Mogu li da promenim adresu kad je paket već krenuo?",
+      "a": "Promenu možemo da unesemo dok paket nije poslat. Posle toga nam se ipak odmah javite sa brojem porudžbine, pa ćemo videti šta je moguće kod kurira."
+    }
+  ],
+  "related": [
+    "da-li-cu-dobiti-potvrdu-porudzbine",
+    "koliko-kosta-dostava",
+    "da-li-dostavljate-u-celu-srbiju",
+    "mogu-li-da-skratim-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/kontakt",
+      "label": "Kontakt"
+    },
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi isporuke"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": null,
+  "sources": []
+}

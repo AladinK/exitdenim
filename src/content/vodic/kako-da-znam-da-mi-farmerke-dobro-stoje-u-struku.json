@@ -1,0 +1,97 @@
+{
+  "slug": "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+  "section": "velicine",
+  "q": "Kako da znam da mi farmerke dobro stoje u struku?",
+  "title": "Kako farmerke treba da stoje u struku",
+  "description": "Farmerke dobro stoje u struku ako se drže bez kaiša, a iza pojasa stanu prst ili dva. Usecanje pri sedenju i zjap pozadi su znak lošeg broja.",
+  "answer": "Farmerke dobro stoje u struku kad se same drže na mestu, bez kaiša, a između pojasa i stomaka možete da uvučete prst ili dva. Kad sednete, pojas ne sme da se useče. Ako pozadi zjapi ili klizi dok hodate, struk je prevelik.",
+  "key": [
+    "Merite prstima sa strane tela, ne napred gde stomak vara",
+    "Proba važi tek kad provedete nekoliko minuta u sedećem položaju",
+    "Kaiš je dodatak: ako bez njega spadaju, broj je velik"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": ["Drže se bez kaiša", "Prst ili dva iza pojasa", "Pojas ravan celim obimom"],
+    "bad": ["Zjap iznad zadnjice", "Trag na koži posle sedenja", "Pojas se prevrće napred"]
+  },
+  "blocks": [
+    {
+      "h": "Tri položaja, tri provere",
+      "p": [
+        "Proveru radite u veš-majici, pa ponovite sa košuljom ako je nosite uvučenu. Uvučen donji deo košulje pojede baš onaj prst prostora koji ste ostavili."
+      ],
+      "list": [
+        "Stojeći: zakopčajte dugme i izdahnite. Pojas treba da nalegne ravno, a rajsferšlus da stoji bez talasanja.",
+        "Sedeći: nagnite se napred kao za volanom. Osetićete pritisak, ali ne bi trebalo da poželite da otkopčate dugme.",
+        "U čučnju: pipnite krsta. Ako tu može da prođe cela šaka, pojas ne prati leđa."
+      ]
+    },
+    {
+      "h": "Kad je kriv broj, a kad kroj",
+      "p": [
+        "Isti osećaj može da ima različit uzrok, pa pogledajte gde se tačno javlja.",
+        "Treći red u tabeli je čest kod muškaraca koji treniraju ili su igrali fudbal. Oni godinama kupuju broj ili dva veći zbog butina i misle da im struk „nikad ne odgovara“."
+      ],
+      "table": {
+        "head": ["Šta vidite", "Najčešći razlog", "Rešenje"],
+        "rows": [
+          ["Pojas steže svuda", "mali broj", "broj veći"],
+          ["Pojas širok svuda", "velik broj", "broj manji"],
+          [
+            "Zjapi samo pozadi, butine tesne",
+            "uzak kroj za vaše butine",
+            "isti broj, Regular Slim ili Relaxed"
+          ],
+          ["Pojas klizi ispod stomaka", "nizak struk", "kroj sa višim strukom"]
+        ]
+      }
+    },
+    {
+      "h": "Ako imate stomak",
+      "p": [
+        "Pojas tada može da stoji preko stomaka ili ispod njega. Ispod je češće, ali broj ne birajte po najširem mestu, jer će farmerke onda spadati. Gledajte da sedište bude dovoljno duboko, da se zadnja strana ne povlači nadole kad sednete. O tome smo pisali u tekstu o [krojevima za muškarce sa stomakom](/vodic-za-farmerke/koji-kroj-je-najbolji-za-muskarce-sa-stomakom)."
+      ]
+    },
+    {
+      "h": "Mali višak se rešava, manjak ne",
+      "p": [
+        "Santimetar viška pokrije kaiš. Dva ili tri santimetra krojač može da uzme po zadnjem šavu. Ako fali prostora, u pojasu nema skrivene rezerve i jedini pravi lek je veći broj. Novi teksas će još malo popustiti, ali računajte na to samo kao na dodatnu udobnost.",
+        "Probu radite uveče ili posle obroka. Pojas koji je tada prijatan biće prijatan ceo dan."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zašto mi farmerke zjape pozadi u struku?",
+      "a": "Najčešće zato što ste broj birali da biste oslobodili butine ili zadnjicu. Vratite se na svoj broj struka i uzmite kroj sa više mesta u butini. Kod izraženije krivine leđa pomaže i sužavanje pojasa kod krojača."
+    },
+    {
+      "q": "Da li farmerke treba nositi na struku ili na kukovima?",
+      "a": "Većina muških farmerki predviđena je da pojas leži malo ispod pupka, na gornjem delu kukova. Ako ih spustite niže, međunožje padne i nogavica se produži."
+    },
+    {
+      "q": "Da li kaiš sme da nabira pojas?",
+      "a": "Blago da. Ako se pri zatezanju kaiša pojave duboki nabori između gajki, imate bar jedan broj viška."
+    }
+  ],
+  "related": [
+    "sta-ako-sam-izmedju-dve-velicine",
+    "kako-treba-da-stoje-na-zadnjici",
+    "sta-znaci-visok-i-nizak-struk",
+    "koji-kais-nositi-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Proverite svoj broj"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "cipele-kais",
+  "sources": []
+}

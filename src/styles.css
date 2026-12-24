@@ -1394,3 +1394,206 @@ button.exit-buy-head:hover .exit-buy-change { color: var(--foreground); }
 /* Kartica radnje na gradskoj stranici i na spisku prodajnih mesta. */
 .exit-store-card { overflow: hidden; }
 .exit-store-card > a > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+
+/* Vodič za farmerke (/vodic-za-farmerke i 104 strane pitanja). Podloga je sirovi teksas (indigo sa
+   kosim keperom), a isprekidana oker linija je štep. Štep je jedini ukras. */
+.vodic { --denim: #14203a; --denim-lift: #22345a; --thread: #d59a3c; --paper: #f3f1ec; }
+.vodic-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+.vodic-hero { background-color: var(--denim); background-image: repeating-linear-gradient(118deg, rgb(255 255 255 / .045) 0 1px, transparent 1px 4px); color: #fff; }
+.storefront .vodic-hero :is(h1, h2, strong) { color: #fff; }
+.vodic-hero .vodic-wrap { padding-block: 22px 36px; }
+.vodic-crumbs { font-size: 14px; color: rgb(255 255 255 / .7); }
+.vodic-crumbs a { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / .35); }
+.vodic-crumbs a:hover { color: #fff; }
+.vodic-hero h1 { margin-top: 14px; font-size: clamp(2.15rem, 8.6vw, 4.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.vodic-answer { margin-top: 22px; padding-top: 20px; max-width: 58ch; font-size: clamp(1.075rem, 1.5vw, 1.25rem); line-height: 1.55; background: linear-gradient(90deg, var(--thread) 60%, transparent 0) 0 0 / 14px 2px repeat-x; }
+.vodic-hero-grid { display: grid; gap: 32px; }
+.vodic-visual { margin: 0; min-width: 0; }
+.vodic-visual figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: rgb(255 255 255 / .7); }
+
+.vodic-fits { display: flex; justify-content: center; gap: 4px; }
+.vodic-fits li { flex: 1 1 0; min-width: 0; max-width: 210px; text-align: center; }
+.vodic-fits svg { width: 100%; height: auto; overflow: visible; }
+.vodic-fits span { display: inline-block; margin-top: 8px; padding: 4px 8px; font-size: 14px; line-height: 1.2; }
+.vodic-fits li[data-focus] span { background: var(--brand-green); border-radius: 4px; font-weight: 700; color: #0d0d0c; }
+.fit-body { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .55); stroke-width: 1; stroke-linejoin: round; }
+.fit-stitch { fill: none; stroke: rgb(255 255 255 / .38); stroke-width: .8; stroke-dasharray: 2.4 1.8; }
+.fit-button { fill: rgb(255 255 255 / .6); }
+[data-focus] > .fit-body { fill: #5d86c4; stroke: #b9d0f2; }
+[data-fit="chino"][data-focus] > .fit-body { fill: #b99d72; stroke: #ecdcc0; }
+[data-fit="cargo"][data-focus] > .fit-body { fill: #77804f; stroke: #cdd5a6; }
+[data-focus] > .fit-stitch { stroke: #f2b655; }
+[data-focus] > .fit-button { fill: #f2b655; }
+
+.vodic-scale-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: .08em .18em; font-size: clamp(4rem, 15vw, 8.5rem); line-height: .9; font-weight: 700; letter-spacing: -.05em !important; font-variant-numeric: tabular-nums; }
+.vodic-scale-big small { font-size: .28em; line-height: 1.15; letter-spacing: 0; font-weight: 400; }
+.vodic-scale-bar { position: relative; height: 26px; margin-top: 30px; background: rgb(255 255 255 / .14); }
+.vodic-scale-bar span { position: absolute; inset-block: 0; background: var(--brand-green); }
+.vodic-scale-bar i { position: absolute; top: -7px; bottom: -7px; width: 3px; margin-left: -1px; background: var(--thread); }
+.vodic-scale-ends { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; color: rgb(255 255 255 / .65); }
+.vodic-scale dl { display: grid; gap: 8px; margin-top: 18px; }
+.vodic-scale dl div { display: flex; gap: 12px; align-items: baseline; }
+.vodic-scale dt { flex: 0 0 60px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f2b655; }
+.vodic-scale dd { margin: 0; }
+
+.vodic-steps li { display: grid; grid-template-columns: 56px 1fr; align-items: start; padding-block: 14px; border-top: 1px solid rgb(255 255 255 / .2); }
+.vodic-steps li:first-child { border-top: 0; padding-top: 0; }
+.vodic-steps b { font-size: 46px; line-height: .9; letter-spacing: -.04em; color: #a9cf3c; font-variant-numeric: tabular-nums; }
+.vodic-steps strong { display: block; font-size: 19px; line-height: 1.25; }
+.vodic-steps span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; color: rgb(255 255 255 / .78); }
+
+.vodic-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.vodic-sizes li { display: grid; place-items: center; aspect-ratio: 1 / 1.05; border: 1px dashed rgb(255 255 255 / .4); font-size: clamp(1.7rem, 7vw, 3.1rem); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / .75); }
+.vodic-sizes li[data-focus] { background: var(--brand-green); border: 2px dashed #14203a; outline: 4px solid var(--brand-green); outline-offset: -1px; color: #0d0d0c; }
+
+.vodic-versus { display: grid; grid-template-columns: 1fr 1fr; }
+.vodic-versus > div { padding: 22px 18px; background: rgb(255 255 255 / .07); }
+.vodic-versus > div + div { background: var(--paper); color: #14203a; }
+.vodic-versus strong { display: block; font-size: clamp(1.35rem, 5.4vw, 2.3rem); line-height: 1.05; letter-spacing: -.02em; overflow-wrap: break-word; hyphens: manual; }
+.storefront .vodic-versus > div + div strong { color: #14203a; }
+.vodic-versus li { padding-block: 10px; border-top: 1px solid currentcolor; border-color: color-mix(in srgb, currentcolor 22%, transparent); font-size: 16px; line-height: 1.4; }
+.vodic-versus ul { margin-top: 16px; }
+
+.vodic-signs { display: grid; gap: 10px; }
+.vodic-signs ul { padding: 8px 18px; }
+.vodic-signs .is-good { background: var(--brand-green); color: #0d0d0c; }
+.vodic-signs .is-bad { background: rgb(255 255 255 / .08); }
+.vodic-signs li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding-block: 11px; font-size: 17px; line-height: 1.35; }
+.vodic-signs li + li { border-top: 1px solid color-mix(in srgb, currentcolor 22%, transparent); }
+.vodic-signs svg { width: 20px; height: 20px; margin-top: 1px; stroke-width: 3; }
+
+.vodic-combo div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding-block: 15px; border-top: 1px solid rgb(255 255 255 / .2); }
+.vodic-combo div:first-child { border-top: 0; padding-top: 0; }
+.vodic-combo dt { padding-top: 3px; color: #f2b655; font-size: 16px; }
+.vodic-combo dd { margin: 0; }
+.vodic-combo strong { display: block; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.15; letter-spacing: -.015em; }
+.vodic-combo span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.4; color: rgb(255 255 255 / .75); }
+
+.vodic-facts { display: grid; gap: 0; }
+.vodic-facts li { padding-block: 16px; border-top: 1px solid rgb(255 255 255 / .2); }
+.vodic-facts li:first-child { border-top: 0; padding-top: 0; }
+.vodic-facts strong { display: block; font-size: clamp(2.5rem, 10vw, 4.6rem); line-height: .95; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.vodic-facts li:first-child strong { color: #a9cf3c; }
+.vodic-facts span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; color: rgb(255 255 255 / .8); }
+
+.vodic-key { display: grid; margin-top: 8px; }
+.vodic-key li { padding-block: 18px; font-size: 18px; line-height: 1.4; font-weight: 700; text-wrap: pretty; background: linear-gradient(90deg, var(--thread) 60%, transparent 0) 0 100% / 14px 2px repeat-x; }
+
+.vodic-body { padding-block: 34px 48px; }
+.vodic-body aside { display: none; }
+.vodic-text { max-width: 720px; min-width: 0; font-size: 18px; line-height: 1.65; }
+.vodic-text section { scroll-margin-top: 90px; }
+.vodic-text section + section, .vodic-photo + section { margin-top: 44px; }
+.storefront .vodic-text h2 { font-size: clamp(1.6rem, 4.6vw, 2.15rem); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+.vodic-text section > p { margin-top: 14px; text-wrap: pretty; }
+.vodic-text a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--brand-green); text-decoration-thickness: 2px; }
+.vodic-text section > ul { margin-top: 16px; display: grid; gap: 10px; }
+.vodic-text section > ul li { position: relative; padding-left: 26px; }
+.vodic-text section > ul li::before { content: ""; position: absolute; left: 0; top: .78em; width: 14px; height: 2px; background: var(--thread); }
+.vodic-table { margin-top: 18px; overflow-x: auto; }
+.vodic-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.vodic-table :is(th, td) { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: 400; min-width: 96px; }
+.vodic-table thead th { font-weight: 700; border-bottom: 2px solid var(--denim); }
+.vodic-table tbody th { font-weight: 700; }
+.vodic-photo { margin: 40px 0 0; }
+.vodic-photo img { width: 100%; height: auto; max-height: 620px; object-fit: cover; }
+.vodic-photo[data-tall] img { aspect-ratio: 4 / 5; }
+.vodic-photo figcaption { margin-top: 8px; font-size: 14px; color: var(--muted-foreground); }
+.vodic-faq dl { margin-top: 14px; }
+.vodic-faq dl div { padding-block: 18px; border-top: 1px solid var(--border); }
+.vodic-faq dt { font-weight: 700; font-size: 19px; line-height: 1.3; }
+.vodic-faq dd { margin: 8px 0 0; }
+.vodic-links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 30px; }
+.vodic-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.vodic-link svg, .vodic-pager svg { width: 18px; height: 18px; flex: none; }
+.vodic-meta { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.vodic-meta p + p { margin-top: 6px; }
+
+.vodic-models { padding-block: 8px 56px; }
+.vodic-models header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 18px; }
+.storefront .vodic-models h2 { font-size: clamp(1.5rem, 4.4vw, 2rem); line-height: 1.15; font-weight: 700; }
+.vodic-models > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+
+.vodic-related { background: var(--paper); }
+.vodic-related .vodic-wrap { padding-block: 40px 44px; }
+.storefront .vodic-related h2 { font-size: clamp(1.5rem, 4.4vw, 2rem); font-weight: 700; }
+.vodic-related ul { margin-top: 12px; display: grid; }
+.vodic-related li a { display: block; padding-block: 16px; border-top: 1px solid rgb(20 32 58 / .18); font-size: 20px; line-height: 1.25; font-weight: 700; }
+.vodic-related li a:hover, .vodic-hub-body li a:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--brand-green); text-decoration-thickness: 3px; }
+.vodic-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 26px; font-size: 15px; line-height: 1.35; }
+.vodic-pager a { display: flex; gap: 8px; align-items: flex-start; padding-block: 10px; }
+.vodic-pager a:last-child { justify-content: flex-end; text-align: right; }
+
+/* Početna strana vodiča */
+.vodic-hub-lead { margin-top: 16px; max-width: 52ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; color: rgb(255 255 255 / .85); }
+.vodic-hub-hero .vodic-wrap { padding-bottom: 0; }
+.vodic-hub-photo { display: block; width: 100%; height: 48vw; max-height: 420px; object-fit: cover; object-position: 58% 22%; }
+.vodic-hub-body header img { width: 100%; height: auto; margin-top: 20px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.vodic-search { display: flex; align-items: center; gap: 12px; max-width: 620px; height: 60px; margin-top: 24px; padding-inline: 18px; background: #fff; color: #14203a; border-radius: 8px; }
+.vodic-search svg { width: 22px; height: 22px; flex: none; }
+.vodic-search input { flex: 1; min-width: 0; height: 100%; font-size: 17px; background: transparent; border: 0; outline: 0; color: inherit; }
+.vodic-search:focus-within { outline: 3px solid #a9cf3c; outline-offset: 2px; }
+.vodic-search-count { min-height: 24px; margin-top: 8px; font-size: 14px; color: rgb(255 255 255 / .8); }
+.vodic-hub-fits { display: flex; gap: 2px; max-width: 1240px; margin: 14px auto 0; padding: 0 20px 26px; overflow-x: auto; scrollbar-width: none; }
+.vodic-hub-fits li { flex: 1 0 92px; }
+.vodic-hub-fits a { display: block; text-align: center; font-size: 15px; }
+.vodic-hub-fits svg { width: 100%; height: auto; }
+.vodic-hub-fits span { display: block; margin-top: 8px; }
+.vodic-hub-fits a:is(:hover, :focus-visible) .fit-body { fill: #5d86c4; stroke: #b9d0f2; }
+.vodic-hub-fits a:is(:hover, :focus-visible) .fit-stitch { stroke: #f2b655; }
+.vodic-areas { position: sticky; top: 60px; z-index: 20; background: var(--background); border-bottom: 1px solid var(--border); }
+.vodic-areas ul { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+.vodic-areas a { display: block; padding-block: 15px; white-space: nowrap; font-size: 16px; font-weight: 700; }
+.vodic-areas a span { font-weight: 400; color: var(--muted-foreground); }
+.vodic-hub-body { padding-block: 20px 64px; }
+.vodic-hub-body > section { scroll-margin-top: 120px; padding-top: 40px; }
+.storefront .vodic-hub-body h2 { font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }
+.vodic-hub-body header p { margin-top: 10px; max-width: 48ch; font-size: 17px; line-height: 1.5; color: var(--muted-foreground); }
+.vodic-hub-body section > ul { margin-top: 20px; }
+.vodic-hub-body li a { display: block; padding-block: 18px; border-top: 1px solid var(--border); }
+.storefront .vodic-hub-body h3 { font-size: 20px; line-height: 1.25; font-weight: 700; }
+.vodic-hub-body li p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vodic-empty { padding-block: 60px; font-size: 18px; line-height: 1.6; }
+.vodic-empty a { text-decoration: underline; text-underline-offset: 4px; }
+.vodic-cta { background: var(--brand-green); color: #0d0d0c; }
+.vodic-cta .vodic-wrap { display: grid; gap: 22px; padding-block: 44px; }
+.storefront .vodic-cta h2 { max-width: 18ch; font-size: clamp(1.9rem, 5.6vw, 3.2rem); line-height: 1.04; font-weight: 700; letter-spacing: -.03em; color: #0d0d0c; }
+.vodic-cta .vodic-wrap > div { display: grid; gap: 8px; justify-items: start; align-content: center; }
+.vodic-button { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding-inline: 24px; border-radius: 8px; background: #14203a; color: #fff; font-size: 17px; font-weight: 700; }
+.vodic-button svg { width: 20px; height: 20px; }
+.vodic :is(a, button, [tabindex]):focus-visible { outline: 3px solid #a9cf3c; outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .vodic-wrap { padding-inline: 32px; }
+  .vodic-hero .vodic-wrap { padding-block: 34px 60px; }
+  .vodic-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: center; min-height: 560px; }
+  .vodic-hero-text { align-self: center; }
+  .vodic-fits[data-count="1"] li { max-width: 270px; }
+  .vodic-versus > div { padding: 32px 28px; }
+  .vodic-signs { grid-template-columns: 1fr 1fr; gap: 0; }
+  .vodic-signs ul { padding: 18px 22px; }
+  .vodic-combo div { grid-template-columns: 120px 1fr; }
+  .vodic-key { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 20px; }
+  .vodic-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 72px; padding-block: 56px 64px; }
+  .vodic-body aside { display: block; }
+  .vodic-body aside nav { position: sticky; top: 96px; font-size: 15px; line-height: 1.4; }
+  .vodic-body aside a { display: block; padding-block: 9px; color: var(--muted-foreground); }
+  .vodic-body aside a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .vodic-body aside ul { margin-top: 8px; }
+  .vodic-photo[data-tall] { display: grid; grid-template-columns: minmax(0, 440px) 1fr; gap: 20px; align-items: end; }
+  .vodic-models > div { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .vodic-related ul { grid-template-columns: 1fr 1fr; column-gap: 60px; }
+  .vodic-hub-hero .vodic-wrap { padding-bottom: 0; }
+  .vodic-hub-hero { display: grid; grid-template-columns: minmax(0, 1fr) 46%; }
+  .vodic-hub-hero > .vodic-wrap { grid-column: 1; grid-row: 1; align-self: center; margin-right: 0; max-width: 640px; }
+  .vodic-hub-hero .vodic-hub-photo { grid-column: 2; grid-row: 1; height: 100%; min-height: 560px; max-height: 680px; object-position: 57% 20%; }
+  .vodic-hub-hero > .vodic-hub-fits { grid-column: 1 / -1; width: 100%; }
+  .vodic-hub-hero h1 { max-width: 12ch; font-size: clamp(3.2rem, 5.6vw, 5.4rem); }
+  .vodic-hub-body header img { aspect-ratio: 4 / 5; }
+  .vodic-hub-fits { margin-top: 26px; padding-inline: 32px; }
+  .vodic-hub-body > section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; padding-top: 64px; }
+  .vodic-hub-body header { position: sticky; top: 130px; align-self: start; }
+  .vodic-hub-body section > ul { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .vodic-cta .vodic-wrap { grid-template-columns: 1fr 1fr; padding-block: 64px; }
+}
+@media (min-width: 1280px) { .vodic-areas { top: 64px; } }

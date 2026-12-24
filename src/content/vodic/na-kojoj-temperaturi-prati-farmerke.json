@@ -1,0 +1,138 @@
+{
+  "slug": "na-kojoj-temperaturi-prati-farmerke",
+  "section": "odrzavanje",
+  "q": "Na kojoj temperaturi prati farmerke?",
+  "title": "Na koliko stepeni se peru farmerke",
+  "description": "Farmerke se peru na 30 °C ili hladnije. Na 40 °C boja brže bledi i pamuk može da se skupi, a 60 °C nije za teksas sa elastinom. Etiketa odlučuje.",
+  "answer": "Farmerke se peru na 30 °C ili hladnije, na blagom programu. Ta temperatura skida znoj i svakodnevnu prljavštinu, a čuva boju, dužinu i elastin. Na 40 °C idite samo kad su baš prljave i kad etiketa to dopušta. Program od 60 °C preskočite kod teksasa sa elastinom.",
+  "key": [
+    "Broj u lavoru na etiketi je najviša, a ne preporučena temperatura",
+    "Crtica ispod lavora znači blaži program i slabiju centrifugu",
+    "Hladna voda traži tečni deterdžent, prašak se teže rastvara"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "°C",
+    "min": 0,
+    "max": 60,
+    "range": [20, 30],
+    "marks": [
+      {
+        "v": 20,
+        "label": "tamne, crne"
+      },
+      {
+        "v": 30,
+        "label": "redovno pranje"
+      },
+      {
+        "v": 40,
+        "label": "samo po etiketi"
+      },
+      {
+        "v": 60,
+        "label": "ne za elastin"
+      }
+    ],
+    "note": "Broj na etiketi je gornja granica."
+  },
+  "blocks": [
+    {
+      "h": "Šta se menja sa svakim stepenom više",
+      "p": [],
+      "table": {
+        "head": ["Program", "Kada", "Šta rizikujete"],
+        "rows": [
+          [
+            "Hladno do 20 °C",
+            "nove, tamnoplave i crne farmerke",
+            "masna fleka ostaje ako je niste istrljali deterdžentom"
+          ],
+          [
+            "30 °C",
+            "redovno pranje većine farmerki",
+            "malo, kad su na naličju i sa sličnim bojama"
+          ],
+          ["40 °C", "blato, dosta znoja, svetle farmerke", "brže bledenje, moguće skupljanje"],
+          [
+            "60 °C i više",
+            "radne pantalone od čistog pamuka, ako etiketa dozvoljava",
+            "kraća nogavica, oslabljen elastin, isprana boja"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kako da pročitate lavor sa etikete",
+      "p": [
+        "Crtež lavora sa brojem pokazuje do koliko stepeni smete da idete. Jedna crtica ispod njega znači blaže pranje, dve crtice veoma blago. Ruka u lavoru znači ručno pranje, a precrtan lavor da se ne peru u vodi.",
+        "Ako na etiketi piše 40, a vi perete na 30, niste pogrešili. Obrnuto jeste greška. Kad je etiketa odsečena ili izbledela, 30 °C i blag program su najsigurniji izbor."
+      ]
+    },
+    {
+      "h": "Da li hladna voda zaista opere",
+      "p": [
+        "Za znoj, prašinu i miris hoće. Savremeni deterdženti su pravljeni da rade i na niskoj temperaturi, a P&G za teksas izričito savetuje hladnu vodu. Slaba tačka su masnoće: ulje se u hladnom teže odvaja od pamuka. Rešenje je da fleku pre pranja natrljate kapljicom deterdženta, umesto da zbog nje grejete ceo par.",
+        "Krv je suprotan slučaj. Nju topla voda učvrsti, pa uvek krećete od hladne. Ostale vrste su u [tabeli za fleke](/vodic-za-farmerke/kako-ukloniti-fleku-sa-farmerki).",
+        "Jednom mesečno pustite praznu mašinu na visokoj temperaturi. Kad stalno perete hladno, u njoj se skuplja talog koji posle miriše na odeći."
+      ]
+    },
+    {
+      "h": "Centrifuga i trajanje programa",
+      "p": [
+        "Temperatura nije jedino što haba tkaninu. Dug program i jaka centrifuga duže taru teksas i prave oštre pregibe, koji se posle teško ispravljaju. Za farmerke je dovoljan kraći blag program, sa centrifugom oko 800 obrtaja ili manje. Biće malo vlažnije kad ih izvadite, ali će ih težina vode ispraviti dok se suše.",
+        "Isti program odgovara i [chino pantalonama](/vodic-za-farmerke/kako-prati-chino-pantalone), samo ih perite odvojeno od farmerki, da ih metalna dugmad i rajsferšlus ne ogrebu."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Šta ako sam greškom oprao farmerke na 60?",
+      "a": "Ne sušite ih u mašini. Dok su mokre, rukama ih blago zategnite po dužini nogavice i u pojasu, pa okačite. Deo skupljanja se tako ublaži, ali izgubljena boja se ne vraća."
+    },
+    {
+      "q": "Da li 30 stepeni ubija bakterije?",
+      "a": "Ne pouzdano. Pranje ih uglavnom ispere zajedno sa prljavštinom, što je za zdravog čoveka dovoljno. Ako u kući imate gljivičnu ili kožnu infekciju, pitajte lekara kako da perete odeću."
+    }
+  ],
+  "related": [
+    "da-li-se-farmerke-skupljaju-posle-pranja",
+    "koji-deterdzent-je-najbolji-za-farmerke",
+    "kako-odrzavati-farmerke",
+    "kako-prati-chino-pantalone"
+  ],
+  "links": [
+    {
+      "to": "/faq",
+      "label": "Česta pitanja"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "majice-farmerke",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "P&G: Ultimate Denim Care Guide",
+      "url": "https://us.pg.com/blogs/ultimate-denim-care-guide/"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "GINETEX: Care symbols",
+      "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    },
+    {
+      "name": "Bosch: Washing symbols (PDF)",
+      "url": "https://media3.bosch-home.com/Documents/18042772_210624_washingsymbols.pdf"
+    }
+  ]
+}

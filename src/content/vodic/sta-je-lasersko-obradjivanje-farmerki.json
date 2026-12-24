@@ -1,0 +1,128 @@
+{
+  "slug": "sta-je-lasersko-obradjivanje-farmerki",
+  "section": "materijal",
+  "q": "Šta je lasersko obrađivanje farmerki?",
+  "title": "Laserska obrada farmerki: šta je i kako radi",
+  "description": "Laser toplotom skida tanak sloj indiga sa teksasa i tako posvetli butine i pregibe. Zamenjuje deo ručnog grebanja i hemije.",
+  "answer": "Laserska obrada farmerki je postupak u kome snop svetlosti zagreva površinu teksasa i skida deo indigo boje. Tako nastaju svetlije butine, pregibi i šare, bez ručnog grebanja. EXIT u radionici u Novom Pazaru koristi laser španske kompanije Jeanologia, a da li je primenjen zavisi od modela.",
+  "key": [
+    "Laser menja boju površine, ne sastav tkanine",
+    "Isti crtež može da se ponovi na svakom paru",
+    "Posle lasera farmerke se obično i peru"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Crtež na računaru",
+        "d": "određuje se gde je svetlije i koliko"
+      },
+      {
+        "t": "Farmerke pod laser",
+        "d": "par se položi ravno ili navuče na kalup"
+      },
+      {
+        "t": "Snop skida indigo",
+        "d": "boja sa površine ispari od toplote"
+      },
+      {
+        "t": "Pranje i kontrola",
+        "d": "ispiraju se ostaci i proverava izgled"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta laser radi sa bojom",
+      "p": [
+        "Indigo leži na spoljnom delu niti. Kad ga laser zagreje, on iz čvrstog stanja prelazi pravo u gas. Kompanija Jeanologia taj prelaz opisuje kao sublimaciju. Ispod ostaje svetliji pamuk. Jači ili sporiji prolaz skida više boje, a blaži pravi samo laganu senku.",
+        "Zbog toga ivice mogu da budu meke, kao kod para koji je neko nosio godinama, a ne kao da je neko prešao belom kredom."
+      ]
+    },
+    {
+      "h": "Čime se to ranije radilo",
+      "p": ["Isti izgled može da se dobije na više načina, i svaki ima svoju cenu."],
+      "table": {
+        "head": ["Postupak", "Kako nastaje svetlo mesto", "Slaba strana"],
+        "rows": [
+          ["Ručno brušenje", "radnik šmirglom skida boju", "sporo, par na par se razlikuje"],
+          ["Pranje sa kamenom", "plavućac u bubnju tare tkaninu", "troši vlakna i pravi talog"],
+          [
+            "Kalijum permanganat",
+            "hemikalija izbeljuje obrađeno mesto",
+            "traži zaštitu radnika i ispiranje"
+          ],
+          ["Laser", "toplota uklanja indigo", "prejako podešen slabi tkaninu"]
+        ]
+      }
+    },
+    {
+      "h": "Da li laser oštećuje teksas",
+      "p": [
+        "Može, ako je preterano jak. Istraživanje objavljeno 2018. pokazalo je da jača snaga lasera više izbledi teksas, ali i utiče na njegova svojstva, bilo da je lak ili težak. S druge strane, u jednom poređenju iz 2022. laserski obrađeni uzorci imali su veću zateznu čvrstoću od onih obrađenih hemijskim pranjem. Zaključak za kupca je jednostavan: važna je mera, a ne sama mašina."
+      ]
+    },
+    {
+      "h": "Kako da prepoznate obradu na gotovom paru",
+      "p": ["Obrada nije mana ni vrlina sama po sebi. Pogledajte sledeće:"],
+      "list": [
+        "Prelaz iz tamnog u svetlo treba da bude postepen, bez oštre ivice.",
+        "Obe nogavice treba da deluju skladno, sa svetlijim delom na sličnoj visini.",
+        "Tkanina na svetlom mestu ne sme da bude primetno tanja pod prstima.",
+        "Ako želite miran izgled bez efekata, birajte jednobojan par."
+      ]
+    },
+    {
+      "h": "Laser u EXIT radionici",
+      "p": [
+        "Snimak lasera na delu možete da pogledate na strani o [našoj proizvodnji](/proizvodnja). Ne prolazi svaki model istu obradu: neki je imaju više, neki manje, a jednobojni često nemaju nikakve svetle efekte. Ako vas zanima kako je obrađen određeni model, pošaljite nam njegovu šifru na WhatsApp."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li se laserski efekat ispere u mašini?",
+      "a": "Ne ispire se kao boja sa majice, jer je indigo na tom mestu već uklonjen. Ostatak farmerki vremenom bledi, pa se razlika između svetlih i tamnih delova polako smanjuje."
+    },
+    {
+      "q": "Da li laserski obrađene farmerke traže posebno pranje?",
+      "a": "Ne traže. Važe ista pravila kao za drugi teksas: naličje spolja, hladna ili mlaka voda, blag program i sušenje na vazduhu."
+    }
+  ],
+  "related": [
+    "sta-je-raw-ili-sirovi-denim",
+    "zasto-farmerke-pustaju-boju",
+    "da-li-su-vase-farmerke-domace",
+    "kako-farmerke-da-izgledaju-skuplje"
+  ],
+  "links": [
+    {
+      "to": "/proizvodnja",
+      "label": "Proizvodnja u Novom Pazaru"
+    },
+    {
+      "to": "/private-label",
+      "label": "Izrada za druge brendove"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "laser",
+  "sources": [
+    {
+      "name": "Jeanologia: garment",
+      "url": "https://www.jeanologia.com/garment/"
+    },
+    {
+      "name": "CottonWorks: Denim Wet Finishing",
+      "url": "https://www.cottonworks.com/topics/sourcing-manufacturing/denim/wet-finishing"
+    },
+    {
+      "name": "Journal of Natural Fibers (2022): laser i hemijsko pranje",
+      "url": "https://doaj.org/article/c7cccacdaac84138bd6c398dc0667ec0"
+    },
+    {
+      "name": "Venkatraman i Liauw (2018): CO2 laser na teksasu",
+      "url": "https://doi.org/10.1016/j.optlastec.2018.09.004"
+    }
+  ]
+}

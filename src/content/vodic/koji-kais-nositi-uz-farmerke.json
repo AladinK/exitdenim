@@ -1,0 +1,105 @@
+{
+  "slug": "koji-kais-nositi-uz-farmerke",
+  "section": "stil",
+  "q": "Koji kaiš nositi uz farmerke?",
+  "title": "Koji kaiš ide uz farmerke: širina, boja, kopča",
+  "description": "Uz farmerke nosite mat kožni kaiš širine 3,5–4 cm sa jednostavnom kopčom. Braon ide uz plavi teksas, crn uz crni. Kako izabrati dužinu i uskladiti obuću.",
+  "answer": "Uz farmerke nosite kožni kaiš širine 3,5–4 cm, mat površine i sa jednostavnom metalnom kopčom. Tamnobraon ide uz plavi teksas, crni uz crne i sive farmerke. Uz kožne cipele uskladite boju kaiša i cipela, dok uz patike to nije potrebno.",
+  "key": [
+    "Uzan sjajan kaiš od 3 cm pripada odelu",
+    "Jezik kaiša prolazi samo prvu gajku posle kopče",
+    "Kaiš drži liniju, a ne prevelik struk"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "zakopčan na srednjoj rupi",
+      "popunjava gajke bez guranja",
+      "mat koža, ravna kopča",
+      "boja blizu boje cipela"
+    ],
+    "bad": [
+      "zakopčan na poslednjoj rupi",
+      "gajke prazne iznad i ispod",
+      "kopča sa velikim logotipom",
+      "ispucala koža oko rupa"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Širina: gajke odlučuju",
+      "p": [
+        "Gajke na farmerkama primaju širi kaiš nego one na pantalonama za odelo. Uzan kaiš u njima šeta gore-dole i uvrće se.",
+        "Ako kupujete samo jedan kaiš, uzmite 3,5 cm u tamnobraon boji. Prolazi kroz gajke farmerki i chino pantalona. Izmerite gajku lenjirom pre kupovine šireg modela."
+      ],
+      "table": {
+        "head": ["Širina", "Gde ide", "Napomena"],
+        "rows": [
+          ["oko 3 cm", "odelo, elegantne pantalone", "na teksasu izgleda pretanko"],
+          ["oko 3,5 cm", "farmerke i chino", "najkorisnija, jedan kaiš za sve"],
+          ["oko 4 cm", "farmerke, cargo", "čvršća koža, grublji izgled"],
+          ["4,5 cm i više", "radne pantalone", "proverite da li prolazi kroz gajke"]
+        ]
+      }
+    },
+    {
+      "h": "Koja boja uz koje farmerke",
+      "p": [
+        "Kožu ne morate da pogodite u nijansu. Dovoljno je da kaiš i cipele budu iste familije: svetlobraon sa svetlobraon, tamna sa tamnom."
+      ],
+      "list": [
+        "Tamnoplave: tamnobraon za posao, konjak za leto.",
+        "Crne: crn kaiš. Braon na crnom preseca figuru na pola.",
+        "Sive: crn ili veoma tamno braon.",
+        "Svetloplave: konjak ili pleteni kaiš, uz patike i platnen.",
+        "Sat sa kožnim kaišem neka bude blizu iste boje."
+      ]
+    },
+    {
+      "h": "Kako izabrati dužinu",
+      "p": [
+        "Kaiš se obično meri od kopče do srednje rupe. Najtačnije je da izmerite onaj koji već nosite: od mesta gde se jezik hvata za kopču do rupe koju koristite. Ta mera je broj koji tražite.",
+        "Broj farmerki nije isto što i dužina kaiša. Kaiš ide preko pojasa, gajki i uvučene košulje, pa je po pravilu duži od broja na etiketi. Kad je zakopčan, iza kopče treba da ostane 8–12 cm. Ako ostane više, kraj visi, a bušenjem novih rupa samo ga još produžavate."
+      ]
+    },
+    {
+      "h": "Kad vam kaiš zapravo nije potreban",
+      "p": [
+        "Farmerke pravog broja stoje i bez njega. Ako ih kaiš skuplja u nabore pozadi, struk je prevelik i treba proveriti [kako farmerke stoje u struku](/vodic-za-farmerke/kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku). Uz majicu preko pojasa kaiš se i ne vidi, pa ga na dužoj vožnji slobodno skinite: kopča tada ne pritiska stomak pod sigurnosnim pojasom. Uz uvučenu košulju ga stavite uvek, jer prazne gajke izgledaju zaboravljeno."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Može li crni kaiš uz braon cipele?",
+      "a": "Može uz farmerke i majicu u slobodno vreme, ali uz sako i košulju razlika upada u oči. Ako imate jedan kaiš, neka bude boje cipela koje najčešće nosite."
+    },
+    {
+      "q": "Kako prepoznati pravi kožni kaiš?",
+      "a": "Pogledajte presek na kraju ili kod rupa. Puna koža je vlaknasta celom debljinom, a lepljeni kaiš ima slojeve i plastičan film. Savijte ga: sitni nabori su normalni, ljuštenje nije."
+    },
+    {
+      "q": "Da li platneni kaiš ide uz farmerke?",
+      "a": "Ide uz patike, majicu i cargo ili svetlije farmerke, naročito leti. Uz košulju u pantalonama i kožne cipele nosite kožu. Izaberite jednu boju bez natpisa po celoj dužini."
+    }
+  ],
+  "related": [
+    "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+    "koje-cipele-idu-uz-farmerke",
+    "sta-znaci-visok-i-nizak-struk",
+    "kako-farmerke-da-izgledaju-skuplje"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Izračunajte svoj broj"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "cipele-kais",
+  "sources": []
+}

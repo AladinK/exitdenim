@@ -1,0 +1,95 @@
+{
+  "slug": "koja-je-razlika-izmedju-bootcut-i-flare",
+  "section": "krojevi",
+  "q": "Koja je razlika između Bootcut i Flare?",
+  "title": "Bootcut ili Flare: razlika i šta izabrati",
+  "description": "Bootcut se od kolena širi blago, tek da prekrije čizmu. Flare je uži u kolenu i mnogo širi na dnu, pa upada u oči. Za svaki dan bolji je Bootcut.",
+  "answer": "Razlika između Bootcut i Flare kroja je u tome koliko se nogavica širi ispod kolena. Bootcut se širi blago, taman da legne preko čizme. Flare je priljubljen do kolena, a na dnu izrazito širok, u duhu sedamdesetih. Bootcut je lakši za svakodnevno nošenje.",
+  "key": [
+    "Presavijte nogavicu: uporedite širinu dna i kolena.",
+    "Uz oba kroja dužina mora da bude tačna.",
+    "EXIT trenutno ima Bootcut, a Flare nema."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["bootcut", "flare"],
+    "focus": "bootcut",
+    "note": "Razlika je ispod kolena: blago ili naglo širenje."
+  },
+  "blocks": [
+    {
+      "h": "Kako da ih razlikujete na polici",
+      "p": [
+        "Uhvatite dno nogavice i presavijte ga naviše do kolena. Kod Bootcut kroja dno tek malo prelazi širinu kolena. Kod Flare kroja dno viri sa obe strane, i to toliko da nema dileme.",
+        "Drugi trag je koleno. Flare je tu primetno sužen, jer se bez tog suženja zvono ne bi videlo. Bootcut u kolenu izgleda skoro kao obične ravne farmerke.",
+        "Razlog je u nameni. Bootcut je krojen da legne preko čizme, pa dodatna širina ima posao: sara ne zateže nogavicu. Kod Flare kroja širina je ukras. "
+      ]
+    },
+    {
+      "h": "Razlika u nošenju",
+      "p": [],
+      "table": {
+        "head": ["", "Bootcut", "Flare"],
+        "rows": [
+          ["Utisak", "miran, klasičan", "upadljiv, retro"],
+          ["Obuća", "čizme, cipele, deblji đon", "čizme sa petom, masivne patike"],
+          ["Posao", "može, u tamnoj boji", "samo gde je oblačenje slobodno"],
+          ["Greška u dužini", "vidi se", "kvari ceo izgled"],
+          ["Koliko često", "više puta nedeljno", "za posebnu kombinaciju"]
+        ]
+      }
+    },
+    {
+      "h": "Dužina i skraćivanje",
+      "p": ["Kod oba kroja važi nekoliko pravila koja za ravne farmerke nisu toliko stroga:"],
+      "list": [
+        "Merite sa obućom koju ćete zaista nositi uz njih.",
+        "Porub pozadi treba da pokrije gornji deo pete, a da ne dodirne pod.",
+        "Skraćivanjem odsecate baš najširi deo. Ako skinete mnogo, kroj izgubi oblik.",
+        "Zavrtanje nogavice preskočite, jer se šire dno odmah izvitoperi."
+      ]
+    },
+    {
+      "h": "Kome koji kroj više prija",
+      "p": [
+        "Bootcut najlakše nose viši muškarci, a niži samo uz tačno podešenu dužinu. Kod jačih butina šire dno ublaži razliku između butine i članka.",
+        "Flare traži više dužine da bi se zvono videlo u punom obliku. Na kraćoj nozi proširenje počne prenisko i nogavica izgleda teško. Uz njega gornji deo treba da bude jednostavan i bliži telu, jer je sva pažnja već na dnu."
+      ]
+    },
+    {
+      "h": "Šta da uzmete kod nas",
+      "p": [
+        "Flare nemamo u prodaji. Najbliži mu je [Bootcut](/bootcut-farmerke), koji ima isti oblik, samo blaži. Ako čizme ne nosite, pogledajte i Relaxed: ravan je do dna i lakše podnosi grešku u dužini."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su zvoncare isto što i Flare farmerke?",
+      "a": "Jesu. Zvoncare su domaći naziv za pantalone koje se od kolena šire kao zvono, a to je Flare. Bootcut ljudi ponekad isto tako zovu, iako je znatno blaži."
+    },
+    {
+      "q": "Mogu li Bootcut farmerke uz patike?",
+      "a": "Mogu, ako patika ima deblji đon ili punije telo. Uz sasvim tanke, niske patike dno nogavice sklizne preko stopala i vuče se po podu, pa tada izaberite ravan kroj."
+    }
+  ],
+  "related": [
+    "sta-je-bootcut-kroj",
+    "sta-je-flare-kroj",
+    "koje-cipele-idu-uz-farmerke",
+    "mogu-li-da-skratim-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    },
+    {
+      "to": "/wide-flare",
+      "label": "Široke farmerke"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": "cipele",
+  "sources": []
+}

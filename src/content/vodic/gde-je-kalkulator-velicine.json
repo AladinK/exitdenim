@@ -1,0 +1,113 @@
+{
+  "slug": "gde-je-kalkulator-velicine",
+  "section": "velicine",
+  "q": "Gde je kalkulator veličine?",
+  "title": "Kalkulator veličine farmerki: gde je i kako radi",
+  "description": "Kalkulator veličine je na strani svakog EXIT modela, ispod brojeva: dodirnite „Ne znam svoj broj“, podesite visinu i težinu i dobijate broj i kroj.",
+  "answer": "Kalkulator veličine je na strani svakog EXIT modela, odmah ispod izbora broja, pod dugmetom „Ne znam svoj broj“. Podesite visinu i težinu i dobijate preporučen broj, a za farmerke i kroj. Ako još niste izabrali model, isti savet je na strani Moj kroj.",
+  "key": [
+    "Ne traži ime, telefon ni nalog",
+    "Uneti podaci ostaju na vašem uređaju za sledeći model",
+    "Ako broja nema na stanju, kaže vam koji je prvi veći"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Otvorite model",
+        "d": "Bilo koje farmerke, chino ili cargo"
+      },
+      {
+        "t": "„Ne znam svoj broj“",
+        "d": "Dugme je ispod brojeva, u prvom koraku"
+      },
+      {
+        "t": "Podesite klizače",
+        "d": "Visina u cm i težina u kg"
+      },
+      {
+        "t": "Dodajte građu",
+        "d": "Pod „Preciznije“: stomak, butine, uže ili komotnije"
+      },
+      {
+        "t": "Uzmite broj",
+        "d": "Jedan dodir i broj je izabran"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Dva ulaza, isti savet",
+      "p": [
+        "Koji vam više odgovara zavisi od toga da li već gledate određene farmerke.",
+        "Na strani modela vidite i crtež figure vaše visine u tom kroju. To je ilustracija, ne fotografija, ali dobro pokazuje da li će nogavica biti duga."
+      ],
+      "table": {
+        "head": ["", "Strana modela", "Moj kroj"],
+        "rows": [
+          ["Kad", "već vam se sviđa jedan model", "tek birate"],
+          ["Unosite", "visinu i težinu", "visinu, težinu i građu"],
+          ["Dobijate", "broj za taj model i ocenu kroja", "broj, krojeve i modele u tom broju"],
+          ["Gde je", "dugme „Ne znam svoj broj“", "[otvorite Moj kroj](/moj-kroj)"]
+        ]
+      }
+    },
+    {
+      "h": "Šta da unesete da predlog bude dobar",
+      "p": [
+        "Težinu upišite kakva je danas, ne kakva je bila letos. Visinu upišite bosi. Ako su vam butine jače od treninga ili fudbala, označite to, jer tada kalkulator prvo pokazuje krojeve sa više mesta.",
+        "Izbor „Komotnije“ obično daje sledeći broj. Uzmite ga ako u farmerkama radite ili dugo vozite. „Uže“ ostavite ako volite da pojas čvrsto prianja.",
+        "I za stomak odgovorite iskreno. Oznaka „Izraženiji“ može da promeni i broj i kroj, a cilj je pojas koji vas ne steže dok sedite. Unos ne morate da pogodite iz prve: pomerite klizač i predlog se odmah promeni."
+      ]
+    },
+    {
+      "h": "Kako da čitate odgovor",
+      "p": [],
+      "list": [
+        "Krupno ispisan broj je onaj koji vam treba za taj model.",
+        "Ako piše da je kroj uži u struku, veći broj od uobičajenog nije greška.",
+        "Rečenica o dužini kaže da li će se nogavica nabirati na vašoj visini.",
+        "Kad je predložen Cropped, razlog je dužina: ispod 185 cm je prvi na listi."
+      ]
+    },
+    {
+      "h": "Kada da ga ne slušate slepo",
+      "p": [
+        "Visina i težina ne vide sve. Dvojica sa istih 90 kg mogu da imaju sasvim različit struk. Ako imate [farmerke koje vam dobro stoje](/vodic-za-farmerke/kako-da-odaberem-pravu-velicinu) i na njima piše Levi's broj, taj podatak je jači od procene. Kad se ta dva razlikuju, pišite nam na WhatsApp ili Viber, +381 65 371 6716, pre porudžbine."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li kalkulator radi i za chino i cargo?",
+      "a": "Broj dobijate i za njih, na strani modela. Predlog kroja postoji samo za farmerke, jer se tu bira između Slim, Regular Slim, Relaxed, Bootcut i Cropped."
+    },
+    {
+      "q": "Zašto mi je na dva modela predložio različit broj?",
+      "a": "Zato što gleda kroj tog modela. Jedan kalup je u struku uži od drugog, pa isti čovek u njemu bolje stoji sa brojem više. Ispod broja piše kada je to razlog."
+    },
+    {
+      "q": "Šta ako kalkulator pogreši broj?",
+      "a": "Broj možete da zamenite u roku od 7 dana, a trošak zamene snosi EXIT. Uslov je da nogavice nisu skraćene, zato farmerke prvo dobro probajte."
+    }
+  ],
+  "related": [
+    "kako-da-odaberem-pravu-velicinu",
+    "da-li-da-biram-broj-po-obimu-struka-u-centimetrima",
+    "sta-ako-sam-izmedju-dve-velicine",
+    "mogu-li-da-vas-pitam-za-savet-pre-kupovine"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Otvorite kalkulator"
+    },
+    {
+      "to": "/jeans",
+      "label": "Izaberite farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "police-pantalone",
+  "sources": []
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "koliko-cesto-treba-prati-farmerke",
+  "section": "odrzavanje",
+  "q": "Koliko često treba prati farmerke?",
+  "title": "Koliko često treba prati farmerke",
+  "description": "Farmerke perite otprilike posle 5 do 10 nošenja, a ranije ako su znojave, umrljane ili mirišu. Radni par i leto traže češće pranje nego kancelarija.",
+  "answer": "Farmerke je dovoljno prati posle 5 do 10 nošenja, a ranije ako su umrljane, znojave ili imaju miris. Levi's navodi otprilike svakih 10 nošenja, dok P&G, proizvođač deterdženata, savetuje češće. Broj zavisi od posla i vremena: fizički rad na vrućini traži pranje i posle jednog dana.",
+  "key": [
+    "Miris u međunožju je bolji pokazatelj od kalendara",
+    "Dva para naizmenično: svaki se odmori i provetri",
+    "Bakterija ima i posle pranja, prljavštinu gledajte i mirišite"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "nošenja",
+    "min": 0,
+    "max": 15,
+    "range": [5, 10],
+    "marks": [
+      {
+        "v": 1,
+        "label": "znoj, blato"
+      },
+      {
+        "v": 5,
+        "label": "leto"
+      },
+      {
+        "v": 10,
+        "label": "Levi's savet"
+      }
+    ],
+    "note": "Fleka ili miris uvek imaju prednost nad brojem."
+  },
+  "blocks": [
+    {
+      "h": "Zašto izvori daju različite brojeve",
+      "p": [
+        "Proizvođač farmerki gleda da boja i kroj traju, pa savetuje ređe pranje. Proizvođač deterdženta upozorava da se znoj i masnoća nakupljaju i da čekanje na deseto nošenje pravi miris. Obe strane imaju razlog, a i interes. Vama ostaje da gledate farmerke, a ne tuđi raspored."
+      ]
+    },
+    {
+      "h": "Prema tome kako ih nosite",
+      "p": [],
+      "table": {
+        "head": ["Kako ih nosite", "Okvirno pranje", "Na šta paziti"],
+        "rows": [
+          [
+            "Kancelarija, auto, šetnja",
+            "posle 8–10 nošenja",
+            "porub i džepovi se uprljaju pre ostatka"
+          ],
+          [
+            "Svaki dan, dosta hoda",
+            "posle 5–7 nošenja",
+            "međunožje, jer se tu skupljaju znoj i trenje"
+          ],
+          ["Leto, preko 30 stepeni", "posle 2–5 nošenja", "osušen znoj ostavlja bele tragove"],
+          [
+            "Majstorski posao, njiva, garaža",
+            "čim su prljave",
+            "ulje i cement ne ostavljajte da odstoje"
+          ],
+          ["Izlazak na par sati", "ne računajte kao celo nošenje", "dim skinite provetravanjem"]
+        ]
+      }
+    },
+    {
+      "h": "Ogled sa 15 meseci bez pranja",
+      "p": [
+        "Student Univerziteta u Alberti nosio je iste sirove farmerke 15 meseci bez pranja, a na istom univerzitetu su na njima izmerene bakterije. Broj je bio gotovo isti kao dve nedelje posle prvog pranja. Najviše ih je bilo u međunožju.",
+        "To je jedan čovek i jedan par, pa nije preporuka da i vi tako radite. Korisno je nešto drugo: on ih je tri puta nedeljno provetravao da bi miris držao pod kontrolom. Tu naviku vredi preuzeti i kad perete redovno."
+      ]
+    },
+    {
+      "h": "Kad znate da je vreme",
+      "p": [],
+      "list": [
+        "Miris se oseti čim ih uzmete u ruku, a ne tek izbliza.",
+        "Tkanina je na butinama masna ili lepljiva pod prstima.",
+        "Kolena i zadnjica su se opustili i ne vraćaju se preko noći.",
+        "Fleka ne izlazi vlažnom krpom."
+      ]
+    },
+    {
+      "h": "Prečesto pranje se vidi",
+      "p": [
+        "Svako pranje skine malo boje i malo istanji tkaninu na mestima gde se tare. Par koji ide u mašinu posle svakog oblačenja izbledi mnogo pre drugog, istog takvog. Kako da pranje što manje troši boju, piše u odgovoru [kako da farmerke ne izblede](/vodic-za-farmerke/kako-da-farmerke-ne-izblede). Ako volite uvek sveže, uzmite dva para i menjajte ih, umesto da jedan perete duplo češće."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je nehigijenski nositi iste farmerke nedelju dana?",
+      "a": "Nije, ako se niste mnogo znojili, imate čist donji veš i farmerke preko noći provetrite. Kod rane, osipa ili gljivične infekcije u preponama perite ih češće i pratite savet lekara."
+    },
+    {
+      "q": "Da li zamrzivač čisti farmerke?",
+      "a": "Ne. Hladnoća ne skida znoj, masnoću ni prašinu, pa se miris vrati čim se tkanina zagreje na telu. Promaja preko noći i vlažna krpa po unutrašnjosti pojasa rade više."
+    }
+  ],
+  "related": [
+    "kako-odrzavati-farmerke",
+    "da-li-treba-oprati-farmerke-pre-prvog-nosenja",
+    "kako-ukloniti-fleku-sa-farmerki",
+    "koliko-pari-farmerki-muskarac-treba-da-ima"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "teksas-kosulja",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "P&G: Ultimate Denim Care Guide",
+      "url": "https://us.pg.com/blogs/ultimate-denim-care-guide/"
+    },
+    {
+      "name": "University of Alberta",
+      "url": "https://www.ualberta.ca/en/folio/2011/01/jeans-remain-surprisingly-clean-after-a-year-of-wear.html"
+    }
+  ]
+}

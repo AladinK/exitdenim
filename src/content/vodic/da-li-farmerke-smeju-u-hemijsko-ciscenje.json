@@ -1,0 +1,123 @@
+{
+  "slug": "da-li-farmerke-smeju-u-hemijsko-ciscenje",
+  "section": "odrzavanje",
+  "q": "Da li farmerke smeju u hemijsko čišćenje?",
+  "title": "Hemijsko čišćenje farmerki: kad ima smisla",
+  "description": "Farmerke smeju na hemijsko čišćenje ako krug na etiketi nije precrtan, ali im retko treba. Ima smisla za staru masnu fleku, farbu i ulje.",
+  "answer": "Farmerke smeju na hemijsko čišćenje ako znak kruga na etiketi nije precrtan, ali im za redovno održavanje nije potrebno. Pranje na 30 °C bolje skida znoj i prašinu. Hemijsko ima smisla za masne fleke, farbu i smolu koje kod kuće nisu izašle, a u radionici recite od čega je fleka.",
+  "key": [
+    "Rastvarač skida mast, a znoj i blato traže vodu",
+    "Recite čime ste fleku već tretirali",
+    "Skinite kesu kod kuće i provetrite farmerke"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "P",
+        "small": "dozvoljeno hemijsko, uobičajeni rastvarači"
+      },
+      {
+        "big": "F",
+        "small": "samo blaži rastvarači na bazi nafte"
+      },
+      {
+        "big": "W",
+        "small": "profesionalno pranje u vodi"
+      },
+      {
+        "big": "Precrtan krug",
+        "small": "hemijsko čišćenje nije dozvoljeno"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta se tamo zapravo radi",
+      "p": [
+        "„Suvo“ čišćenje nije suvo: odeća se kupa u rastvaraču umesto u vodi. On odlično rastvara mast, vosak i smolu, a slabo radi na onome što se rastvara u vodi, kao što su znoj, šećer i blato. Zato farmerke koje ste dugo nosili mogu da se vrate bez fleke, a da i dalje mirišu.",
+        "Dobra strana je što pamuk u rastvaraču ne nabubri, pa je skupljanje manje nego u toploj vodi."
+      ]
+    },
+    {
+      "h": "Kad da, a kad ne",
+      "p": [],
+      "table": {
+        "head": ["Situacija", "Hemijsko", "Pranje kod kuće"],
+        "rows": [
+          ["Redovno pranje posle nošenja", "nepotrebno", "da, na 30 °C"],
+          ["Stara masna fleka, smola, farba", "da", "samo ako je fleka sveža"],
+          ["Znoj i neprijatan miris", "slabo pomaže", "da, na naličje"],
+          [
+            "Farmerke sa postavom ili kožnim detaljima",
+            "da, po etiketi",
+            "pažljivo, pogledajte znak"
+          ],
+          ["Nov tamni par koji pušta boju", "ne rešava stvar", "odvojeno i hladno"]
+        ]
+      }
+    },
+    {
+      "h": "Znaci u krugu",
+      "p": [
+        "Krug na etiketi govori radniku koji rastvarač sme da upotrebi. Slovo P dozvoljava uobičajena sredstva, F samo blaža. Slovo W se odnosi na profesionalno pranje u vodi, što je druga usluga. Ako je krug precrtan, ne nosite ih, ma šta vam rekli na pultu.",
+        "Na farmerkama sa elastinom, veštačkom kožom, štampom ili lepljenim ukrasima pitajte i pre predaje. Lepak i premaz mogu da popuste u rastvaraču, iako samom teksasu ne bude ništa."
+      ]
+    },
+    {
+      "h": "Šta da kažete kad ih predate",
+      "p": [],
+      "list": [
+        "Od čega je fleka i koliko je stara.",
+        "Šta ste već probali, i vodu i sredstva. Ostatak hemikalije može da reaguje.",
+        "Da ne prave ivicu po sredini nogavice. Mnoge radionice je ispeglaju po navici, a sa teksasa se teško skida.",
+        "Da vam pokažu oštećenja pre prijema, naročito tanko međunožje i pokidan porub."
+      ]
+    },
+    {
+      "h": "Kad ih vratite kući",
+      "p": [
+        "Skinite plastičnu kesu i ostavite farmerke na promaji bar jedan dan, dok miris rastvarača ne nestane. Ne stavljajte ih u zatvoren ormar ni u auto na sunce.",
+        "Pre nego što platite uslugu, probajte kućni postupak: veliki deo mrlja izađe uz deterdžent za sudove i strpljenje, što smo opisali u odgovoru [kako ukloniti fleku sa farmerki](/vodic-za-farmerke/kako-ukloniti-fleku-sa-farmerki). Redovnu negu bez ikakve radionice imate pod [kako održavati farmerke](/vodic-za-farmerke/kako-odrzavati-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li hemijsko čišćenje skida boju sa farmerki?",
+      "a": "Može malo, naročito kod novih tamnih pari, jer se slobodan indigo skida i trenjem u mašini. Obično manje nego toplo pranje. Ako vam je boja važna, to pomenite radniku."
+    },
+    {
+      "q": "Da li se farmerke posle hemijskog čišćenja skupe?",
+      "a": "Retko od samog rastvarača. Češće ih stegnu para i vruća presa na kraju, a nošenjem se opuste. Zamolite da ih ne presuju jako."
+    }
+  ],
+  "related": [
+    "kako-ukloniti-fleku-sa-farmerki",
+    "kako-odrzavati-farmerke",
+    "na-kojoj-temperaturi-prati-farmerke",
+    "sta-je-razlika-izmedju-chino-i-farmerki"
+  ],
+  "links": [
+    {
+      "to": "/faq",
+      "label": "Česta pitanja"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Bosch: Washing symbols (PDF)",
+      "url": "https://media3.bosch-home.com/Documents/18042772_210624_washingsymbols.pdf"
+    },
+    {
+      "name": "GINETEX: Care symbols",
+      "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    }
+  ]
+}

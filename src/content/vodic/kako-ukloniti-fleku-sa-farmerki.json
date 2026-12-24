@@ -1,0 +1,150 @@
+{
+  "slug": "kako-ukloniti-fleku-sa-farmerki",
+  "section": "odrzavanje",
+  "q": "Kako ukloniti fleku sa farmerki?",
+  "title": "Kako skinuti fleku sa farmerki: tabela po vrsti",
+  "description": "Fleku tapkajte odmah, sa naličja i hladnom vodom. Mast skida deterdžent za sudove, krv hladna voda, hemijsku olovku alkohol. Ne sušite dok ne izađe.",
+  "answer": "Fleka sa farmerki se skida tako što je odmah upijete krpom, tretirate sredstvom za tu vrstu fleke i tek onda perete. Za mast je dobar deterdžent za sudove, za krv samo hladna voda, za hemijsku olovku medicinski alkohol. Farmerke ne sušite toplotom dok fleka ne nestane.",
+  "key": [
+    "Sredstvo prvo probajte na unutrašnjem šavu",
+    "Tretirajte sa naličja, da fleka izađe kuda je i ušla",
+    "Dva sredstva nikad zajedno, između njih isperite"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Upijte, ne trljajte",
+        "d": "čista krpa ili papirni ubrus"
+      },
+      {
+        "t": "Probajte na šavu",
+        "d": "da sredstvo ne skine i indigo"
+      },
+      {
+        "t": "Tretirajte sa naličja",
+        "d": "ubrus ispod, sredstvo odozgo"
+      },
+      {
+        "t": "Isperite i operite",
+        "d": "na naličje, po etiketi"
+      },
+      {
+        "t": "Pogledajte pre sušenja",
+        "d": "ako se vidi, ponovite postupak"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Tabela po vrsti fleke",
+      "p": [],
+      "table": {
+        "head": ["Fleka", "Prvi korak", "Posle toga"],
+        "rows": [
+          [
+            "Ulje, mast od hrane",
+            "deterdžent za sudove utrljajte i ostavite oko 30 minuta",
+            "isperite, pa pranje"
+          ],
+          ["Krv", "hladna voda 30 minuta, nikad topla", "malo deterdženta, ispiranje, pranje"],
+          ["Kafa", "isperite hladnom vodom", "tečni deterdžent na mesto, pranje"],
+          ["Crno vino, sok", "potopite u hladnu vodu", "tečni deterdžent, pranje"],
+          [
+            "Kečap, paradajz",
+            "skinite višak kašikom, isperite hladnom vodom",
+            "potopite u hladno sa deterdžentom"
+          ],
+          ["Trava", "deterdžent sa enzimima, ostavite da deluje", "pranje"],
+          ["Blato", "pustite da se osuši i iščetkajte", "deterdžent na trag, pranje"],
+          [
+            "Hemijska olovka",
+            "licem na ubrus, tapkajte medicinskim alkoholom",
+            "menjajte ubrus, isperite, pranje"
+          ],
+          [
+            "Žvaka, vosak",
+            "stvrdnite ledom i sastružite tupim nožem",
+            "ostatak tretirajte deterdžentom"
+          ],
+          [
+            "Rđa",
+            "fabričko sredstvo za rđu, u rukavicama i po uputstvu",
+            "nikad varikina, ona rđu pogorša"
+          ],
+          ["Disperzivna boja", "isperite dok je mokra", "osušena najčešće ostaje"]
+        ]
+      }
+    },
+    {
+      "h": "Bezbednost pre svega",
+      "p": [
+        "Varikinu, odnosno izbeljivač na bazi hlora, nikada ne mešajte sa sirćetom, kiselinama, sredstvima za kamenac ili rđu, hidrogenom ni sa amonijakom. Otrovni gasovi nastaju brzo. Ako posle mešanja osetite oštar miris, odmah izađite na svež vazduh i provetrite prostoriju. Ne koristite ih ni jedno za drugim na istoj fleci. Na farmerkama varikini ionako nije mesto, jer posle nje ostaje bela mrlja.",
+        "Medicinski alkohol je zapaljiv: radite uz otvoren prozor, dalje od šporeta i cigarete. Tretirane farmerke isperite i provetrite pre mašine, a u mašinu za sušenje ih ne stavljajte. Benzinom i razređivačem ne čistite odeću kod kuće: dovoljna je varnica da se isparenja zapale."
+      ]
+    },
+    {
+      "h": "Greške zbog kojih fleka ostane",
+      "p": [],
+      "list": [
+        "Jako trljanje. Ono ugura fleku dublje i ostavi svetao krug na indigu, koji se vidi i kad fleka izađe.",
+        "Topla voda na krv.",
+        "Peglanje ili sušenje toplim vazduhom preko traga koji se još nazire.",
+        "Mešanje više sredstava „da bude jače“."
+      ]
+    },
+    {
+      "h": "Kad fleka ne izlazi",
+      "p": [
+        "Ponovite isti postupak još jednom pre nego što uzmete jače sredstvo. Ako ne znate šta je fleka, krenite hladnom vodom i blagim deterdžentom, jer to skoro ničemu ne škodi. Stare masne tragove i farbu odnesite na [hemijsko čišćenje](/vodic-za-farmerke/da-li-farmerke-smeju-u-hemijsko-ciscenje) i recite od čega su i čime ste ih već tretirali.",
+        "Navedeni koraci važe za farmerke koje smeju u vodu. Ako etiketa na paru kaže drugačije, slušajte nju."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako skinuti motorno ulje sa farmerki?",
+      "a": "Upijte višak ubrusom, utrljajte deterdžent za sudove, ostavite pola sata, isperite i ponovite. Operite odvojeno od druge odeće. Sušite ih na vazduhu, nikako u mašini, jer ostaci ulja mogu da se zapale."
+    },
+    {
+      "q": "Da li soda bikarbona skida fleke sa farmerki?",
+      "a": "Može da upije svežu mast ako je pospete i posle iščetkate, slično kao brašno ili puder. Sama ne pere, pa posle nje ipak treba deterdžent. Na tamnom teksasu ostatke dobro isperite."
+    }
+  ],
+  "related": [
+    "koji-deterdzent-je-najbolji-za-farmerke",
+    "da-li-farmerke-smeju-u-hemijsko-ciscenje",
+    "da-li-farmerke-smeju-u-masinu-za-susenje",
+    "sta-je-razlika-izmedju-chino-i-farmerki"
+  ],
+  "links": [
+    {
+      "to": "/faq",
+      "label": "Česta pitanja"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": null,
+  "sources": [
+    {
+      "name": "New Mexico State University: Removing Clothing Stains",
+      "url": "https://pubs.nmsu.edu/_c/C502/"
+    },
+    {
+      "name": "Washington State Department of Health: Dangers of Mixing Bleach",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+    },
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Iowa State University Extension: Stains",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/stains/"
+    }
+  ]
+}

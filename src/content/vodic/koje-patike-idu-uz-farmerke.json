@@ -1,0 +1,118 @@
+{
+  "slug": "koje-patike-idu-uz-farmerke",
+  "section": "stil",
+  "q": "Koje patike idu uz farmerke?",
+  "title": "Koje patike idu uz farmerke za muškarce",
+  "description": "Bele kožne patike bez velikog logotipa idu uz sve farmerke. Uz Regular Slim nosite niske i srednje modele, uz Relaxed i Bootcut krupnije, sa debljim đonom.",
+  "answer": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Relaxed i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje.",
+  "key": [
+    "Prvi par: bele kožne; drugi: crne ili sive",
+    "Šira nogavica traži deblji đon",
+    "Nov tamni teksas može da oboji belu patiku na jeziku"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Uz Regular Slim",
+      "items": [
+        "niske kožne patike",
+        "platnene, ravan đon",
+        "siva ili bela boja",
+        "jedan blag nabor na vrhu"
+      ]
+    },
+    "right": {
+      "t": "Uz Relaxed i Bootcut",
+      "items": ["krupnije patike", "deblji đon", "puniji vrh", "nogavica pokriva pertle"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Patika prema kroju",
+      "p": [
+        "Gledajte odnos nogavice i patike. Tanka patika ispod široke nogavice ostavi samo vrh napolju, a ogromna patika ispod uske nogavice izgleda kao čizma za sneg."
+      ],
+      "table": {
+        "head": ["Kroj", "Patike", "Zašto"],
+        "rows": [
+          ["Regular Slim", "niske kožne ili retro patike", "nogavica se sužava i legne na jezik"],
+          ["Relaxed", "krupnije, sa debljim đonom", "drže težinu šireg dna"],
+          ["Bootcut", "punije, jednobojne", "dno pada preko pertli"],
+          ["Cropped", "niske, čiste", "patika se vidi cela"],
+          ["Slim", "tanje, niske", "ne odudaraju od uskog dna"]
+        ]
+      }
+    },
+    {
+      "h": "Boja patika uz boju farmerki",
+      "p": [
+        "Bela ide uz svaki teksas, ali najjače odudara od crnog. Ako vam je to previše, uz crne farmerke uzmite sive ili crne patike."
+      ],
+      "list": [
+        "Tamnoplave farmerke: bele, sive, teget ili braon kožne patike.",
+        "Crne farmerke: crne sa belim đonom, sive ili potpuno bele.",
+        "Svetloplave farmerke: bele ili bež. Crne patike uz njih deluju teško.",
+        "Sive farmerke: bele, crne ili maslinaste."
+      ]
+    },
+    {
+      "h": "Kako da nogavica ne ostavi plav trag",
+      "p": [
+        "Tamni teksas pušta boju dok je nov, pa se trag prvo pojavi na jeziku i obodu bele patike. Levi's zato savetuje da se tamni i novi modeli prvi put peru odvojeno. Prvih nekoliko nošenja obujte tamnije patike.",
+        "Trag na glatkoj koži uklonite vlažnom krpom sa malo blagog sapuna čim ga vidite. Na platnu i nubuku je mnogo tvrdokorniji. Više o tome piše u odgovoru [zašto farmerke puštaju boju](/vodic-za-farmerke/zasto-farmerke-pustaju-boju)."
+      ]
+    },
+    {
+      "h": "Čarape i dužina",
+      "p": [
+        "Kad sednete, nogavica se podigne i čarapa se vidi. Obične bele, sive ili crne pamučne čarape do pola lista su sigurne. Kratke čarape koje se ne vide ostavite za leto i kraću nogavicu.",
+        "Bele sportske čarape sa prugama idu uz patike i ležeran duks. Uz crne farmerke i crne patike obujte crne, jer se bela traka na sredini vidi izdaleka."
+      ]
+    },
+    {
+      "h": "Kojim redom kupovati",
+      "p": [
+        "Ako imate samo jedan par za grad, neka bude od glatke bele kože, jer se najlakše čisti i ide uz sve boje iz tabele. Drugi par uzmite tamniji, za kišu, kafanu i put. Tek treći neka bude upadljiv, u boji ili sa krupnim đonom.",
+        "Pre kupovine obucite farmerke koje najviše nosite. Pogledajte se sa strane: nogavica treba da legne na patiku bez velikog nabora, a peta patike da se vidi. Ako dno potpuno pokrije petu, problem je dužina, pa druga patika neće pomoći."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li patike idu uz farmerke na poslu?",
+      "a": "Idu ako firma ne traži cipele. Uzmite jednobojne kožne patike, čiste i bez velikog natpisa, uz tamnoplave farmerke i košulju. Mrežaste trkačke patike kvare utisak čak i kad je sve ostalo uredno."
+    },
+    {
+      "q": "Kako vezati pertle uz farmerke?",
+      "a": "Vežite ih normalno i krajeve sakrijte ispod jezika ako su predugi. Nogavica treba da padne preko jezika patike. Ako je uguravate iza jezika, nabraće se iznad patike i neće padati pravo."
+    },
+    {
+      "q": "Da li duboke patike idu uz farmerke?",
+      "a": "Idu uz Relaxed i Bootcut, jer dno pređe preko gornje ivice. Uz užu nogavicu teksas zapinje za kragnu patike i pravi prsten oko članka, pa je niži model praktičniji."
+    }
+  ],
+  "related": [
+    "koje-cipele-idu-uz-farmerke",
+    "kako-zavrnuti-nogavicu",
+    "kolika-treba-da-bude-duzina-nogavice",
+    "kako-nositi-siroke-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "kontejneri",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "mogu-li-da-skratim-farmerke",
+  "section": "velicine",
+  "q": "Mogu li da skratim farmerke?",
+  "title": "Skraćivanje farmerki uz originalni porub",
+  "description": "Farmerke može da skrati svaki krojač, i to uz originalni porub. Prvo ih probajte: skraćen par ne možemo da zamenimo za drugi broj.",
+  "answer": "Farmerke možete da skratite kod svakog krojača, a najlepše ispadne kad se sačuva originalni porub. Pre toga ih dobro probajte u obući. Skraćene EXIT farmerke ne možemo da zamenimo za drugi broj, pa krojaču idite tek kad su broj i kroj sigurno dobri.",
+  "key": [
+    "Tražite „skraćivanje uz originalni porub“, tim rečima",
+    "EXIT ne skraćuje nogavice, to radi vaš krojač",
+    "Ponesite obuću uz koju farmerke najčešće nosite"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Probajte broj i kroj",
+        "d": "Čučanj, sedenje, hodanje, sve pre makaza"
+      },
+      {
+        "t": "Odlučite da ostaju",
+        "d": "Skraćen par ne menjamo za drugi broj"
+      },
+      {
+        "t": "Operite ih jednom",
+        "d": "Dužina može malo da se skupi u prvom pranju"
+      },
+      {
+        "t": "Obeležite u obući",
+        "d": "Čiodom, na obe nogavice"
+      },
+      {
+        "t": "Tražite originalni porub",
+        "d": "Da ostane fabrički izgled dna"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Prvo proba, pa makaze",
+      "p": [
+        "Skraćen par je prilagođen samo vama, pa ga ne možemo zameniti za drugi broj. Ako niste sigurni u struk ili butinu, rešite to pre nego što obeležite dužinu.",
+        "{{ZAMENA}}",
+        "Ako probu odlažete, ne nosite ih napolje i ne perite. Tek kad odlučite da ostaju kod vas, operite ih jednom i odnesite krojaču. Lee navodi da farmerke pri pranju više gube u dužini nego u širini, a najviše prvi put."
+      ]
+    },
+    {
+      "h": "Dva načina skraćivanja",
+      "p": [
+        "Fabrički porub na farmerkama ima deblji konac i karakteristično izlizanu ivicu. Kad se odseče, nov porub je ravan i jednobojan, pa se na opranom teksasu odmah vidi.",
+        "Pre nego što ostavite farmerke, pitajte krojača da vam pokaže jedan završen par sa originalnim porubom. Spoj treba da bude tik iznad starog šava i peglom položen, da se ne oseća pod prstima."
+      ],
+      "table": {
+        "head": ["", "Originalni porub", "Nov porub"],
+        "rows": [
+          ["Izgled dna", "kao fabrički", "čist, bez izlizane ivice"],
+          ["Trag prepravke", "tanak šav iznad poruba", "nema dodatnog šava"],
+          ["Dobro za", "oprane i izbledele modele", "tamne, jednobojne, chino"],
+          ["Slabost", "malo deblje na spoju", "gubi se fabrički izgled"]
+        ]
+      }
+    },
+    {
+      "h": "Šta skraćivanje radi kroju",
+      "p": [],
+      "list": [
+        "Slim i Regular Slim se sužavaju ka dnu. Kad se odseče više santimetara, novo dno je malo šire nego pre, pa krojač originalni porub mora da uskladi.",
+        "Ravna nogavica podnosi skraćivanje najlakše.",
+        "Bootcut gubi deo širine na dnu. Ako treba skinuti mnogo, širenje se skoro izgubi.",
+        "Cropped je već kraći, pa mu skraćivanje retko treba."
+      ]
+    },
+    {
+      "h": "Kako da obeležite dužinu",
+      "p": [
+        "Obujte patike, zategnite kaiš kao inače i stanite uspravno. Neka drugi čovek podvije i zabode čiodu, jer se dužina pomeri čim se sagnete. Proverite obe noge: nisu svima iste. Koliko nabora da ostavite po kroju, piše u tekstu o [dužini nogavice](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice).",
+        "Ako vam je svaki par predugačak, isplati se da krenete od [Cropped kroja](/cropped-farmerke), koji savetnik na sajtu prvi predlaže ispod 185 cm."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko farmerke mogu najviše da se skrate?",
+      "a": "Tehnički mnogo, ali do pet-šest santimetara kroj obično ostaje prepoznatljiv. Preko toga koleno i suženje dođu prenisko u odnosu na nogu, pa je pametnije uzeti model sa kraćom nogavicom."
+    },
+    {
+      "q": "Mogu li farmerke da se produže?",
+      "a": "Vrlo malo. U porubu ima santimetar ili dva rezerve, a kad se odšije, ostaje svetla linija starog prevoja. Prekratke farmerke je bolje zameniti dok nisu prepravljane."
+    },
+    {
+      "q": "Mogu li sam da skratim farmerke kod kuće?",
+      "a": "Možete ako imate mašinu koja prolazi kroz više slojeva teksasa i iglu za denim. Ručno je teško dobiti ravan šav. Za prvi par je krojač sigurniji izbor."
+    }
+  ],
+  "related": [
+    "kolika-treba-da-bude-duzina-nogavice",
+    "kako-da-izmerim-duzinu-nogavice",
+    "sta-ako-mi-velicina-ne-odgovara",
+    "kako-zavrnuti-nogavicu"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi zamene i povraćaja"
+    }
+  ],
+  "models": "/cropped-farmerke",
+  "photo": "kombinacija",
+  "sources": [
+    {
+      "name": "Lee: How to Shrink Jeans",
+      "url": "https://eu.lee.com/uk-en/lee-stories/how-to-shrink-jeans.html"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "zasto-farmerke-pustaju-boju",
+  "section": "materijal",
+  "q": "Zašto farmerke puštaju boju?",
+  "title": "Zašto farmerke puštaju boju i kako to smanjiti",
+  "description": "Farmerke puštaju boju jer indigo ostaje na površini niti i skida se trenjem i vodom. Prvo pranje radite odvojeno, na naličje i hladnom vodom.",
+  "answer": "Farmerke puštaju boju zato što indigo ne prodire do sredine pamučne niti, nego ostaje na njenoj površini. Trenje i voda skidaju višak, naročito kod novih tamnih pari. To nije greška u tkanini i slabi posle nekoliko pranja. Prvi put ih perite odvojeno, na naličje i hladnom vodom.",
+  "key": [
+    "Boja se skida i na suvo, trenjem o kauč ili patike",
+    "Sirće i so ne fiksiraju boju na gotovom pamuku",
+    "Vlažan teksas prlja mnogo više nego suv"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Nit se umače u indigo",
+        "d": "kratko i više puta, pre tkanja"
+      },
+      {
+        "t": "Boja ostane spolja",
+        "d": "jezgro pamučne niti ostaje belo"
+      },
+      {
+        "t": "Trenje i voda je skidaju",
+        "d": "zato poplave ruke, patike i voda"
+      },
+      {
+        "t": "Posle nekoliko pranja slabi",
+        "d": "višak se istroši, ostane vezana boja"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta se dešava u niti",
+      "p": [
+        "Pre tkanja se niti osnove kratko umaču u indigo, izvade na vazduh, pa se postupak ponovi. Boja ne stigne do jezgra, pa je nit spolja plava, a unutra bela. Ista osobina zbog koje teksas lepo bledi kriva je i za plave prste prvih dana.",
+        "Koliko će pustiti zavisi od toga koliko je par pran pri izradi. Svetle i izbledele farmerke su višak boje većinom već izgubile. Tamnoplave i sirove tek treba da ga izgube. Pre prvog nošenja pređite belom vlažnom krpom po unutrašnjoj strani poruba. Ako krpa jako poplavi, prvih dana ostavite svetle stvari po strani."
+      ]
+    },
+    {
+      "h": "Sirće i so: savet koji ne radi",
+      "p": [
+        "Mnogi stavljaju farmerke u vodu sa sirćetom ili solju da „vežu“ boju. Savetodavna služba univerziteta Iowa State objašnjava da ni jedno ni drugo ne fiksira boju na već obojenom pamuku. Potapanje samo produži kontakt sa vodom. Uštedite sirće za salatu, a farmerke operite same."
+      ]
+    },
+    {
+      "h": "Kako da ne ofarbate sve oko sebe",
+      "p": ["Prvih desetak nošenja, dok se višak ne istroši, pazite na ovo:"],
+      "list": [
+        "Ne sedajte na svetlu kožu i bež tkaninu u kolima, naročito ako su vam nogavice mokre.",
+        "Bele patike i svetli kaiš ostavite za kasnije, ili zavrnite porub.",
+        "Ne ostavljajte vlažne farmerke preko drugog veša ni presavijene u mašini.",
+        "Ako vam pobele ruke ili koža poplavi, dovoljni su voda i sapun."
+      ]
+    },
+    {
+      "h": "Šta je normalno, a šta nije",
+      "p": ["Mala promena boje vode je očekivana. Neke pojave ipak traže pažnju."],
+      "table": {
+        "head": ["Pojava", "Šta znači"],
+        "rows": [
+          ["Plava voda u prvom pranju", "višak boje, uobičajeno"],
+          ["Svetlije butine i pregibi", "trošenje indiga na mestima trenja"],
+          ["Bele crte posle centrifuge", "tkanina je bila presavijena i pretrpana u bubnju"],
+          ["Fleke nepravilnog oblika", "deterdžent ili izbeljivač koji je kapnuo pravo na teksas"]
+        ]
+      }
+    },
+    {
+      "h": "A crne farmerke",
+      "p": [
+        "Crni teksas se najčešće boji drugom vrstom boje, a ne indigom, ali i on vremenom posivi od trenja i pranja. Pomažu mu tečni deterdžent za tamno i manje pranja. Ceo postupak stoji na strani [kako prati crne farmerke](/vodic-za-farmerke/kako-prati-crne-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako da skinem plavu boju sa belih patika?",
+      "a": "Krenite blago: vlažna krpa i malo tečnog sapuna, na gumi i meka četkica. Radite odmah, dok je trag svež. Kod prirodne kože i nubuka koristite sredstvo namenjeno tom materijalu."
+    },
+    {
+      "q": "Koliko pranja treba da prestanu da puštaju boju?",
+      "a": "Nema tačnog broja, jer zavisi od nijanse i obrade. Kod većine se primetno smiri posle nekoliko pranja. Vrlo tamne i sirove farmerke puštaju duže."
+    }
+  ],
+  "related": [
+    "kako-prati-tamnoplave-farmerke",
+    "kako-da-farmerke-ne-izblede",
+    "sta-je-raw-ili-sirovi-denim",
+    "da-li-treba-oprati-farmerke-pre-prvog-nosenja"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "teksas-portret",
+  "sources": [
+    {
+      "name": "Heddels: indigo i bojenje osnove",
+      "url": "https://www.heddels.com/?p=82796"
+    },
+    {
+      "name": "Levi's Help Center: pranje i nega",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Iowa State University Extension: crocking",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    }
+  ]
+}

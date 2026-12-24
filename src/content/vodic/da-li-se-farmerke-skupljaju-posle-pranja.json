@@ -1,0 +1,119 @@
+{
+  "slug": "da-li-se-farmerke-skupljaju-posle-pranja",
+  "section": "velicine",
+  "q": "Da li se farmerke skupljaju posle pranja?",
+  "title": "Da li se farmerke skupljaju posle pranja",
+  "description": "Farmerke se posle pranja mogu skupiti par procenata, više u dužinu nego u širinu. Topla voda i mašina za sušenje to pojačavaju, vazduh ne.",
+  "answer": "Farmerke se posle pranja mogu malo skupiti, najviše pri prvom pranju i više u dužinu nego u širinu. Fabrički pripremljen teksas gubi oko 2–3%, a neobrađen i do 10%. Rizik smanjujete pranjem na najviše 30 °C i sušenjem na vazduhu, bez mašine za sušenje.",
+  "key": [
+    "Na nogavici od 80 cm, 2–3% znači oko dva santimetra",
+    "Elastin u sastavu smanjuje skupljanje",
+    "Skraćujte ih tek posle prvog pranja, kad ste sigurni da ih zadržavate"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "% skupljanja",
+    "min": 0,
+    "max": 12,
+    "range": [2, 3],
+    "marks": [
+      {
+        "v": 3,
+        "label": "pripremljen teksas"
+      },
+      {
+        "v": 10,
+        "label": "neobrađen teksas"
+      }
+    ],
+    "note": "Okvirne vrednosti po Denimhunters."
+  },
+  "blocks": [
+    {
+      "h": "Zašto se pamuk skuplja",
+      "p": [
+        "Niti se pri tkanju i doradi zategnu. Topla voda i trenje ih opuste, pa se vrate u kraći, prirodniji položaj. Zato je prvo pranje najvažnije: tada se oslobodi najveći deo tog zatezanja.",
+        "Proizvođači to rešavaju pre krojenja postupkom koji se zove sanforizacija. Tkanina se mehanički sabije unapred, tako da kasnije ima malo šta da izgubi. Denimhunters za takav teksas navodi oko 2–3%, a za neobrađen i do 10%."
+      ]
+    },
+    {
+      "h": "Dužina strada više od struka",
+      "p": [
+        "Brend Lee u svom uputstvu piše da se farmerke u proseku skupe 3–4%, da više gube u dužini i da nogavica od 32 inča može da se skrati do 1,25 inča, oko tri santimetra. Pojas nošenjem ponovo popusti, a nogavica ne. Ko ima par koji jedva dodiruje patike, to će prvi primetiti.",
+        "Ako želite da znate kako se vaš par ponaša, izmerite unutrašnji šav pre prvog pranja i ponovo kad se osuši. Tako znate koliko smete da skratite, umesto da se oslanjate na prosek."
+      ]
+    },
+    {
+      "h": "Šta skuplja, a šta čuva",
+      "p": ["Razlika je u toploti i u tome koliko dugo ona deluje."],
+      "table": {
+        "head": ["Postupak", "Rizik"],
+        "rows": [
+          ["Hladna voda ili 30 °C, sušenje na vazduhu", "mali"],
+          ["40 °C, sušenje na vazduhu", "nešto veći"],
+          ["60 °C i više", "velik, uz bleđenje boje"],
+          ["Mašina za sušenje, visoka temperatura", "najveći, i elastin trpi"]
+        ]
+      }
+    },
+    {
+      "h": "Već su se skupile, šta sad",
+      "p": [],
+      "list": [
+        "Navlažite ih mlakom vodom i nežno povucite nogavice u dužinu, ravnomerno po oba šava.",
+        "Okačite ih za pojas dok su vlažne, da ih težina vode ispravi.",
+        "Obucite ih kad su skoro suve i napravite nekoliko čučnjeva.",
+        "Pantalone koje su prošle vruću mašinu za sušenje najčešće se ne vraćaju do kraja."
+      ]
+    },
+    {
+      "h": "Da li zbog toga uzeti veći broj",
+      "p": [
+        "Ne. Broj birajte po tome kako stoje na probi. Kod dužine ostavite malu rezervu, a ostatak rešite [pravilnim sušenjem](/vodic-za-farmerke/kako-susiti-farmerke-da-se-ne-skupe).",
+        "Ako je novi par taman u struku, a nogavica ima santimetar ili dva viška, to je dobar početak. Višak u dužini posle prvog pranja možda i nestane, a ako ostane, krojač ga lako skine."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko puta farmerke mogu da se skupe?",
+      "a": "Najveći deo se desi pri prvom pranju. Posle toga su promene male, osim ako pređete na mnogo topliju vodu ili prvi put upotrebite mašinu za sušenje."
+    },
+    {
+      "q": "Da li mogu namerno da skupim farmerke za jedan broj?",
+      "a": "Ne računajte na to. Vruće pranje više skrati nogavicu nego što suzi pojas, a usput izbledi boju i oslabi elastin. Zamena broja ili krojač daju predvidiv rezultat."
+    },
+    {
+      "q": "Zašto su farmerke tesne tek iz pranja?",
+      "a": "Tkanina se u vodi oslobodila rastezanja od nošenja, pa je privremeno čvršća. Posle sat ili dva nošenja popusti. Ako ostanu tesne i sutradan, stvarno su se skupile."
+    }
+  ],
+  "related": [
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "na-kojoj-temperaturi-prati-farmerke",
+    "da-li-se-farmerke-rasire-nosenjem",
+    "mogu-li-da-skratim-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Denimhunters: Sanforization",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/sanforization/"
+    },
+    {
+      "name": "Lee: How to Shrink Jeans",
+      "url": "https://eu.lee.com/uk-en/lee-stories/how-to-shrink-jeans.html"
+    }
+  ]
+}

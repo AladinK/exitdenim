@@ -1,0 +1,117 @@
+{
+  "slug": "kako-prati-chino-pantalone",
+  "section": "odrzavanje",
+  "q": "Kako prati chino pantalone?",
+  "title": "Kako prati chino pantalone da ostanu uredne",
+  "description": "Chino perite na 30 °C, na naličje, sa sličnim bojama i slabom centrifugom. Okačite ih odmah, zagladite rukom i ispeglajte dok su još malo vlažne.",
+  "answer": "Chino pantalone se peru na 30 °C, na naličje, blagim programom i sa slabijom centrifugom, zajedno sa sličnim bojama. Izvadite ih čim program stane, jer se glatko pamučno platno gužva više od teksasa. Okačite ih ravno i po želji ispeglajte dok su još malo vlažne. Etiketa ima prednost.",
+  "key": [
+    "Ne perite ih sa farmerkama: rajsferšlus i teksas ih taru",
+    "Bež i kaki prvo pregledajte na masne tačke kod džepova",
+    "Ivica po sredini je stvar ukusa, bez nje su ležernije"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Pregledajte svetle delove",
+        "d": "džepovi, kolena, porub"
+      },
+      {
+        "t": "Izvrnite i zatvorite",
+        "d": "dugme, rajsferšlus, džepovi"
+      },
+      {
+        "t": "30 °C, slaba centrifuga",
+        "d": "do 800 obrtaja, manje nabora"
+      },
+      {
+        "t": "Okačite odmah",
+        "d": "šav na šav, za porub"
+      },
+      {
+        "t": "Peglajte poluvlažne",
+        "d": "sa naličja, po znaku na etiketi"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto chino traži drugačiji postupak od farmerki",
+      "p": [
+        "Teksas prašta nabore i mrlje, jer mu je površina neravna i višebojna. Chino je gladak i jednobojan, pa se na njemu vide i nabor iza kolena i kap kafe. Zato je kod farmerki glavna briga boja, a kod chino pantalona izgled površine. Ako vas zanima sama tkanina, tu je [razlika između chino i farmerki](/vodic-za-farmerke/sta-je-razlika-izmedju-chino-i-farmerki)."
+      ]
+    },
+    {
+      "h": "Po boji",
+      "p": [],
+      "table": {
+        "head": ["Boja", "Sa čim prati", "Na šta paziti"],
+        "rows": [
+          [
+            "Bež, kaki, pesak",
+            "sa svetlim stvarima, bez novog teksasa",
+            "masne tačke od ruku kod džepova"
+          ],
+          ["Teget", "sa tamnim, deterdžent za tamno", "svetle linije na pregibima iz bubnja"],
+          ["Maslinasta, siva", "sa sličnim tonovima", "sunce ih izbeli u pločama"],
+          ["Crna", "kao ostalo crno, hladnije", "dlačice, zato bez peškira"]
+        ]
+      }
+    },
+    {
+      "h": "Fleke na svetlom chinu",
+      "p": [
+        "Na bež platnu voda ponekad ostavi krug veći od same fleke. Izbeći ćete ga ako tapkate od ivice ka sredini i navlažite malo šire područje, sa postepenim prelazom. Posle toga operite cele pantalone, umesto da sušite samo jedno mokro mesto.",
+        "Varikinu ne koristite ni kad su skoro bele. Ume da ih požuti i oslabi, a u dodiru sa sirćetom, amonijakom i sredstvima za kamenac pravi otrovan gas. Za svetle pantalone bolji je deterdžent bez hlora i još jedno pranje."
+      ]
+    },
+    {
+      "h": "Sušenje i pegla",
+      "p": [],
+      "list": [
+        "Istresite ih i zagladite dlanom džepove i porub.",
+        "Okačite ih za porub, šav na šav, da pojas svojom težinom ispravi nogavicu.",
+        "Peglajte sa naličja, a lice samo preko krpe, da ne dobije sjaj.",
+        "Za posao možete da napravite ivicu: složite nogavicu po šavovima i pritisnite parom. Za vikend je preskočite.",
+        "Vratite ih na vešalicu. Na polici se brzo izgužvaju."
+      ]
+    },
+    {
+      "h": "Koliko često",
+      "p": [
+        "Svetle chino traže pranje češće nego farmerke, jer se na njima prljavština ranije vidi. Posle tri do pet nošenja je razuman početak, a između toga pomaže vlažna krpa. Dva para koja menjate kroz radnu nedelju duže ostaju uredna od jednog. Modele i boje pogledajte među [chino pantalonama](/chino)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li se chino pantalone skupljaju?",
+      "a": "Mogu malo, kao i svako pamučno platno, naročito u toploj vodi i mašini za sušenje. Perite ih na 30 °C, sušite na vazduhu, a dužinu za skraćivanje merite tek posle prvog pranja."
+    },
+    {
+      "q": "Zašto se chino sija na zadnjici i kolenima?",
+      "a": "Od sedenja i trenja vlakna se spljošte, pa odbijaju svetlost. Pomaže para i mekana četka. Vrela pegla preko lica pravi isti sjaj, i taj teže izlazi."
+    }
+  ],
+  "related": [
+    "sta-su-chino-pantalone",
+    "sta-je-razlika-izmedju-chino-i-farmerki",
+    "da-li-treba-peglati-farmerke",
+    "kako-nositi-chino-pantalone"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    }
+  ],
+  "models": "/chino",
+  "photo": "chino-kombinacija",
+  "sources": [
+    {
+      "name": "Washington State Department of Health: Dangers of Mixing Bleach",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+    }
+  ]
+}

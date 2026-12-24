@@ -1,0 +1,103 @@
+{
+  "slug": "kako-da-znam-da-mi-je-kroj-presirok",
+  "section": "krojevi",
+  "q": "Kako da znam da mi je kroj preširok?",
+  "title": "Preširoke farmerke: kako da ih prepoznate",
+  "description": "Farmerke su preširoke ako padaju bez kaiša, vise ispod zadnjice ili se pojas nabira. Kod širokog kroja pojas i sedište stoje čvrsto.",
+  "answer": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Širok kroj je nešto drugo: Relaxed ima široku nogavicu, ali u struku i na kukovima stoji čvrsto.",
+  "key": [
+    "Širina u nozi je stil, širina u pojasu je greška.",
+    "Tkanina koja se gomila na cipeli znači dužinu, ne širinu.",
+    "Krojač lako suzi nogavicu, a sedište mnogo teže."
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "Pojas stoji i bez kaiša",
+      "Zadnji džepovi leže ravno",
+      "Nogavica pada u jednoj liniji"
+    ],
+    "bad": [
+      "U pojas staje cela šaka",
+      "Vreća tkanine ispod zadnjice",
+      "Kaiš pravi nabore na pojasu",
+      "Porub gazite petom"
+    ],
+    "note": "Gledajte pojas i sedište, pa tek onda nogavicu."
+  },
+  "blocks": [
+    {
+      "h": "Širok kroj ili pogrešan broj",
+      "p": [
+        "Ovo je najčešća zabuna otkad se nose komotnije farmerke. Razliku vidite iznad butine, ne ispod kolena."
+      ],
+      "table": {
+        "head": ["Mesto", "Širok kroj", "Prevelik broj"],
+        "rows": [
+          ["Pojas", "drži se sam", "klizi, treba mu kaiš"],
+          ["Sedište", "prati oblik", "visi i pravi vreću"],
+          ["Međunožje", "blizu tela", "spušteno, smeta u hodu"],
+          ["Bočni šav", "ide pravo", "krivi se ka napred"]
+        ]
+      }
+    },
+    {
+      "h": "Tri brze provere",
+      "p": ["Za njih vam ne treba krojački metar:"],
+      "list": [
+        "Skinite kaiš i popnite se uz desetak stepenika. Ako usput pridržavate pantalone, struk je veliki.",
+        "Zavucite ruku pozadi u pojas. Dva prsta su u redu, cela šaka nije.",
+        "Pogledajte se s leđa u ogledalu ili zamolite nekoga da vas slika. Višak se najbolje vidi na zadnjici, a sami ga teško primetite."
+      ]
+    },
+    {
+      "h": "Preširoko ili samo predugačko",
+      "p": [
+        "Kad se tkanina slaže iznad patike u tri ili četiri nabora, mnogi kažu da su farmerke široke. Najčešće su samo duge. Podvrnite porub unutra i zakačite ga iglom. Ako noga odjednom izgleda uredno, treba vam skraćivanje, a ne drugi kroj. O tome šta da tražite od majstora piše u tekstu o [skraćivanju farmerki](/vodic-za-farmerke/mogu-li-da-skratim-farmerke)."
+      ]
+    },
+    {
+      "h": "Kad su vam farmerke postale velike vremenom",
+      "p": [
+        "Dešava se i bez greške u kupovini. Pojas se nošenjem opusti, čovek smrša, a elastin posle mnogo pranja oslabi. Najpre ih operite i osušite na vazduhu, pa ih probajte ponovo. Ako se pojas vratio, bio je samo razgažen.",
+        "Ako i sveže oprane klize, promenili ste se vi ili je tkanina trajno popustila. Tada sledeći par birajte iznova, po visini i težini, a ne po broju koji ste nosili pre nekoliko godina."
+      ]
+    },
+    {
+      "h": "Šta može da se popravi",
+      "p": [
+        "Ako je struk tek malo širi, krojač ga suzi na zadnjem šavu. Nogavica se sužava po unutrašnjem šavu, od butine ili od kolena naniže. Kad višak postoji u sedištu, prepravka povlači i džepove i međunožje, pa često košta više nego što vredi.",
+        "Zato nov par koji visi na zadnjici zamenite manjim brojem. Kod Relaxed i Bootcut kroja to je lakše, jer butina i u manjem broju ima mesta. Uži krojevi vas u manjem broju mogu stegnuti."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li farmerke da se skupe u pranju ako su mi velike?",
+      "a": "Ne računajte na to. Vruća voda može malo da skupi pamuk, ali neravnomerno, i usput skida boju i škodi elastinu. Struk se posle nošenja opet opusti. Manji broj je jedino pouzdano rešenje."
+    },
+    {
+      "q": "Koliko prstiju treba da stane u pojas farmerki?",
+      "a": "Jedan do dva prsta, dok stojite opušteno i ne uvlačite stomak. Toliko ostavlja prostora za ručak i sedenje, a pantalone ipak stoje na mestu bez kaiša."
+    }
+  ],
+  "related": [
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "sta-je-relaxed-kroj",
+    "kako-treba-da-stoje-na-zadnjici",
+    "mogu-li-da-skratim-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "police-pantalone",
+  "sources": []
+}

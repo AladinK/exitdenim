@@ -1,0 +1,107 @@
+{
+  "slug": "kako-prepoznati-kvalitetne-farmerke",
+  "section": "materijal",
+  "q": "Kako prepoznati kvalitetne farmerke?",
+  "title": "Kako prepoznati kvalitetne farmerke za 2 minuta",
+  "description": "Kvalitetne farmerke poznaju se po gustom teksasu, ravnim i jakim šavovima, čvrstim džepovima i pojasu koji leži ravno. Evo provere rukom.",
+  "answer": "Kvalitetne farmerke prepoznaju se po gustoj tkanini koja se ne providi, ravnim šavovima bez labavog konca, čvrstoj džepnoj postavi i rajsferšlusu koji ide glatko. Izvrnite ih na naličje i pogledajte međunožje: tu se odmah vidi da li je par šiven da traje ili samo da se proda.",
+  "key": [
+    "Naličje govori više od lica i etikete",
+    "Uvrnuta nogavica često odaje loše krojenu tkaninu",
+    "Cena i poznato ime nisu dokaz kvaliteta"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "gust teksas, svetlo jedva prolazi",
+      "međunožje prošiveno duplo",
+      "pojas ravan, bez talasa",
+      "zakivci stoje čvrsto"
+    ],
+    "bad": [
+      "konac visi sa šavova",
+      "džep od providnog platna",
+      "rajsferšlus zapinje",
+      "nogavica se uvija oko lista"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Provera u pet poteza",
+      "p": ["Za ovo vam ne treba nikakav alat, samo prsti i dnevno svetlo."],
+      "list": [
+        "Izvrnite ih. Ivice tkanine treba da budu opšivene, a konac bez petlji i prekida.",
+        "Uhvatite šav u međunožju sa obe strane i povucite. Ako se vide rupice, brzo će popustiti.",
+        "Gurnite pesnicu u prednji džep. Postava treba da je dovoljno gusta da izdrži ključeve.",
+        "Položite nogavicu na sto. Bočni šav treba da ide pravo ka porubu, bez skretanja napred.",
+        "Povucite rajsferšlus pet puta gore i dole. Mora svaki put da stane na istom mestu."
+      ]
+    },
+    {
+      "h": "Mesta na kojima se štedi",
+      "p": [
+        "Kad proizvođač želi nižu cenu, retko dira ono što se vidi na slici. Uštedi na unutrašnjosti."
+      ],
+      "table": {
+        "head": ["Deo", "Dobro urađeno", "Ušteda koja se oseti"],
+        "rows": [
+          ["Džepna postava", "gusto platno, dubok džep", "tanka postava, probuši se od ključeva"],
+          ["Pojas", "ravan, čvrst, sa više petlji za kaiš", "talasa se posle prvog pranja"],
+          ["Uglovi džepova", "ojačani zakivkom ili gustim bodom", "obični šav koji se para"],
+          ["Porub", "ravan, ujednačen bod", "krivudav, konac se odmotava"]
+        ]
+      }
+    },
+    {
+      "h": "Šta kvalitet nije",
+      "p": [
+        "Cepanje, izbledele fleke i debele prošivene linije su ukras. Svaka rupa je mesto gde je tkanina već oslabljena, pa čist jednobojan par iste gradnje obično ima manje slabih tačaka. Ni strano ime na etiketi nije garancija: isti brend ume da ima različite linije sa različitim teksasom. Ako kupujete preko interneta, tražite sastav, slike izbliza i jasne uslove zamene."
+      ]
+    },
+    {
+      "h": "Kad ih donesete kući",
+      "p": [
+        "Prvo pranje pokaže ono što radnja sakrije. Pre njega zapamtite gde vam porub pada i kako pojas leži. Posle sušenja na vazduhu obucite ih ponovo. Blago skupljanje i malo puštene boje su uobičajeni. Uvrnuta nogavica, talasast pojas ili šav koji se otvorio nisu, i tada se javite prodavcu. Dok proveravate, nemojte skraćivati nogavice, jer skraćen par u većini radnji više ne možete da zamenite."
+      ]
+    },
+    {
+      "h": "I dobar par mora da vam stoji",
+      "p": [
+        "Najbolji šav na svetu puca ako je broj premali. Zato na kraju obavezno čučnite, sedite i podignite koleno. Ako vuče preko butina, pređite na kroj sa više mesta. Za brzu proveru broja služi strana [Moj kroj](/moj-kroj)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako da proverim kvalitet farmerki preko interneta?",
+      "a": "Tražite sastav u procentima, težinu tkanine, fotografije šavova i naličja i rok za zamenu. Prodavac koji na pitanje o teksasu odgovori konkretno obično zna šta prodaje."
+    },
+    {
+      "q": "Da li je šlic na dugmad bolji od rajsferšlusa?",
+      "a": "Nije bolji, samo je drugačiji. Dugme se lako zameni ako otpadne, a rajsferšlus se brže otvara i zatvara. Kod oba je važno da šlic leži ravno i ne zjapi."
+    }
+  ],
+  "related": [
+    "da-li-je-tezi-denim-kvalitetniji",
+    "od-cega-su-napravljene-farmerke",
+    "kako-farmerke-da-izgledaju-skuplje",
+    "koliko-dugo-traju-dobre-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    },
+    {
+      "to": "/proizvodnja",
+      "label": "Naša proizvodnja"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT ili Levi's"
+    }
+  ],
+  "models": "/farmerke-bez-cepanja",
+  "photo": "majice-farmerke",
+  "sources": []
+}

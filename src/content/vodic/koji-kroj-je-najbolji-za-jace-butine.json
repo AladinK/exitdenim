@@ -1,0 +1,102 @@
+{
+  "slug": "koji-kroj-je-najbolji-za-jace-butine",
+  "section": "krojevi",
+  "q": "Koji kroj je najbolji za jače butine?",
+  "title": "Farmerke za jače butine: koji kroj ne steže",
+  "description": "Za jače butine uzmite Regular Slim, Relaxed ili Bootcut. Ako vas steže butina, menjajte kroj, a ne broj, jer veći broj širi i struk.",
+  "answer": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Relaxed, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj.",
+  "key": [
+    "Struk dobar, butina tesna: problem je kroj.",
+    "Struk i butina tesni: treba vam veći broj.",
+    "Zategnut teksas se u međunožju brže troši."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular-slim", "relaxed", "bootcut"],
+    "focus": "regular-slim",
+    "note": "Sva tri kroja imaju više mesta u butini nego Slim."
+  },
+  "blocks": [
+    {
+      "h": "Kroj ili broj: kako da presudite",
+      "p": [
+        "Obucite farmerke, zakopčajte ih i pogledajte gde tačno stežu. Od toga zavisi šta kupujete."
+      ],
+      "table": {
+        "head": ["Šta osećate", "Uzrok", "Rešenje"],
+        "rows": [
+          ["Butina steže, struk je dobar", "kroj je uzak", "isti broj, Regular Slim ili Relaxed"],
+          ["Steže i butina i struk", "broj je mali", "prvi veći broj"],
+          [
+            "Butina je dobra, struk zjapi",
+            "kupili ste preveliki broj",
+            "manji broj u komotnijem kroju"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Regular Slim, Relaxed ili Bootcut",
+      "p": [
+        "Regular Slim je za čoveka koji trenira noge, igra fudbal ili vozi bicikl, a hoće urednu nogavicu za posao i grad. Prostor je u butini, gde i treba, a prema dnu se nogavica blago sužava.",
+        "Relaxed ostaje ravan do dna. Tkanina ne prijanja ni na butinu ni na list, pa je najmirniji za ceo dan u kolima ili na nogama. [Bootcut](/bootcut-farmerke) se od kolena blago širi, pa se butina i dno bolje slažu po širini."
+      ]
+    },
+    {
+      "h": "Zašto preuske farmerke prve puknu",
+      "p": [
+        "Pri hodu se butine taru jedna o drugu. Kad je tkanina zategnuta, svaki korak je dodatno vuče baš u međunožju, gde se sastaju šavovi. Prvo se pojavi svetla, istanjena mrlja, pa tek onda rupa. Detaljnije o tome piše u tekstu [zašto se farmerke cepaju između nogu](/vodic-za-farmerke/zasto-se-farmerke-cepaju-izmedju-nogu)."
+      ],
+      "list": [
+        "Čim vidite istanjeno mesto, odnesite farmerke krojaču da ga ojača iznutra.",
+        "Nosite dva para naizmenično, pa se habanje podeli.",
+        "Ako vam farmerke stalno padaju, rešite pojas: spušteno međunožje se više tare."
+      ]
+    },
+    {
+      "h": "Šta da proverite kad ih obučete",
+      "p": [
+        "Ispred ogledala jače butine deluju dobro i u farmerkama koje će posle pola sata da smetaju. Zato uradite tri stvari: čučnite, zakoračite na visoku stepenicu i sedite sa kolenima razdvojenim kao u kolima. Ako posle toga morate da povlačite nogavicu naniže, tkanina se zakačila za butinu i mesta je premalo. Kad nogavica sama padne na svoje mesto, kroj je dobar."
+      ]
+    },
+    {
+      "h": "Koliko tu pomaže elastin",
+      "p": [
+        "Dva procenta elastina pomažu kad se sagnete ili sednete, jer tkanina malo popusti. To ne pretvara uzak kroj u širok. Ako su vam farmerke tesne dok mirno stojite, tkanina je već zategnuta do kraja i u čučnju nema šta da popusti."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li krojač može da proširi farmerke u butini?",
+      "a": "Retko. U šavovima fabričkih farmerki ima malo viška tkanine, pa se dobije vrlo malo. Sužavanje je lak posao, proširivanje nije, zato kupujte par koji u butini već ima mesta."
+    },
+    {
+      "q": "Koje farmerke su dobre za one koji treniraju noge?",
+      "a": "Regular Slim ako želite uredno dno, Relaxed ako vam i listovi traže mesto. Broj uzmite prema struku. U kalkulatoru možete da označite da imate jače butine, pa predlog kroja to uzima u obzir."
+    }
+  ],
+  "related": [
+    "sta-je-regular-slim",
+    "sta-je-relaxed-kroj",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "zasto-se-farmerke-cepaju-izmedju-nogu"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "model-sedi",
+  "sources": []
+}

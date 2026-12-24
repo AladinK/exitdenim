@@ -1,0 +1,97 @@
+{
+  "slug": "kako-se-placa",
+  "section": "kupovina",
+  "q": "Kako se plaća?",
+  "title": "Plaćanje pouzećem: farmerke bez kartice",
+  "description": "Porudžbinu plaćate gotovinom kuriru kad preuzmete paket. Kartica nije potrebna, ništa se ne plaća unapred, a konačan iznos vidite pre slanja.",
+  "answer": "EXIT farmerke se plaćaju pouzećem: gotovinom, kuriru, u trenutku kad preuzmete paket. Kartice se ne naplaćuju preko sajta i nema uplate unapred. Iznos koji pripremate je onaj uz „Ukupno“ na kasi, bez poštarine i drugih dodataka.",
+  "key": [
+    "Sajt vam nigde ne traži broj kartice ni računa za plaćanje",
+    "Iznos piše iznad dugmeta kojim šaljete porudžbinu",
+    "Ako niste kod kuće, novac ostavite nekome ko jeste"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Poručite na sajtu",
+        "d": "Vidite modele, brojeve i ukupan iznos"
+      },
+      {
+        "t": "Pripremite gotovinu",
+        "d": "Najbolje tačan iznos iz porudžbine"
+      },
+      {
+        "t": "Kurir donosi paket",
+        "d": "Zato upišite telefon na koji se javljate"
+      },
+      {
+        "t": "Platite i preuzmete",
+        "d": "Tek tada dajete novac"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kako to izgleda na vratima",
+      "p": [
+        "Kurir dolazi na adresu iz porudžbine i naplaćuje ukupan iznos. Dobro je da novac odvojite unapred, jer kurir ne mora da ima sitno. Kad poručujete dva ili tri para, spremite iznos za sve zajedno: paket se plaća odjednom.",
+        "U napomeni za kurira možete da upišete sprat, interfon ili vreme kad ste tu."
+      ]
+    },
+    {
+      "h": "Koliko tačno plaćate",
+      "p": ["U zbiru na kasi stoje četiri reda, i svaki možete da proverite pre slanja:"],
+      "table": {
+        "head": ["Red", "Šta znači"],
+        "rows": [
+          ["Cena artikala", "zbir svih pari po pojedinačnoj ceni"],
+          ["Popust", "paket ili točak, ako ga imate"],
+          ["Dostava", "besplatna"],
+          ["Ukupno", "iznos koji dajete kuriru"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto kartica ne prolazi",
+      "p": [
+        "Naplata je napravljena tako da platite tek kad paket vidite, pa na sajtu i ne postoji polje za karticu. Ako vam neko u ime EXIT-a pošalje link za uplatu ili traži broj kartice, nemojte ga unositi. Javite se na broj sa strane [Kontakt](/kontakt) i proverite."
+      ]
+    },
+    {
+      "h": "Šta ako se predomislite posle plaćanja",
+      "p": [
+        "Novac se kod odustanka ne vraća preko kurira, nego uplatom na tekući račun koji navedete u izjavi. Rok za izjavu je 14 dana od prijema, a ceo postupak je u [uslovima kupovine](/uslovi-kupovine#odustanak). Ako je problem samo broj, jednostavnija je [zamena veličine](/vodic-za-farmerke/sta-ako-mi-velicina-ne-odgovara)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li da platim karticom kod kurira?",
+      "a": "Računajte na gotovinu. Uslovi kupovine predviđaju plaćanje gotovinom kuriru, pa nemojte da se oslanjate na to da će imati terminal."
+    },
+    {
+      "q": "Da li se pouzeće posebno naplaćuje?",
+      "a": "Ne. Nema naknade za otkup ni poštarine. Kurir uzima samo iznos koji je u porudžbini označen kao „Ukupno“."
+    }
+  ],
+  "related": [
+    "koliko-kosta-dostava",
+    "kako-da-porucim",
+    "kada-stize-porudzbina",
+    "da-li-su-vase-farmerke-domace"
+  ],
+  "links": [
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi kupovine"
+    },
+    {
+      "to": "/katalog",
+      "label": "Svi modeli"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "model-ravne",
+  "sources": []
+}

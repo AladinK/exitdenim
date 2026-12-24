@@ -1,0 +1,99 @@
+{
+  "slug": "mogu-li-da-vas-pitam-za-savet-pre-kupovine",
+  "section": "kupovina",
+  "q": "Mogu li da vas pitam za savet pre kupovine?",
+  "title": "Savet za broj i kroj farmerki pre kupovine",
+  "description": "Pišite na WhatsApp ili Viber +381 65 371 6716: visina, težina, broj koji nosite i šta vas na farmerkama nervira. Predložićemo broj i kroj.",
+  "answer": "Savet za broj i kroj EXIT farmerki možete da tražite pre kupovine, porukom na WhatsApp ili Viber +381 65 371 6716 ili pozivom. Pošaljite visinu, težinu, broj koji sada nosite i šta vam na tim farmerkama smeta. Na osnovu toga predlažemo broj i kroj.",
+  "key": [
+    "Radnim danom 9–18, subotom 10–14, nedeljom ne radimo",
+    "Slika etikete starih farmerki govori više od centimetara",
+    "Pitanje vas ne obavezuje da kupite"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Građa",
+        "v": "visina i težina",
+        "w": "polazna tačka za broj"
+      },
+      {
+        "k": "Stari par",
+        "v": "brend i broj sa etikete",
+        "w": "pokazuje šta vam već odgovara"
+      },
+      {
+        "k": "Problem",
+        "v": "butine, struk ili dužina",
+        "w": "odlučuje o kroju"
+      },
+      {
+        "k": "Namena",
+        "v": "posao, grad, vožnja",
+        "w": "sužava izbor modela"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Poruka koju možete da prepišete",
+      "p": [
+        "„Visok sam 182, težak 88 kg. Nosim Levi's 34, u struku su dobre, ali me stežu butine kad sednem. Trebaju mi tamne za posao.“",
+        "Iz ovoga se vidi i broj i pravac: struk je pogođen, pa se menja kroj, a ne veličina."
+      ]
+    },
+    {
+      "h": "Šta nam još pomaže",
+      "p": [],
+      "list": [
+        "Link ili šifra modela koji ste gledali, da ne pogađamo.",
+        "Da li volite da farmerke stoje bliže nozi ili komotnije.",
+        "Da li kaiš stežete do kraja ili ga skoro i ne koristite.",
+        "Gde su vam se poslednje farmerke pocepale ili istanjile."
+      ]
+    },
+    {
+      "h": "Kad vam ne treba da čekate odgovor",
+      "p": [
+        "Isti posao radi i sajt. Na strani modela otvorite „Ne znam svoj broj“, a ako niste izabrali ni kroj, krenite od [Pronađi svoj kroj](/moj-kroj). Tamo dobijate broj i modele koji su u njemu na stanju.",
+        "Pišite nam kad se rezultat ne slaže sa brojem koji nosite, ili kad vam je jedna mera izrazita: veliki stomak uz tanke noge, jake butine uz uzak struk."
+      ]
+    },
+    {
+      "h": "Šta ne možemo da procenimo preko poruke",
+      "p": [
+        "Ne možemo da obećamo kako će vam nogavica pasti u dužinu, jer to zavisi od visine, obuće i toga gde nosite pojas. Računajte da će je možda trebati skratiti. Pomoći će vam i strana [kolika treba da bude dužina nogavice](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko brzo odgovarate na poruke?",
+      "a": "Na pitanja odgovaramo u roku od 24 sata. Nedeljom ne radimo, pa ako pišete preko vikenda, odgovor očekujte u ponedeljak."
+    },
+    {
+      "q": "Mogu li da pošaljem sliku na kojoj nosim stare farmerke?",
+      "a": "Možete, ali nije potrebno. Ako šaljete, dovoljno je od pojasa nadole, spreda i sa strane, da se vidi gde zateže."
+    }
+  ],
+  "related": [
+    "koje-velicine-imate",
+    "kako-da-porucim",
+    "koji-kroj-farmerki-da-odaberem",
+    "kako-da-znam-da-mi-je-kroj-preuzak"
+  ],
+  "links": [
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj kroj"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Kontakt i radno vreme"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "majice-farmerke",
+  "sources": []
+}

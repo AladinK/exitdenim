@@ -1,0 +1,101 @@
+{
+  "slug": "sta-znace-brojevi-31-32-33-na-farmerkama",
+  "section": "velicine",
+  "q": "Šta znače brojevi 31, 32, 33 na farmerkama?",
+  "title": "Šta znače brojevi 31, 32, 33 na farmerkama",
+  "description": "Brojevi 31, 32 i 33 na farmerkama su oznaka struka u inčima, ista kao W na Levi's etiketi. Inč je 2,54 cm. Drugi broj, L, označava dužinu nogavice.",
+  "answer": "Brojevi 31, 32 i 33 na farmerkama označavaju veličinu struka u inčima. To je isti podatak koji na etiketi stoji uz slovo W, od engleske reči za struk (waist). Ako postoji i drugi broj, uz slovo L, on govori koliko je dugačka nogavica.",
+  "key": [
+    "Jedan inč ima 2,54 cm, pa je korak između brojeva oko dva i po santimetra",
+    "Od broja 34 naviše EXIT ide na svaka dva: 34, 36, 38, 40",
+    "Oznaka 32/34 znači struk 32 i dužina 34, uvek tim redom"
+  ],
+  "visual": {
+    "kind": "sizes",
+    "focus": ["31", "32", "33"],
+    "note": "Brojevi koje EXIT šije. Prate Levi's W."
+  },
+  "blocks": [
+    {
+      "h": "Kako se čita etiketa",
+      "p": [
+        "Etiketu tražite sa unutrašnje strane pojasa, a kod mnogih marki isti brojevi stoje i na kožnoj ili kartonskoj oznaci pozadi. Kod starijih farmerki koje je neko već skraćivao, broj uz L više ne važi, a broj uz W i dalje važi.",
+        "Levi's objašnjava da W stoji za struk, a L za dužinu nogavice. Par 32x32 je zato struk 32 i unutrašnja dužina 32 inča. Neki proizvođači pišu isto sa kosom crtom, a neki samo prvi broj, jer model prave u jednoj dužini."
+      ],
+      "list": [
+        "W33 L34: struk 33, nogavica 34 inča.",
+        "33/34: isto, samo bez slova.",
+        "Samo 33: dužina nije ponuđena na izbor, pa je pogledajte u opisu modela."
+      ]
+    },
+    {
+      "h": "Koliko je to u santimetrima",
+      "p": [
+        "Preračun je čista matematika: broj puta 2,54. Tabela pokazuje šta oznaka znači na papiru. To nije mera pojasa EXIT farmerki, niti uputstvo da se opašete metrom i nađete svoj red."
+      ],
+      "table": {
+        "head": ["Broj", "Oznaka u cm"],
+        "rows": [
+          ["31", "78,7"],
+          ["32", "81,3"],
+          ["33", "83,8"],
+          ["34", "86,4"],
+          ["36", "91,4"],
+          ["38", "96,5"],
+          ["40", "101,6"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto vaš struk nije isti kao broj",
+      "p": [
+        "Metar oko tela i broj na pantalonama retko se poklope, jer se struk tela meri više nego što farmerke stoje, a pojas gotovog para ume da bude širi od oznake. Muškarac koji nosi 34 lako izmeri i 90 i više santimetara oko stomaka. Zato se veličina prenosi sa farmerki na farmerke, a [merenje struka metrom](/vodic-za-farmerke/da-li-da-biram-broj-po-obimu-struka-u-centimetrima) vodi na pogrešan broj."
+      ]
+    },
+    {
+      "h": "Šta kad vašeg broja nema u nizu",
+      "p": [
+        "EXIT šije 31, 32, 33, 34, 36, 38 i 40. Posle 34 nema neparnih brojeva. Ko na drugim farmerkama nosi 35, 37 ili 39, bira susedni broj prema kroju: uz uže krojeve veći, a kod komotnijih postoji izbor. Uporedni pregled je na strani [EXIT ili Levi's](/exit-ili-levis).",
+        "Preskakanje neparnih brojeva posle 34 je uobičajeno i kod drugih proizvođača. Zato tu proba više znači nego kod manjih brojeva, gde je korak upola kraći."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Šta znači slovo L na farmerkama?",
+      "a": "L je skraćenica za dužinu (length), izmerenu po unutrašnjem šavu, od međunožja do dna nogavice, u inčima. L32 je oko 81 cm, a L34 oko 86 cm."
+    },
+    {
+      "q": "Da li je broj 32 isto što i veličina M?",
+      "a": "Nema zvaničnog pretvaranja. Slovne veličine obuhvataju po dva ili više brojeva farmerki, pa jedan proizvođač 32 računa kao S, a drugi kao M. Kad postoji broj struka, držite se njega."
+    },
+    {
+      "q": "Koliko santimetara ima između 33 i 34?",
+      "a": "Po oznaci jedan inč, odnosno oko 2,5 cm u obimu pojasa. Između 34 i 36 je dvostruko više, oko 5 cm, pa se razlika na probi jasno oseti."
+    }
+  ],
+  "related": [
+    "da-li-da-biram-broj-po-obimu-struka-u-centimetrima",
+    "kako-da-izmerim-duzinu-nogavice",
+    "da-li-su-velicine-iste-kod-svih-brendova",
+    "koje-velicine-imate"
+  ],
+  "links": [
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT i Levi's brojevi"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "police-pantalone",
+  "sources": [
+    {
+      "name": "Levi's: How to Measure Jeans",
+      "url": "https://www.levi.com/GB/en_GB/blog/article/how-to-measure-jeans"
+    }
+  ]
+}

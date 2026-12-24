@@ -1,0 +1,117 @@
+{
+  "slug": "kako-nositi-chino-pantalone",
+  "section": "stil",
+  "q": "Kako nositi chino pantalone?",
+  "title": "Kako nositi muške chino pantalone",
+  "description": "Teget ili bež chino nosite uz košulju i mokasine za posao, a uz polo majicu i bele patike vikendom. Boje, obuća i dužina nogavice objašnjeni redom.",
+  "answer": "Chino pantalone nosite uz košulju, kožni kaiš i mokasine ili derbi cipele za posao, a uz polo ili jednobojnu majicu i bele patike vikendom. Teget i bež su najkorisnije boje. Chino je korak uredniji od farmerki i korak opušteniji od pantalona za odelo.",
+  "key": [
+    "Teget chino zamenjuje i farmerke i tamne pantalone",
+    "Bež traži tamniji gornji deo",
+    "Peglana ivica ga vuče ka poslu, bez nje je za vikend"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Košulja",
+        "v": "svetloplava ili bela",
+        "w": "uredna uz svaku boju chino platna"
+      },
+      {
+        "k": "Chino",
+        "v": "teget ili bež",
+        "w": "jedan za posao, drugi za leto"
+      },
+      {
+        "k": "Kaiš",
+        "v": "braon koža, mat",
+        "w": "povezuje sa cipelama"
+      },
+      {
+        "k": "Obuća",
+        "v": "mokasine ili derbi",
+        "w": "urednije od patika"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kombinacije po boji",
+      "p": [
+        "Chino je gladak i jednobojan, bez nijansi kakve ima teksas. Zato boje gore i dole moraju jasnije da se razlikuju."
+      ],
+      "table": {
+        "head": ["Chino", "Gornji deo", "Cipele ili patike"],
+        "rows": [
+          ["Bež", "teget, svetloplava, tamnozelena", "braon koža, bele patike"],
+          ["Teget", "bela, siva, svetloplava", "tamnobraon, bele patike"],
+          ["Maslinast", "bela, teget, crna", "braon koža, bele patike"],
+          ["Siv", "teget, bela, bordo", "crna ili tamnobraon koža"]
+        ]
+      }
+    },
+    {
+      "h": "Za posao",
+      "p": ["Ako firma ne traži odelo, chino rešava većinu radnih dana."],
+      "list": [
+        "Sastanak: teget chino, bela košulja, siv sako, tamnobraon cipele.",
+        "Običan dan: siv chino, svetloplava košulja, tanak teget džemper.",
+        "Petak: bež chino, teget polo, bele kožne patike.",
+        "Put na teren: maslinast chino i flanelska košulja, uz čizme."
+      ]
+    },
+    {
+      "h": "Za slavu, krštenje i leto",
+      "p": [
+        "Na letnjem krštenju ili ručku bež chino uz belu lanenu košulju i mokasine deluje svečano, a lakši je od teksasa. Za večernju priliku uzmite teget, jer se na svetlom platnu vidi svaka kap vina.",
+        "Majica ispod košulje treba da bude bela i sa dubljim izrezom, da ne viri kad otkopčate gornje dugme."
+      ]
+    },
+    {
+      "h": "Gde chino najčešće zakaže",
+      "p": [
+        "Prednji džepovi su kosi i na uskom kroju umeju da zjape. To je znak da je pretesno preko kukova, pa probajte veći broj ili opušteniji model. Druga greška je gomila stvari u džepovima: tanje platno pokaže obris telefona jasnije od teksasa. Treća je dužina. Chino lepše stoji sa jednim blagim naborom ili bez njega. Ako birate između dva materijala, pomoći će vam poređenje [chino i farmerki](/vodic-za-farmerke/sta-je-razlika-izmedju-chino-i-farmerki)."
+      ]
+    },
+    {
+      "h": "Peglanje i utisak",
+      "p": [
+        "Chino se gužva više od teksasa, naročito iza kolena i na preklopu kuka posle vožnje. Za posao ga ispeglajte dok je još malo vlažan, a u autu sako okačite umesto da sedite na njemu. Ispeglana ivica napred daje strožiji izgled i ide uz kožne cipele. Uz patike je preskočite, jer tada izgleda kao polovina odela. Ako nemate peglu na putu, okačite pantalone u kupatilo dok se tuširate: para opusti sitnije nabore."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li chino ide uz patike?",
+      "a": "Ide, uz niske kožne ili platnene patike u beloj, sivoj ili teget boji. Uz krupne trkačke patike glatko platno izgleda kao da ste krenuli na trening u pantalonama za posao."
+    },
+    {
+      "q": "Koje cipele idu uz bež chino pantalone?",
+      "a": "Braon u svim nijansama, od konjaka do tamnobraon, i prevrnuta koža. Crne cipele prave preoštar rez na svetlom platnu. Vikendom su bele patike najjednostavnije."
+    },
+    {
+      "q": "Mogu li se chino pantalone zavrnuti?",
+      "a": "Mogu, leti i uz patike ili mokasine: dva uska preklopa od oko 2 cm. Za sastanak i svečanost ih spustite. Ako ih stalno zavrćete zato što su duge, bolje ih je skratiti kod krojača."
+    }
+  ],
+  "related": [
+    "sta-su-chino-pantalone",
+    "sta-je-razlika-izmedju-chino-i-farmerki",
+    "koji-kroj-da-izaberem-za-posao",
+    "da-li-farmerke-idu-na-svadbu-ili-svecanost"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/chino",
+  "photo": "chino-kombinacija",
+  "sources": []
+}

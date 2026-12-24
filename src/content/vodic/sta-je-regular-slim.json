@@ -1,0 +1,93 @@
+{
+  "slug": "sta-je-regular-slim",
+  "section": "krojevi",
+  "q": "Šta je Regular Slim?",
+  "title": "Regular Slim kroj: šta je i kome stoji",
+  "description": "Regular Slim ima više mesta u butini i sedištu od Slim kroja, a nogavica se sužava ka dnu. Dobar je izbor za posao i svaki dan.",
+  "answer": "Regular Slim je kroj farmerki između ravnog i uskog: u butini i sedištu ostavlja prostor za sedenje i korak, a od kolena se nogavica blago sužava ka dnu. Odgovara prosečnoj i atletskoj građi i muškarcima koji ne vole ni pripijeno ni široko.",
+  "key": [
+    "Gornji deo je bliži ravnom kroju, donji uskom",
+    "Po opisu je najbliži modelu Levi's 502 Taper",
+    "Sa košuljom izgleda uredno, sa duksom ne deluje usko"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["slim", "regular-slim", "relaxed"],
+    "focus": "regular-slim",
+    "note": "Butina slobodnija nego kod Slim kroja, dno uže nego kod Relaxed."
+  },
+  "blocks": [
+    {
+      "h": "Šta je „regular“, a šta „slim“ u ovom kroju",
+      "p": [
+        "Prva reč opisuje gornji deo, druga donji. U sedištu i butini tkanina ima lufta, pa kad čučnete ne vuče preko prepona. Ispod kolena se nogavica sužava prema članku i zato ne leprša dok hodate. Prelaz je postepen: ako na kolenu vidite oštar prelom, to je drugačiji, jače sužen kroj."
+      ]
+    },
+    {
+      "h": "Poređenje sa susednim krojevima",
+      "p": ["Razlika se najbrže oseti u ove četiri situacije:"],
+      "table": {
+        "head": ["", "Slim", "Regular Slim", "Relaxed"],
+        "rows": [
+          ["Sedenje u kolima", "zategnuto", "slobodno", "vrlo slobodno"],
+          ["Hod", "tkanina prati nogu", "blago klizi", "njiše se"],
+          ["Košulja i sako", "da", "da", "samo ležerno"],
+          ["Krupne patike", "teže", "mogu", "najbolje"]
+        ]
+      }
+    },
+    {
+      "h": "Kome ga preporučujemo prvo",
+      "p": ["Ako ne znate odakle da počnete, počnite odavde. Najviše koristi imaju:"],
+      "list": [
+        "muškarci čije su butine jače od listova, na primer oni koji igraju fudbal ili dižu tegove",
+        "oni koji iste farmerke nose na posao i posle posla",
+        "oni kojima je Slim tesan, a u ravnoj nogavici se osećaju izgubljeno"
+      ]
+    },
+    {
+      "h": "Kako da proverite da vam dobro leži",
+      "p": [
+        "Obucite ih, zakopčajte i hodajte po stanu nekoliko minuta. Zatim pogledajte redom od gore ka dole.",
+        "Pojas treba da miruje kad sednete. Sedište ne sme da visi, ali ni da se useca. Na butini tkanina treba da se pomera slobodno, a ispod kolena da se približi nozi bez hvatanja za list. Na kraju pogledajte dno: kod suženog kroja mali višak dužine se zadrži na jeziku patike i ne smeta, a veći napravi nabore jedan iznad drugog. Tada je potreban krojač.",
+        "Ako je sve dobro osim butine, sledeći na redu je Relaxed u istom broju, a ne Regular Slim u većem."
+      ]
+    },
+    {
+      "h": "Kada treba preskočiti Regular Slim",
+      "p": [
+        "Ako su vam i listovi jaki, suženo dno ume da se zakači za list i da ostane gore kad ustanete. Tada je mirnija [ravna nogavica](/relaxed-farmerke). Isto važi za čizme sa širokom sarom: preko njih lepše pada Bootcut.",
+        "Ako se dvoumite oko broja, imajte na umu da slobodna butina ne pomaže kad je struk premali."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je Regular Slim isto što i Slim Straight?",
+      "a": "Slično je, ali nije isto. Slim Straight obično znači užu butinu i pravo dno, dok Regular Slim ima slobodniju butinu i dno koje se sužava. Pošto brendovi nazive koriste po svom, uporedite oblik nogavice na slici."
+    },
+    {
+      "q": "Da li Regular Slim može uz čizme?",
+      "a": "Može uz niže i uže čizme, kad nogavica stane oko sare ili legne tik iznad nje. Za kaubojske i radne čizme sa širokom sarom dno je usko i pravi nabore, pa je Bootcut praktičniji."
+    }
+  ],
+  "related": [
+    "sta-je-slim-fit",
+    "sta-je-tapered-fit",
+    "koji-kroj-je-najbolji-za-jace-butine",
+    "da-li-farmerke-idu-uz-sako"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "model-kosulja",
+  "sources": []
+}

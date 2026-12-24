@@ -1,0 +1,117 @@
+{
+  "slug": "od-cega-su-napravljene-farmerke",
+  "section": "materijal",
+  "q": "Od čega su napravljene farmerke?",
+  "title": "Od čega se prave farmerke: sastav i materijal",
+  "description": "Farmerke se prave od teksasa, čvrste pamučne tkanine kosog tkanja. Najčešće je to skoro čist pamuk sa 1–3% elastina, ponekad i uz poliester.",
+  "answer": "Farmerke su napravljene od teksasa (denima), guste pamučne tkanine kosog tkanja. Klasične su od 100% pamuka, a većina današnjih ima i 1–3% elastina da bi popustile pri sedenju. Kod EXIT-a je najčešći sastav 98% pamuk i 2% elastin, a tačan podatak piše uz svaki model.",
+  "key": [
+    "Osnova je obično plava, a potka bela, zato je naličje svetlije",
+    "Sastav sa etikete ne govori ništa o debljini tkanine",
+    "Džepovi se šiju od drugog, tanjeg platna"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "98%",
+        "small": "pamuk, u većini EXIT farmerki"
+      },
+      {
+        "big": "2%",
+        "small": "elastin, da tkanina popusti i vrati se"
+      },
+      {
+        "big": "12 oz",
+        "small": "približna težina tog teksasa"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta koje vlakno radi",
+      "p": [
+        "Na ušivenoj etiketi vlakna su poređana po udelu, od najvećeg ka najmanjem. Svako menja ponašanje pantalona na nozi."
+      ],
+      "table": {
+        "head": ["Vlakno", "Šta donosi", "Na šta da pazite"],
+        "rows": [
+          [
+            "Pamuk",
+            "čvrstinu, upijanje znoja, izgled pravog teksasa",
+            "sporo se suši, može malo da se skupi"
+          ],
+          ["Elastin", "popuštanje pri čučnju i vraćanje oblika", "smeta mu visoka temperatura"],
+          [
+            "Poliester",
+            "manje gužvanja, brže sušenje",
+            "slabije upija znoj, uz veći udeo gubi izgled teksasa"
+          ],
+          ["Viskoza ili liocel", "mekši pad i lakši osećaj", "viskoza je slabija dok je mokra"]
+        ]
+      }
+    },
+    {
+      "h": "100% pamuk ili pamuk sa elastinom",
+      "p": [
+        "Čist pamuk je u početku krut i traži nekoliko nošenja da se prilagodi telu. Ko voli stari, tvrdi teksas i širi kroj, biće zadovoljan. Ko dan provodi u kolima ili za stolom, lakše će se navići na mešavinu sa malo elastina. Šta tačno rade ta dva procenta, objašnjeno je na strani [zašto elastin u farmerkama](/vodic-za-farmerke/zasto-elastin-u-farmerkama)."
+      ]
+    },
+    {
+      "h": "Delovi koje niko ne gleda, a prvi popuste",
+      "p": ["Tkanina je samo jedan deo pantalona. Kad ih držite u ruci, proverite i ovo:"],
+      "list": [
+        "Džepna postava: tanko platno se probuši od ključeva mnogo pre nego što teksas popusti.",
+        "Konac: na nosećim šavovima treba da bude deblji od običnog konca za košulju.",
+        "Rajsferšlus: zubci treba da idu glatko, bez zapinjanja na dnu šlica.",
+        "Dugme i zakivci: ne smeju da se klimaju ni da grebu kožu sa unutrašnje strane."
+      ]
+    },
+    {
+      "h": "Zašto se dva para istog sastava ponašaju različito",
+      "p": [
+        "Teksas prolazi kroz pranje i završnu obradu i tek tada dobije konačan osećaj pod rukom. Tkanina koja je duže prana biće mekša i svetlija. Ona koja je samo isprana ostaje tamnija i čvršća. Crna i siva boja takođe menjaju utisak, jer se kod njih ponekad boji i potka, pa ni naličje nije belo. Zato model koji vam je legao u plavoj ne mora na dodir da bude isti u crnoj."
+      ]
+    },
+    {
+      "h": "Šta etiketa ne kaže",
+      "p": [
+        "Dva para mogu da imaju isti sastav, a da jedan bude dvostruko deblji. Zato uz procente tražite i težinu tkanine u uncama. Ako je nema, uhvatite nogavicu između prstiju: teksas treba da pruži otpor kad ga savijete, a ne da se složi kao maramica."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su farmerke od 100% pamuka bolje?",
+      "a": "Nisu bolje, drugačije su. Tvrđe su na početku i manje popuštaju, ali zato nemaju elastin koji s godinama slabi. Za širok kroj su dobar izbor, a za uži kroj malo elastina znači mnogo pri sedenju."
+    },
+    {
+      "q": "Da li postoje farmerke bez poliestera?",
+      "a": "Postoje. Tražite na etiketi samo pamuk ili pamuk i elastin. Poliester mora da bude naveden u sirovinskom sastavu, pa je dovoljno da pročitate ušivenu etiketu ili opis modela."
+    }
+  ],
+  "related": [
+    "sta-je-teksas-a-sta-denim",
+    "zasto-elastin-u-farmerkama",
+    "kako-prepoznati-kvalitetne-farmerke",
+    "na-kojoj-temperaturi-prati-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve muške farmerke"
+    },
+    {
+      "to": "/proizvodnja",
+      "label": "Kako ih pravimo"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "polica",
+  "sources": [
+    {
+      "name": "Wikipedia: Denim",
+      "url": "https://en.wikipedia.org/wiki/Denim"
+    }
+  ]
+}

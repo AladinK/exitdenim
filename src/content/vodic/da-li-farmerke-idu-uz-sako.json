@@ -1,0 +1,125 @@
+{
+  "slug": "da-li-farmerke-idu-uz-sako",
+  "section": "stil",
+  "q": "Da li farmerke idu uz sako?",
+  "title": "Da li farmerke idu uz sako i kako ih spojiti",
+  "description": "Farmerke idu uz sako ako su tamne, jednobojne i u Regular Slim ili ravnom kroju. Uz tamnoplave uzmite siv ili braon sako, košulju i kožne cipele.",
+  "answer": "Farmerke idu uz sako kada su tamnoplave ili crne, bez cepanja i izbeljenih šara, u Regular Slim ili ravnom kroju. Birajte mekši sako vidljive teksture, siv ili braon, a ne gornji deo sjajnog odela. Dodajte košulju, kožni kaiš i kožne cipele.",
+  "key": [
+    "Sako sa teksturom se slaže sa teksasom, sjajan ne",
+    "Siv sako je najlakši prvi izbor uz tamnoplave",
+    "Donja ivica sakoa pokriva veći deo zadnjice"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Farmerke",
+        "v": "tamnoplave Regular Slim",
+        "w": "mirna boja, mesta u butini kad sedite"
+      },
+      {
+        "k": "Sako",
+        "v": "siv, mekan, bez sjaja",
+        "w": "jasno se odvaja od plavog"
+      },
+      {
+        "k": "Košulja",
+        "v": "bela ili svetloplava",
+        "w": "otvoren okovratnik, bez kravate"
+      },
+      {
+        "k": "Kaiš i cipele",
+        "v": "tamnobraon koža",
+        "w": "topla boja uz hladnu plavu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto Regular Slim, a ne najuži kroj",
+      "p": [
+        "Sako ima širinu u ramenima i stoji malo odvojen od tela. Ispod njega uska nogavica pravi oblik levka: širok vrh, tanke noge. Regular Slim i ravna nogavica nastavljaju liniju sakoa. Uz to se u sakou obično sedi, na sastanku ili za stolom, pa mesto u butini zaista zatreba. Slim ima smisla samo kod uže građe i kraćeg, uže krojenog sakoa.",
+        "Važna je i dužina sakoa. Prekratak model ostavi zadnje džepove otkrivene i podseća na jaknu, a predug skrati noge."
+      ]
+    },
+    {
+      "h": "Koji sako uz koju boju farmerki",
+      "p": [
+        "Najteži spoj je teget sako na tamnoplavom teksasu. Dve bliske plave izgledaju kao odelo kome su se zagubile prave pantalone.",
+        "Crne farmerke i crn sako idu zajedno samo ako se tkanine vidno razlikuju, na primer gladak teksas i vuna sa krupnijim tkanjem."
+      ],
+      "table": {
+        "head": ["Farmerke", "Sako", "Košulja"],
+        "rows": [
+          ["Tamnoplave", "siv, braon, maslinast", "bela, svetloplava"],
+          ["Crne", "siv, crn sa teksturom, kamel", "bela, siva, crna"],
+          ["Sive", "teget, crn", "bela, svetloplava"]
+        ]
+      }
+    },
+    {
+      "h": "Sako od odela najčešće ne prolazi",
+      "p": [
+        "Sako iz kompleta je gladak, često blago sjajan i sa jako punjenim ramenom. Pored teksasa se vidi da mu fale njegove pantalone. Drugi problem je praktičan: ako sako nosite i čistite bez pantalona, delovi odela vremenom više nisu iste nijanse.",
+        "Za farmerke tražite tvid, flanel, krupnije tkan pamuk ili vunu, sa mekšim ramenom i našivenim džepovima."
+      ]
+    },
+    {
+      "h": "Provera pred ogledalom",
+      "p": [
+        "Obucite sve i zakopčajte gornje dugme sakoa. Kad proverite kako stoji, otkopčajte ga i sedite na stolicu, da vidite zatežu li farmerke.",
+        "Prošetajte nekoliko koraka. Ako sako ode u stranu, nešto teško je ostalo u džepu."
+      ],
+      "list": [
+        "Sako ne sme da se zategne u obliku slova X oko dugmeta.",
+        "Košulja ostaje u pantalonama kad podignete ruke.",
+        "Nogavica ima najviše jedan plitak nabor na cipeli.",
+        "U prednjim džepovima nema ključeva ni telefona, jer se ispod sakoa vidi svaka izbočina."
+      ]
+    },
+    {
+      "h": "Kad je bolje obući nešto drugo",
+      "p": [
+        "Za sud, sahranu, banku sa strogim pravilima ili prvi razgovor za posao u firmi koju ne poznajete, sigurnije je odelo ili bar [chino](/chino) sa sakoom. Za svadbu pogledajte [poseban odgovor](/vodic-za-farmerke/da-li-farmerke-idu-na-svadbu-ili-svecanost)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Može li majica ispod sakoa uz farmerke?",
+      "a": "Može za večeru ili grad. Uzmite gustu belu, sivu ili crnu majicu bez natpisa, sa užim okruglim izrezom. Tanka ili razvučena majica ispod sakoa izgleda kao potkošulja."
+    },
+    {
+      "q": "Da li kravata ide uz farmerke i sako?",
+      "a": "Ide retko i samo pletena ili vunena, mat, uz tamne farmerke. Sjajna svilena kravata vuče ka odelu, pa teksas onda izgleda kao greška. Otkopčano gornje dugme je lakše rešenje."
+    },
+    {
+      "q": "Da li patike idu uz sako i farmerke?",
+      "a": "Idu bele ili crne kožne patike, čiste i bez krupnog logotipa, ako prilika nije zvanična. Uz sportsku mrežastu patiku sako gubi smisao."
+    }
+  ],
+  "related": [
+    "koji-kroj-da-izaberem-za-posao",
+    "koje-cipele-idu-uz-farmerke",
+    "da-li-farmerke-idu-na-svadbu-ili-svecanost",
+    "sta-je-regular-slim"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "sako",
+  "sources": []
+}

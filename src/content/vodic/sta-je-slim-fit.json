@@ -1,0 +1,95 @@
+{
+  "slug": "sta-je-slim-fit",
+  "section": "krojevi",
+  "q": "Šta je Slim Fit?",
+  "title": "Šta je Slim Fit kod muških farmerki",
+  "description": "Slim Fit je uzak kroj koji prati butinu i list i sužava se ka dnu, ali ne sme da steže. Najbolje leži muškarcima uže građe.",
+  "answer": "Slim Fit je uzak kroj farmerki koji prati liniju butine i lista i sužava se ka dnu, ali se ne lepi za nogu kao Skinny. Najbolje leži muškarcima uže građe i onima koji namerno traže užu siluetu. Za jače butine prvo probajte Regular Slim.",
+  "key": [
+    "Reč Slim opisuje širinu nogavice, a ne visinu struka",
+    "Mali procenat elastina ovde znači više nego kod širih krojeva",
+    "Između dva broja u Slim kroju uzmite veći"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["skinny", "slim", "regular-slim"],
+    "focus": "slim",
+    "note": "Slim je u sredini: uži od Regular Slim, slobodniji od Skinny."
+  },
+  "blocks": [
+    {
+      "h": "Gde je Slim uzak, a gde nije",
+      "p": [
+        "Slim je sužen celom nogom: butina, koleno i list imaju malo slobodnog prostora. U struku ne bi trebalo da bude tešnji od drugih krojeva istog broja. Ako vas u Slim modelu steže pojas, problem je broj. Ako je pojas dobar, a butina zategnuta, problem je kroj."
+      ]
+    },
+    {
+      "h": "Kome Slim odgovara",
+      "p": [
+        "Kroj je zahvalan kad noga nema mnogo obima, jer tkanina ne visi. Manje je praktičan ako dugo vozite, radite u čučnju ili trenirate noge."
+      ],
+      "table": {
+        "head": ["Situacija", "Slim", "Šta da uzmete"],
+        "rows": [
+          ["Uža građa, volite pripijeniju nogavicu", "dobar izbor", "Slim"],
+          ["Prosečna građa, ceo dan na nogama", "moguć", "Regular Slim"],
+          ["Jače butine", "obično tesan", "Regular Slim ili Relaxed"],
+          ["Čizme ispod nogavice", "dno je usko", "Bootcut"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da prepoznate dobar Slim na sebi",
+      "p": [
+        "Stanite opušteno i prstima uhvatite tkaninu na sredini butine. Treba da se odvoji od noge, a da ne uštinete kožu. Posle toga proverite još tri stvari:"
+      ],
+      "list": [
+        "Džepovi leže ravno i ne otvaraju se u stranu.",
+        "Napred, od međunožja ka butinama, nema oštrih zategnutih linija.",
+        "Kad ustanete sa stolice, nogavica sama padne preko lista i ne ostane zaglavljena."
+      ]
+    },
+    {
+      "h": "Šta ako steže samo kad sednete",
+      "p": [
+        "Blago zatezanje na kolenu je normalno kod uskog kroja. Zatezanje preko butine i u preponama nije, jer se baš tu tkanina najviše troši. Tada nemojte čekati da se farmerke „razgaze“. Elastin popusti malo, ali ne pravi novi prostor. Pređite na [Regular Slim](/regular-slim-farmerke) u istom broju ili pogledajte [ostale znake da je kroj preuzak](/vodic-za-farmerke/kako-da-znam-da-mi-je-kroj-preuzak)."
+      ]
+    },
+    {
+      "h": "Slim u različitim bojama i tkaninama",
+      "p": [
+        "Uzak kroj pokazuje sve što je na tkanini. Jaka posvetljenja na butini ističu njen oblik, a ujednačena tamna boja ga smiruje. Zato je prvi Slim par najlakše nositi u crnoj ili tamnoplavoj.",
+        "Pogledajte i sastav. Teksas sa oko 2% elastina prati koleno dok hodate, a posle pranja uglavnom vrati oblik. Isti kroj od čistog pamuka je tvrđi i treba mu više nošenja da omekša. U uskoj nogavici se i višak dužine ponaša drugačije: ne pada na patiku, nego se skuplja oko članka kao spala čarapa. Dva ili tri takva nabora su znak za skraćivanje."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koji EXIT kroj odgovara Levi's modelima 511 i 512?",
+      "a": "Po opisu kroja najbliži je Slim: uzak, prati nogu i sužava se ka dnu. Broj uzimate isti, znači ko nosi W33 bira 33. Ako vam je 511 bio tesan u butini, preskočite Slim i probajte Regular Slim."
+    },
+    {
+      "q": "Koje patike idu uz Slim farmerke?",
+      "a": "Niski modeli sa tanjim đonom, jer je dno nogavice usko i leže na jezik patike. Vrlo krupne patike uz usko dno izgledaju još veće. Ako baš njih nosite, prirodnije će stajati Regular Slim ili Relaxed."
+    }
+  ],
+  "related": [
+    "koja-je-razlika-izmedju-slim-i-skinny",
+    "sta-je-regular-slim",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "zasto-elastin-u-farmerkama"
+  ],
+  "links": [
+    {
+      "to": "/slim-farmerke",
+      "label": "Slim farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim, malo više mesta"
+    }
+  ],
+  "models": "/slim-farmerke",
+  "photo": "crne-majica",
+  "sources": []
+}

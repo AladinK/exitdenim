@@ -1,0 +1,128 @@
+{
+  "slug": "kako-odrzavati-farmerke",
+  "section": "odrzavanje",
+  "q": "Kako održavati farmerke?",
+  "title": "Održavanje farmerki: pranje, sušenje, čuvanje",
+  "description": "Farmerke perite tek kad treba, na naličje, na 30 °C ili hladnije, pa sušite na vazduhu. Između pranja ih provetrite i očistite samo zaprljano mesto.",
+  "answer": "Farmerke se održavaju tako što se peru ređe, izvrnute na naličje, na 30 °C ili hladnije, sa blagim deterdžentom, i suše na vazduhu. Između pranja je dovoljno da ih provetrite i očistite samo mesto koje je prljavo. Etiketa u pojasu uvek ima prednost nad opštim savetom.",
+  "key": [
+    "Najviše štete prave vrelina, trenje i previše deterdženta",
+    "Sitnu fleku skinite krpom, bez pranja celog para",
+    "Šav koji je popustio zašijte pre sledećeg pranja"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Provetrite posle nošenja",
+        "d": "preko noći na vešalici ili stolici"
+      },
+      {
+        "t": "Očistite samo fleku",
+        "d": "vlažna krpa i malo blagog sapuna"
+      },
+      {
+        "t": "Izvrnite na naličje",
+        "d": "habanje ide na unutrašnju stranu"
+      },
+      {
+        "t": "Perite na 30 °C ili hladnije",
+        "d": "blag program, slične boje"
+      },
+      {
+        "t": "Sušite na vazduhu",
+        "d": "bez radijatora i jakog sunca"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta farmerke zaista troši",
+      "p": [
+        "Teksas je jak materijal i jedno pranje mu ne može ništa. Troši ga ono što se ponavlja: vruća voda, pun bubanj u kome se tkanina tare sama o sebe i vreo vazduh posle toga. Boja strada prva, elastin drugi, a pamuk poslednji.",
+        "Zato je pola održavanja u tome da se pranje preskoči kad nije potrebno. Levi's savetuje pranje otprilike na svakih 10 nošenja, a za sitne fleke vlažnu krpu, meku četku i blag sapun. Koliko to znači za vas, zavisi od posla i vremena, pa smo o tome pisali posebno: [koliko često prati farmerke](/vodic-za-farmerke/koliko-cesto-treba-prati-farmerke)."
+      ]
+    },
+    {
+      "h": "Raspored koji je lako držati",
+      "p": [],
+      "table": {
+        "head": ["Kada", "Šta uraditi", "Zašto"],
+        "rows": [
+          [
+            "Posle svakog nošenja",
+            "ispraznite džepove i okačite da se provetre",
+            "vlaga i miris izađu, džepovi se ne razvlače"
+          ],
+          ["Kad kapne nešto", "tapkajte vlažnom krpom", "fleka ne stigne da se osuši"],
+          [
+            "Kad su stvarno prljave",
+            "pranje na naličje, 30 °C ili hladnije",
+            "manje trenja po licu tkanine"
+          ],
+          [
+            "Jednom u sezoni",
+            "pregledajte međunožje, porub i dugmad",
+            "mala popravka je jeftinija od velike"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Pregled koji skoro niko ne radi",
+      "p": [
+        "Okrenite farmerke na naličje i podignite ih prema prozoru. Ako kroz međunožje prolazi više svetla nego kroz butinu pored, tkanina se tu istanjila i vreme je za krojača, pre nego što se otvori rupa.",
+        "Isto važi za porub koji se zapeo za petu i za dugme koje se klati. Konac odsecite makazama, nemojte ga vući, jer se štep para dalje.",
+        "Dok ste kod pojasa, pročitajte i etiketu. Ako je izbledela, zapišite znakove u telefon dok se još vide."
+      ]
+    },
+    {
+      "h": "Četiri navike koje skraćuju vek",
+      "p": [],
+      "list": [
+        "Pranje posle svakog oblačenja, i kad su čiste.",
+        "Sušenje na vrelom radijatoru: tkanina se ukruti, a elastin trpi.",
+        "Dupla mera deterdženta. Višak ostaje u vlaknu i na tamnom se vidi kao beličast trag.",
+        "Telefon i ključevi stalno u istom džepu, pa se na tom mestu tkanina izliže."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li farmerke treba prati ručno?",
+      "a": "Ne treba, osim ako tako piše na etiketi. Blag program u mašini je dovoljan. Ručno pranje ima smisla za prvo pranje jako tamnog para, da višak boje ne ode na drugu odeću."
+    },
+    {
+      "q": "Kako osvežiti farmerke bez pranja?",
+      "a": "Izvrnite ih na naličje i ostavite na promaji preko noći. Vlažnom krpom pređite unutrašnjost pojasa i međunožje, pa pustite da se osuše. Ako miris ostane, vreme je za mašinu."
+    }
+  ],
+  "related": [
+    "koliko-cesto-treba-prati-farmerke",
+    "na-kojoj-temperaturi-prati-farmerke",
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "koliko-dugo-traju-dobre-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/proizvodnja",
+      "label": "Kako šijemo farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "polica",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    }
+  ]
+}

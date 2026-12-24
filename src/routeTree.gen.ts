@@ -28,6 +28,7 @@ import { Route as KasaRouteImport } from './routes/kasa'
 import { Route as KatalogRouteImport } from './routes/katalog'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as KorpaRouteImport } from './routes/korpa'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as MediaKitRouteImport } from './routes/media-kit'
 import { Route as MerchantDotxmlRouteImport } from './routes/merchant[.]xml'
 import { Route as MojKrojRouteImport } from './routes/moj-kroj'
@@ -46,7 +47,6 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SlimFarmerkeRouteImport } from './routes/slim-farmerke'
 import { Route as TamnoplaveFarmerkeRouteImport } from './routes/tamnoplave-farmerke'
 import { Route as UsloviKupovineRouteImport } from './routes/uslovi-kupovine'
-import { Route as VodicZaFarmerkeRouteImport } from './routes/vodic-za-farmerke'
 import { Route as WideFlareRouteImport } from './routes/wide-flare'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCekanjeRouteImport } from './routes/_authenticated/cekanje'
@@ -60,6 +60,8 @@ import { Route as ImgSplatRouteImport } from './routes/img.$'
 import { Route as PorudzbinaNumberRouteImport } from './routes/porudzbina.$number'
 import { Route as ProizvodSlugRouteImport } from './routes/proizvod.$slug'
 import { Route as RadnjaSlugRouteImport } from './routes/radnja.$slug'
+import { Route as VodicZaFarmerkeIndexRouteImport } from './routes/vodic-za-farmerke.index'
+import { Route as VodicZaFarmerkeSlugRouteImport } from './routes/vodic-za-farmerke.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -156,6 +158,11 @@ const KorpaRoute = KorpaRouteImport.update({
   path: '/korpa',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaKitRoute = MediaKitRouteImport.update({
   id: '/media-kit',
   path: '/media-kit',
@@ -247,11 +254,6 @@ const UsloviKupovineRoute = UsloviKupovineRouteImport.update({
   path: '/uslovi-kupovine',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VodicZaFarmerkeRoute = VodicZaFarmerkeRouteImport.update({
-  id: '/vodic-za-farmerke',
-  path: '/vodic-za-farmerke',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WideFlareRoute = WideFlareRouteImport.update({
   id: '/wide-flare',
   path: '/wide-flare',
@@ -318,6 +320,16 @@ const RadnjaSlugRoute = RadnjaSlugRouteImport.update({
   path: '/radnja/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VodicZaFarmerkeIndexRoute = VodicZaFarmerkeIndexRouteImport.update({
+  id: '/vodic-za-farmerke/',
+  path: '/vodic-za-farmerke/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VodicZaFarmerkeSlugRoute = VodicZaFarmerkeSlugRouteImport.update({
+  id: '/vodic-za-farmerke/$slug',
+  path: '/vodic-za-farmerke/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -338,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/katalog': typeof KatalogRoute
   '/kontakt': typeof KontaktRoute
   '/korpa': typeof KorpaRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
@@ -356,7 +369,6 @@ export interface FileRoutesByFullPath {
   '/slim-farmerke': typeof SlimFarmerkeRoute
   '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
-  '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/cekanje': typeof AuthenticatedCekanjeRoute
@@ -370,6 +382,8 @@ export interface FileRoutesByFullPath {
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
+  '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/vodic-za-farmerke/': typeof VodicZaFarmerkeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -390,6 +404,7 @@ export interface FileRoutesByTo {
   '/katalog': typeof KatalogRoute
   '/kontakt': typeof KontaktRoute
   '/korpa': typeof KorpaRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
@@ -408,7 +423,6 @@ export interface FileRoutesByTo {
   '/slim-farmerke': typeof SlimFarmerkeRoute
   '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
-  '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/cekanje': typeof AuthenticatedCekanjeRoute
@@ -422,6 +436,8 @@ export interface FileRoutesByTo {
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
+  '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/vodic-za-farmerke': typeof VodicZaFarmerkeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -444,6 +460,7 @@ export interface FileRoutesById {
   '/katalog': typeof KatalogRoute
   '/kontakt': typeof KontaktRoute
   '/korpa': typeof KorpaRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/media-kit': typeof MediaKitRoute
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
@@ -462,7 +479,6 @@ export interface FileRoutesById {
   '/slim-farmerke': typeof SlimFarmerkeRoute
   '/tamnoplave-farmerke': typeof TamnoplaveFarmerkeRoute
   '/uslovi-kupovine': typeof UsloviKupovineRoute
-  '/vodic-za-farmerke': typeof VodicZaFarmerkeRoute
   '/wide-flare': typeof WideFlareRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/cekanje': typeof AuthenticatedCekanjeRoute
@@ -476,6 +492,8 @@ export interface FileRoutesById {
   '/porudzbina/$number': typeof PorudzbinaNumberRoute
   '/proizvod/$slug': typeof ProizvodSlugRoute
   '/radnja/$slug': typeof RadnjaSlugRoute
+  '/vodic-za-farmerke/$slug': typeof VodicZaFarmerkeSlugRoute
+  '/vodic-za-farmerke/': typeof VodicZaFarmerkeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -498,6 +516,7 @@ export interface FileRouteTypes {
     | '/katalog'
     | '/kontakt'
     | '/korpa'
+    | '/llms-full.txt'
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
@@ -516,7 +535,6 @@ export interface FileRouteTypes {
     | '/slim-farmerke'
     | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
-    | '/vodic-za-farmerke'
     | '/wide-flare'
     | '/admin'
     | '/cekanje'
@@ -530,6 +548,8 @@ export interface FileRouteTypes {
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
+    | '/vodic-za-farmerke/$slug'
+    | '/vodic-za-farmerke/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -550,6 +570,7 @@ export interface FileRouteTypes {
     | '/katalog'
     | '/kontakt'
     | '/korpa'
+    | '/llms-full.txt'
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
@@ -568,7 +589,6 @@ export interface FileRouteTypes {
     | '/slim-farmerke'
     | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
-    | '/vodic-za-farmerke'
     | '/wide-flare'
     | '/admin'
     | '/cekanje'
@@ -582,6 +602,8 @@ export interface FileRouteTypes {
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
+    | '/vodic-za-farmerke/$slug'
+    | '/vodic-za-farmerke'
   id:
     | '__root__'
     | '/'
@@ -603,6 +625,7 @@ export interface FileRouteTypes {
     | '/katalog'
     | '/kontakt'
     | '/korpa'
+    | '/llms-full.txt'
     | '/media-kit'
     | '/merchant.xml'
     | '/moj-kroj'
@@ -621,7 +644,6 @@ export interface FileRouteTypes {
     | '/slim-farmerke'
     | '/tamnoplave-farmerke'
     | '/uslovi-kupovine'
-    | '/vodic-za-farmerke'
     | '/wide-flare'
     | '/_authenticated/admin'
     | '/_authenticated/cekanje'
@@ -635,6 +657,8 @@ export interface FileRouteTypes {
     | '/porudzbina/$number'
     | '/proizvod/$slug'
     | '/radnja/$slug'
+    | '/vodic-za-farmerke/$slug'
+    | '/vodic-za-farmerke/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -657,6 +681,7 @@ export interface RootRouteChildren {
   KatalogRoute: typeof KatalogRoute
   KontaktRoute: typeof KontaktRoute
   KorpaRoute: typeof KorpaRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   MediaKitRoute: typeof MediaKitRoute
   MerchantDotxmlRoute: typeof MerchantDotxmlRoute
   MojKrojRoute: typeof MojKrojRoute
@@ -675,7 +700,6 @@ export interface RootRouteChildren {
   SlimFarmerkeRoute: typeof SlimFarmerkeRoute
   TamnoplaveFarmerkeRoute: typeof TamnoplaveFarmerkeRoute
   UsloviKupovineRoute: typeof UsloviKupovineRoute
-  VodicZaFarmerkeRoute: typeof VodicZaFarmerkeRoute
   WideFlareRoute: typeof WideFlareRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiStatusObavestenjaRoute: typeof ApiStatusObavestenjaRoute
@@ -685,6 +709,8 @@ export interface RootRouteChildren {
   PorudzbinaNumberRoute: typeof PorudzbinaNumberRoute
   ProizvodSlugRoute: typeof ProizvodSlugRoute
   RadnjaSlugRoute: typeof RadnjaSlugRoute
+  VodicZaFarmerkeSlugRoute: typeof VodicZaFarmerkeSlugRoute
+  VodicZaFarmerkeIndexRoute: typeof VodicZaFarmerkeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -822,6 +848,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KorpaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/media-kit': {
       id: '/media-kit'
       path: '/media-kit'
@@ -948,13 +981,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsloviKupovineRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vodic-za-farmerke': {
-      id: '/vodic-za-farmerke'
-      path: '/vodic-za-farmerke'
-      fullPath: '/vodic-za-farmerke'
-      preLoaderRoute: typeof VodicZaFarmerkeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/wide-flare': {
       id: '/wide-flare'
       path: '/wide-flare'
@@ -1046,6 +1072,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RadnjaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vodic-za-farmerke/': {
+      id: '/vodic-za-farmerke/'
+      path: '/vodic-za-farmerke'
+      fullPath: '/vodic-za-farmerke/'
+      preLoaderRoute: typeof VodicZaFarmerkeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vodic-za-farmerke/$slug': {
+      id: '/vodic-za-farmerke/$slug'
+      path: '/vodic-za-farmerke/$slug'
+      fullPath: '/vodic-za-farmerke/$slug'
+      preLoaderRoute: typeof VodicZaFarmerkeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1086,6 +1126,7 @@ const rootRouteChildren: RootRouteChildren = {
   KatalogRoute: KatalogRoute,
   KontaktRoute: KontaktRoute,
   KorpaRoute: KorpaRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   MediaKitRoute: MediaKitRoute,
   MerchantDotxmlRoute: MerchantDotxmlRoute,
   MojKrojRoute: MojKrojRoute,
@@ -1104,7 +1145,6 @@ const rootRouteChildren: RootRouteChildren = {
   SlimFarmerkeRoute: SlimFarmerkeRoute,
   TamnoplaveFarmerkeRoute: TamnoplaveFarmerkeRoute,
   UsloviKupovineRoute: UsloviKupovineRoute,
-  VodicZaFarmerkeRoute: VodicZaFarmerkeRoute,
   WideFlareRoute: WideFlareRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiStatusObavestenjaRoute: ApiStatusObavestenjaRoute,
@@ -1114,6 +1154,8 @@ const rootRouteChildren: RootRouteChildren = {
   PorudzbinaNumberRoute: PorudzbinaNumberRoute,
   ProizvodSlugRoute: ProizvodSlugRoute,
   RadnjaSlugRoute: RadnjaSlugRoute,
+  VodicZaFarmerkeSlugRoute: VodicZaFarmerkeSlugRoute,
+  VodicZaFarmerkeIndexRoute: VodicZaFarmerkeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

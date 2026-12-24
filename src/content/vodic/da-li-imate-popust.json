@@ -1,0 +1,98 @@
+{
+  "slug": "da-li-imate-popust",
+  "section": "kupovina",
+  "q": "Da li imate popust?",
+  "title": "Popust na farmerke: paket ili točak",
+  "description": "Da: dva ili tri para zajedno koštaju manje nego zasebno, a prijavljeni kupci mogu da zavrte točak za 5, 10 ili 15%. Računa se veća ušteda.",
+  "answer": "EXIT ima dva popusta na sajtu. Prvi je paket: dva ili tri para po izboru koštaju manje nego zasebno. Drugi je točak na kom prijavljeni kupac osvaja 5, 10 ili 15%. Ne sabiraju se: korpa sama primenjuje onaj koji donosi veću uštedu.",
+  "key": [
+    "Paket dobija svaki kupac, i bez naloga",
+    "Modeli, boje i brojevi u paketu mogu da se razlikuju",
+    "Popust se računa sam, bez upisivanja koda"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Paket 2 ili 3 para",
+      "items": ["Bez prijave i bez koda", "Ušteda je stalan iznos", "Vidi se već na strani modela"]
+    },
+    "right": {
+      "t": "Točak 5, 10 ili 15%",
+      "items": ["Samo za prijavljene", "Procenat od cele porudžbine", "Može i na jedan par"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Koliko štedite sa više pari",
+      "p": [
+        "{{PAKETI}}",
+        "Za više od tri para sajt sam slaže najpovoljniju kombinaciju. U paketu učestvuju modeli uz koje na strani postoji korak „Koliko pari želite?“. Tu odmah vidite i cenu za dva i za tri para, pre nego što išta dodate u korpu."
+      ]
+    },
+    {
+      "h": "Šta je povoljnije u vašem slučaju",
+      "p": [
+        "Ovo važi kad svaki par košta 5.990 din. Sa skupljim modelima procenat vredi nešto više."
+      ],
+      "table": {
+        "head": ["Točak", "1 par", "2 para", "3 para"],
+        "rows": [
+          ["5%", "točak", "paket", "paket"],
+          ["10%", "točak", "točak", "paket"],
+          ["15%", "točak", "točak", "paket"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da zavrtite točak",
+      "p": [
+        "Na strani za prijavu potražite dugme „Nastavi sa Google“, jer je obrazac za registraciju namenjen buticima. Kad ste prijavljeni, otvorite meni i izaberite „Osvojite popust“. Točak se ne pojavljuje sam. Kad stane, popust je već uključen i računa se na celu porudžbinu, a [šta je sa kodom](/vodic-za-farmerke/kako-da-iskoristim-kod-za-popust) objasnili smo posebno."
+      ]
+    },
+    {
+      "h": "Kad popust nije dobar razlog za kupovinu",
+      "p": [
+        "Treći par je ušteda samo ako ćete ga nositi. Tri ista para tamnoplavih retko kome trebaju. Pre nego što ga dodate, proverite da li pokriva nešto što vam fali:"
+      ],
+      "list": [
+        "crne farmerke, ako imate samo plave",
+        "širi kroj za vožnju i dug dan na nogama",
+        "chino za prilike kad teksas nije dovoljno uredan",
+        "zamenu za par koji se već istanjio na međunožju"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li imate sniženja za praznike?",
+      "a": "Ne najavljujemo ih unapred. Kad je neki model zaista snižen, uz njegovu cenu stoje i prethodna cena i procenat. Paketi od dva i tri para ne zavise od praznika."
+    },
+    {
+      "q": "Da li popust važi i u EXIT radnjama?",
+      "a": "Paketi i točak opisani ovde važe za kupovinu preko sajta. Za ponudu u radnji pitajte tu radnju, telefoni su na strani prodajnih mesta."
+    }
+  ],
+  "related": [
+    "kako-da-iskoristim-kod-za-popust",
+    "koliko-kostaju-vase-farmerke",
+    "koliko-pari-farmerki-muskarac-treba-da-ima",
+    "da-li-moram-da-napravim-nalog"
+  ],
+  "links": [
+    {
+      "to": "/katalog",
+      "label": "Složite svoj paket"
+    },
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": "kombinacija",
+  "sources": []
+}

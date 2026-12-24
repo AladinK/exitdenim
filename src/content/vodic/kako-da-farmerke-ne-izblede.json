@@ -1,0 +1,123 @@
+{
+  "slug": "kako-da-farmerke-ne-izblede",
+  "section": "odrzavanje",
+  "q": "Kako da farmerke ne izblede?",
+  "title": "Kako da farmerke ne izblede (sirće ne pomaže)",
+  "description": "Farmerke najsporije blede kad ih perete ređe, hladno, na naličje i sušite u hladu. Sirće i so ne fiksiraju boju na gotovim farmerkama, to je mit.",
+  "answer": "Farmerke sporije blede ako ih perete ređe, hladnom vodom, izvrnute na naličje, u bubnju koji nije pun, i sušite u hladu. Sirće i so ne pomažu: na već obojenom pamuku ne fiksiraju boju. Bledenje ne može potpuno da se zaustavi, jer se indigo skida i samim nošenjem.",
+  "key": [
+    "So pomaže samo dok se tkanina farba u fabrici",
+    "Trenje u bubnju skida boju i kad je voda hladna",
+    "Izbledeli prevoji na kukovima su od nošenja, ne od pranja"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "0",
+        "small": "koliko sirće i so fiksiraju boju na gotovom teksasu"
+      },
+      {
+        "big": "30 °C",
+        "small": "gornja granica za redovno pranje"
+      },
+      {
+        "big": "Naličje",
+        "small": "da se tare unutrašnja strana"
+      },
+      {
+        "big": "Hlad",
+        "small": "sunce izbeljuje dok suši"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Sirće i so: zašto ne čuvaju boju",
+      "p": [
+        "Na ovom sajtu je ranije pisalo da malo sirćeta u prvom pranju pomaže da boja bolje legne. To nije tačno, pa smo savet ispravili. Savetodavna služba Državnog univerziteta Ajove navodi da ni sirće ni so nemaju zaštitno dejstvo kad je bojenje jednom završeno. So ima ulogu dok se tkanina farba, a posle toga više ne.",
+        "Zašto onda ljudima deluje da radi? Zato što prvo pranje, sa sirćetom ili bez njega, ispere slobodan višak boje. Drugi put voda bude bistrija i zasluga se pripiše sirćetu.",
+        "Uz to ide i jedno upozorenje: sirće ne sme u isti lavor ili pregradu sa varikinom, jer se oslobađa otrovni hlor."
+      ]
+    },
+    {
+      "h": "Odakle bledenje dolazi",
+      "p": [],
+      "table": {
+        "head": ["Uzrok", "Kako izgleda", "Šta uraditi"],
+        "rows": [
+          ["Trenje u bubnju", "svetli šavovi i ivice", "naličje, manje veša, kraći program"],
+          ["Topla voda", "ceo par je bleđi", "30 °C ili hladnije"],
+          ["Sunce", "jedna strana svetlija, pruga od štrika", "hlad, naličje, okretanje"],
+          ["Izbeljivač u prašku", "fleke ili opšta mutnoća", "tečni deterdžent bez izbeljivača"],
+          ["Nošenje", "butine, kolena, trag novčanika", "normalno je, menjajte parove"]
+        ]
+      }
+    },
+    {
+      "h": "Šta donosi najviše, redom",
+      "p": [],
+      "list": [
+        "Preskočite pranje kad farmerke nisu prljave. Nijedan deterdžent ne čuva boju koliko pranje koje se nije desilo.",
+        "Izvrnite ih na naličje svaki put, i kad žurite.",
+        "Spustite temperaturu i skratite program.",
+        "Sušite ih u hladu ili u sobi, dalje od prozora.",
+        "Menjajte dva slična para, da nijedan ne nosi sav teret."
+      ]
+    },
+    {
+      "h": "Koje bledenje ne treba sprečavati",
+      "p": [
+        "Kod plavog teksasa svetliji trag na butini i iza kolena nastaje od vašeg hoda i sedenja. Mnogi ga vole. Ako želite da farmerke što duže liče na nove, birajte jednobojne modele bez izrazitog pranja, jer se na njima promena vidi ravnomernije.",
+        "Crnim modelima treba još malo pažnje, pa smo napisali [kako prati crne farmerke](/vodic-za-farmerke/kako-prati-crne-farmerke). O tome zašto indigo uopšte silazi sa niti čitajte kod pitanja [zašto farmerke puštaju boju](/vodic-za-farmerke/zasto-farmerke-pustaju-boju).",
+        "Trag novčanika ili telefona u džepu nastaje na isti način. Kome smeta, neka stvari prebacuje iz jednog džepa u drugi."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Može li izbledelim farmerkama da se vrati boja?",
+      "a": "Može farbanjem, sredstvom za pamuk, po uputstvu sa pakovanja. Rezultat je retko isti kao nov: šavovi i svetla mesta prime boju drugačije. Zato to radite na paru koji biste inače prestali da nosite."
+    },
+    {
+      "q": "Da li postoje sredstva koja zaista fiksiraju boju?",
+      "a": "Postoje fabrički fiksatori za pamuk, namenjeni tkanini na kojoj boja nije dobro vezana ili isprana. Traže vrlo toplu vodu, koja teksasu sa elastinom ne prija, pa su za obične farmerke uglavnom nepotrebni."
+    }
+  ],
+  "related": [
+    "zasto-farmerke-pustaju-boju",
+    "kako-prati-crne-farmerke",
+    "koliko-cesto-treba-prati-farmerke",
+    "na-kojoj-temperaturi-prati-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "model-ravne",
+  "sources": [
+    {
+      "name": "Iowa State University Extension",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    },
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Washington State Department of Health: Dangers of Mixing Bleach",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+    }
+  ]
+}

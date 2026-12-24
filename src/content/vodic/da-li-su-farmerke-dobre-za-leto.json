@@ -1,0 +1,120 @@
+{
+  "slug": "da-li-su-farmerke-dobre-za-leto",
+  "section": "materijal",
+  "q": "Da li su farmerke dobre za leto?",
+  "title": "Farmerke za leto: koje nositi kad je vruće",
+  "description": "Farmerke mogu i leti ako je teksas lakši, kroj širi, a boja svetlija. Iznad 30 °C prijatniji su chino ili tanji teksas od 8–10 oz.",
+  "answer": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Relaxed i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino.",
+  "key": [
+    "Komotna nogavica rashlađuje dok hodate",
+    "Crni teksas na suncu brzo postane vreo",
+    "Mokar teksas se dugo suši na telu"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "oz",
+    "min": 6,
+    "max": 16,
+    "range": [8, 11],
+    "marks": [
+      {
+        "v": 9,
+        "label": "vreli dani"
+      },
+      {
+        "v": 12,
+        "label": "leto uveče"
+      },
+      {
+        "v": 14,
+        "label": "pretežak"
+      }
+    ],
+    "note": "Što je teksas lakši, to vazduh lakše prolazi."
+  },
+  "blocks": [
+    {
+      "h": "Zašto je u jednim farmerkama pakao, a u drugima nije",
+      "p": [
+        "Teksas je gusto tkan, pa sam po sebi slabo propušta vazduh. Olakšanje dolazi iz prostora između noge i tkanine. U širokoj nogavici se vazduh pokreće sa svakim korakom i nosi vlagu. U uskoj znoj ostaje zarobljen, tkanina se lepi za butinu i teško se odvoji kad ustanete iz kola."
+      ]
+    },
+    {
+      "h": "Šta izabrati po temperaturi",
+      "p": ["Granice su okvirne, jer se neko znoji već na 25 °C, a neko tek na 35 °C."],
+      "table": {
+        "head": ["Vreme", "Šta obući", "Napomena"],
+        "rows": [
+          ["do 25 °C", "uobičajene farmerke oko 12 oz", "uz majicu, bez problema ceo dan"],
+          ["25–30 °C", "komotniji kroj, svetlija plava ili siva", "Relaxed ili Cropped"],
+          ["preko 30 °C", "teksas 8–10 oz ili chino", "teške farmerke ostavite za veče"],
+          [
+            "letnje veče",
+            "tamne farmerke i košulja",
+            "uveče obično zahladni, pa deblji teksas ne smeta"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kako da vam bude lakše u farmerkama koje već imate",
+      "p": ["Ne morate odmah da kupujete drugi par. Pomažu sitnice:"],
+      "list": [
+        "Zavrnite nogavicu jednom ili dvaput, da članak bude slobodan.",
+        "Izvadite iz džepova sve što ne morate da nosite uz butinu.",
+        "Nosite pamučni veš koji ne steže. Trenje i znoj u preponama su glavni izvor nelagode.",
+        "Posle znojavog dana okačite ih da se provetre, umesto da ih složite u ormar."
+      ]
+    },
+    {
+      "h": "Boja i održavanje leti",
+      "p": [
+        "Svetle boje upijaju manje sunčeve toplote od crne i teget. S druge strane, na njima se više vidi prašina, sladoled i trag klupe. Leti ćete farmerke prati nešto češće zbog znoja, a posle pranja ih sušite u hladu, jer jako sunce izbeljuje teksas po pregibima. Ako vam treba kraća nogavica, pogledajte [Cropped farmerke](/cropped-farmerke). Znoj ne ostavljajte da se suši danima u pojasu i preponama, jer tkanina tu ukruti i počne da grebe."
+      ]
+    },
+    {
+      "h": "Kad farmerke ostaviti kod kuće",
+      "p": [
+        "Za ceo dan na plaži, planinarenje po žezi ili fizički rad na otvorenom postoje bolje pantalone. Mokar teksas je težak, sporo se suši i žulja. Tada uzmite šorts ili tanko platno, a farmerke sačuvajte za povratak u grad."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li su pocepane farmerke hladnije leti?",
+      "a": "Rupa na kolenu propusti malo vazduha, ali ne menja mnogo ako je ostatak nogavice uzak i debeo. Širi kroj i lakši teksas donose veće olakšanje, a tkanina ostaje cela."
+    },
+    {
+      "q": "Koje farmerke poneti na more?",
+      "a": "Dovoljan je jedan komotan par srednje ili svetle plave boje, za put i večeri. Svetlija boja lakše podnosi so i sunce, od kojih tamna brže izbledi."
+    }
+  ],
+  "related": [
+    "sta-znaci-cropped",
+    "da-li-su-farmerke-dobre-za-zimu",
+    "sta-znaci-12-oz",
+    "kako-zavrnuti-nogavicu"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    }
+  ],
+  "models": "/cropped-farmerke",
+  "photo": "teksas-hod",
+  "sources": [
+    {
+      "name": "Denimhunters: Denim Weight",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/denim-weight/"
+    }
+  ]
+}

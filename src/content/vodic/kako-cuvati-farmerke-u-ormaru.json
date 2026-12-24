@@ -1,0 +1,105 @@
+{
+  "slug": "kako-cuvati-farmerke-u-ormaru",
+  "section": "odrzavanje",
+  "q": "Kako čuvati farmerke u ormaru?",
+  "title": "Kako čuvati farmerke u ormaru: složiti ili okačiti",
+  "description": "Farmerke čuvajte čiste i potpuno suve, složene na polici ili okačene za pojas. Preko sezone ih stavite u platnenu vreću, nikad u zatvorenu kesu.",
+  "answer": "Farmerke se u ormaru čuvaju čiste i potpuno suve, presavijene na polici ili okačene. Teksas je čvrst i ne razvlači se na vešalici, pa izbor zavisi od mesta koje imate. Najveći neprijatelj je vlaga: nedosušene farmerke dobiju miris i buđ. Tamne držite dalje od belih košulja.",
+  "key": [
+    "Najteži par ide na dno gomile",
+    "Za duže čuvanje koristite platno, a ne najlon",
+    "Promenite mesto pregiba kad ih slažete ponovo"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Na polici",
+      "items": [
+        "staje više pari",
+        "nema tragova štipaljki",
+        "pregib na kolenu posle duže vreme",
+        "visoka gomila se lako sruši"
+      ]
+    },
+    "right": {
+      "t": "Na vešalici",
+      "items": [
+        "bez pregiba, spremne odmah",
+        "dobro za chino i tamne",
+        "traže visinu ormara",
+        "štipaljke stavite na pojas"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Kako ih složiti da ne zauzmu pola ormara",
+      "p": [],
+      "list": [
+        "Položite farmerke na ravno i zagladite ih dlanom.",
+        "Prebacite jednu nogavicu preko druge, džepovima ka spolja.",
+        "Vrh međunožja, koji štrči, uvucite unutra da dobijete pravougaonik.",
+        "Presavijte na pola, pa još jednom na trećine.",
+        "Složite ih uspravno u fioku, kao knjige, ili u nisku gomilu na polici."
+      ]
+    },
+    {
+      "h": "Policu ili vešalicu",
+      "p": [
+        "Za džempere je vešalica loša, jer se vuneni pleteni komad izduži. Tkani teksas nema taj problem i može da visi godinama. Ako ih kačite preko prečke, na sredini nogavice ostane blag pregib, pa je za tamni par koji nosite uz sako bolja vešalica sa štipaljkama.",
+        "Gomila ima drugu manu: par na dnu se zaboravi. Držite napred ono što nosite, a kad vratite opran par, stavite ga pozadi ili dole. Tako se troše ravnomerno. Ako se pitate koliko vam ih zaista treba, imamo odgovor i na to: [koliko pari farmerki muškarac treba da ima](/vodic-za-farmerke/koliko-pari-farmerki-muskarac-treba-da-ima)."
+      ]
+    },
+    {
+      "h": "Kad idu u ormar na duže",
+      "p": [],
+      "table": {
+        "head": ["Šta proveriti", "Zašto"],
+        "rows": [
+          ["Oprane su i bez fleka", "stare fleke od hrane potamne i teže izlaze"],
+          ["Pojas i džepovi su suvi", "vlaga se zadrži baš u duplom platnu"],
+          ["Džepovi su prazni", "papir i metal ostave trag, žvaka se zalepi"],
+          ["Vreća je platnena", "u najlonu se vlaga zatvori"],
+          ["Nisu uz spoljni, hladan zid", "tu se hvata kondenzacija"]
+        ]
+      }
+    },
+    {
+      "h": "Nošene, a još čiste",
+      "p": [
+        "Farmerke koje ste nosili jedan dan ne gurajte odmah među oprane stvari. Ostavite im posebno mesto: kuku na vratima ili stolicu pored prozora, preko noći. Sutradan ih vratite u ormar ili obucite.",
+        "Novi tamni par prvih meseci držite odvojeno od svetlih stvari. Suv teksas pušta malo boje, ali pritisnut uz belu košulju u punom ormaru, uz malo vlage, može da ostavi plav trag.",
+        "Ako ste dobili miris buđi, provetrite farmerke napolju, operite ih i osušite do kraja. Potom prebrišite i osušite i samu policu, inače se miris vraća."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li moljci jedu farmerke?",
+      "a": "Čist pamuk im nije hrana, njihove larve traže vunu, krzno i svilu. Ako u ormaru imate i vunene stvari, kedar ili lavanda mogu da pomognu, ali je čista i suva odeća važnija."
+    },
+    {
+      "q": "Da li je bolje rolati ili presavijati farmerke?",
+      "a": "Za kofer je rolanje praktično, jer nema oštrog pregiba i popunite rupe. U ormaru je urednije presavijanje. Za tkaninu je svejedno, važno je da nije vlažna."
+    }
+  ],
+  "related": [
+    "kako-susiti-farmerke-da-se-ne-skupe",
+    "koliko-pari-farmerki-muskarac-treba-da-ima",
+    "kako-odrzavati-farmerke",
+    "da-li-treba-peglati-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/katalog",
+      "label": "Katalog"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": "polica",
+  "sources": []
+}

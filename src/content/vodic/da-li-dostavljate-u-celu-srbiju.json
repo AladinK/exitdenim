@@ -1,0 +1,85 @@
+{
+  "slug": "da-li-dostavljate-u-celu-srbiju",
+  "section": "kupovina",
+  "q": "Da li dostavljate u celu Srbiju?",
+  "title": "Dostava farmerki u celoj Srbiji, i na selo",
+  "description": "Da, EXIT farmerke šaljemo kurirom na svaku adresu u Srbiji, u gradu i na selu, bez poštarine. Evo kako da upišete adresu da vas kurir nađe.",
+  "answer": "EXIT Denim dostavlja farmerke na svaku adresu u Srbiji, u gradovima, manjim mestima i selima. Paket iz Novog Pazara nosi kurirska služba, dostava je besplatna, a plaćate pri preuzimanju. Za Bosnu i Hercegovinu i Crnu Goru dostavu ne obećavamo, ali tamo postoje EXIT radnje.",
+  "key": [
+    "Isti uslovi važe za Suboticu, Vranje i svako selo",
+    "Može i adresa posla, ako ste tamo preko dana",
+    "Telefon je važniji od poštanskog broja"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "Ulica, broj, sprat i stan",
+      "Telefon na koji se javljate",
+      "Orijentir u napomeni za selo"
+    ],
+    "bad": [
+      "Samo ime mesta, bez ulice",
+      "Fiksni telefon kad niste kod kuće",
+      "Stara adresa sa lične karte"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kako da upišete adresu da paket ne luta",
+      "p": ["Većina promašenih dostava nastane zbog adrese, a ne zbog udaljenosti. Ovo pomaže:"],
+      "list": [
+        "Upišite mesto u kom zaista živite, pa ulicu i broj.",
+        "Ako ulica nema broj, u napomenu stavite orijentir: „žuta kuća preko puta škole“.",
+        "Dodajte interfon ili prezime sa vrata ako se razlikuje od vašeg.",
+        "Poštanski broj za veća mesta sajt popuni sam; gde ga nema, možete da ga preskočite."
+      ]
+    },
+    {
+      "h": "Kad vas preko dana nema kod kuće",
+      "p": [
+        "Paket ne mora na kućnu adresu. Mnogima je lakše da stigne na posao, kod roditelja ili kod komšije koji je tu. Tada u polje za telefon upišite broj osobe koja će otvoriti vrata, ili svoj, pa je najavite."
+      ]
+    },
+    {
+      "h": "Šta ako živite van Srbije",
+      "p": [
+        "Sajt je napravljen za kupovinu u Srbiji i tako su postavljeni cene i dostava. EXIT radnje u regionu nalaze se u Zvorniku, Bijeljini, Doboju, Posušju i Bijelom Polju. Adrese i telefoni su na strani [Prodajna mesta](/prodajna-mesta), a pre puta pozovite i pitajte za svoj broj."
+      ]
+    },
+    {
+      "h": "Radnja ili kurir",
+      "p": [
+        "U Srbiji možete i da probate uživo: u Leskovcu, Loznici, Vranju, Šidu i Bačkoj Palanci. Ako vam nijedan grad nije usput, poručite na adresu. Pre toga proverite [kako se bira prava veličina](/vodic-za-farmerke/kako-da-odaberem-pravu-velicinu)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li šaljete farmerke u BiH i Crnu Goru?",
+      "a": "Takvu dostavu ne obećavamo. Najsigurnije je da se obratite EXIT radnji u Zvorniku, Bijeljini, Doboju, Posušju ili Bijelom Polju."
+    },
+    {
+      "q": "Da li mogu lično da preuzmem paket?",
+      "a": "Porudžbine sa sajta idu kurirom na adresu. Ako želite da probate i kupite na licu mesta, posetite jednu od EXIT radnji."
+    }
+  ],
+  "related": [
+    "koliko-kosta-dostava",
+    "kada-stize-porudzbina",
+    "kako-se-placa",
+    "kako-da-odaberem-pravu-velicinu"
+  ],
+  "links": [
+    {
+      "to": "/prodajna-mesta",
+      "label": "Prodajna mesta"
+    },
+    {
+      "to": "/katalog",
+      "label": "Katalog"
+    }
+  ],
+  "models": "/relaxed-farmerke",
+  "photo": "police-pantalone",
+  "sources": []
+}

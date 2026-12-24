@@ -1,0 +1,133 @@
+{
+  "slug": "kako-susiti-farmerke-da-se-ne-skupe",
+  "section": "odrzavanje",
+  "q": "Kako sušiti farmerke da se ne skupe?",
+  "title": "Kako sušiti farmerke da se ne skupe",
+  "description": "Farmerke istresite, zagladite šavove, izvucite džepove i okačite na naličje u hladu ili u sobi. Radijator i vreo vazduh prave krutu i kraću nogavicu.",
+  "answer": "Farmerke se najmanje skupljaju kad ih sušite na vazduhu, bez toplote: čim se program završi, istresite ih, rukama ispravite šavove i pojas, izvucite džepove i okačite na naličje u hladu. Ne stavljajte ih na radijator. Pojas koji je posle pranja tesniji obično popusti posle malo nošenja.",
+  "key": [
+    "Pojas i džepovi se suše poslednji, njih proverite rukom",
+    "Okačene za porub, težina vode ispravlja nogavicu",
+    "Između zida i farmerki ostavite mesta za vazduh"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Izvadite ih odmah",
+        "d": "nabori se učvrste dok stoje u bubnju"
+      },
+      {
+        "t": "Istresite ih jako",
+        "d": "dva ili tri puta, držeći za pojas"
+      },
+      {
+        "t": "Ispravite šavove",
+        "d": "dlanom niz nogavicu, bez jakog vučenja"
+      },
+      {
+        "t": "Izvucite džepove",
+        "d": "duplo platno se najsporije suši"
+      },
+      {
+        "t": "Okačite u hladu",
+        "d": "na naličje, sa razmakom od zida"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto se skupe baš pri sušenju",
+      "p": [
+        "Pamučna nit u vodi nabubri. Ako vodu izgubi naglo, u vrelom vazduhu i uz prevrtanje, nit se zgrči i tkanina ostane kraća. Kad se suši polako, sopstvenom težinom, ima vremena da se ispravi. Zato isto pranje može da prođe bez traga ili da odnese dužinu, zavisno od toga šta radite posle njega.",
+        "Šta se dešava pri samom pranju i koliko je to trajno, objasnili smo kod pitanja [da li se farmerke skupljaju](/vodic-za-farmerke/da-li-se-farmerke-skupljaju-posle-pranja)."
+      ]
+    },
+    {
+      "h": "Kako da ih okačite",
+      "p": [],
+      "table": {
+        "head": ["Način", "Dobro", "Loše"],
+        "rows": [
+          [
+            "Za porub, pojasom nadole",
+            "težak pojas ispravlja nogavicu",
+            "tragovi štipaljki, stavite ih na unutrašnji šav"
+          ],
+          [
+            "Za pojas, na dve štipaljke",
+            "porub ostaje bez tragova",
+            "voda se skuplja u nogavicama"
+          ],
+          ["Preko štrika na pola", "brzo i bez štipaljki", "pregib na kolenima ili butinama"],
+          [
+            "Ravno na stalku",
+            "najmanje istezanja, dobro za elastin",
+            "treba mesta i okretanje na pola"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Zategnite, ali umereno",
+      "p": [
+        "Dok su mokre, farmerke možete malo da ispravite po dužini: jednom rukom držite međunožje, drugom porub i povucite ravnomerno. Cilj je da šav bude ravan. Jako istezanje je greška, posebno popreko, jer kod modela sa elastinom kolena i pojas ostanu talasasti."
+      ]
+    },
+    {
+      "h": "Zimi u stanu",
+      "p": [],
+      "list": [
+        "Izaberite nešto jaču centrifugu nego leti, ako etiketa dopušta, da iz njih izađe više vode.",
+        "Umotajte ih u suv peškir i pritisnite. Peškir povuče dobar deo vlage.",
+        "Stalak stavite u prostoriju koju možete da provetrite, na metar od radijatora.",
+        "Posle pola dana ih okrenite, da se osuši i strana koja je bila uz stalak.",
+        "Ne vraćajte ih u ormar dok su pojas i dno džepova hladni na dodir. To znači da su još vlažni."
+      ]
+    },
+    {
+      "h": "Na suncu",
+      "p": [
+        "Kratko sunce neće ništa pokvariti, ali celo popodne izbeli onu stranu koja mu je okrenuta. Ako drugog mesta nema, okačite ih na naličje i sklonite čim su suve. Oni kojima je dužina na granici, recimo [viši muškarci](/farmerke-za-visoke-muskarce), imaju najviše razloga da izbegnu svaku toplotu."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko dugo se suše farmerke na vazduhu?",
+      "a": "Leti na promaji obično nekoliko sati, a zimi u stanu dan, nekad i duže. Zavisi od debljine teksasa, centrifuge i vlage u prostoriji. Džepovi i pojas uvek kasne za nogavicama."
+    },
+    {
+      "q": "Kako vratiti farmerke koje su se skupile?",
+      "a": "Pokvasite ih mlakom vodom, blago razvucite po dužini i pojasu, pa osušite ravno. Deo dužine tako može da se vrati, ali retko sve. Pojas se najlakše vrati samim nošenjem."
+    }
+  ],
+  "related": [
+    "da-li-farmerke-smeju-u-masinu-za-susenje",
+    "da-li-se-farmerke-skupljaju-posle-pranja",
+    "da-li-treba-peglati-farmerke",
+    "kolika-treba-da-bude-duzina-nogavice"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-visoke-muskarce",
+      "label": "Farmerke za visoke muškarce"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/farmerke-za-visoke-muskarce",
+  "photo": "police-pantalone",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    }
+  ]
+}

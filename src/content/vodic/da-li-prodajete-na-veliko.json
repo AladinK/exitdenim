@@ -1,0 +1,107 @@
+{
+  "slug": "da-li-prodajete-na-veliko",
+  "section": "kupovina",
+  "q": "Da li prodajete na veliko?",
+  "title": "Muške farmerke na veliko iz Novog Pazara",
+  "description": "Da, EXIT prodaje farmerke na veliko buticima, onlajn prodavnicama i distributerima. Prva porudžbina je najmanje 60 komada, uz prijavu na sajtu.",
+  "answer": "EXIT Denim prodaje muške farmerke na veliko buticima, onlajn prodavnicama i distributerima, direktno iz proizvodnje u Novom Pazaru. Prva porudžbina je najmanje 60 komada, a po artiklu 10–12. Veleprodajne cene i stanje vidite kad otvorite poslovni nalog i kad ga odobrimo.",
+  "key": [
+    "Prijavu za nalog pregledamo u roku od 24 sata",
+    "Pored farmerki u ponudi su chino i cargo",
+    "Uslovi se razlikuju od obične kupovine na sajtu"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "60 kom",
+        "small": "najmanja prva porudžbina"
+      },
+      {
+        "big": "10–12 kom",
+        "small": "najmanje po artiklu"
+      },
+      {
+        "big": "24 h",
+        "small": "odobrenje naloga"
+      },
+      {
+        "big": "5–10 dana",
+        "small": "isporuka u regionu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Uslovi koji javno važe",
+      "p": [
+        "Ovo su uslovi sa strane [Postani partner](/postani-partner). Cene se ne objavljuju, vide ih samo odobreni kupci."
+      ],
+      "table": {
+        "head": ["Stavka", "Uslov"],
+        "rows": [
+          ["Prva porudžbina", "60 kom (Starter paket)"],
+          ["Po artiklu", "10–12 kom"],
+          ["Plaćanje", "50% avans, 50% pre otpreme"],
+          ["Isporuka u regionu", "5–10 dana"],
+          ["Kolekcije", "dve godišnje, uz ponovne porudžbine"]
+        ]
+      }
+    },
+    {
+      "h": "Kako teče prijava",
+      "p": [
+        "Otvorite nalog i upišite naziv butika, grad, kontakt osobu, telefon i okvirnu mesečnu količinu. Navedite i da li prodajete u radnji, preko interneta ili oba. Posle odobrenja naručujete iz kataloga, kroz tabelu sa veličinama."
+      ]
+    },
+    {
+      "h": "Kako da složite prvih 60 komada",
+      "p": ["Raspored zavisi od vaših kupaca, ali nekoliko stvari važi skoro svuda:"],
+      "list": [
+        "Krenite od manje modela, a više brojeva po modelu. Kupac bez svog broja odlazi.",
+        "Srednji brojevi obično traže više komada od krajnjih, 31 i 40.",
+        "Tamnoplava i crna bez cepanja nose osnovu, upadljiviji modeli idu kao dodatak.",
+        "Zapišite šta se traži a nemate, i to stavite u ponovnu porudžbinu."
+      ]
+    },
+    {
+      "h": "Veleprodaja ili sopstveni brend",
+      "p": [
+        "U veleprodaji kupujete gotove EXIT modele sa našom etiketom. Uz njih dobijate katalog u PDF-u i fotografije za objave, pa ne morate sve da snimate sami. Ako želite svoje ime na pojasu, to je drugi posao, sa drugačijim dogovorom: [izrada za druge brendove](/vodic-za-farmerke/da-li-radite-farmerke-za-druge-brendove)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kolika je veleprodajna cena farmerki?",
+      "a": "Veleprodajne cene ne objavljujemo javno. Vidite ih u katalogu kad vam odobrimo poslovni nalog, zajedno sa stanjem po veličinama."
+    },
+    {
+      "q": "Da li mogu da kupujem na veliko ako prodajem samo preko Instagrama?",
+      "a": "Možete da se prijavite. Program je otvoren i za onlajn prodavce, a u prijavi postoji polje za Instagram. Svaku prijavu pregledamo posebno."
+    }
+  ],
+  "related": [
+    "da-li-radite-farmerke-za-druge-brendove",
+    "koje-velicine-imate",
+    "da-li-su-vase-farmerke-domace",
+    "sta-je-lasersko-obradjivanje-farmerki"
+  ],
+  "links": [
+    {
+      "to": "/postani-partner",
+      "label": "Prijava za veleprodaju"
+    },
+    {
+      "to": "/proizvodnja",
+      "label": "O proizvodnji"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Kontakt"
+    }
+  ],
+  "models": null,
+  "photo": "majice-farmerke",
+  "sources": []
+}

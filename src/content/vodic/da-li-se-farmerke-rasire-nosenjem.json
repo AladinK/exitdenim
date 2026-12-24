@@ -1,0 +1,108 @@
+{
+  "slug": "da-li-se-farmerke-rasire-nosenjem",
+  "section": "velicine",
+  "q": "Da li se farmerke rašire nošenjem?",
+  "title": "Da li se farmerke šire nošenjem i koliko",
+  "description": "Farmerke se nošenjem malo opuste, najviše u struku, sedištu i kolenima. Pranje ih uglavnom zategne, ali to nije ceo broj, pa ne kupujte tesne.",
+  "answer": "Farmerke se nošenjem malo rašire, najviše u pojasu, sedištu i kolenima, gde telo stalno vuče tkaninu. Kod teksasa sa malo elastina pranje veći deo toga vrati. Čist pamuk se vraća slabije. Popuštanje nije ceo broj, pa premale farmerke neće postati vaša veličina.",
+  "key": [
+    "Dužina se nošenjem ne povećava, samo se nabori slegnu",
+    "Kolena popuste prva kod onih koji mnogo sede i voze",
+    "Dan odmora između nošenja pomaže tkanini da se vrati"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Sa 2% elastina",
+      "items": ["popusti malo", "posle pranja se skupi nazad", "koleno se sporije izduži"]
+    },
+    "right": {
+      "t": "100% pamuk",
+      "items": ["na početku krući", "popusti više i trajnije", "prati oblik tela"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Gde farmerke popuste, a gde ne",
+      "p": [
+        "Tkanina se izdužuje tamo gde je nešto rasteže svaki dan. Na ostalim mestima ostaje ista.",
+        "Koliko će popustiti zavisi i od vas. Vozač i majstor koji kleči dobiće ispupčena kolena mnogo pre nekoga ko u istim farmerkama uglavnom stoji."
+      ],
+      "table": {
+        "head": ["Mesto", "Šta da očekujete"],
+        "rows": [
+          ["Pojas", "malo mekši posle nekoliko nošenja"],
+          ["Sedište", "opusti se od sedenja"],
+          ["Kolena", "prvo mesto gde se vidi izduženje"],
+          ["Butina", "neznatno, ako kroj nije pretesan"],
+          ["Dužina", "ostaje ista"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto se posle pranja opet stegnu",
+      "p": [
+        "Voda opusti niti koje su nošenjem razvučene, pa se tkanina vrati bliže prvobitnom obliku. Zato su sveže oprane farmerke prvih sat vremena čvršće. To nije skupljanje broja.",
+        "Povratak ima granicu. Britanski sajt Lands' End navodi da se čist pamuk nošenjem trajno izduži i da pranje pomogne samo nakratko, dok dodatak elastina smanjuje to trajno oštećenje."
+      ]
+    },
+    {
+      "h": "Koliko tesno sme da bude prvog dana",
+      "p": [
+        "Tesan par ne čuvajte u nadi da će se „razgaziti“. Broj kod nas možete da zamenite u roku od 7 dana, a za to vreme se pojas neće pretvoriti u veći.",
+        "Farmerke na prvoj probi smeju da budu čvrste, ali ne smeju da vas zaustave."
+      ],
+      "list": [
+        "U redu: pojas prianja, dugme zakopčavate jednom rukom uz mali otpor.",
+        "U redu: osećate tkaninu na butini kad čučnete.",
+        "Nije u redu: ležite na krevetu da biste ih zakopčali.",
+        "Nije u redu: posle deset minuta sedenja otkopčavate dugme."
+      ]
+    },
+    {
+      "h": "Kako da ih ne razvučete pre vremena",
+      "p": [
+        "Nemojte isti par nositi svaki dan u nedelji. Pre dugog sedenja izvadite iz džepova novčanik i ključeve, jer i oni šire tkaninu. Pre klečanja malo povucite nogavicu naviše, da koleno ima mesta. Ako su kolena već ispala, pogledajte šta može da se [uradi sa izduženim kolenima](/vodic-za-farmerke/sta-raditi-kad-farmerke-izgube-oblik-u-kolenima).",
+        "Kad ih skinete, okačite ih za pojas ili ih prebacite preko stolice, da se niti odmore i vlaga izađe."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Posle koliko nošenja se farmerke opuste?",
+      "a": "Prvu razliku obično osetite posle nekoliko celodnevnih nošenja. Teži i krući teksas traži više vremena, a mekši sa elastinom skoro odmah stoji onako kako će stajati i kasnije."
+    },
+    {
+      "q": "Kako da raširim farmerke u struku?",
+      "a": "Mali manjak pomaže nošenje vlažnog pojasa ili držač za širenje pojasa, a dobitak je mali i ne traje. Ako fali više od santimetra ili dva, zamenite broj dok rok za to traje."
+    },
+    {
+      "q": "Da li se crne farmerke manje šire?",
+      "a": "Boja nema presudan uticaj. Važniji su sastav, težina i tkanje. Crne i plave farmerke od iste tkanine ponašaju se skoro isto."
+    }
+  ],
+  "related": [
+    "da-li-se-farmerke-skupljaju-posle-pranja",
+    "sta-raditi-kad-farmerke-izgube-oblik-u-kolenima",
+    "da-li-farmerke-sa-elastinom-treba-uzeti-manje",
+    "sta-ako-sam-izmedju-dve-velicine"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "model-sedi",
+  "sources": [
+    {
+      "name": "Lands' End: Are 100% Cotton Jeans Stretchy?",
+      "url": "https://www.landsend.co.uk/article/co/are-100-percent-cotton-jeans-stretchy.html"
+    }
+  ]
+}

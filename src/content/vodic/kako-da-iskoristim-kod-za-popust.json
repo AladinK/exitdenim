@@ -1,0 +1,102 @@
+{
+  "slug": "kako-da-iskoristim-kod-za-popust",
+  "section": "kupovina",
+  "q": "Kako da iskoristim kod za popust?",
+  "title": "Kod za popust: kako se primenjuje u korpi",
+  "description": "Kod osvojen na točku ne upisujete nigde: popust se sam uračuna u korpi. Evo gde ga vidite i zašto ponekad umesto njega stoji paket.",
+  "answer": "Kod za popust osvojen na EXIT točku ne treba da kucate: sajt ga pamti na vašem uređaju i sam ga uračunava u korpi. U zbiru se tada vidi red „Točak sreće“ sa procentom i iznosom. Polje za upis koda ne postoji ni u korpi ni na kasi.",
+  "key": [
+    "Kod počinje sa TOCAK, pa procenat i četiri znaka",
+    "Važi u pregledaču u kom ste ga osvojili",
+    "Posle poslate porudžbine briše se sa uređaja"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Prijavite se",
+        "d": "Bez prijave se točak ne vidi u meniju"
+      },
+      {
+        "t": "Otvorite „Osvojite popust“",
+        "d": "Zavrtite: 5, 10 ili 15%"
+      },
+      {
+        "t": "Dodajte modele u korpu",
+        "d": "Na istom telefonu ili računaru"
+      },
+      {
+        "t": "Proverite zbir",
+        "d": "Popust stoji ispod cene artikala"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto ne vidim svoj popust",
+      "p": [
+        "Otvorite korpu i pogledajte zbir. Ako tamo nema reda sa točkom, razlog je obično jedan od ovih:"
+      ],
+      "list": [
+        "U korpi su bar dva para, a paket donosi veću uštedu, pa stoji umesto točka.",
+        "Točak ste zavrteli na telefonu, a kupujete na računaru.",
+        "Otvorili ste privatni prozor ili obrisali podatke pregledača.",
+        "Već ste poslali porudžbinu, a kod važi samo za jednu."
+      ]
+    },
+    {
+      "h": "Kad se umesto koda pojavi paket",
+      "p": [
+        "Nije greška. Popusti se ne sabiraju, a sajt poredi oba i zadržava veći iznos. Čim iz korpe izbacite drugi par, ponovo se računa točak. Imajte na umu da se kod briše sa uređaja posle svake poslate porudžbine, i kad je na njoj važio paket. Zato pre slanja [uporedite šta je povoljnije](/vodic-za-farmerke/da-li-imate-popust)."
+      ]
+    },
+    {
+      "h": "Šta znače redovi u zbiru",
+      "p": [],
+      "table": {
+        "head": ["U zbiru piše", "Znači"],
+        "rows": [
+          ["Točak sreće 10%", "računa se osvojeni procenat"],
+          ["Paket EXIT DUO", "dva para, ušteda paketa"],
+          ["Paket EXIT TRIO", "tri para, ušteda paketa"],
+          ["nema reda popusta", "nemate ni paket ni osvojen kod"]
+        ]
+      }
+    },
+    {
+      "h": "Kodovi sa drugih sajtova",
+      "p": [
+        "Ako ste na strani sa kuponima našli kod za EXIT, ne možete da ga unesete, jer takvog polja nema. Ne plaćajte pristup listama kodova. EXIT popust postoji samo u dva oblika: kao paket i kao točak na sajtu. Merodavan je iznos uz „Ukupno“ na kasi: toliko tražimo i na vratima."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li da pošaljem svoj kod drugu?",
+      "a": "Ne. Kod je vezan za uređaj na kom je osvojen i ne može da se ukuca na drugom mestu. Drug može da se prijavi i zavrti svoj točak."
+    },
+    {
+      "q": "Mogu li ponovo da zavrtim točak ako dobijem 5%?",
+      "a": "Dok imate aktivan popust, točak pokazuje njega i ne okreće se ponovo. Ako stane na polju „Još jedan“, novo okretanje kreće samo."
+    }
+  ],
+  "related": [
+    "da-li-imate-popust",
+    "da-li-moram-da-napravim-nalog",
+    "kako-da-porucim",
+    "koju-boju-farmerki-prvo-kupiti"
+  ],
+  "links": [
+    {
+      "to": "/katalog",
+      "label": "Katalog"
+    },
+    {
+      "to": "/faq",
+      "label": "Česta pitanja o kupovini"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": null,
+  "sources": []
+}

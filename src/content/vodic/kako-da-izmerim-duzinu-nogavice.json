@@ -1,0 +1,118 @@
+{
+  "slug": "kako-da-izmerim-duzinu-nogavice",
+  "section": "velicine",
+  "q": "Kako da izmerim dužinu nogavice?",
+  "title": "Kako izmeriti dužinu nogavice farmerki",
+  "description": "Dužinu nogavice merite na farmerkama koje vam dobro stoje: po unutrašnjem šavu, od mesta gde se šavovi sastaju u međunožju do kraja poruba.",
+  "answer": "Dužina nogavice meri se po unutrašnjem šavu, od međunožja do kraja poruba, i to na farmerkama koje vam već dobro stoje. Položite ih na ravnu površinu, ispravite nabore i vodite metar duž šava. Dobijeni broj uporedite sa dužinom novog modela.",
+  "key": [
+    "Spoljna dužina, od pojasa do dna, nije isto i ne sme da se meša sa ovom",
+    "Izmerite obe nogavice, naročito ako ih je krojač već skraćivao",
+    "L broj pretvarate u santimetre množenjem sa 2,54: L32 je oko 81 cm"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Položite par na sto",
+        "d": "Zakopčan, prednjom stranom nagore"
+      },
+      {
+        "t": "Prebacite gornju nogavicu",
+        "d": "Tako se unutrašnji šav vidi celom dužinom"
+      },
+      {
+        "t": "Nađite tačku u međunožju",
+        "d": "Tu se spajaju četiri šava"
+      },
+      {
+        "t": "Vodite metar do poruba",
+        "d": "Šav poravnajte rukom, ne zatežite ga"
+      },
+      {
+        "t": "Zapišite u centimetrima",
+        "d": "I uz koju obuću vam ta dužina odgovara"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto na farmerkama, a ne na nozi",
+      "p": [
+        "Kad merite nogu, morate da pogodite gde tačno počinje međunožje i gde nogavica treba da stane. Na gotovom paru obe tačke već postoje. Ako vam taj par leži kako volite, njegova dužina je vaša dužina.",
+        "Levi's preporučuje isti put: meriti od međunožja do poruba da biste našli dužinu koja vam odgovara.",
+        "Koristite krojački metar od platna ili plastike. Metalni iz alata ne prati šav i na krivini kod međunožja lako pokaže pogrešno. Ako imate samo njega, pružite kanap duž šava, pa izmerite kanap."
+      ]
+    },
+    {
+      "h": "Greške koje pojedu dva-tri santimetra",
+      "p": [],
+      "list": [
+        "Merenje po spoljnom šavu. Ta mera uključuje i dubinu od pojasa do međunožja, pa je mnogo veća.",
+        "Izgužvana nogavica. Nabori kod kolena lako sakriju santimetar.",
+        "Par koji je dugo nošen podvrnut. Prvo ga ispravite, pa merite do pravog kraja.",
+        "Merenje na farmerkama drugačijeg kroja. Cropped i Bootcut po nameri završavaju na različitoj visini."
+      ]
+    },
+    {
+      "h": "Šta uz istu dužinu menja kroj",
+      "p": [
+        "Ista mera ne pada jednako na svakoj nozi. Uska nogavica se zaustavi na listu ili na jeziku patike, pa napravi nabor ranije. Široka prođe preko obuće i spusti se niže. Zato poredite farmerke istog ili bliskog kroja.",
+        "Važno je i da li je par koji merite već pran. Nove farmerke mogu malo da se skrate u prvom pranju, pa je bolje da merite par koji je već nekoliko puta opran."
+      ],
+      "table": {
+        "head": ["Merili ste", "Možete da poredite sa"],
+        "rows": [
+          ["Slim", "Slim, uz oprez Regular Slim"],
+          ["Regular Slim", "Regular Slim, Slim"],
+          ["Relaxed", "Relaxed, ravna nogavica"],
+          ["Bootcut", "samo Bootcut"]
+        ]
+      }
+    },
+    {
+      "h": "Kako to da iskoristite kod nas",
+      "p": [
+        "EXIT nema poseban L broj, bira se samo struk. Kod modela gde je dužina upisana, stoji ispod izbora broja, u centimetrima. Ako je tamo ne vidite, pitajte nas pre porudžbine. Za muškarce ispod 185 cm savetnik prvo predlaže [Cropped farmerke](/cropped-farmerke), a ostali krojevi se po potrebi [skrate kod krojača](/vodic-za-farmerke/mogu-li-da-skratim-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja dužina nogavice ide uz visinu 180 cm?",
+      "a": "Visina sama ne određuje dužinu, jer dvojica od 180 cm mogu imati noge različite i po pet santimetara. Zato merite par koji nosite. Visina služi samo kao gruba provera."
+    },
+    {
+      "q": "Kako da izmerim nogu ako nemam dobar par?",
+      "a": "Obujte patike, naslonite se leđima na zid i neka vam neko izmeri unutrašnju stranu noge od međunožja do gornje ivice đona. Računajte da je ta mera manje tačna od merenja na farmerkama."
+    },
+    {
+      "q": "Šta je inseam na engleskim sajtovima?",
+      "a": "Inseam je unutrašnja dužina nogavice, ista mera koja je ovde opisana. Outseam je spoljna, od pojasa do dna, a rise je dubina od međunožja do pojasa."
+    }
+  ],
+  "related": [
+    "kolika-treba-da-bude-duzina-nogavice",
+    "mogu-li-da-skratim-farmerke",
+    "sta-znace-brojevi-31-32-33-na-farmerkama",
+    "koji-kroj-je-najbolji-za-visoke-muskarce"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Kraća nogavica: Cropped"
+    },
+    {
+      "to": "/farmerke-za-visoke-muskarce",
+      "label": "Farmerke za visoke"
+    }
+  ],
+  "models": "/farmerke-za-visoke-muskarce",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Levi's: How to Measure Jeans",
+      "url": "https://www.levi.com/GB/en_GB/blog/article/how-to-measure-jeans"
+    }
+  ]
+}

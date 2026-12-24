@@ -1,0 +1,112 @@
+{
+  "slug": "koliko-dugo-traju-dobre-farmerke",
+  "section": "materijal",
+  "q": "Koliko dugo traju dobre farmerke?",
+  "title": "Koliko dugo traju dobre farmerke i od čega zavisi",
+  "description": "Dobre farmerke traju godinama ako ih smenjujete sa još jednim parom, retko perete i sušite na vazduhu. Prvo popušta međunožje, ne koleno.",
+  "answer": "Dobre farmerke traju nekoliko godina kad se nose naizmenično sa još jednim parom, peru retko i suše na vazduhu. Tačan rok niko ne može da obeća, jer zavisi od broja nošenja, trenja u međunožju, kroja i pranja. Par koji nosite svaki dan potrošiće se mnogo ranije.",
+  "key": [
+    "Računajte nošenja, a ne godine od kupovine",
+    "Dva para na smenu traju duže od jednog svakodnevnog",
+    "Ranu rupicu krojač lako zatvori, veliku teško"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "tkanina u međunožju gusta kao na butini",
+      "šavovi ravni i zatvoreni",
+      "kolena se vrate posle pranja"
+    ],
+    "bad": [
+      "teksas u međunožju se providi",
+      "porub se kruni i vuče po podu",
+      "pojas ostaje raširen i posle pranja"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto godine nisu dobra mera",
+      "p": [
+        "Ko nosi jedan par pet dana nedeljno, obuče ga oko 250 puta godišnje. Ako kupi još jedan i smenjuje ih, svaki dobije oko 125 nošenja. Isti teksas, isti čovek, a svaki par stari upola sporije. Zato je pitanje „koliko godina“ teško, a pitanje „koliko nošenja“ mnogo poštenije."
+      ]
+    },
+    {
+      "h": "Šta najviše skraćuje vek",
+      "p": ["Ovo su navike koje farmerke troše brže nego sam hod."],
+      "table": {
+        "head": ["Navika", "Šta radi tkanini", "Bolje"],
+        "rows": [
+          ["Premali broj", "stalno zateže šavove i pregibe", "broj u kom možete da čučnete"],
+          [
+            "Pranje posle svakog nošenja",
+            "tare vlakna i skida boju",
+            "na oko 10 nošenja, ranije ako su prljave"
+          ],
+          ["Sušilica na jako", "slabi elastin i skuplja pamuk", "sušenje na vazduhu"],
+          ["Nogavica ispod pete", "porub se cepa na asfaltu", "skraćivanje kod krojača"]
+        ]
+      }
+    },
+    {
+      "h": "Šta popušta prvo i kako to da uhvatite",
+      "p": [
+        "Farmerke retko propadnu cele odjednom. Prvo se izliže međunožje, zatim ivica poruba i uglovi džepova u kojima stoje telefon i ključevi. Kolena izblede, ali ako nisu bila pocepana, drže dugo. Bočni šavovi i zadnji deo pojasa kod dobro šivenog para obično nadžive sve ostalo. Zato jedan slab detalj ne znači da je ceo par za bacanje.",
+        "Izvrnite farmerke posle pranja i prema prozoru pogledajte međunožje. Kad se teksas istanji, prvo postane mek i dlakav, zatim se između niti pojavi svetlo. To je pravi trenutak za krojača, dok se popravka spolja jedva vidi. Kad pukne nasred posla, zakrpa je veća i odmah upada u oči."
+      ]
+    },
+    {
+      "h": "Male popravke koje se isplate",
+      "p": ["Ne mora svaka greška da znači novu kupovinu. Kod krojača obično vredi uraditi:"],
+      "list": [
+        "ojačanje istanjenog međunožja sa unutrašnje strane",
+        "novu postavu probušenog džepa",
+        "zamenu rajsferšlusa ili dugmeta",
+        "novi porub kad se stari iskruni"
+      ]
+    },
+    {
+      "h": "Kad je vreme da ih penzionišete",
+      "p": [
+        "Ako je tkanina tanka na širokoj površini, zakrpa će držati, ali će teksas pući odmah pored nje. Tada par prebacite za dvorište i majstorisanje. Pri sledećoj kupovini prvo ispravite uzrok: ako je pucalo između nogu, tražite [više mesta u butini](/farmerke-za-jace-butine), a ne samo deblju tkaninu."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li farmerke propadaju ako dugo stoje u ormaru?",
+      "a": "Suve i čiste mogu da stoje godinama. Vlaga i sunce kroz staklo im smetaju, a elastin s vremenom slabi i bez nošenja. Pre odlaganja ih operite i potpuno osušite."
+    },
+    {
+      "q": "Da li se isplati popravka starih farmerki?",
+      "a": "Isplati se ako je oštećenje malo, a ostatak tkanine zdrav. Pitajte krojača za cenu pre popravke i uporedite je sa cenom novog para. Kod široko istanjenog teksasa popravka retko traje."
+    }
+  ],
+  "related": [
+    "zasto-se-farmerke-cepaju-izmedju-nogu",
+    "koliko-cesto-treba-prati-farmerke",
+    "koliko-pari-farmerki-muskarac-treba-da-ima",
+    "kako-odrzavati-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/jeans",
+      "label": "Muške farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "police-pantalone",
+  "sources": [
+    {
+      "name": "Levi's Help Center: pranje i nega",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Heddels: Denim Crotch Blowouts",
+      "url": "https://heddels-newsletter.beehiiv.com/p/denim-crotch-blowouts-why-they-happen-how-to-avoid-them"
+    }
+  ]
+}

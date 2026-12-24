@@ -1,0 +1,101 @@
+{
+  "slug": "sta-je-bootcut-kroj",
+  "section": "krojevi",
+  "q": "Šta je Bootcut kroj?",
+  "title": "Bootcut farmerke: šta je i uz šta se nose",
+  "description": "Bootcut je kroj koji se od kolena blago širi, da nogavica padne preko čizme. Nosi se uz čizme, cipele i patike debljeg đona.",
+  "answer": "Bootcut je kroj farmerki koji je do kolena umeren, a od kolena se blago širi ka dnu. Ime mu dolazi od čizme („boot“): dno je dovoljno široko da nogavica padne preko sare, umesto da se zaglavi na njoj. Nosi se i uz masivnije cipele i patike.",
+  "key": [
+    "Širenje je blago: spreda se jedva vidi, sa strane jasnije",
+    "Prekratak Bootcut gubi smisao, zato prvo proverite dužinu",
+    "Šire dno pravi protivtežu širim ramenima i stomaku"
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular", "bootcut", "flare"],
+    "focus": "bootcut",
+    "note": "Bootcut stoji između ravne nogavice i zvona."
+  },
+  "blocks": [
+    {
+      "h": "Zašto se širi baš od kolena",
+      "p": [
+        "Sara čizme ide od članka uz list. Uža nogavica na tom mestu zapne i napravi harmoniku. Kad se dno širi od kolena, tkanina preko čizme klizi i pada pravo. Isto širenje pomaže i bez čizama, jer pokrije jezik i pertle krupnije cipele."
+      ]
+    },
+    {
+      "h": "Uz koju obuću radi, a uz koju ne",
+      "p": ["Bootcut traži obuću koja može da ispuni dno nogavice."],
+      "table": {
+        "head": ["Obuća", "Kako stoji"],
+        "rows": [
+          ["Kaubojske i čelsi čizme", "najprirodnije, nogavica ide preko"],
+          ["Radne čizme i duboke cipele", "dobro, pertle se sakriju"],
+          ["Patike debljeg đona", "dobro, uz tačnu dužinu"],
+          ["Niske tanke patike", "slabo, dno ih proguta"],
+          ["Mokasine", "slabo, stopalo deluje sitno"]
+        ]
+      }
+    },
+    {
+      "h": "Dužina odlučuje o svemu",
+      "p": [
+        "Kod ovog kroja se i greška od dva-tri centimetra odmah vidi. Kratak Bootcut landara iznad cipele, a predug se cepa pod petom. Proverite ovako:"
+      ],
+      "list": [
+        "Obujte čizme ili cipele koje ćete stvarno nositi, ne papuče.",
+        "Pozadi porub treba da stane iznad poda, blizu ivice pete.",
+        "Spreda je u redu jedan mek prelom na obući.",
+        "Napravite nekoliko koraka i pogledajte da li peta zakači tkaninu."
+      ]
+    },
+    {
+      "h": "Kako ga obući da ne liči na kostim",
+      "p": [
+        "Uz čizme, teksas košulju, veliku kopču i šešir Bootcut postaje kaubojska uniforma. Dovoljan je jedan takav detalj. Obična bela ili siva majica, jednobojna košulja ili kratka kožna jakna drže ga u svakodnevici.",
+        "Tamnoplava i crna bez oštećenja su najlakše za početak. Jakna neka završi oko pojasa, jer duga jakna preko raširene nogavice pravi dva trougla jedan iznad drugog."
+      ]
+    },
+    {
+      "h": "Kome se isplati da ga proba",
+      "p": [
+        "Dobar je visokim muškarcima, jer dugačka nogavica dobije oblik i ne izgleda kao cev. Koristan je i onima sa jačim gornjim delom tela: šire dno uravnoteži sliku. Nižem muškarcu može da stoji, ali tek kad mu se nogavica tačno podesi. Pošto je skraćivanje na dnu, odsecanjem se gubi deo širenja, pa za veće skraćivanje bolje birajte drugi kroj.",
+        "Naše modele možete da pogledate na strani [Bootcut farmerke](/bootcut-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je Bootcut ponovo moderan?",
+      "a": "Nosi se ponovo, zajedno sa širim nogavicama. Širenje je blago, pa ne zastari čim se moda promeni. U tamnoj boji prolazi i u kancelariji."
+    },
+    {
+      "q": "Koji kaiš ide uz Bootcut farmerke?",
+      "a": "Kožni kaiš malo šire trake, u boji čizama ili cipela. Kroj je kaubojskog i radničkog porekla, pa tanak kaiš za odelo uz njega deluje kao pozajmljen. Velika kopča nije obavezna."
+    }
+  ],
+  "related": [
+    "koja-je-razlika-izmedju-bootcut-i-flare",
+    "sta-je-flare-kroj",
+    "koji-kroj-je-najbolji-za-visoke-muskarce",
+    "koje-cipele-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    },
+    {
+      "to": "/farmerke-za-visoke-muskarce",
+      "label": "Farmerke za visoke muškarce"
+    }
+  ],
+  "models": "/bootcut-farmerke",
+  "photo": "cipele",
+  "sources": [
+    {
+      "name": "Levi's vodič kroz muške krojeve",
+      "url": "https://www.levis.com.au/fitguide-men"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "kako-odrzavati-cargo-pantalone",
+  "section": "odrzavanje",
+  "q": "Kako održavati cargo pantalone?",
+  "title": "Kako prati i održavati cargo pantalone",
+  "description": "Cargo pantalone perite na 30 °C, na naličje, sa praznim i zatvorenim džepovima. Sušite ih sa otvorenim džepovima, jer duplo platno najduže drži vlagu.",
+  "answer": "Cargo pantalone se peru na 30 °C, na blagom programu i na naličje, sa ispražnjenim i zatvorenim bočnim džepovima. Pre sušenja džepove otvorite i istresite, jer se na njima tkanina udvaja i dugo ostaje vlažna. Teške stvari ne nosite stalno u istom džepu: šav prvi popusti tamo.",
+  "key": [
+    "Papirna maramica u bočnom džepu upropasti ceo bubanj",
+    "Čičak zatvorite, inače grebe i skuplja dlačice",
+    "Poklopac džepa ispravite rukom dok je mokar"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Ispraznite sve džepove",
+        "d": "i one male, na kolenu i pozadi"
+      },
+      {
+        "t": "Zatvorite poklopce",
+        "d": "čičak, drikeri i rajsferšlusi"
+      },
+      {
+        "t": "Izvrnite na naličje",
+        "d": "ivice džepova se manje habaju"
+      },
+      {
+        "t": "Operite na 30 °C",
+        "d": "slične boje, bubanj nije pun"
+      },
+      {
+        "t": "Otvorite džepove i sušite",
+        "d": "poklopci gore, u hladu"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Po čemu se cargo razlikuje u pranju",
+      "p": [
+        "Farmerke imaju pet džepova koji leže uz telo. Cargo ima još bočne, našivene spolja, sa poklopcem i ponekad naborom koji se širi. To su dodatni šavovi, ivice i duplo platno. Sve što strči u bubnju se tare, i zato cargo prvo ostari na uglovima džepova, dok je ostatak još dobar.",
+        "Boja je druga razlika. Maslinasta, bež i siva se ne ponašaju kao indigo. Ređe prljaju patike, ali neravnomerno pranje i sunce na njima brže naprave svetle ploče."
+      ]
+    },
+    {
+      "h": "Kopče, čičak i gumice",
+      "p": [],
+      "list": [
+        "Čičak: zatvorite ga pre pranja. Otvoren se kači za majice i napuni se dlačicama. Očistite ga starom četkicom za zube.",
+        "Drikeri: pritisnite ih do kraja i ne otvarajte tako što vučete tkaninu, nego uz samo dugme.",
+        "Vezice i gumice na porubu: zavežite ih labavo, da se ne umotaju oko drugog veša.",
+        "Rajsferšlus na džepu: povučen do kraja. Kad zapinje, pređite preko njega običnom svećom."
+      ]
+    },
+    {
+      "h": "Teret u džepu",
+      "p": [
+        "Bočni džep drži telefon i ključeve, ali svaki korak zaljulja tu težinu i vuče gornji šav. Kad primetite da se ugao odvaja, odnesite pantalone krojaču da ga prošije. To je mala popravka. Ako čekate da se džep otkine, sa njim ode i komad nogavice.",
+        "Podelite stvari na obe strane i izvadite ih pre nego što pantalone ostavite na vešalici. Težina koja visi preko noći razvuče džep, pa poklopac više ne leži ravno."
+      ]
+    },
+    {
+      "h": "Posle terena, garaže ili pecanja",
+      "p": [
+        "Blato pustite da se osuši i iščetkajte ga, posebno iz šavova oko džepova. Džepove izvrnite nad kantom, jer se u njima skupe pesak i piljevina koji u mašini rade kao šmirgla. Tek onda operite.",
+        "Za ulje i travu važi isto kao za teksas, pa pogledajte [tabelu za fleke](/vodic-za-farmerke/kako-ukloniti-fleku-sa-farmerki). Prostrite ih za pojas, sa poklopcima okrenutim nagore, da se dno džepa osuši. Kako da ih složite sa ostatkom garderobe, piše u odgovoru [kako nositi cargo pantalone](/vodic-za-farmerke/kako-nositi-cargo-pantalone)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako ispeglati džepove na cargo pantalonama?",
+      "a": "Ispraznite ih, pantalone izvrnite na naličje i peglajte oko džepa, a ne preko njega. Poklopac kratko pritisnite kroz pamučnu krpu, po temperaturi sa etikete. Preko čička i plastike ne prelazite."
+    },
+    {
+      "q": "Mogu li cargo pantalone sa farmerkama u mašinu?",
+      "a": "Mogu ako su sličnog tona i ako farmerke više ne puštaju boju. Maslinaste i bež ne stavljajte sa novim tamnim teksasom, jer povuku plavičast ton."
+    }
+  ],
+  "related": [
+    "sta-su-cargo-pantalone",
+    "kako-nositi-cargo-pantalone",
+    "kako-ukloniti-fleku-sa-farmerki",
+    "kako-susiti-farmerke-da-se-ne-skupe"
+  ],
+  "links": [
+    {
+      "to": "/cargo",
+      "label": "Cargo pantalone"
+    }
+  ],
+  "models": "/cargo",
+  "photo": "model-cargo",
+  "sources": [
+    {
+      "name": "Iowa State University Extension: Stains",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/stains/"
+    }
+  ]
+}

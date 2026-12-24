@@ -1,0 +1,115 @@
+{
+  "slug": "sta-znaci-12-oz",
+  "section": "materijal",
+  "q": "Šta znači 12 oz?",
+  "title": "Šta znači 12 oz kod farmerki (težina teksasa)",
+  "description": "12 oz znači da kvadratni jard teksasa teži 12 unci, oko 407 g/m². To je granica lakog i srednjeg teksasa, pogodna za veći deo godine.",
+  "answer": "Oznaka 12 oz znači da jedan kvadratni jard teksasa teži 12 unci, što je oko 407 grama po kvadratnom metru. To je granica između lakog i srednje teškog teksasa: dovoljno čvrsto za svaki dan, a nije kruto. Oznaka se odnosi na tkaninu, ne na težinu celih farmerki.",
+  "key": [
+    "1 oz/yd² je oko 33,9 g/m²",
+    "Unca meri težinu po površini, ne debljinu u milimetrima",
+    "Većina EXIT farmerki je oko 12 oz"
+  ],
+  "visual": {
+    "kind": "scale",
+    "unit": "oz",
+    "min": 6,
+    "max": 20,
+    "range": [11, 13],
+    "marks": [
+      {
+        "v": 8,
+        "label": "letnji"
+      },
+      {
+        "v": 12,
+        "label": "EXIT"
+      },
+      {
+        "v": 16,
+        "label": "težak"
+      }
+    ],
+    "note": "Podela je dogovor u struci, a ne propis."
+  },
+  "blocks": [
+    {
+      "h": "Kako da pretvorite unce u grame",
+      "p": [
+        "Domaći krojači i fabrike tkanina računaju u gramima po kvadratnom metru, a svet teksasa u uncama po kvadratnom jardu. Pomnožite broj unci sa 33,9 i dobili ste grame."
+      ],
+      "table": {
+        "head": ["Oznaka", "Približno g/m²", "Kako se ponaša"],
+        "rows": [
+          ["8 oz", "271", "tanak, za vrućinu"],
+          ["10 oz", "339", "lagan, brzo omekša"],
+          ["12 oz", "407", "čvrst, a savitljiv"],
+          ["14 oz", "475", "krut na početku, primetno topliji"],
+          ["16 oz", "543", "težak, traži razgazivanje"]
+        ]
+      }
+    },
+    {
+      "h": "Šta to znači na nozi",
+      "p": [
+        "Teksas oko 12 oz stoji mirno na nogavici i ne leprša, a posle nekoliko nošenja popusti u kolenu i preponama. Ispod jakne i u kolima nije pretežak. Kad stegne mraz, treba mu pomoć sloja ispod, a po najvećoj julskoj vrućini biće vam prijatniji nešto lakši par. O tome više piše na strani [farmerke za leto](/vodic-za-farmerke/da-li-su-farmerke-dobre-za-leto)."
+      ]
+    },
+    {
+      "h": "Kad broj unci može da vas prevari",
+      "p": ["Ista cifra ne znači istu tkaninu. Na osećaj utiču i ove stvari:"],
+      "list": [
+        "Elastin: rastegljiv teksas od 12 oz deluje mekše od čisto pamučnog iste težine.",
+        "Pranje pri izradi: tkanina se tokom obrade skupi i zgusne, pa merenje pre i posle može da se razlikuje.",
+        "Gustina tkanja: labavo tkana tkanina od debelih niti može da teži isto kao gusta od tankih.",
+        "Zaokruživanje: razlika od pola unce na nozi se teško primeti."
+      ]
+    },
+    {
+      "h": "Zašto baš dvanaest",
+      "p": [
+        "Pantalone moraju da izdrže stolicu, sedište u kolima, stepenice i pranje, a da ih uveče ne skidate s olakšanjem. Oko 12 oz se ta dva zahteva sretnu. Podela koju koristi sajt Denimhunters stavlja lak teksas ispod 12, srednji između 12 i 16, a težak iznad 16 unci. Vaš par od dvanaest je, dakle, na samom početku srednje grupe, pa ga jedni zovu lakim, a drugi srednjim. Oba naziva su u redu."
+      ]
+    },
+    {
+      "h": "Kako da procenite težinu bez oznake",
+      "p": [
+        "Mnogi proizvođači težinu ne pišu. Stavite nogavicu na ravnu površinu i podignite je za ivicu: lagan teksas se odmah presavije, a srednji zadrži blagi luk. Zatim je držite prema svetlu. Ako kroz jedan sloj jasno vidite obris prstiju, tkanina je preslaba za svakodnevne pantalone."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koliko su teške farmerke od 12 oz?",
+      "a": "Zavisi od broja, kroja i dužine nogavice. Oznaka 12 oz opisuje samo kvadratni jard tkanine, pa šire i duže farmerke teže više iako je teksas isti."
+    },
+    {
+      "q": "Da li je 12 oz dobro za vožnju motora?",
+      "a": "Nije zaštita. Običan teksas te težine brzo popušta pri klizanju po asfaltu. Za motor postoje pantalone sa ojačanjima i sertifikatom, a farmerke služe za hod i svakodnevicu."
+    }
+  ],
+  "related": [
+    "da-li-je-tezi-denim-kvalitetniji",
+    "da-li-su-farmerke-dobre-za-leto",
+    "da-li-su-farmerke-dobre-za-zimu",
+    "kako-da-odaberem-pravu-velicinu"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Muške farmerke"
+    },
+    {
+      "to": "/exit-ili-levis",
+      "label": "EXIT ili Levi's"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "police-pantalone",
+  "sources": [
+    {
+      "name": "Denimhunters: Denim Weight",
+      "url": "https://denimhunters.com/denim-wiki/denim-explained/denim-weight/"
+    }
+  ]
+}

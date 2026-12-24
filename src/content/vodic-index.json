@@ -1,0 +1,564 @@
+[
+  {
+    "id": "krojevi",
+    "title": "Krojevi farmerki",
+    "lead": "Razlika između krojeva je u butini, kolenu i dnu nogavice. Ovde je svaki kroj nacrtan i objašnjen.",
+    "items": [
+      {
+        "slug": "koji-kroj-farmerki-da-odaberem",
+        "q": "Koji kroj farmerki da odaberem?",
+        "a": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Relaxed, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped."
+      },
+      {
+        "slug": "sta-je-slim-fit",
+        "q": "Šta je Slim Fit?",
+        "a": "Slim Fit je uzak kroj farmerki koji prati liniju butine i lista i sužava se ka dnu, ali se ne lepi za nogu kao Skinny. Najbolje leži muškarcima uže građe i onima koji namerno traže užu siluetu. Za jače butine prvo probajte Regular Slim."
+      },
+      {
+        "slug": "sta-je-regular-odnosno-ravan-kroj",
+        "q": "Šta je Regular, odnosno ravan kroj?",
+        "a": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“ i nalaze se u grupi Relaxed."
+      },
+      {
+        "slug": "sta-je-regular-slim",
+        "q": "Šta je Regular Slim?",
+        "a": "Regular Slim je kroj farmerki između ravnog i uskog: u butini i sedištu ostavlja prostor za sedenje i korak, a od kolena se nogavica blago sužava ka dnu. Odgovara prosečnoj i atletskoj građi i muškarcima koji ne vole ni pripijeno ni široko."
+      },
+      {
+        "slug": "sta-je-tapered-fit",
+        "q": "Šta je Tapered Fit?",
+        "a": "Tapered fit je kroj kod kog se nogavica vidno sužava od kolena ka članku, dok je butina najčešće slobodna. Reč „tapered“ znači „sužen“. EXIT nema kroj pod tim imenom, a najbliži mu je Regular Slim, sa prostorom u butini i užim dnom."
+      },
+      {
+        "slug": "sta-je-skinny-kroj",
+        "q": "Šta je Skinny kroj?",
+        "a": "Skinny je najuži kroj farmerki: tkanina prijanja uz kuk, butinu, koleno i list sve do članka. Drži se na telu zahvaljujući rastegljivom teksasu. EXIT ne šije Skinny. Umesto njega probajte Regular Slim, koji ima mesta u butini, ili Slim ako ste uže građe."
+      },
+      {
+        "slug": "sta-je-relaxed-kroj",
+        "q": "Šta je Relaxed kroj?",
+        "a": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno."
+      },
+      {
+        "slug": "sta-je-bootcut-kroj",
+        "q": "Šta je Bootcut kroj?",
+        "a": "Bootcut je kroj farmerki koji je do kolena umeren, a od kolena se blago širi ka dnu. Ime mu dolazi od čizme („boot“): dno je dovoljno široko da nogavica padne preko sare, umesto da se zaglavi na njoj. Nosi se i uz masivnije cipele i patike."
+      },
+      {
+        "slug": "sta-je-flare-kroj",
+        "q": "Šta je Flare kroj?",
+        "a": "Flare je kroj farmerki koji je uži do kolena, a zatim se naglo širi do dna, pa nogavica liči na zvono. Kod nas ga ljudi zovu i „zvoncare“ ili „trapez“. Flare trenutno nije u EXIT ponudi. Najbliži kroj koji imamo je Bootcut, sa blažim širenjem."
+      },
+      {
+        "slug": "sta-znaci-cropped",
+        "q": "Šta znači Cropped?",
+        "a": "Cropped znači da je nogavica farmerki skrojena kraće nego kod običnih modela. Reč opisuje dužinu, a ne širinu. Na višem muškarcu Cropped staje iznad članka i otkriva patiku, a na nižem može da padne kao obična dužina, bez gomilanja na obući."
+      },
+      {
+        "slug": "sta-su-cargo-pantalone",
+        "q": "Šta su cargo pantalone?",
+        "a": "Cargo pantalone su ležerne pantalone sa velikim džepovima našivenim sa strane, na nogavicama. Kod nas se zovu i džeparke ili kargo pantalone. Potiču od vojne uniforme, a danas se nose uz majicu, duks i patike. Ime opisuje džepove, dok kroj može da bude i ravan i širok."
+      },
+      {
+        "slug": "sta-su-chino-pantalone",
+        "q": "Šta su chino pantalone?",
+        "a": "Chino su pantalone od pamučnog keper platna, glatkije i mirnije od teksasa, sa kosim prednjim džepovima i jedva vidljivim šavovima. Po formalnosti stoje između farmerki i pantalona od odela. Nose se uz košulju i cipele za posao, a uz majicu i patike vikendom."
+      },
+      {
+        "slug": "koji-kroj-je-najbolji-za-nize-muskarce",
+        "q": "Koji kroj je najbolji za niže muškarce?",
+        "a": "Za niže muškarce najbolji su Cropped, jer ima kraću nogavicu, i Regular Slim sa dužinom podešenom kod krojača. Nogu vizuelno skraćuje višak tkanine na dnu, a ne širina u butini. Zato vam ne trebaju uske farmerke: dovoljno je da porub mirno legne na obuću."
+      },
+      {
+        "slug": "koji-kroj-je-najbolji-za-visoke-muskarce",
+        "q": "Koji kroj je najbolji za visoke muškarce?",
+        "a": "Za visoke muškarce najbolje su farmerke ravne nogavice (Relaxed) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj."
+      },
+      {
+        "slug": "koji-kroj-je-najbolji-za-jace-butine",
+        "q": "Koji kroj je najbolji za jače butine?",
+        "a": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Relaxed, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj."
+      },
+      {
+        "slug": "koji-kroj-je-najbolji-za-muskarce-sa-stomakom",
+        "q": "Koji kroj je najbolji za muškarce sa stomakom?",
+        "a": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete."
+      },
+      {
+        "slug": "koji-kroj-je-najbolji-za-mrsave-muskarce",
+        "q": "Koji kroj je najbolji za mršave muškarce?",
+        "a": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Relaxed dodaje volumen, pod uslovom da vam struk stoji tačno."
+      },
+      {
+        "slug": "kako-da-znam-da-mi-je-kroj-preuzak",
+        "q": "Kako da znam da mi je kroj preuzak?",
+        "a": "Farmerke su preuske ako prave vodoravne nabore preko butine ili međunožja, ako se prednji džepovi otvaraju kao uši i ako vas seku kad čučnete ili sednete. Dovoljan je i jedan od tih znakova. Obično pomaže širi kroj u istom broju."
+      },
+      {
+        "slug": "kako-da-znam-da-mi-je-kroj-presirok",
+        "q": "Kako da znam da mi je kroj preširok?",
+        "a": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Širok kroj je nešto drugo: Relaxed ima široku nogavicu, ali u struku i na kukovima stoji čvrsto."
+      },
+      {
+        "slug": "da-li-su-siroke-farmerke-u-modi",
+        "q": "Da li su široke farmerke u modi?",
+        "a": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Relaxed ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par."
+      },
+      {
+        "slug": "da-li-su-uske-farmerke-izasle-iz-mode",
+        "q": "Da li su uske farmerke izašle iz mode?",
+        "a": "Uske farmerke nisu izašle iz mode, ali su se promenile. Umereno uzak kroj, kao Slim ili Regular Slim, i dalje se uredno nosi. Potpuno pripijeni Skinny se od leta 2026. ponovo vidi na modnim pistama, dok ga deo modnih saveta za muškarce i dalje odbacuje."
+      },
+      {
+        "slug": "koja-je-razlika-izmedju-slim-i-skinny",
+        "q": "Koja je razlika između Slim i Skinny?",
+        "a": "Razlika između Slim i Skinny kroja je u prostoru između tkanine i noge. Skinny prijanja celom dužinom, i na listu i na članku. Slim prati nogu, ali se ne lepi, pa nogavica pada svojom težinom. Zato je Slim uredniji i lakši za ceo dan."
+      },
+      {
+        "slug": "koja-je-razlika-izmedju-bootcut-i-flare",
+        "q": "Koja je razlika između Bootcut i Flare?",
+        "a": "Razlika između Bootcut i Flare kroja je u tome koliko se nogavica širi ispod kolena. Bootcut se širi blago, taman da legne preko čizme. Flare je priljubljen do kolena, a na dnu izrazito širok, u duhu sedamdesetih. Bootcut je lakši za svakodnevno nošenje."
+      },
+      {
+        "slug": "sta-znaci-visok-i-nizak-struk",
+        "q": "Šta znači visok i nizak struk?",
+        "a": "Visok i nizak struk govore na kojoj visini pojas farmerki stoji na telu. Visok stoji oko pupka, srednji između pupka i kukova, a nizak na kukovima. Zavisi od dubine sedišta, odnosno razmaka od međunožnog šava do vrha pojasa, a ne od broja 32 ili 34."
+      },
+      {
+        "slug": "koji-kroj-da-izaberem-za-posao",
+        "q": "Koji kroj da izaberem za posao?",
+        "a": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Relaxed."
+      }
+    ]
+  },
+  {
+    "id": "velicine",
+    "title": "Veličine i dužina",
+    "lead": "Kako da pogodite broj iz prve i kako nogavica treba da pada.",
+    "items": [
+      {
+        "slug": "kako-da-odaberem-pravu-velicinu",
+        "q": "Kako da odaberem pravu veličinu?",
+        "a": "Pravu veličinu farmerki najsigurnije birate po broju struka (W) sa etikete para koji vam danas dobro stoji. EXIT brojevi prate Levi's, pa uz Levi's W33 ide EXIT 33. Ako takav par nemate, broj dobijate iz visine i težine, u kalkulatoru na strani modela."
+      },
+      {
+        "slug": "sta-znace-brojevi-31-32-33-na-farmerkama",
+        "q": "Šta znače brojevi 31, 32, 33 na farmerkama?",
+        "a": "Brojevi 31, 32 i 33 na farmerkama označavaju veličinu struka u inčima. To je isti podatak koji na etiketi stoji uz slovo W, od engleske reči za struk (waist). Ako postoji i drugi broj, uz slovo L, on govori koliko je dugačka nogavica."
+      },
+      {
+        "slug": "da-li-da-biram-broj-po-obimu-struka-u-centimetrima",
+        "q": "Da li da biram broj po obimu struka u centimetrima?",
+        "a": "Broj farmerki ne birajte tako što obim struka u centimetrima podelite sa 2,54. Struk se obično meri u visini pupka, a farmerke stoje niže, pa račun najčešće ispadne prevelik. Pouzdaniji su broj sa para koji vam dobro stoji ili kalkulator po visini i težini."
+      },
+      {
+        "slug": "kako-da-izmerim-duzinu-nogavice",
+        "q": "Kako da izmerim dužinu nogavice?",
+        "a": "Dužina nogavice meri se po unutrašnjem šavu, od međunožja do kraja poruba, i to na farmerkama koje vam već dobro stoje. Položite ih na ravnu površinu, ispravite nabore i vodite metar duž šava. Dobijeni broj uporedite sa dužinom novog modela."
+      },
+      {
+        "slug": "kolika-treba-da-bude-duzina-nogavice",
+        "q": "Kolika treba da bude dužina nogavice?",
+        "a": "Nogavica muških farmerki treba da dotakne obuću i napravi najviše jedan blag nabor, a pozadi da se zaustavi kod gornje ivice đona. Uži krojevi traže nešto kraću nogavicu, Bootcut dužu, a Cropped se namerno završava iznad članka. Ako stajete na porub, preduga je."
+      },
+      {
+        "slug": "sta-ako-sam-izmedju-dve-velicine",
+        "q": "Šta ako sam između dve veličine?",
+        "a": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Relaxed i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija."
+      },
+      {
+        "slug": "da-li-farmerke-sa-elastinom-treba-uzeti-manje",
+        "q": "Da li farmerke sa elastinom treba uzeti manje?",
+        "a": "Farmerke sa malo elastina ne treba uzimati broj manje. Dva procenta elastina, koliko ima većina EXIT farmerki, služe da tkanina popusti kad čučnete ili sednete, a ne da vas stegne u manjem broju. Uzmite isti broj koji nosite i u drugim farmerkama."
+      },
+      {
+        "slug": "da-li-se-farmerke-rasire-nosenjem",
+        "q": "Da li se farmerke rašire nošenjem?",
+        "a": "Farmerke se nošenjem malo rašire, najviše u pojasu, sedištu i kolenima, gde telo stalno vuče tkaninu. Kod teksasa sa malo elastina pranje veći deo toga vrati. Čist pamuk se vraća slabije. Popuštanje nije ceo broj, pa premale farmerke neće postati vaša veličina."
+      },
+      {
+        "slug": "da-li-se-farmerke-skupljaju-posle-pranja",
+        "q": "Da li se farmerke skupljaju posle pranja?",
+        "a": "Farmerke se posle pranja mogu malo skupiti, najviše pri prvom pranju i više u dužinu nego u širinu. Fabrički pripremljen teksas gubi oko 2–3%, a neobrađen i do 10%. Rizik smanjujete pranjem na najviše 30 °C i sušenjem na vazduhu, bez mašine za sušenje."
+      },
+      {
+        "slug": "mogu-li-da-skratim-farmerke",
+        "q": "Mogu li da skratim farmerke?",
+        "a": "Farmerke možete da skratite kod svakog krojača, a najlepše ispadne kad se sačuva originalni porub. Pre toga ih dobro probajte u obući. Skraćene EXIT farmerke ne možemo da zamenimo za drugi broj, pa krojaču idite tek kad su broj i kroj sigurno dobri."
+      },
+      {
+        "slug": "kako-da-znam-da-mi-farmerke-dobro-stoje-u-struku",
+        "q": "Kako da znam da mi farmerke dobro stoje u struku?",
+        "a": "Farmerke dobro stoje u struku kad se same drže na mestu, bez kaiša, a između pojasa i stomaka možete da uvučete prst ili dva. Kad sednete, pojas ne sme da se useče. Ako pozadi zjapi ili klizi dok hodate, struk je prevelik."
+      },
+      {
+        "slug": "kako-treba-da-stoje-na-zadnjici",
+        "q": "Kako treba da stoje na zadnjici?",
+        "a": "Farmerke na zadnjici treba da prate oblik tela, bez zategnutih vodoravnih crta i bez tkanine koja visi. Zadnji džepovi stoje na sredini svake strane, a donja ivica im se završava pre butine. Kad čučnete, tkanina treba da popusti i da se vrati."
+      },
+      {
+        "slug": "da-li-su-velicine-iste-kod-svih-brendova",
+        "q": "Da li su veličine iste kod svih brendova?",
+        "a": "Veličine farmerki nisu iste kod svih brendova, iako svi koriste iste brojeve. Svako ima svoj kalup i svoju meru za, recimo, broj 34. Zato broj prenosite samo između marki za koje znate da se slažu: EXIT brojevi prate Levi's broj struka (W)."
+      },
+      {
+        "slug": "da-li-su-vase-velicine-iste-u-svakoj-seriji",
+        "q": "Da li su vaše veličine iste u svakoj seriji?",
+        "a": "EXIT veličine ostaju iste od serije do serije, jer farmerke krojimo i šijemo u sopstvenoj radionici u Novom Pazaru, po istim kalupima. Ako vam model odgovara u broju 34, isti model ponovo uzmite u 34. Kad menjate kroj, broj ipak proverite u kalkulatoru."
+      },
+      {
+        "slug": "gde-je-kalkulator-velicine",
+        "q": "Gde je kalkulator veličine?",
+        "a": "Kalkulator veličine je na strani svakog EXIT modela, odmah ispod izbora broja, pod dugmetom „Ne znam svoj broj“. Podesite visinu i težinu i dobijate preporučen broj, a za farmerke i kroj. Ako još niste izabrali model, isti savet je na strani Moj kroj."
+      }
+    ]
+  },
+  {
+    "id": "materijal",
+    "title": "Materijal i kvalitet",
+    "lead": "Šta piše na etiketi, šta znači 12 oz i po čemu se poznaju farmerke koje traju.",
+    "items": [
+      {
+        "slug": "od-cega-su-napravljene-farmerke",
+        "q": "Od čega su napravljene farmerke?",
+        "a": "Farmerke su napravljene od teksasa (denima), guste pamučne tkanine kosog tkanja. Klasične su od 100% pamuka, a većina današnjih ima i 1–3% elastina da bi popustile pri sedenju. Kod EXIT-a je najčešći sastav 98% pamuk i 2% elastin, a tačan podatak piše uz svaki model."
+      },
+      {
+        "slug": "sta-je-teksas-a-sta-denim",
+        "q": "Šta je teksas, a šta denim?",
+        "a": "Teksas i denim su dva naziva za istu tkaninu. Teksas se kaže kod nas, a denim u svetu. To je čvrst pamučni keper, odnosno tkanina kosog tkanja (twill), kod koje su uzdužne niti obojene, a poprečne ostaju svetle. Zato je lice plavo, a naličje skoro belo."
+      },
+      {
+        "slug": "zasto-elastin-u-farmerkama",
+        "q": "Zašto elastin u farmerkama?",
+        "a": "Elastin se u farmerke dodaje da bi tkanina popustila pri sedenju, čučnju i vožnji, a zatim se vratila u oblik. Dovoljno je 1–3%, pa pantalone i dalje izgledaju i drže se kao pravi teksas. Kod većine EXIT farmerki to je 2% elastina uz 98% pamuka."
+      },
+      {
+        "slug": "sta-znaci-12-oz",
+        "q": "Šta znači 12 oz?",
+        "a": "Oznaka 12 oz znači da jedan kvadratni jard teksasa teži 12 unci, što je oko 407 grama po kvadratnom metru. To je granica između lakog i srednje teškog teksasa: dovoljno čvrsto za svaki dan, a nije kruto. Oznaka se odnosi na tkaninu, ne na težinu celih farmerki."
+      },
+      {
+        "slug": "da-li-je-tezi-denim-kvalitetniji",
+        "q": "Da li je teži denim kvalitetniji?",
+        "a": "Teži denim nije automatski kvalitetniji od lakšeg. Veća težina donosi čvrstinu i toplotu, ali i krutost i duže privikavanje. O kvalitetu više govore gustina tkanja, šavovi i kroj koji ne zateže. Za većinu muškaraca najpraktičniji je teksas od oko 11 do 14 oz."
+      },
+      {
+        "slug": "sta-je-raw-ili-sirovi-denim",
+        "q": "Šta je raw ili sirovi denim?",
+        "a": "Raw, odnosno sirovi denim je teksas koji pre prodaje nije pran ni omekšavan. Zato je krut, ujednačeno taman i na početku pušta boju. Tragovi na butinama i kolenima nastaju od vašeg nošenja, a ne u perionici. Zove se i dry denim, suvi teksas."
+      },
+      {
+        "slug": "kako-prepoznati-kvalitetne-farmerke",
+        "q": "Kako prepoznati kvalitetne farmerke?",
+        "a": "Kvalitetne farmerke prepoznaju se po gustoj tkanini koja se ne providi, ravnim šavovima bez labavog konca, čvrstoj džepnoj postavi i rajsferšlusu koji ide glatko. Izvrnite ih na naličje i pogledajte međunožje: tu se odmah vidi da li je par šiven da traje ili samo da se proda."
+      },
+      {
+        "slug": "zasto-farmerke-pustaju-boju",
+        "q": "Zašto farmerke puštaju boju?",
+        "a": "Farmerke puštaju boju zato što indigo ne prodire do sredine pamučne niti, nego ostaje na njenoj površini. Trenje i voda skidaju višak, naročito kod novih tamnih pari. To nije greška u tkanini i slabi posle nekoliko pranja. Prvi put ih perite odvojeno, na naličje i hladnom vodom."
+      },
+      {
+        "slug": "sta-je-lasersko-obradjivanje-farmerki",
+        "q": "Šta je lasersko obrađivanje farmerki?",
+        "a": "Laserska obrada farmerki je postupak u kome snop svetlosti zagreva površinu teksasa i skida deo indigo boje. Tako nastaju svetlije butine, pregibi i šare, bez ručnog grebanja. EXIT u radionici u Novom Pazaru koristi laser španske kompanije Jeanologia, a da li je primenjen zavisi od modela."
+      },
+      {
+        "slug": "da-li-su-vase-farmerke-domace",
+        "q": "Da li su vaše farmerke domaće?",
+        "a": "EXIT farmerke su domaće: šijemo ih u sopstvenoj radionici u Novom Pazaru, u ulici Save Kovačevića 31b. Brend postoji od 1991. godine. Firma TRI-B DOO zapošljava 35 radnika i mesečno napravi oko 5.000 komada. Na našem sajtu kupujete direktno od onoga ko ih šije."
+      },
+      {
+        "slug": "koliko-dugo-traju-dobre-farmerke",
+        "q": "Koliko dugo traju dobre farmerke?",
+        "a": "Dobre farmerke traju nekoliko godina kad se nose naizmenično sa još jednim parom, peru retko i suše na vazduhu. Tačan rok niko ne može da obeća, jer zavisi od broja nošenja, trenja u međunožju, kroja i pranja. Par koji nosite svaki dan potrošiće se mnogo ranije."
+      },
+      {
+        "slug": "zasto-se-farmerke-cepaju-izmedju-nogu",
+        "q": "Zašto se farmerke cepaju između nogu?",
+        "a": "Farmerke se cepaju između nogu zato što se tu spajaju trenje i zatezanje. Butine pri svakom koraku taru tkaninu, a tesan ili prenisko spušten par je istovremeno vuče. Najviše pomaže kroj sa više mesta u butini i pojas na svojoj visini, pa tek onda deblji teksas."
+      },
+      {
+        "slug": "sta-je-razlika-izmedju-chino-i-farmerki",
+        "q": "Šta je razlika između chino i farmerki?",
+        "a": "Farmerke i chino pantalone razlikuju se po tkanini i po izgledu. Farmerke se šiju od teksasa, čvrstog kepera sa plavom osnovom i svetlom potkom. Chino je od finijeg pamučnog kepera ujednačene boje, sa manje vidljivih šavova, pa deluje urednije i obično je lakši."
+      },
+      {
+        "slug": "da-li-su-farmerke-dobre-za-leto",
+        "q": "Da li su farmerke dobre za leto?",
+        "a": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Relaxed i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino."
+      },
+      {
+        "slug": "da-li-su-farmerke-dobre-za-zimu",
+        "q": "Da li su farmerke dobre za zimu?",
+        "a": "Farmerke su dobre za zimu kad ispod ima mesta za tanak termo veš, a teksas je težak 12 oz ili više. Sam teksas štiti od laganog vetra, ali nije postavljen i ne greje kao vuna. Najveći problem je vlaga: mokar pamuk brzo hladi nogu."
+      }
+    ]
+  },
+  {
+    "id": "odrzavanje",
+    "title": "Pranje i održavanje",
+    "lead": "Pranje, sušenje i fleke: šta čuva boju i oblik, a šta je mit.",
+    "items": [
+      {
+        "slug": "kako-odrzavati-farmerke",
+        "q": "Kako održavati farmerke?",
+        "a": "Farmerke se održavaju tako što se peru ređe, izvrnute na naličje, na 30 °C ili hladnije, sa blagim deterdžentom, i suše na vazduhu. Između pranja je dovoljno da ih provetrite i očistite samo mesto koje je prljavo. Etiketa u pojasu uvek ima prednost nad opštim savetom."
+      },
+      {
+        "slug": "kako-prati-crne-farmerke",
+        "q": "Kako prati crne farmerke?",
+        "a": "Crne farmerke se peru izvrnute na naličje, hladnom vodom, na blagom programu, sa tečnim deterdžentom za tamno rublje i samo sa tamnim stvarima. Bubanj ne punite do vrha, a sušite ih u hladu. Crni teksas brže pokazuje bledenje od plavog, zato ga perite što ređe."
+      },
+      {
+        "slug": "kako-prati-tamnoplave-farmerke",
+        "q": "Kako prati tamnoplave farmerke?",
+        "a": "Tamnoplave farmerke prvi put perite same, izvrnute na naličje, hladnom vodom i sa deterdžentom za tamno, jer nov indigo pušta boju. Posle toga idu sa ostalim tamnim stvarima. Dok boja prelazi na vlažnu belu krpu, držite ih dalje od belih patika, svetlih sedišta i svetlog nameštaja."
+      },
+      {
+        "slug": "da-li-farmerke-smeju-u-masinu-za-susenje",
+        "q": "Da li farmerke smeju u mašinu za sušenje?",
+        "a": "Farmerke smeju u mašinu za sušenje samo ako etiketa to dozvoljava, i tada na najnižoj temperaturi, izvrnute na naličje i izvađene dok su još malo vlažne. Farmerke sa elastinom je bolje sušiti na vazduhu: toplota slabi elastin, a pamuk može da se skupi i izbledi."
+      },
+      {
+        "slug": "da-li-treba-oprati-farmerke-pre-prvog-nosenja",
+        "q": "Da li treba oprati farmerke pre prvog nošenja?",
+        "a": "Nove farmerke je dobro oprati pre prvog nošenja ako su tamnoplave ili crne, jer tada izađe višak boje koji bi završio na patikama i sedištu. Perite ih same, na naličje i hladnom vodom. Svetle i već isprane modele možete da nosite odmah, osim ako vam je koža osetljiva."
+      },
+      {
+        "slug": "koliko-cesto-treba-prati-farmerke",
+        "q": "Koliko često treba prati farmerke?",
+        "a": "Farmerke je dovoljno prati posle 5 do 10 nošenja, a ranije ako su umrljane, znojave ili imaju miris. Levi's navodi otprilike svakih 10 nošenja, dok P&G, proizvođač deterdženata, savetuje češće. Broj zavisi od posla i vremena: fizički rad na vrućini traži pranje i posle jednog dana."
+      },
+      {
+        "slug": "na-kojoj-temperaturi-prati-farmerke",
+        "q": "Na kojoj temperaturi prati farmerke?",
+        "a": "Farmerke se peru na 30 °C ili hladnije, na blagom programu. Ta temperatura skida znoj i svakodnevnu prljavštinu, a čuva boju, dužinu i elastin. Na 40 °C idite samo kad su baš prljave i kad etiketa to dopušta. Program od 60 °C preskočite kod teksasa sa elastinom."
+      },
+      {
+        "slug": "koji-deterdzent-je-najbolji-za-farmerke",
+        "q": "Koji deterdžent je najbolji za farmerke?",
+        "a": "Za farmerke je najbolji blag tečni deterdžent bez izbeljivača. Za tamnoplave i crne uzmite deterdžent za tamno rublje, a za svetle i sive deterdžent za šareno. Prašak za beli veš izbegavajte, jer često sadrži izbeljivač. Sipajte po meri sa pakovanja ili malo manje, naročito ako vam je voda meka."
+      },
+      {
+        "slug": "da-li-smem-da-koristim-omeksivac",
+        "q": "Da li smem da koristim omekšivač?",
+        "a": "Omekšivač na farmerkama smete da koristite ako etiketa to ne zabranjuje, ali vam nije potreban. Mišljenja se razlikuju: P&G, koji ga proizvodi, tvrdi da ne škodi teksasu, dok ga Primark i neki denim brendovi ne preporučuju. Kod farmerki sa elastinom je sigurnije bez njega."
+      },
+      {
+        "slug": "kako-da-farmerke-ne-izblede",
+        "q": "Kako da farmerke ne izblede?",
+        "a": "Farmerke sporije blede ako ih perete ređe, hladnom vodom, izvrnute na naličje, u bubnju koji nije pun, i sušite u hladu. Sirće i so ne pomažu: na već obojenom pamuku ne fiksiraju boju. Bledenje ne može potpuno da se zaustavi, jer se indigo skida i samim nošenjem."
+      },
+      {
+        "slug": "kako-ukloniti-fleku-sa-farmerki",
+        "q": "Kako ukloniti fleku sa farmerki?",
+        "a": "Fleka sa farmerki se skida tako što je odmah upijete krpom, tretirate sredstvom za tu vrstu fleke i tek onda perete. Za mast je dobar deterdžent za sudove, za krv samo hladna voda, za hemijsku olovku medicinski alkohol. Farmerke ne sušite toplotom dok fleka ne nestane."
+      },
+      {
+        "slug": "da-li-treba-peglati-farmerke",
+        "q": "Da li treba peglati farmerke?",
+        "a": "Farmerke uglavnom ne treba peglati: ako ih mokre istresete i okačite ravno, nabori se sami isprave. Kad želite uredniji izgled, peglajte ih sa naličja, srednje toplom peglom, dok su još malo vlažne. Kod teksasa sa elastinom ne idite na najjaču temperaturu i peglu ne držite na mestu."
+      },
+      {
+        "slug": "kako-susiti-farmerke-da-se-ne-skupe",
+        "q": "Kako sušiti farmerke da se ne skupe?",
+        "a": "Farmerke se najmanje skupljaju kad ih sušite na vazduhu, bez toplote: čim se program završi, istresite ih, rukama ispravite šavove i pojas, izvucite džepove i okačite na naličje u hladu. Ne stavljajte ih na radijator. Pojas koji je posle pranja tesniji obično popusti posle malo nošenja."
+      },
+      {
+        "slug": "kako-cuvati-farmerke-u-ormaru",
+        "q": "Kako čuvati farmerke u ormaru?",
+        "a": "Farmerke se u ormaru čuvaju čiste i potpuno suve, presavijene na polici ili okačene. Teksas je čvrst i ne razvlači se na vešalici, pa izbor zavisi od mesta koje imate. Najveći neprijatelj je vlaga: nedosušene farmerke dobiju miris i buđ. Tamne držite dalje od belih košulja."
+      },
+      {
+        "slug": "kako-odrzavati-cargo-pantalone",
+        "q": "Kako održavati cargo pantalone?",
+        "a": "Cargo pantalone se peru na 30 °C, na blagom programu i na naličje, sa ispražnjenim i zatvorenim bočnim džepovima. Pre sušenja džepove otvorite i istresite, jer se na njima tkanina udvaja i dugo ostaje vlažna. Teške stvari ne nosite stalno u istom džepu: šav prvi popusti tamo."
+      },
+      {
+        "slug": "kako-prati-chino-pantalone",
+        "q": "Kako prati chino pantalone?",
+        "a": "Chino pantalone se peru na 30 °C, na naličje, blagim programom i sa slabijom centrifugom, zajedno sa sličnim bojama. Izvadite ih čim program stane, jer se glatko pamučno platno gužva više od teksasa. Okačite ih ravno i po želji ispeglajte dok su još malo vlažne. Etiketa ima prednost."
+      },
+      {
+        "slug": "sta-raditi-kad-farmerke-izgube-oblik-u-kolenima",
+        "q": "Šta raditi kad farmerke izgube oblik u kolenima?",
+        "a": "Farmerke koje su se razvukle u kolenima operite na naličje do 30 °C, zagladite kolena rukom i osušite ih ravno na vazduhu. Voda opusti pamuk, a elastin skupi tkaninu nazad. Ako kolena vise i posle dva pranja, elastin je oslabio i oblik se više ne vraća u potpunosti."
+      },
+      {
+        "slug": "da-li-farmerke-smeju-u-hemijsko-ciscenje",
+        "q": "Da li farmerke smeju u hemijsko čišćenje?",
+        "a": "Farmerke smeju na hemijsko čišćenje ako znak kruga na etiketi nije precrtan, ali im za redovno održavanje nije potrebno. Pranje na 30 °C bolje skida znoj i prašinu. Hemijsko ima smisla za masne fleke, farbu i smolu koje kod kuće nisu izašle, a u radionici recite od čega je fleka."
+      }
+    ]
+  },
+  {
+    "id": "stil",
+    "title": "Kombinovanje i stil",
+    "lead": "Patike, cipele, kaiš, sako i duks: konkretne kombinacije za posao, vožnju i izlazak.",
+    "items": [
+      {
+        "slug": "sta-obuci-uz-farmerke",
+        "q": "Šta obući uz farmerke?",
+        "a": "Uz farmerke obucite jednobojan gornji deo koji je jasno svetliji ili jasno tamniji od teksasa: belu majicu, svetloplavu košulju, sivi duks ili bordo džemper. Tamnoplave farmerke podnose sve to. Za posao dodajte sako i kožne cipele, za vikend patike i jaknu."
+      },
+      {
+        "slug": "koje-patike-idu-uz-farmerke",
+        "q": "Koje patike idu uz farmerke?",
+        "a": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Relaxed i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje."
+      },
+      {
+        "slug": "koje-cipele-idu-uz-farmerke",
+        "q": "Koje cipele idu uz farmerke?",
+        "a": "Uz farmerke idu kožne cipele sa malo debljim đonom: derbi, mokasine, čelzi i radne čizme. Uz tamnoplave farmerke uzmite braon, uz crne farmerke crnu kožu. Lakovane i vrlo tanke svečane cipele pripadaju odelu, jer pored grubog teksasa deluju kao deo drugog kompleta."
+      },
+      {
+        "slug": "da-li-farmerke-idu-uz-sako",
+        "q": "Da li farmerke idu uz sako?",
+        "a": "Farmerke idu uz sako kada su tamnoplave ili crne, bez cepanja i izbeljenih šara, u Regular Slim ili ravnom kroju. Birajte mekši sako vidljive teksture, siv ili braon, a ne gornji deo sjajnog odela. Dodajte košulju, kožni kaiš i kožne cipele."
+      },
+      {
+        "slug": "kako-nositi-siroke-farmerke",
+        "q": "Kako nositi široke farmerke?",
+        "a": "Široke farmerke nosite u svom broju, tačne u struku i široke tek od butine naniže. Gore obucite majicu ili duks normalne širine koji staje kod pojasa, a na noge krupnije patike ili čizme. Nogavica treba da legne na obuću i ne sme da dodiruje pod."
+      },
+      {
+        "slug": "kako-nositi-cargo-pantalone",
+        "q": "Kako nositi cargo pantalone?",
+        "a": "Cargo pantalone nosite sa jednostavnim gornjim delom: jednobojnom majicom, duksom ili kratkom jaknom, uz patike ili čizme. Bočni džepovi su već dovoljan detalj, pa preskočite printove i dodatne džepove gore. U gradu ih držite poluprazne, da nogavica pada pravo."
+      },
+      {
+        "slug": "kako-nositi-chino-pantalone",
+        "q": "Kako nositi chino pantalone?",
+        "a": "Chino pantalone nosite uz košulju, kožni kaiš i mokasine ili derbi cipele za posao, a uz polo ili jednobojnu majicu i bele patike vikendom. Teget i bež su najkorisnije boje. Chino je korak uredniji od farmerki i korak opušteniji od pantalona za odelo."
+      },
+      {
+        "slug": "kako-zavrnuti-nogavicu",
+        "q": "Kako zavrnuti nogavicu?",
+        "a": "Nogavicu zavrnite na jedan od dva načina: jedan preklop od 3–4 cm ili dva uska od oko 2 cm. Preklop treba da stane na vrhu patike ili čizme, najviše prst-dva iznad članka. Obe nogavice merite od poda, stojeći u obući koju nosite."
+      },
+      {
+        "slug": "koju-boju-farmerki-prvo-kupiti",
+        "q": "Koju boju farmerki prvo kupiti?",
+        "a": "Prve farmerke neka budu tamnoplave, jednobojne, bez cepanja i svetlih šara na butini. Tamnoplavi teksas ide uz belu, sivu, svetloplavu i braon, pa ga nosite i na posao i u kafanu. Drugi par neka bude crni, a svetloplavi ostavite za treće mesto."
+      },
+      {
+        "slug": "koliko-pari-farmerki-muskarac-treba-da-ima",
+        "q": "Koliko pari farmerki muškarac treba da ima?",
+        "a": "Muškarcu koji farmerke nosi nekoliko puta nedeljno dovoljna su tri para: tamnoplave za posao i svečanije prilike, crne za izlazak i jedne šire ili svetlije za vikend. Ko ih nosi svaki dan neka doda četvrti par, da se nijedan ne troši bez odmora."
+      },
+      {
+        "slug": "da-li-crne-farmerke-idu-uz-crnu-majicu",
+        "q": "Da li crne farmerke idu uz crnu majicu?",
+        "a": "Crne farmerke idu uz crnu majicu ako su oba komada slično crna. Pomaže i razlika u tkanini: gusta pamučna majica, grub teksas, kožna obuća. Ako su farmerke već izbledele u sivo, crna majica to naglasi, pa tada obucite sivu, belu ili maslinastu."
+      },
+      {
+        "slug": "koji-kais-nositi-uz-farmerke",
+        "q": "Koji kaiš nositi uz farmerke?",
+        "a": "Uz farmerke nosite kožni kaiš širine 3,5–4 cm, mat površine i sa jednostavnom metalnom kopčom. Tamnobraon ide uz plavi teksas, crni uz crne i sive farmerke. Uz kožne cipele uskladite boju kaiša i cipela, dok uz patike to nije potrebno."
+      },
+      {
+        "slug": "da-li-farmerke-idu-na-svadbu-ili-svecanost",
+        "q": "Da li farmerke idu na svadbu ili svečanost?",
+        "a": "Farmerke na svadbu idu samo ako je proslava ležerna i ako to znate od domaćina. Tada obucite tamnoplave ili crne, bez cepanja, uz sako, belu košulju i kožne cipele. Na klasičnoj svadbi u restoranu sigurnije su odelo ili pantalone sa sakoom."
+      },
+      {
+        "slug": "da-li-je-u-redu-nositi-farmerke-i-teksas-jaknu-zajedno",
+        "q": "Da li je u redu nositi farmerke i teksas jaknu zajedno?",
+        "a": "Farmerke i teksas jakna mogu zajedno kada se nijanse razlikuju bar za dva tona, na primer svetloplava jakna i tamnoplave ili crne farmerke. Između njih obucite belu ili sivu majicu i dodajte kožnu obuću. Skoro iste plave deluju kao kombinezon."
+      },
+      {
+        "slug": "kakve-farmerke-nositi-uz-duks",
+        "q": "Kakve farmerke nositi uz duks?",
+        "a": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega."
+      },
+      {
+        "slug": "kako-farmerke-da-izgledaju-skuplje",
+        "q": "Kako farmerke da izgledaju skuplje?",
+        "a": "Farmerke izgledaju skuplje kada su tačne dužine, tamne i ravnomerne boje, u kroju koji se ne zateže, bez rupa i krupnih natpisa. Najviše menja skraćivanje viška kod krojača, a odmah posle toga prazni džepovi, čista obuća i uredan kožni kaiš."
+      }
+    ]
+  },
+  {
+    "id": "kupovina",
+    "title": "Kupovina kod EXIT-a",
+    "lead": "Cene, dostava, zamena broja i plaćanje kuriru.",
+    "items": [
+      {
+        "slug": "koliko-kostaju-vase-farmerke",
+        "q": "Koliko koštaju vaše farmerke?",
+        "a": "EXIT farmerke koštaju od 5.990 din. {{CENE}} Dostava se ne doplaćuje, pa je cena uz model ujedno i iznos koji dajete kuriru kad uzmete jedan par."
+      },
+      {
+        "slug": "kako-se-placa",
+        "q": "Kako se plaća?",
+        "a": "EXIT farmerke se plaćaju pouzećem: gotovinom, kuriru, u trenutku kad preuzmete paket. Kartice se ne naplaćuju preko sajta i nema uplate unapred. Iznos koji pripremate je onaj uz „Ukupno“ na kasi, bez poštarine i drugih dodataka."
+      },
+      {
+        "slug": "koliko-kosta-dostava",
+        "q": "Koliko košta dostava?",
+        "a": "Dostava EXIT farmerki u Srbiji košta 0 dinara, bez obzira na iznos porudžbine i mesto. Važi i za jedan par. Kurir vam naplaćuje samo ono što ste poručili, a uz zamenu veličine u roku od 7 dana trošak slanja takođe snosi EXIT."
+      },
+      {
+        "slug": "kada-stize-porudzbina",
+        "q": "Kada stiže porudžbina?",
+        "a": "Porudžbina sa sajta exit.fashion stiže okvirno za 2–5 radnih dana. Od toga nam 1–2 radna dana trebaju da paket spakujemo i pošaljemo, a kurir ga obično isporuči dan ili dva kasnije. Subota, nedelja i praznici se ne računaju u rok."
+      },
+      {
+        "slug": "da-li-dostavljate-u-celu-srbiju",
+        "q": "Da li dostavljate u celu Srbiju?",
+        "a": "EXIT Denim dostavlja farmerke na svaku adresu u Srbiji, u gradovima, manjim mestima i selima. Paket iz Novog Pazara nosi kurirska služba, dostava je besplatna, a plaćate pri preuzimanju. Za Bosnu i Hercegovinu i Crnu Goru dostavu ne obećavamo, ali tamo postoje EXIT radnje."
+      },
+      {
+        "slug": "kako-da-porucim",
+        "q": "Kako da poručim?",
+        "a": "Farmerke na sajtu exit.fashion poručujete u nekoliko koraka: na strani modela izaberete broj, zatim jedan, dva ili tri para, pa dodirnete „Naruči odmah“. Na kasi upišete ime, telefon i adresu i pošaljete porudžbinu. Plaćate kuriru kad paket stigne."
+      },
+      {
+        "slug": "da-li-moram-da-napravim-nalog",
+        "q": "Da li moram da napravim nalog?",
+        "a": "Nalog za kupovinu na sajtu exit.fashion nije obavezan. Porudžbinu šaljete kao gost: upišete ime, telefon i adresu za dostavu. E-mail je po želji. Prijava vam treba samo ako hoćete da zavrtite točak za popust ili da porudžbine gledate na jednom mestu."
+      },
+      {
+        "slug": "da-li-cu-dobiti-potvrdu-porudzbine",
+        "q": "Da li ću dobiti potvrdu porudžbine?",
+        "a": "Potvrda porudžbine pojavljuje se na sajtu čim je pošaljete: strana „Porudžbina je primljena“ sa brojem, modelima, veličinama i iznosom. Potvrda na e-mail stiže samo ako ste ga upisali na kasi. Bez e-maila porudžbina je jednako važeća, samo sačuvajte njen broj."
+      },
+      {
+        "slug": "koje-velicine-imate",
+        "q": "Koje veličine imate?",
+        "a": "EXIT farmerke se šiju u veličinama 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's broj struka, takozvani W, pa ko nosi Levi's W33 uzima EXIT 33. Brojeve 35, 37 i 39 ne šijemo. Na strani modela vidi se šta je trenutno na stanju."
+      },
+      {
+        "slug": "sta-ako-mi-velicina-ne-odgovara",
+        "q": "Šta ako mi veličina ne odgovara?",
+        "a": "Ako vam EXIT farmerke ne odgovaraju po broju, šaljemo vam drugi. {{ZAMENA}} Pre nego što se javite, probajte ih kod kuće, bez pranja i skraćivanja, i zapišite šta tačno smeta: struk, butina ili dužina."
+      },
+      {
+        "slug": "mogu-li-da-vas-pitam-za-savet-pre-kupovine",
+        "q": "Mogu li da vas pitam za savet pre kupovine?",
+        "a": "Savet za broj i kroj EXIT farmerki možete da tražite pre kupovine, porukom na WhatsApp ili Viber +381 65 371 6716 ili pozivom. Pošaljite visinu, težinu, broj koji sada nosite i šta vam na tim farmerkama smeta. Na osnovu toga predlažemo broj i kroj."
+      },
+      {
+        "slug": "da-li-imate-popust",
+        "q": "Da li imate popust?",
+        "a": "EXIT ima dva popusta na sajtu. Prvi je paket: dva ili tri para po izboru koštaju manje nego zasebno. Drugi je točak na kom prijavljeni kupac osvaja 5, 10 ili 15%. Ne sabiraju se: korpa sama primenjuje onaj koji donosi veću uštedu."
+      },
+      {
+        "slug": "kako-da-iskoristim-kod-za-popust",
+        "q": "Kako da iskoristim kod za popust?",
+        "a": "Kod za popust osvojen na EXIT točku ne treba da kucate: sajt ga pamti na vašem uređaju i sam ga uračunava u korpi. U zbiru se tada vidi red „Točak sreće“ sa procentom i iznosom. Polje za upis koda ne postoji ni u korpi ni na kasi."
+      },
+      {
+        "slug": "da-li-prodajete-na-veliko",
+        "q": "Da li prodajete na veliko?",
+        "a": "EXIT Denim prodaje muške farmerke na veliko buticima, onlajn prodavnicama i distributerima, direktno iz proizvodnje u Novom Pazaru. Prva porudžbina je najmanje 60 komada, a po artiklu 10–12. Veleprodajne cene i stanje vidite kad otvorite poslovni nalog i kad ga odobrimo."
+      },
+      {
+        "slug": "da-li-radite-farmerke-za-druge-brendove",
+        "q": "Da li radite farmerke za druge brendove?",
+        "a": "EXIT Denim izrađuje farmerke i pantalone za druge brendove, u svojoj proizvodnji u Novom Pazaru. To je private label: proizvod nosi vaše ime, a mi ga šijemo i završno obrađujemo. Najmanja količina, cena i rok nemaju javni cenovnik, dogovaraju se za svaku kolekciju."
+      }
+    ]
+  }
+]

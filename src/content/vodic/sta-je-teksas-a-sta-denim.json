@@ -1,0 +1,121 @@
+{
+  "slug": "sta-je-teksas-a-sta-denim",
+  "section": "materijal",
+  "q": "Šta je teksas, a šta denim?",
+  "title": "Teksas ili denim: ima li razlike",
+  "description": "Teksas i denim su ista tkanina: pamučni kosi keper sa obojenom osnovom i svetlom potkom. Teksas je naš naziv, denim međunarodni.",
+  "answer": "Teksas i denim su dva naziva za istu tkaninu. Teksas se kaže kod nas, a denim u svetu. To je čvrst pamučni keper, odnosno tkanina kosog tkanja (twill), kod koje su uzdužne niti obojene, a poprečne ostaju svetle. Zato je lice plavo, a naličje skoro belo.",
+  "key": [
+    "Kose crtice na licu su trag keper tkanja, nisu štampa",
+    "Farmerke su odevni predmet, teksas je materijal",
+    "Prvi „denim“ bio je vunen, ne pamučan"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Teksas (kosi keper)",
+      "items": [
+        "kose linije na licu",
+        "lice plavo, naličje svetlo",
+        "gust i čvrst",
+        "bledi na pregibima"
+      ]
+    },
+    "right": {
+      "t": "Obično pamučno platno",
+      "items": [
+        "mreža niti pod pravim uglom",
+        "isto sa obe strane",
+        "obično tanje i mekše",
+        "ravnomernija boja"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Šta znači kosi keper",
+      "p": [
+        "Svaka tkanina ima uzdužne niti, osnovu, i poprečne niti, potku. Kod običnog platna one se smenjuju jedna preko, jedna ispod. Kod teksasa potka prolazi ispod dve ili više niti osnove, a svaki sledeći red se pomeri za jedno mesto. Od tog pomeranja nastaju kose linije koje vidite kad prinesete nogavicu oku.",
+        "Engleski naziv za to tkanje je twill, a krojači kod nas kažu keper. Pošto je na licu više osnove nego potke, sa spoljne strane preovladava plava nit. Izvrnite farmerke i videćete obrnuto: tamo preovladava bela potka. Šta se sve dodaje pamuku, piše na strani [od čega su napravljene farmerke](/vodic-za-farmerke/od-cega-su-napravljene-farmerke)."
+      ]
+    },
+    {
+      "h": "Koja reč šta znači",
+      "p": [
+        "U radnji se ovi nazivi mešaju, pa evo kratkog rečnika. Prodavac će vas razumeti kako god da kažete, ali pri čitanju opisa pomaže da znate šta je tkanina, a šta komad odeće."
+      ],
+      "table": {
+        "head": ["Reč", "Na šta se odnosi", "Primer"],
+        "rows": [
+          ["Teksas", "tkanina, domaći naziv", "teksas jakna, teksas košulja"],
+          ["Denim", "ista tkanina, međunarodni naziv", "denim od 12 oz"],
+          ["Farmerke, džins", "pantalone od te tkanine", "muške farmerke"],
+          ["Traper", "tkanina ili pantalone, češće u hrvatskom", "traperice"],
+          ["Keper (twill)", "vrsta tkanja, šira od teksasa", "i chino je keper"]
+        ]
+      }
+    },
+    {
+      "h": "Odakle naziv denim",
+      "p": [
+        "Rečnik Merriam-Webster izvodi reč od francuskog „serge de Nîmes“, serž iz grada Nima, i kao prvu poznatu upotrebu navodi 1695. godinu. Taj prvobitni serž bio je vunena tkanina kosog tkanja. U jednom londonskom oglasu iz 1777. pominju se već pantalone od pamučnog denima.",
+        "Reč „jeans“ vodi do Đenove, po kojoj su Englezi zvali jednu čvrstu pamučnu tkaninu. Kako je kod nas nastao naziv „teksas“, nismo našli u pouzdanom izvoru, pa ovde ne nagađamo."
+      ]
+    },
+    {
+      "h": "Kako da prepoznate pravi teksas",
+      "p": ["Dovoljna su tri pogleda:"],
+      "list": [
+        "Lice: kose linije su izatkane i osete se pod noktom, nisu odštampane.",
+        "Naličje: kod plavog teksasa je primetno svetlije od lica. Kod crnog može biti i tamno, ako je obojena i potka.",
+        "Ivica poderotine ili resa: iz plave tkanine vire bele poprečne niti."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je teksas isto što i džins?",
+      "a": "U govoru jeste blisko, ali džins obično znači pantalone, a teksas materijal. Zato kažemo teksas košulja, dok džins sam za sebe znači farmerke."
+    },
+    {
+      "q": "Da li je svaki keper teksas?",
+      "a": "Nije. Keper je način tkanja i od njega se šiju i chino pantalone i radna odela. Teksas je onaj keper kod koga je osnova obojena pre tkanja, a potka uglavnom ostaje svetla."
+    }
+  ],
+  "related": [
+    "od-cega-su-napravljene-farmerke",
+    "sta-je-razlika-izmedju-chino-i-farmerki",
+    "zasto-farmerke-pustaju-boju",
+    "da-li-je-u-redu-nositi-farmerke-i-teksas-jaknu-zajedno"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Muške farmerke od teksasa"
+    },
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "teksas-teksas",
+  "sources": [
+    {
+      "name": "Merriam-Webster: denim",
+      "url": "https://www.merriam-webster.com/dictionary/denim"
+    },
+    {
+      "name": "Wordorigins: denim / jeans",
+      "url": "https://wordorigins.org/big-list-entries/denim-jeans"
+    },
+    {
+      "name": "Wikipedia: Denim",
+      "url": "https://en.wikipedia.org/wiki/Denim"
+    },
+    {
+      "name": "Vreme: Džins",
+      "url": "https://vreme.com/projekat/dzins/"
+    }
+  ]
+}

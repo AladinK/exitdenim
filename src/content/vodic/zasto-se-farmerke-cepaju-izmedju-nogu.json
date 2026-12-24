@@ -1,0 +1,127 @@
+{
+  "slug": "zasto-se-farmerke-cepaju-izmedju-nogu",
+  "section": "materijal",
+  "q": "Zašto se farmerke cepaju između nogu?",
+  "title": "Zašto se farmerke cepaju između nogu i šta pomaže",
+  "description": "Farmerke pucaju između nogu zbog trenja butina i zatezanja u uskom kroju. Pomažu više mesta u butini, redovno pranje i rano ojačanje.",
+  "answer": "Farmerke se cepaju između nogu zato što se tu spajaju trenje i zatezanje. Butine pri svakom koraku taru tkaninu, a tesan ili prenisko spušten par je istovremeno vuče. Najviše pomaže kroj sa više mesta u butini i pojas na svojoj visini, pa tek onda deblji teksas.",
+  "key": [
+    "Bicikl troši međunožje brže od hodanja",
+    "Prljavština među nitima deluje kao fini šmirgl",
+    "Prvi znak je mek, dlakav teksas, a ne rupa"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Trenje",
+      "items": [
+        "butine klize jedna o drugu",
+        "teksas postane mek i dlakav",
+        "tanko sa obe strane šava",
+        "pojačavaju ga bicikl i prašina"
+      ]
+    },
+    "right": {
+      "t": "Zatezanje",
+      "items": [
+        "uzak kroj ili premali broj",
+        "pojas spušten prenisko",
+        "pukotina ide duž šava",
+        "pukne pri čučnju ili ulasku u auto"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Dva uzroka koja rade zajedno",
+      "p": [
+        "U međunožju se sreću četiri šava i tu tkanina nema kuda da pobegne. Dok hodate, unutrašnje strane butina klize jedna o drugu i skidaju vlakno po vlakno. To se dešava većini muškaraca i nema veze sa manom na telu ili na farmerkama.",
+        "Drugi deo je zatezanje. Kad je butina puna, a nogavica uska, svaki čučanj povuče tkaninu baš od te tačke. Istanjen teksas onda pukne pri običnom ulasku u auto."
+      ]
+    },
+    {
+      "h": "Koji vam je uzrok",
+      "p": ["Po izgledu oštećenja se često vidi šta je krivac."],
+      "table": {
+        "head": ["Kako izgleda", "Verovatan uzrok", "Šta da promenite"],
+        "rows": [
+          [
+            "Tanko, dlakavo, sa obe strane šava",
+            "trenje butina",
+            "kroj sa više mesta, ojačanje na vreme"
+          ],
+          ["Čista pukotina duž šava", "zatezanje, premali broj", "broj više ili širi kroj"],
+          ["Istrošeno više pozadi", "sedište bicikla", "drugi par za vožnju, glatkije sedište"],
+          ["Nabori i gužva ispod šlica", "pojas nošen prenisko", "kaiš i pojas podignut na struk"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da sledeći par duže traje",
+      "p": [
+        "Sajt Heddels preporučuje komotniji kroj i redovno pranje, a brend Nudie Jeans upozorava da se farmerke ne nose prenisko na kukovima."
+      ],
+      "list": [
+        "Birajte [Regular Slim ili Relaxed](/farmerke-za-jace-butine) ako vam butine popune uže nogavice.",
+        "U kabini napravite dug korak. Ako se tkanina zategne kao struna, tražite drugi par.",
+        "Perite ih kad se isprljaju. Znoj i prašina ubrzavaju habanje.",
+        "Smenjujte dva para, da nijedan ne trpi svaki dan.",
+        "Podignite pojas. Spuštene farmerke spuštaju i međunožje među butine."
+      ]
+    },
+    {
+      "h": "Šta kad je rupa već tu",
+      "p": [
+        "Prestanite da ih nosite dok ih ne popravite, jer se otvor širi pri svakom koraku. Krojač sa unutrašnje strane podmetne komad teksasa ili tanjeg platna i gusto ga prošije u boji tkanine. Tražite da zakrpa pređe na zdrav deo sa svih strana. Termo zakrpa iz radnje je privremeno rešenje: na mestu koje se stalno savija ume da se odlepi."
+      ]
+    },
+    {
+      "h": "Da li pomaže deblji teksas",
+      "p": [
+        "Pomaže, ali manje od kroja. Deblja tkanina izdrži više trenja, no ako je par tesan, i ona će na kraju popustiti. Elastin ublaži povlačenje pri čučnju, dok samo trenje ostaje isto. Zato prvo rešite prostor, a zatim birajte tkaninu."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je pucanje između nogu razlog za reklamaciju?",
+      "a": "Zavisi od uzroka. Ako se šav raspao posle nekoliko nošenja, javite se prodavcu sa fotografijama i računom. Tkanina istrošena dugim nošenjem obično se smatra habanjem, a ne greškom."
+    },
+    {
+      "q": "Koliko košta krpljenje farmerki između nogu?",
+      "a": "Cena zavisi od krojača i veličine oštećenja, pa pitajte pre nego što ostavite farmerke. Ojačanje istanjenog mesta je po pravilu manji posao od zatvaranja velike rupe."
+    }
+  ],
+  "related": [
+    "koji-kroj-je-najbolji-za-jace-butine",
+    "kako-da-znam-da-mi-je-kroj-preuzak",
+    "koliko-dugo-traju-dobre-farmerke",
+    "zasto-elastin-u-farmerkama"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-za-jace-butine",
+      "label": "Farmerke za jače butine"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Moj kroj"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "model-sedi",
+  "sources": [
+    {
+      "name": "Heddels: Denim Crotch Blowouts",
+      "url": "https://heddels-newsletter.beehiiv.com/p/denim-crotch-blowouts-why-they-happen-how-to-avoid-them"
+    },
+    {
+      "name": "Nudie Jeans: How can I avoid crotch rips?",
+      "url": "https://www.nudiejeans.com/en-US/help-center/how-can-i-avoid-crotch-rips"
+    }
+  ]
+}

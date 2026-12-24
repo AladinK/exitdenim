@@ -1,0 +1,111 @@
+{
+  "slug": "da-li-treba-oprati-farmerke-pre-prvog-nosenja",
+  "section": "odrzavanje",
+  "q": "Da li treba oprati farmerke pre prvog nošenja?",
+  "title": "Da li oprati nove farmerke pre nošenja",
+  "description": "Tamne i crne farmerke dobro je oprati pre prvog nošenja, same i u hladnoj vodi, da izađe višak boje. Prvo proverite broj, pa tek onda perite.",
+  "answer": "Nove farmerke je dobro oprati pre prvog nošenja ako su tamnoplave ili crne, jer tada izađe višak boje koji bi završio na patikama i sedištu. Perite ih same, na naličje i hladnom vodom. Svetle i već isprane modele možete da nosite odmah, osim ako vam je koža osetljiva.",
+  "key": [
+    "Prvo probajte broj po kući, pranje dolazi posle toga",
+    "Skraćivanje nogavica ostavite za posle prvog pranja",
+    "Prvo pranje ide bez belog i svetlog veša"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Operite pre nošenja",
+      "items": [
+        "tamnoplave i crne",
+        "imate svetla sedišta",
+        "osetljiva koža",
+        "kupljene su za skraćivanje"
+      ]
+    },
+    "right": {
+      "t": "Mogu odmah na noge",
+      "items": [
+        "svetlo isprane",
+        "bela krpa ostaje čista",
+        "nosite tamnu obuću",
+        "etiketa ne traži pranje"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Redosled za nov par",
+      "p": [],
+      "list": [
+        "Probajte ih kod kuće, na čistom podu i sa čistim vešom.",
+        "Sednite, čučnite i popnite se na stepenik. Tako proveravate [broj i kroj](/vodic-za-farmerke/kako-da-odaberem-pravu-velicinu) pre nego što ih promenite pranjem.",
+        "Kad ste sigurni da ostaju, skinite papirne etikete i kartice, a ušivenu sa uputstvom sačuvajte.",
+        "Operite ih same, na naličje, hladnom vodom i blagim programom.",
+        "Osušite ih na vazduhu, probajte ponovo i tek onda merite dužinu za krojača."
+      ]
+    },
+    {
+      "h": "Zašto dužina čeka pranje",
+      "p": [
+        "Pamuk pri prvom pranju može malo da se skupi, a to se najviše primeti na nogavici. Ako krojač skrati nove farmerke na milimetar, posle pranja mogu da budu kraće nego što ste hteli. Zato sačekajte da se osuše, pa merite.",
+        "Tu je i drugi razlog: kad krojač jednom skrati nogavicu, taj par ne možemo da zamenimo za drugi broj. Zato makaze dolaze poslednje. Rokove za zamenu i povraćaj pročitajte u [uslovima kupovine](/uslovi-kupovine)."
+      ]
+    },
+    {
+      "h": "Šta se ispere prvi put",
+      "p": [
+        "Iz tamnog teksasa izlazi boja koja se nije čvrsto vezala za nit, pa voda bude plava ili siva. To je očekivano. Sa njom odlaze prašina iz magacina i ostaci sredstava iz završne obrade, zbog čega nov par često ima poseban miris i malo je krući.",
+        "Ljudima sa osetljivom kožom to pranje vredi i kod svetlih modela. Ako vam se i posle njega javlja crvenilo ili svrab, prestanite da ih nosite i pitajte lekara.",
+        "Pogledajte vodu ili maramicu za hvatanje boje posle prvog pranja. Ako je tamnoplava, i drugo pranje uradite odvojeno."
+      ]
+    },
+    {
+      "h": "Kad pravilo ne važi",
+      "p": [
+        "Sirovi teksas je izuzetak. Onaj ko ga kupuje obično želi da ga nosi dugo bez pranja, kako bi tragovi nošenja bili oštriji. On tada prihvata i plave prste i oprez oko svetlog nameštaja. Šta je to i kome odgovara, piše u odgovoru o [sirovom denimu](/vodic-za-farmerke/sta-je-raw-ili-sirovi-denim).",
+        "Svim ostalim farmerkama prvo pranje neće uništiti boju. Troše je vruća voda i pretrpan bubanj, iz pranja u pranje."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zašto nove farmerke imaju jak miris?",
+      "a": "Miris dolazi od boje, sredstava za obradu i zatvorene kese. Provetrite ih dan ili dva, pa operite na naličje. Ako posle dva pranja miris i dalje smeta, javite se prodavcu."
+    },
+    {
+      "q": "Da li potopiti nove farmerke u slanu vodu?",
+      "a": "Nema koristi. So pomaže dok se tkanina boji, a na gotovim farmerkama ne učvršćuje boju. Obično hladno pranje skine višak isto tako dobro."
+    }
+  ],
+  "related": [
+    "kako-prati-tamnoplave-farmerke",
+    "da-li-se-farmerke-skupljaju-posle-pranja",
+    "mogu-li-da-skratim-farmerke",
+    "sta-je-raw-ili-sirovi-denim"
+  ],
+  "links": [
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi zamene i povraćaja"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "police-pantalone",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "AGOLDE: What is dye transfer",
+      "url": "https://help.agolde.com/en-US/what-is-dye-transfer-and-how-to-care-for-dark-wash-denim-4438140"
+    },
+    {
+      "name": "Iowa State University Extension",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "da-li-su-vase-velicine-iste-u-svakoj-seriji",
+  "section": "velicine",
+  "q": "Da li su vaše veličine iste u svakoj seriji?",
+  "title": "EXIT brojevi: da li su isti u svakoj seriji",
+  "description": "EXIT farmerke krojimo i šijemo u sopstvenoj radionici u Novom Pazaru, po istim kalupima. Isti model u istom broju zato možete da poručite ponovo.",
+  "answer": "EXIT veličine ostaju iste od serije do serije, jer farmerke krojimo i šijemo u sopstvenoj radionici u Novom Pazaru, po istim kalupima. Ako vam model odgovara u broju 34, isti model ponovo uzmite u 34. Kad menjate kroj, broj ipak proverite u kalkulatoru.",
+  "key": [
+    "Zapišite šifru modela uz broj, naziv boje nije dovoljan",
+    "Nošen par ne poredite sa novim: stari je već popustio",
+    "Drugi kroj u istom broju može drugačije da legne u struku"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Isti model ponovo",
+      "items": ["isti kalup", "isti broj", "poručite bez dvoumljenja"]
+    },
+    "right": {
+      "t": "Drugi kroj",
+      "items": ["drugi kalup", "broj najčešće isti", "proverite u kalkulatoru"]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Zašto brojevi beže kod mnogih marki",
+      "p": [
+        "Marka koja nema svoju proizvodnju često šalje isti model u više fabrika. Svaka ima svoje mašine, svoju doradu i svoje navike, pa ista oznaka jednom ispadne šira, a drugi put uža.",
+        "Kod nas je put kraći. Krojenje i šivenje su na jednoj adresi, Save Kovačevića 31b, gde radi 35 ljudi. Kalup za određeni model i broj ne putuje nikud. Kako to izgleda, pokazujemo na strani [Proizvodnja](/proizvodnja)."
+      ]
+    },
+    {
+      "h": "Šta je isto, a šta može malo da odstupi",
+      "p": [
+        "Farmerke su šiven i doradom obrađen proizvod, pa dva para nikad nisu kopija do milimetra. To važi za svaku marku.",
+        "Ako poručujete drugi par istog modela da biste ih nosili naizmenično, uzmite isti broj i ne tražite „malo komotniji“. Posle nekoliko nošenja i novi će leći slično starom."
+      ],
+      "table": {
+        "head": ["Šta gledate", "Između serija"],
+        "rows": [
+          ["Broj struka i kalup", "isti"],
+          ["Osećaj u pojasu", "sitna razlika je normalna"],
+          ["Nijansa", "može malo da se razlikuje"],
+          ["Raspored izbledelih delova", "zavisi od modela i obrade"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da ponovite dobar par",
+      "p": [
+        "Nogavice ni na drugom paru ne skraćujte unapred, po meri starog. Prvo ga obucite, jer skraćen par više ne može ni da se zameni ni da se vrati."
+      ],
+      "list": [
+        "Nađite šifru modela: na strani modela stoji u podacima, pod „Šifra“.",
+        "Uzmite broj koji piše na tom paru, ne broj koji mislite da nosite.",
+        "Ako ste u međuvremenu promenili kilažu, unesite nove podatke u kalkulator.",
+        "Kad modela više nema, tražite isti kroj, pa tek onda sličnu boju."
+      ]
+    },
+    {
+      "h": "Kad menjate kroj, zastanite na trenutak",
+      "p": [
+        "Kalup za Slim nije isti kao za Relaxed. Neki kroj je uži u struku od drugog, pa kalkulator na strani modela ume da predloži broj veći od vašeg uobičajenog i to jasno napiše. Poslušajte ga: računa za baš taj kroj. Osnovne razlike možete da pročitate u tekstu o [izboru kroja](/vodic-za-farmerke/koji-kroj-farmerki-da-odaberem).",
+        "Isto važi kad sa farmerki prelazite na chino ili cargo. Tkanina je drugačija, pa dva minuta u kalkulatoru vrede više od navike."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zašto mi je novi par tešnji od starog u istom broju?",
+      "a": "Stari je nošenjem popustio u pojasu, sedištu i kolenima. Novi je još čvrst. Uporedite ih posle nekoliko nošenja ili odmah posle pranja starog para, pa će razlika biti manja."
+    },
+    {
+      "q": "Gde piše šifra modela farmerki?",
+      "a": "Na strani modela, među podacima o proizvodu, pod „Šifra“. Ako model više ne nalazite na sajtu, pošaljite nam fotografiju farmerki na WhatsApp ili Viber, pa ćemo potražiti isti ili najbliži."
+    },
+    {
+      "q": "Da li je EXIT broj isti u radnji i na sajtu?",
+      "a": "Jeste. Partnerske radnje prodaju farmerke iz iste radionice, sa istim brojevima. Ako ste broj probali u radnji, isti model i broj važe i za porudžbinu preko sajta."
+    }
+  ],
+  "related": [
+    "da-li-su-velicine-iste-kod-svih-brendova",
+    "da-li-su-vase-farmerke-domace",
+    "kako-da-odaberem-pravu-velicinu",
+    "da-li-se-farmerke-rasire-nosenjem"
+  ],
+  "links": [
+    {
+      "to": "/proizvodnja",
+      "label": "Naša radionica"
+    },
+    {
+      "to": "/prodajna-mesta",
+      "label": "Radnje gde možete da probate"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "laser",
+  "sources": []
+}

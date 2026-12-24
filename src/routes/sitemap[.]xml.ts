@@ -4,6 +4,7 @@ import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
 import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
 import { CITY_PAGES, cityPath, storePath } from "@/lib/gradovi";
 import { storeMedia } from "@/lib/radnje-foto";
+import { GUIDE_ITEMS, GUIDE_PHOTOS, GUIDE_UPDATED, guideImage, guidePath } from "@/lib/vodic";
 import hero from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
 import studioDenim from "@/assets/exit-studio-denim.webp.asset.json";
@@ -46,12 +47,34 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/media-kit", changefreq: "monthly", priority: "0.5" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
           { path: "/uslovi-kupovine", changefreq: "yearly", priority: "0.4" },
-          { path: "/vodic-za-farmerke", changefreq: "monthly", priority: "0.8" },
+          {
+            path: "/vodic-za-farmerke",
+            changefreq: "weekly",
+            priority: "0.9",
+            lastmod: GUIDE_UPDATED,
+            images: [`${BASE_URL}${GUIDE_PHOTOS.kontejneri.src}`],
+          },
+          ...GUIDE_ITEMS.map((i) => ({
+            path: guidePath(i.slug),
+            changefreq: "monthly" as const,
+            priority: i.section === "kupovina" ? "0.5" : "0.7",
+            lastmod: GUIDE_UPDATED,
+            images: [guideImage(i.slug)],
+          })),
           { path: "/moj-kroj", changefreq: "monthly", priority: "0.8" },
           { path: "/exit-ili-levis", changefreq: "monthly", priority: "0.7" },
           { path: "/prodajna-mesta", changefreq: "monthly", priority: "0.7" },
-          ...CITY_PAGES.map((c) => ({ path: cityPath(c.slug), changefreq: "monthly" as const, priority: "0.7" })),
-          ...CITY_PAGES.flatMap((c) => c.stores).map((st) => ({ path: storePath(st.slug), changefreq: "monthly" as const, priority: "0.7", images: storeMedia(st.slug)?.photos.map((p) => `${BASE_URL}${p.src}`) })),
+          ...CITY_PAGES.map((c) => ({
+            path: cityPath(c.slug),
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+          ...CITY_PAGES.flatMap((c) => c.stores).map((st) => ({
+            path: storePath(st.slug),
+            changefreq: "monthly" as const,
+            priority: "0.7",
+            images: storeMedia(st.slug)?.photos.map((p) => `${BASE_URL}${p.src}`),
+          })),
           { path: "/kontakt", changefreq: "monthly", priority: "0.5" },
         ];
         // Bez baze ne šaljemo krnju mapu sajta: pretraživač bi zaključio da su proizvodi

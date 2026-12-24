@@ -1,0 +1,118 @@
+{
+  "slug": "koliko-pari-farmerki-muskarac-treba-da-ima",
+  "section": "stil",
+  "q": "Koliko pari farmerki muškarac treba da ima?",
+  "title": "Koliko pari farmerki treba muškarcu",
+  "description": "Većini muškaraca su dovoljna tri para farmerki: tamnoplave, crne i jedne za slobodno vreme. Ako ih nosite svaki dan, dodajte četvrti par za rotaciju.",
+  "answer": "Muškarcu koji farmerke nosi nekoliko puta nedeljno dovoljna su tri para: tamnoplave za posao i svečanije prilike, crne za izlazak i jedne šire ili svetlije za vikend. Ko ih nosi svaki dan neka doda četvrti par, da se nijedan ne troši bez odmora.",
+  "key": [
+    "Dva para koja nosite vrede više od pet koje ne nosite",
+    "Radni par za dvorište ne računajte u garderobu",
+    "Novi par kupite pre nego što stari pukne"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "2 para",
+        "small": "farmerke nosite samo vikendom"
+      },
+      {
+        "big": "3 para",
+        "small": "nosite ih nekoliko puta nedeljno"
+      },
+      {
+        "big": "4 para",
+        "small": "farmerke su vam svakodnevna odeća"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Koliko prema tome kako živite",
+      "p": [
+        "Broj zavisi od toga koliko dana nedeljno ste u teksasu i šta radite u njemu.",
+        "Ako između dva broja u tabeli ne možete da odlučite, uzmite manji. Lako je dokupiti par kad primetite da vam fali, a teško nositi onaj koji ste kupili za svaki slučaj."
+      ],
+      "table": {
+        "head": ["Način života", "Broj", "Koji parovi"],
+        "rows": [
+          ["Na poslu odelo ili uniforma", "2", "tamnoplave, crne"],
+          ["Kancelarija bez odela", "3", "tamnoplave, crne, chino umesto trećih"],
+          ["Teren, vožnja, magacin", "4", "dva tamna radna, dva za grad"],
+          ["Rad od kuće", "2–3", "tamnoplave i jedne šire"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto rotacija produžava vek",
+      "p": [
+        "Teksas se tokom dana rastegne na kolenima i zadnjici i upije vlagu. Dan odmora na vešalici vrati deo oblika i osuši tkaninu, pa par može duže bez pranja. Pranje i trenje su ono što najviše troši boju.",
+        "Levi's preporučuje pranje otprilike na svakih deset nošenja. Sa jednim parom koji nosite radnim danima to je pranje na dve nedelje, dok se sa tri para isto nošenje deli na tri komada. Naravno, fleka i znoj ne čekaju deseti put.",
+        "Rotacija ne traži računanje. Vratite nošeni par na desni kraj šipke, a sledeći uzimajte sa levog."
+      ]
+    },
+    {
+      "h": "Kojim redom kupovati",
+      "p": [
+        "Nemojte kupiti sve odjednom. Prvo proverite jedan kroj nekoliko nedelja.",
+        "Tek kad znate da vam broj i dužina odgovaraju posle pranja, uzimajte sledeći."
+      ],
+      "list": [
+        "Prvi: tamnoplave, Regular Slim ili ravna nogavica.",
+        "Drugi: crne u istom kroju, ako vam je prvi legao.",
+        "Treći: Relaxed, Bootcut ili svetlije plave, za patike i vikend.",
+        "Četvrti: ponovite onaj koji najčešće vadite iz ormara. To je bolji vodič od mode."
+      ]
+    },
+    {
+      "h": "Kad par izbaciti",
+      "p": [
+        "Pogledajte međunožje prema svetlu. Ako se tkanina providi, uskoro će pući, najčešće kad sednete. Tada je krpljenje sa unutrašnje strane još moguće, a farmerke posle toga idu u radne.",
+        "Par koji niste obukli godinu dana, a stoji vam, verovatno nema sa čim da se nosi. Par u koji „samo što niste ušli“ zauzima mesto onom koji vam odgovara danas. Kad znate broj i kroj, isplati se uzeti dva ili tri para odjednom. {{PAKETI}}"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je bolje imati više jeftinih ili manje kvalitetnih farmerki?",
+      "a": "Bolje je imati manje pari koji dobro stoje i trpe nošenje. Tri para koja oblačite rado zamenjuju pun ormar onih koje preskačete. Pri kupovini gledajte gustinu tkanine, šavove u međunožju i kako par stoji kad sednete."
+    },
+    {
+      "q": "Koliko dana zaredom mogu da nosim iste farmerke?",
+      "a": "Dva dana je razumno, uz provetravanje preko noći na vešalici ili kuki. Posle toga im dajte dan pauze. Ako ste se znojili, sedeli u zadimljenoj kafani ili radili fizički, menjajte ih odmah."
+    },
+    {
+      "q": "Da li da kupim dva ista para farmerki?",
+      "a": "Da, ako ste kroj i broj već proverili nošenjem i pranjem. Naizmenično nošenje ravnomerno troši oba. Praktičnija varijanta je isti model u tamnoplavoj i crnoj boji."
+    }
+  ],
+  "related": [
+    "koju-boju-farmerki-prvo-kupiti",
+    "koliko-dugo-traju-dobre-farmerke",
+    "koliko-cesto-treba-prati-farmerke",
+    "kako-cuvati-farmerke-u-ormaru"
+  ],
+  "links": [
+    {
+      "to": "/jeans",
+      "label": "Sve farmerke"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/jeans",
+  "photo": "crne-majica",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    }
+  ]
+}

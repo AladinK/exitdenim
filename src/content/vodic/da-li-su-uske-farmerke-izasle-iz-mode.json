@@ -1,0 +1,111 @@
+{
+  "slug": "da-li-su-uske-farmerke-izasle-iz-mode",
+  "section": "krojevi",
+  "q": "Da li su uske farmerke izašle iz mode?",
+  "title": "Da li su uske farmerke izašle iz mode (2026)",
+  "description": "Umereno uske farmerke nisu izašle iz mode, a Skinny se krajem 2026. vraća na piste. Za svaki dan je i dalje praktičniji kroj sa mesta u butini.",
+  "answer": "Uske farmerke nisu izašle iz mode, ali su se promenile. Umereno uzak kroj, kao Slim ili Regular Slim, i dalje se uredno nosi. Potpuno pripijeni Skinny se od leta 2026. ponovo vidi na modnim pistama, dok ga deo modnih saveta za muškarce i dalje odbacuje.",
+  "key": [
+    "Prada, Dior, Saint Laurent i Celine su 2026. pokazali uže nogavice.",
+    "Pista i ulica nisu isto: za svaki dan vodi udobnost.",
+    "Dobre uske farmerke ne bacajte ako vas ne stežu."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["skinny", "slim", "regular-slim", "regular"],
+    "focus": "regular-slim",
+    "note": "Regular Slim je uredan i ne zavisi od jedne sezone."
+  },
+  "blocks": [
+    {
+      "h": "Izvori se ne slažu, i to je korisno znati",
+      "p": [
+        "Pre nego što poverujete naslovu „Skinny je mrtav“ ili „Skinny se vratio“, pogledajte ko šta tvrdi:"
+      ],
+      "table": {
+        "head": ["Izvor", "Datum", "Stav"],
+        "rows": [
+          ["Nylon", "avgust 2026.", "Skinny se vraća, počelo je na reviji Prade u Milanu"],
+          ["MR PORTER", "oktobar 2026.", "dvoje autora: jedno za povratak, drugo sumnja u njega"],
+          [
+            "Real Men Real Style",
+            "novembar 2026.",
+            "Skinny nije za odrasle muškarce, Slim jeste za deo njih"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Šta to znači za vaš ormar",
+      "p": [
+        "Revije pokazuju šta dizajneri žele da prodaju sledeće sezone. Do običnih radnji i ulice to stigne kasnije i blaže, a ponekad i ne stigne. Zato zbog jedne revije ne vredi ni kupovati ni bacati.",
+        "Stari uski par procenite na sebi. Ako u njemu čučnete, sednete i hodate bez zatezanja, nosite ga. Kad ostavlja trag na koži, razlog da ga sklonite je udobnost, a ne moda."
+      ]
+    },
+    {
+      "h": "Kako da uska nogavica izgleda savremeno",
+      "p": ["Isti kroj izgleda drugačije kad promenite ono što nosite uz njega:"],
+      "list": [
+        "Gornji deo neka bude malo komotniji: ravna košulja, deblji duks, kratka jakna.",
+        "Birajte ujednačenu boju. Jaka posvetljenja i poderotine odaju godinu kupovine.",
+        "Porub treba mirno da dodirne cipelu, bez gomile nabora na članku.",
+        "Izbegavajte vrlo sjajan i tanak rastegljiv materijal."
+      ]
+    },
+    {
+      "h": "Zašto su mnogi odustali od uskih",
+      "p": [
+        "Nije ih oterala samo moda. Ko je nekoliko godina nosio pripijene farmerke, zna gde prvo popuste: kolena se ispupče, a međunožje istanji. Posle prvog komotnijeg para mnogima je teško da se vrate.",
+        "Zato i kad se uži oblik vrati, tražite užu liniju ispod kolena, a ne u butini. Uredan utisak ionako pravi donji deo nogavice. Butina može da ima mesta, a da to niko ne primeti."
+      ]
+    },
+    {
+      "h": "Ako kupujete nov par",
+      "p": [
+        "Za većinu muškaraca pametnija kupovina je [Regular Slim](/regular-slim-farmerke). Sužava se ka dnu, pa zadovoljava oko naviklo na usko, a u butini ima mesta. Slim uzmite ako ste uže građe i volite tu liniju. Skinny ne šijemo, jer farmerke koje svuda prijanjaju teško prolaze sedenje, vožnju i čučanj. Razlika ta dva uska kroja objašnjena je u tekstu [Slim ili Skinny](/vodic-za-farmerke/koja-je-razlika-izmedju-slim-i-skinny)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koje uske farmerke najsporije zastarevaju?",
+      "a": "Crne i tamnoplave, jedne boje, bez jakih posvetljenja i poderotina. Na njima se kroj manje ističe, pa ih lakše nosite i kad moda ode na drugu stranu."
+    },
+    {
+      "q": "Kakve patike nositi uz uže farmerke?",
+      "a": "Niske patike tanjeg ili srednjeg đona, jednobojne. Uz usku nogavicu vrlo masivne patike čine stopalo ogromnim. Ako volite baš takve, uzmite ravnu nogavicu koja će ih delom prekriti."
+    }
+  ],
+  "related": [
+    "da-li-su-siroke-farmerke-u-modi",
+    "koja-je-razlika-izmedju-slim-i-skinny",
+    "sta-je-slim-fit",
+    "koje-patike-idu-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    },
+    {
+      "to": "/slim-farmerke",
+      "label": "Slim farmerke"
+    }
+  ],
+  "models": "/regular-slim-farmerke",
+  "photo": "kontejneri",
+  "sources": [
+    {
+      "name": "Nylon (4. 8. 2026)",
+      "url": "https://www.nylon.com/fashion/skinny-jean-revival-spring-2027-menswear-runway"
+    },
+    {
+      "name": "MR PORTER, The Journal (6. 10. 2026)",
+      "url": "https://www.mrporter.com/en-it/journal/fashion/style-debate-skinny-jeans-25751086"
+    },
+    {
+      "name": "Real Men Real Style (dopunjeno 26. 11. 2026)",
+      "url": "https://www.realmenrealstyle.com/slim-vs-wide-trousers/"
+    }
+  ]
+}

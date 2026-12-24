@@ -1,0 +1,95 @@
+{
+  "slug": "koliko-kosta-dostava",
+  "section": "kupovina",
+  "q": "Koliko košta dostava?",
+  "title": "Besplatna dostava farmerki u Srbiji",
+  "description": "Dostava EXIT farmerki je besplatna na svakoj adresi u Srbiji, i za jedan par. Zamenu broja plaća EXIT, a trošak vraćanja kod odustanka snosi kupac.",
+  "answer": "Dostava EXIT farmerki u Srbiji košta 0 dinara, bez obzira na iznos porudžbine i mesto. Važi i za jedan par. Kurir vam naplaćuje samo ono što ste poručili, a uz zamenu veličine u roku od 7 dana trošak slanja takođe snosi EXIT.",
+  "key": [
+    "Nema minimalnog iznosa do kog se poštarina plaća",
+    "Isto važi za veliki grad i za selo",
+    "Kupac plaća slanje samo kad odustane i vraća robu"
+  ],
+  "visual": {
+    "kind": "facts",
+    "items": [
+      {
+        "big": "0 din",
+        "small": "dostava na adresu u Srbiji"
+      },
+      {
+        "big": "1 par",
+        "small": "dovoljan za besplatnu dostavu"
+      },
+      {
+        "big": "0 din",
+        "small": "zamena broja u roku od 7 dana"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Ko plaća koje slanje",
+      "p": [
+        "Najviše nesporazuma oko poštarine nastane kad se nešto vraća. Zato je ovde sve na jednom mestu:"
+      ],
+      "table": {
+        "head": ["Slanje", "Ko plaća"],
+        "rows": [
+          ["Prva dostava", "EXIT"],
+          ["Zamena broja, 7 dana", "EXIT"],
+          ["Roba sa nedostatkom", "EXIT"],
+          ["Odustanak, 14 dana", "kupac"]
+        ]
+      }
+    },
+    {
+      "h": "Zašto je razlika između zamene i odustanka važna",
+      "p": [
+        "Kad vam broj ne odgovara, javite da želite zamenu, a ne povraćaj. Tako vas slanje drugog broja ne košta ništa. Ako odustanete od kupovine i vratite robu, slanje do Novog Pazara plaćate sami, a cenu farmerki dobijate nazad. Zato pre slanja odlučite da li vam ne odgovara broj ili sam model."
+      ]
+    },
+    {
+      "h": "Da li treba dodati još nešto u korpu",
+      "p": [
+        "Zbog poštarine ne treba: kod nas nema praga koji morate da pređete. Drugi par ima smisla jedino zbog cene paketa, o čemu više piše na strani o [popustima](/vodic-za-farmerke/da-li-imate-popust)."
+      ]
+    },
+    {
+      "h": "Kako da proverite pre slanja",
+      "p": [
+        "Pogledajte red „Dostava“ na kasi. Tu treba da piše „Besplatna“, a ukupan iznos je zbir modela umanjen za popust, ako ga imate. Na vratima ne plaćate ništa preko te cifre. Ako vam se cifra ne slaže, pišite pre nego što pošaljete porudžbinu.",
+        "Za adresu van Srbije ovo pravilo ne važi. Bliže vam je možda neko od [prodajnih mesta](/prodajna-mesta) u regionu."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je dostava besplatna i kad poručim samo jedne farmerke?",
+      "a": "Jeste. Jedan par stiže pod istim uslovima kao tri, bez doplate i bez najmanjeg iznosa porudžbine."
+    },
+    {
+      "q": "Ko plaća poštarinu ako farmerke imaju grešku?",
+      "a": "EXIT. Kod reklamacije zbog nedostatka troškove slanja snosi prodavac. Navedite broj porudžbine i opišite šta nije u redu, najbolje uz fotografiju."
+    }
+  ],
+  "related": [
+    "da-li-dostavljate-u-celu-srbiju",
+    "kada-stize-porudzbina",
+    "sta-ako-mi-velicina-ne-odgovara",
+    "da-li-su-velicine-iste-kod-svih-brendova"
+  ],
+  "links": [
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi kupovine"
+    },
+    {
+      "to": "/jeans",
+      "label": "Muške farmerke"
+    }
+  ],
+  "models": "/tamnoplave-farmerke",
+  "photo": "police-pantalone",
+  "sources": []
+}

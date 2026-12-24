@@ -1,0 +1,118 @@
+{
+  "slug": "sta-je-razlika-izmedju-chino-i-farmerki",
+  "section": "materijal",
+  "q": "Šta je razlika između chino i farmerki?",
+  "title": "Chino ili farmerke: razlika i kad šta obući",
+  "description": "Farmerke su od teksasa sa obojenom osnovom i vidljivim štepom. Chino je od glatkijeg kepera jedne boje, lakši je i izgleda urednije.",
+  "answer": "Farmerke i chino pantalone razlikuju se po tkanini i po izgledu. Farmerke se šiju od teksasa, čvrstog kepera sa plavom osnovom i svetlom potkom. Chino je od finijeg pamučnog kepera ujednačene boje, sa manje vidljivih šavova, pa deluje urednije i obično je lakši.",
+  "key": [
+    "I teksas i chino su keper, ali se različito boje",
+    "Chino se uglavnom pegla, farmerke retko",
+    "Mrlja se na svetlom chinu vidi brže nego na teksasu"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Farmerke",
+      "items": [
+        "čvrst teksas, vidljiv štep",
+        "našiveni zadnji džepovi",
+        "blede i dobijaju karakter",
+        "trpe grublji dan"
+      ]
+    },
+    "right": {
+      "t": "Chino",
+      "items": [
+        "gladak keper jedne boje",
+        "kosi prednji džepovi",
+        "uredniji uz košulju",
+        "lakši po toplom danu"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Razlika počinje od boje",
+      "p": [
+        "Kod teksasa se boje samo uzdužne niti, i to pre tkanja. Zato je naličje svetlo, a lice s vremenom bledi na kolenima i džepovima. Chino je obično iste boje spolja i iznutra i stari ravnomernije. Oba tkanja su kosa, pa ćete i na chinu, ako se zagledate, videti sitne dijagonalne linije.",
+        "Chino tkanina je nastala u 19. veku za vojne uniforme. Odatle joj čist izgled bez zakivaka i debelog konca."
+      ]
+    },
+    {
+      "h": "Poređenje po onome što se oseti",
+      "p": ["Tabela važi za tipične modele. Pojedini parovi umeju da odstupe."],
+      "table": {
+        "head": ["", "Farmerke", "Chino"],
+        "rows": [
+          ["Debljina", "srednja do velika", "manja do srednja"],
+          ["Prvi dan nošenja", "čvršće, pa popuste", "mekano odmah"],
+          ["Leto", "bolji lakši teksas", "prijatniji izbor"],
+          ["Kancelarija", "tamne i jednobojne", "skoro uvek prolazi"],
+          ["Popravka i bašta", "dobar izbor", "brzo se izliže"],
+          ["Peglanje", "retko", "skoro posle svakog pranja"]
+        ]
+      }
+    },
+    {
+      "h": "Kad koje da obučete",
+      "p": ["Ako se dvoumite pred ormarom, neka odluči mesto na koje idete."],
+      "list": [
+        "Sastanak, slava, večera u restoranu: chino i košulja, ili [tamne farmerke uz sako](/vodic-za-farmerke/da-li-farmerke-idu-uz-sako).",
+        "Put, utovar, šetnja po blatu: farmerke, jer lakše podnose prljavštinu i grebanje.",
+        "Vreo dan u gradu: chino svetlije boje i majica bez printa.",
+        "Petak posle posla: oba prolaze, razliku prave cipele ili patike."
+      ]
+    },
+    {
+      "h": "Kako stare jedne, a kako druge",
+      "p": [
+        "Izbledela butina na farmerkama izgleda kao da pripada tu. Na chinu ista izlizanost izgleda kao umor, jer je boja ravna i svaka promena se primeti. Zato chino čuvajte za čistije prilike i češće ga smenjujte. Sjaj na sedalnom delu obično dolazi od trenja i vrele pegle, pa ga peglajte sa naličja ili preko tanke krpe."
+      ]
+    },
+    {
+      "h": "Koje prvo kupiti",
+      "p": [
+        "Ko ima samo farmerke, chinom će rešiti prilike u kojima je teksas malo pregrub. Krenite od bež ili tamnoplave, jer se slažu sa najviše gornjih delova. Broj proverite posebno, čak i kad nosite isti brend: tkanina drugačije popušta. EXIT ima obe vrste, a sastav svakog modela piše na njegovoj strani u izboru [chino pantalona](/chino)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je chino isto što i pamučne pantalone?",
+      "a": "Svaki chino je pretežno pamučan, ali nisu sve pamučne pantalone chino. Naziv se koristi za keper pantalone jednostavnog kroja, sa kosim prednjim džepovima i usečenim zadnjim."
+    },
+    {
+      "q": "Da li chino može da zameni pantalone od odela?",
+      "a": "Može uz sako u opuštenijim prilikama. Za strogo formalan događaj ne može, jer je pamučna tkanina mat i lako se gužva."
+    }
+  ],
+  "related": [
+    "sta-su-chino-pantalone",
+    "sta-je-teksas-a-sta-denim",
+    "kako-nositi-chino-pantalone",
+    "koji-kroj-da-izaberem-za-posao"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    },
+    {
+      "to": "/jeans",
+      "label": "Muške farmerke"
+    }
+  ],
+  "models": "/chino",
+  "photo": "chino-kombinacija",
+  "sources": [
+    {
+      "name": "Wikipedia: Denim",
+      "url": "https://en.wikipedia.org/wiki/Denim"
+    },
+    {
+      "name": "Wikipedia: Chino cloth",
+      "url": "https://en.wikipedia.org/wiki/Chino_cloth"
+    }
+  ]
+}

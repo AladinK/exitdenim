@@ -1,0 +1,128 @@
+{
+  "slug": "koji-deterdzent-je-najbolji-za-farmerke",
+  "section": "odrzavanje",
+  "q": "Koji deterdžent je najbolji za farmerke?",
+  "title": "Koji deterdžent je najbolji za farmerke",
+  "description": "Za farmerke je najbolji blag tečni deterdžent bez izbeljivača: za tamne i crne onaj za tamno rublje, za svetle onaj za boje. Sipajte manje, ne više.",
+  "answer": "Za farmerke je najbolji blag tečni deterdžent bez izbeljivača. Za tamnoplave i crne uzmite deterdžent za tamno rublje, a za svetle i sive deterdžent za šareno. Prašak za beli veš izbegavajte, jer često sadrži izbeljivač. Sipajte po meri sa pakovanja ili malo manje, naročito ako vam je voda meka.",
+  "key": [
+    "„Color“ i „za tamno“ su bitnije oznake od marke",
+    "Penu na kraju ispiranja pravi previše deterdženta",
+    "Kapsula je fiksna mera, prevelika za dva para"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Uzmite",
+      "items": [
+        "tečni za tamno ili crno",
+        "tečni za šareno (color)",
+        "meru za malo veša",
+        "dodatno ispiranje po potrebi"
+      ]
+    },
+    "right": {
+      "t": "Preskočite",
+      "items": [
+        "prašak za beli veš",
+        "varikinu",
+        "duplu meru „za svaki slučaj“",
+        "jake sprejeve na celom paru"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Izbor prema boji farmerki",
+      "p": [],
+      "table": {
+        "head": ["Farmerke", "Deterdžent", "Napomena"],
+        "rows": [
+          [
+            "Crne, tamnosive",
+            "tečni za crno ili tamno",
+            "bez optičkih belila, koja crno čine mutnim"
+          ],
+          ["Tamnoplave", "tečni za tamno", "prvih nekoliko pranja bez drugih boja"],
+          ["Srednje i svetlo plave", "tečni za šareno", "mogu sa sličnim plavim stvarima"],
+          [
+            "Bele i bež",
+            "blag deterdžent za belo, bez hlora",
+            "hlor slabi elastin i može da požuti tkaninu"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Zašto tečni, a ne prašak",
+      "p": [
+        "Farmerke peremo hladno, a prašak se u hladnoj vodi slabije rastvara. Zrnca se zavuku u šavove i džepove, pa na tamnom ostanu beličaste mrlje. Tečni se razlije ravnomerno i lakše ispere, a zgodan je i za fleke: kap na prljavo mesto pre pranja često je dovoljna. Ako kod kuće imate samo prašak, izaberite onaj za šareno, rastvorite ga u malo mlake vode i tek onda sipajte u pregradu."
+      ]
+    },
+    {
+      "h": "Koliko sipati",
+      "p": [
+        "Višak deterdženta se ne ispere do kraja. Ostaje u vlaknu, hvata prašinu, tkanina postane kruta, a boja mutna. Zato više pene ne znači čistije farmerke."
+      ],
+      "list": [
+        "Dva ili tri para su malo punjenje: uzmite meru za malo ili manje prljavog veša.",
+        "Tvrda voda traži nešto više, meka manje. Tablica je na poleđini pakovanja.",
+        "Ako u bubnju posle programa vidite penu, pustite samo ispiranje.",
+        "Ako je teksas posle sušenja krut i lepljiv, sledeće pranje uradite sa pola mere."
+      ]
+    },
+    {
+      "h": "Varikina i farmerke",
+      "p": [
+        "Izbeljivač na bazi hlora skida indigo neravnomerno, slabi pamuk i nagriza elastin, pa ga na farmerke ne sipajte. Još važnije je šta radite sa njim u kupatilu: varikinu nikada ne mešajte sa sirćetom, limunskom kiselinom, sredstvima za kamenac, amonijakom, hidrogenom ni bilo kojim drugim sredstvom za čišćenje. Sa kiselinama se oslobađa hlor, a sa amonijakom hloramini. Oba gasa su otrovna.",
+        "Deterdžent koristite sam, bez domaćih dodataka u istom pranju. Za tvrdokornu fleku se radi pre pranja, na samom mestu, a ne jačim sredstvom u celom bubnju. O omekšivaču, koji ima svoju priču, pročitajte [poseban odgovor](/vodic-za-farmerke/da-li-smem-da-koristim-omeksivac)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li je dečji ili sapunski deterdžent dobar za farmerke?",
+      "a": "Dečji tečni deterdžent bez izbeljivača može da posluži, blag je. Sapun u ljuspicama u tvrdoj vodi ostavlja talog koji se na tamnom teksasu vidi, pa nije dobar za redovno pranje."
+    },
+    {
+      "q": "Mogu li farmerke da se peru deterdžentom za sudove?",
+      "a": "Samo kap na masnoj fleci, pa dobro isperite. U mašinu ga ne sipajte, jer pravi mnogo pene i može da izbije iz pregrade."
+    },
+    {
+      "q": "Da li su kapsule dobre za farmerke?",
+      "a": "Jesu ako su za tamno ili šareno i ako perete pun, a ne nabijen bubanj. Stavite kapsulu na dno, pre odeće, da se u hladnoj vodi rastvori do kraja."
+    }
+  ],
+  "related": [
+    "kako-prati-crne-farmerke",
+    "da-li-smem-da-koristim-omeksivac",
+    "na-kojoj-temperaturi-prati-farmerke",
+    "zasto-farmerke-pustaju-boju"
+  ],
+  "links": [
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    },
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    }
+  ],
+  "models": "/farmerke-bez-cepanja",
+  "photo": null,
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Primark: Caring for your denim",
+      "url": "https://www.primark.com/en-us/a/inspiration/styling-and-looks/caring-for-your-denim"
+    },
+    {
+      "name": "Washington State Department of Health: Dangers of Mixing Bleach",
+      "url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+    }
+  ]
+}

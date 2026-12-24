@@ -1,0 +1,110 @@
+{
+  "slug": "kako-farmerke-da-izgledaju-skuplje",
+  "section": "stil",
+  "q": "Kako farmerke da izgledaju skuplje?",
+  "title": "Kako da farmerke izgledaju skuplje i urednije",
+  "description": "Farmerke izgledaju skuplje kad im je dužina tačna, boja tamna i ravnomerna, a džepovi prazni. Skraćivanje, nega i obuća menjaju više od etikete.",
+  "answer": "Farmerke izgledaju skuplje kada su tačne dužine, tamne i ravnomerne boje, u kroju koji se ne zateže, bez rupa i krupnih natpisa. Najviše menja skraćivanje viška kod krojača, a odmah posle toga prazni džepovi, čista obuća i uredan kožni kaiš.",
+  "key": [
+    "Sačuvajte originalni porub kad skraćujete",
+    "Končiće sa šavova isecite makazama, ne vucite ih",
+    "Isti par izgleda bolje na vešalici nego sa stolice"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": [
+      "nogavica legne na obuću",
+      "boja ravnomerna po butini",
+      "zadnji džepovi u sredini",
+      "šavovi ravni, bez končića"
+    ],
+    "bad": [
+      "nabori nagomilani na dnu",
+      "oštre bele šare na butini",
+      "džepovi puni stvari",
+      "sjaj od vrele pegle"
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Šta prvo popraviti",
+      "p": ["Za ovih pet stvari ne trebaju vam nove farmerke."],
+      "list": [
+        "Ispraznite džepove. Telefon i svežanj ključeva naprave ispupčenje koje se vidi izdaleka.",
+        "Isecite končiće na šavovima i oko gajki malim makazama.",
+        "Očistite obuću, naročito ivicu đona.",
+        "Proverite dužinu u obući koju najčešće nosite.",
+        "Zamenite ispucali kaiš običnim, mat, bez krupnog logotipa."
+      ]
+    },
+    {
+      "h": "Dužina: mali posao kod krojača",
+      "p": [
+        "Višak tkanine na dnu pravi harmoniku i odaje da su pantalone uzete kakve jesu. Zamolite krojača da vrati originalni porub, odnosno da odseče višak iznad njega i ponovo ga prišije. Tako ostaju izlizana ivica i isti konac.",
+        "Ako skraćuje na običan način, tražite konac u boji i debljini starog štepa. EXIT farmerke pre toga dobro isprobajte: kad ih krojač iseče, drugi broj umesto njih ne možemo da pošaljemo. Meru objašnjava tekst [kolika treba da bude dužina nogavice](/vodic-za-farmerke/kolika-treba-da-bude-duzina-nogavice)."
+      ]
+    },
+    {
+      "h": "Šta gledati pri kupovini",
+      "p": [
+        "Cena se izbliza čita iz detalja. Ovo možete da proverite u radnji ili na krupnoj fotografiji."
+      ],
+      "table": {
+        "head": ["Detalj", "Uredno", "Jeftin utisak"],
+        "rows": [
+          ["Boja", "ravnomerna ili blag prelaz", "oštre bele mrlje na butini"],
+          ["Štep", "gust, ravan, isti razmak", "krivudav, preskočen bod"],
+          ["Zadnji džepovi", "ista visina, bez ukrasa", "kristali, veliki vez"],
+          ["Dugme i zakivke", "čvrste, mat metal", "labave, žut sjaj"],
+          ["Tkanina", "gusta, vraća se kad je zgužvate", "tanka, providi se"]
+        ]
+      }
+    },
+    {
+      "h": "Kroj i nega",
+      "p": [
+        "Pretesne farmerke izgledaju jeftino i kad nisu, jer zategnuta tkanina otkriva svaki nabor i džep. Uzmite [Regular Slim](/regular-slim-farmerke) ili ravnu nogavicu koja pada bez hvatanja za list.",
+        "Posle pranja ih protresite, izravnajte šavove rukom i okačite. Ako ih peglate, radite to sa naličja. Pegla direktno na tamnom teksasu ostavi sjajne ivice preko šavova, a one se teško skidaju."
+      ]
+    },
+    {
+      "h": "Sklopite ostatak mirno",
+      "p": [
+        "Uz tamne farmerke obucite gust jednobojan komad: belu majicu koja se ne providi, siv džemper ili košulju sa čvrstim okovratnikom. Jedan dobar materijal, na primer vuna ili prava koža, podigne ceo utisak. Tri vidljiva logotipa ga spuste, ma koliko odeća koštala."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja boja farmerki izgleda najskuplje?",
+      "a": "Tamnoplava bez izbeljenih delova, a odmah iza nje duboka crna. Kod obe je važna ravnomerna boja. Crna gubi utisak čim posivi, dok tamnoplava starenjem dobija prirodne prelaze, pa duže izgleda dobro."
+    },
+    {
+      "q": "Da li se farmerke peglaju na crtu?",
+      "a": "Ne. Crta pripada pantalonama od vune i chino platnu. Na teksasu ostavlja svetlu, izlizanu liniju koja se posle ne može oprati. Dovoljno je izravnati nogavicu bez oštrog prevoja."
+    },
+    {
+      "q": "Da li etiketa na pojasu treba da se skine?",
+      "a": "Papirnu etiketu i nalepnicu veličine sa nogavice skinite obavezno, tek kad ste sigurni da par zadržavate. Kožna oznaka na pojasu ostaje, ona je deo farmerki i pokriva je kaiš ili majica."
+    }
+  ],
+  "related": [
+    "kako-prepoznati-kvalitetne-farmerke",
+    "kolika-treba-da-bude-duzina-nogavice",
+    "da-li-treba-peglati-farmerke",
+    "koji-kais-nositi-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/farmerke-bez-cepanja",
+      "label": "Farmerke bez cepanja"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
+    }
+  ],
+  "models": "/farmerke-bez-cepanja",
+  "photo": "teksas-portret",
+  "sources": []
+}

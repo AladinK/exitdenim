@@ -1,0 +1,110 @@
+{
+  "slug": "sta-su-chino-pantalone",
+  "section": "krojevi",
+  "q": "Šta su chino pantalone?",
+  "title": "Chino pantalone: šta su i kad se nose",
+  "description": "Chino su pamučne pantalone od keper platna, glatke i bez vidljivih štepova. Urednije su od farmerki, a ležernije od pantalona za odelo.",
+  "answer": "Chino su pantalone od pamučnog keper platna, glatkije i mirnije od teksasa, sa kosim prednjim džepovima i jedva vidljivim šavovima. Po formalnosti stoje između farmerki i pantalona od odela. Nose se uz košulju i cipele za posao, a uz majicu i patike vikendom.",
+  "key": [
+    "Chino je naziv tkanine koji je prešao na pantalone",
+    "Boja je obično jednolična, bez svetlih i tamnih mesta",
+    "Chino se gužva lakše od teksasa, zato ga okačite umesto da ga savijate"
+  ],
+  "visual": {
+    "kind": "versus",
+    "left": {
+      "t": "Chino",
+      "items": [
+        "glatko keper platno",
+        "kosi džepovi, skriveni šavovi",
+        "ravnomerna boja",
+        "uz košulju i mokasine"
+      ]
+    },
+    "right": {
+      "t": "Farmerke",
+      "items": [
+        "teksas sa vidljivim tkanjem",
+        "pet džepova, vidljiv štep",
+        "boja vremenom bledi",
+        "uz majicu, duks i čizme"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "h": "Odakle ime i platno",
+      "p": [
+        "Platno je u 19. veku razvijeno za britanske vojne uniforme, a zatim ga je preuzela i američka vojska. Među civilima su se te pantalone proširile kad su se američki vojnici posle rata sa Španijom vratili sa Filipina. Odakle baš reč „chino“, ne zna se pouzdano: jedni je vezuju za boju, drugi za poreklo platna iz Kine."
+      ]
+    },
+    {
+      "h": "Kako da ih razlikujete od kaki i platnenih pantalona",
+      "p": ["U prodavnicama se ovi nazivi mešaju, a razlika je jednostavna."],
+      "table": {
+        "head": ["Naziv", "Šta označava"],
+        "rows": [
+          ["Chino", "platno i model pantalona, u bilo kojoj boji"],
+          ["Kaki", "boja, peščana do maslinasta"],
+          ["Platnene pantalone", "širok pojam, često lan ili lanena mešavina"],
+          ["Pantalone od odela", "vuna ili mešavina, sa ispeglanom ivicom"]
+        ]
+      }
+    },
+    {
+      "h": "Kad je chino bolji izbor od farmerki",
+      "p": [
+        "Uzmite ga kad farmerke deluju previše opušteno, a sako i kravata previše strogo. Na primer:"
+      ],
+      "list": [
+        "radno mesto gde se nosi košulja, ali ne i odelo",
+        "ručak, slava ili krštenje kod ljudi koje ne znate dobro",
+        "topao dan, kad vam je teksas težak"
+      ]
+    },
+    {
+      "h": "Po čemu se prepoznaje dobar chino",
+      "p": [
+        "Pošto nema pranja i oštećenja koja bi skrenula pažnju, na chino pantalonama se greške u šivenju odmah vide. Proverite platno, bočni šav i porub.",
+        "Platno treba da bude gusto: podignite ga prema prozoru i pogledajte da li se vidi ruka. Bočni šav mora da ide pravo do dna, bez uvrtanja ka napred. Porub je najčešće skriven, zato ga krojač lako skrati bez traga, za razliku od farmerki sa debelim štepom. Na kraju zgužvajte malo tkanine u šaci. Ako tragovi ostanu oštri, moraćete često da peglate."
+      ]
+    },
+    {
+      "h": "Kroj i broj",
+      "p": [
+        "I chino se šije u užim i širim krojevima, pa važi ista provera kao za farmerke: sedite i vidite da li vuče preko butine. Pošto je platno glatko, svako zatezanje se vidi jače nego na teksasu. Kosi džepovi su dobar pokazatelj. Kad zjape dok stojite, pantalone su tesne u kukovima.",
+        "Ako vas zanima samo poređenje tkanina, pročitajte [razliku između chino pantalona i farmerki](/vodic-za-farmerke/sta-je-razlika-izmedju-chino-i-farmerki)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kako se izgovara chino?",
+      "a": "Kod nas se najčešće kaže „čino“, a u množini „činos“ ili „čino pantalone“. Sreću se oba pisanja, chino i čino, i misli se na iste pantalone. U pretrazi radnji isprobajte oba."
+    },
+    {
+      "q": "Koju boju chino pantalona kupiti prvo?",
+      "a": "Tamnoplavu ili bež. Tamnoplava ide uz belu i svetloplavu košulju i slaže se i sa crnim i sa braon cipelama. Bež je lepša leti i uz tamnu majicu, ali se na njoj svaka fleka vidi."
+    }
+  ],
+  "related": [
+    "sta-je-razlika-izmedju-chino-i-farmerki",
+    "kako-nositi-chino-pantalone",
+    "koji-kroj-da-izaberem-za-posao",
+    "kako-prati-chino-pantalone"
+  ],
+  "links": [
+    {
+      "to": "/chino",
+      "label": "Chino pantalone"
+    }
+  ],
+  "models": "/chino",
+  "photo": "chino-kombinacija",
+  "sources": [
+    {
+      "name": "Wikipedia: Chino cloth",
+      "url": "https://en.wikipedia.org/wiki/Chino_cloth"
+    }
+  ]
+}

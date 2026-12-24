@@ -1,0 +1,93 @@
+{
+  "slug": "kolika-treba-da-bude-duzina-nogavice",
+  "section": "velicine",
+  "q": "Kolika treba da bude dužina nogavice?",
+  "title": "Kolika treba da bude dužina nogavice farmerki",
+  "description": "Nogavica farmerki treba da padne do obuće uz najviše jedan blag nabor i da se pozadi zaustavi iznad poda. Bootcut ide duže, Cropped iznad članka.",
+  "answer": "Nogavica muških farmerki treba da dotakne obuću i napravi najviše jedan blag nabor, a pozadi da se zaustavi kod gornje ivice đona. Uži krojevi traže nešto kraću nogavicu, Bootcut dužu, a Cropped se namerno završava iznad članka. Ako stajete na porub, preduga je.",
+  "key": [
+    "Dužinu proveravajte u obući, jer deblji đon pojede i dva santimetra",
+    "Kad sednete, nogavica se podigne: gledajte je i stojeći i sedeći",
+    "Više od dva nabora iznad patike skraćuje nogu na oko"
+  ],
+  "visual": {
+    "kind": "signs",
+    "good": ["Jedan blag nabor napred", "Porub pozadi iznad poda", "Isto levo i desno"],
+    "bad": ["Harmonika nad patikom", "Porub pod petom", "Goli članak kod punih krojeva"]
+  },
+  "blocks": [
+    {
+      "h": "Dužina zavisi od kroja",
+      "p": [
+        "Uska nogavica nema gde da se smesti kad je duga, pa se gomila na listu. Široka pada preko obuće i podnosi koji santimetar više."
+      ],
+      "table": {
+        "head": ["Kroj", "Gde da stane", "Nabor"],
+        "rows": [
+          ["Slim", "na početak obuće", "bez nabora ili jedva vidljiv"],
+          ["Regular Slim", "na jezik patike", "jedan blag"],
+          ["Relaxed, ravna", "preko vrha obuće", "jedan, mekši"],
+          ["Bootcut", "preko dela pete, ne do poda", "skoro ravna linija"],
+          ["Cropped", "iznad članka", "nema ga"]
+        ]
+      }
+    },
+    {
+      "h": "Obuća menja dužinu",
+      "p": [
+        "Iste farmerke izgledaju duže uz ravne patike nego uz čizme sa petom. Ako jedan par nosite uz oboje, dužinu odredite prema nižoj obući. Porub koji ne dodiruje pod u patikama neće ga dodirnuti ni u cipelama.",
+        "Uz visoke patike i čizme obratite pažnju na širinu dna. Uska nogavica zapne na jeziku i ostane gore, pa izgleda kraća nego što jeste. Šira prekrije obuću i pokaže svoju pravu dužinu. Zato farmerke za čizme probajte u čizmama, ne u čarapama."
+      ]
+    },
+    {
+      "h": "Provera pred ogledalom",
+      "p": [],
+      "list": [
+        "Stanite uspravno i gledajte pravo. Kad se sagnete da vidite porub, pojas se pomeri i slika vara.",
+        "Pogledajte se sa strane: zadnja ivica treba da pokrije vrh pete na obući.",
+        "Prošetajte po sobi i oslušnite da li se porub vuče.",
+        "Sednite. Kod punih krojeva treba da se vide čarape, ne potkolenica."
+      ]
+    },
+    {
+      "h": "Kad nogavica ne odgovara",
+      "p": [
+        "Predugu možete da skratite ili da je [zavrnete jednom ili dvaput](/vodic-za-farmerke/kako-zavrnuti-nogavicu). Prekratku niko ne može lepo da produži, jer u porubu ima malo rezerve i ostaje vidljiva linija starog prevoja. Zato je pri kupovini bolje da nogavica bude malo duža nego kraća.",
+        "EXIT farmerke pune dužine su ispod 185 cm visine obično duže nego što treba. Tada pogledajte [Cropped](/cropped-farmerke) ili računajte na krojača. Skraćen par ne možemo da zamenimo za drugi broj, pa broj i kroj proverite pre toga."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li farmerke treba da pokriju članak?",
+      "a": "Kod punih krojeva da, dok stojite. Goli članak uz pune farmerke izgleda kao da ste ih prerasli. Kod Cropped kroja članak se namerno vidi, najbolje uz niske patike."
+    },
+    {
+      "q": "Šta znači „nabor“ kod nogavice?",
+      "a": "To je prelom tkanine tamo gde nogavica nalegne na obuću, na engleskom „break“. Bez nabora nogavica samo dodirne obuću, a kod punog nabora se vidi izražen prelom napred."
+    },
+    {
+      "q": "Koliko nogavica sme da bude iznad poda?",
+      "a": "U obući ostavite bar santimetar između zadnje ivice poruba i poda. Tako se porub ne haba o asfalt i ne upija vodu po kiši."
+    }
+  ],
+  "related": [
+    "kako-da-izmerim-duzinu-nogavice",
+    "mogu-li-da-skratim-farmerke",
+    "sta-znaci-cropped",
+    "kako-zavrnuti-nogavicu"
+  ],
+  "links": [
+    {
+      "to": "/cropped-farmerke",
+      "label": "Cropped farmerke"
+    },
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    }
+  ],
+  "models": "/cropped-farmerke",
+  "photo": "model-ravne",
+  "sources": []
+}

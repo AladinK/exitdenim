@@ -1,0 +1,121 @@
+{
+  "slug": "da-li-crne-farmerke-idu-uz-crnu-majicu",
+  "section": "stil",
+  "q": "Da li crne farmerke idu uz crnu majicu?",
+  "title": "Crne farmerke i crna majica: da li idu zajedno",
+  "description": "Crne farmerke idu uz crnu majicu kad su obe iste zasićene crne, a tkanine različite. Izbledele farmerke nosite uz sivu ili belu majicu.",
+  "answer": "Crne farmerke idu uz crnu majicu ako su oba komada slično crna. Pomaže i razlika u tkanini: gusta pamučna majica, grub teksas, kožna obuća. Ako su farmerke već izbledele u sivo, crna majica to naglasi, pa tada obucite sivu, belu ili maslinastu.",
+  "key": [
+    "Poredite nijanse na dnevnom svetlu, ne pod sijalicom",
+    "Jedan svetliji detalj je dovoljan: sat ili đon",
+    "Crnu majicu i crne farmerke perite samo sa tamnim vešom"
+  ],
+  "visual": {
+    "kind": "combo",
+    "items": [
+      {
+        "k": "Majica",
+        "v": "crna, gust pamuk, bez printa",
+        "w": "mat površina, ne providi se"
+      },
+      {
+        "k": "Farmerke",
+        "v": "crne Regular Slim ili Relaxed",
+        "w": "isti ton, grublja tkanina"
+      },
+      {
+        "k": "Sloj",
+        "v": "siva ili maslinasta jakna",
+        "w": "prekida crno, a ne odudara"
+      },
+      {
+        "k": "Obuća",
+        "v": "crne čizme ili bele patike",
+        "w": "čizme strože, patike opuštenije"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Zašto nijansa ponekad „beži“",
+      "p": [
+        "Pamučna majica i teksas različito primaju i gube boju. Jedna crna vuče na plavo, druga na braon ili zeleno. Pod žutom sijalicom u hodniku se to ne vidi, a na ulici je jasno.",
+        "Crni teksas pri tome bledi brže od tamnoplavog, što navodi i Levi's u uputstvu za negu. Zato kombinacija koja je u oktobru izgledala jednobojno u martu može biti crna sa sivim. Boju čuvate pranjem na naličje, hladnom vodom i deterdžentom za tamno, a detalji su u tekstu [kako prati crne farmerke](/vodic-za-farmerke/kako-prati-crne-farmerke)."
+      ]
+    },
+    {
+      "h": "Kako da crno ne bude ravno",
+      "p": ["Kad nema razlike u boji, oko traži razliku u površini."],
+      "table": {
+        "head": ["Dodatak", "Utisak", "Kad"],
+        "rows": [
+          ["Crna kožna jakna", "čvrsto, večernje", "koncert, izlazak"],
+          ["Siv duks na rajsferšlus", "opušteno", "vikend, vožnja"],
+          ["Siv ili kamel kaput", "uredno", "zima, grad"],
+          ["Teksas jakna, plava", "jasan rez", "proleće"],
+          ["Karo košulja, otkopčana", "ležerno", "kafana"]
+        ]
+      }
+    },
+    {
+      "h": "Obuća i kaiš",
+      "p": ["Na crnoj podlozi je svaki svetliji detalj upadljiv, pa ih birajte namerno."],
+      "list": [
+        "Crne čizme i crn kaiš: figura izgleda najviše i najmirnije.",
+        "Bele patike: pogled ide na stopala, pa moraju da budu čiste.",
+        "Tamnobraon cipele: samo ako je i kaiš iste boje.",
+        "Srebrna kopča se slaže sa čeličnim satom. Velika, sjajna kopča je suvišna."
+      ]
+    },
+    {
+      "h": "Kad je potpuno crno pogrešan izbor",
+      "p": [
+        "U julu po suncu crna odeća se jače greje, a na majici ostaju beli tragovi soli od znoja. Beli dezodorant takođe ostavi pruge pri oblačenju. Ako imate psa ili mačku, držite četku za dlake pored vrata.",
+        "Na svadbi ili krštenju crna majica izgleda kao da ste došli usput. Tamo crne farmerke, ako uopšte idu, traže belu košulju i sako. Za sahranu važi slično: mirna crna ili bela košulja je primerenija od majice.",
+        "Pazite i kad je sve crno i široko, jer se figura izgubi. Uz [Relaxed](/relaxed-farmerke) zato uzmite majicu ravnog kraja koja staje blizu pojasa, da se vidi gde počinju pantalone."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Koja majica ide uz crne farmerke osim crne?",
+      "a": "Bela daje najjači kontrast, siva je najmirnija, a maslinasta i bordo unose boju bez šarenila. Teget majicu preskočite, osim ako je primetno plava, jer pored crne izgleda kao promašena crna."
+    },
+    {
+      "q": "Da li crna košulja ide uz crne farmerke?",
+      "a": "Ide uveče, uz mat tkaninu i otkopčano gornje dugme. Sjajni saten i crne farmerke podsećaju na kostim. Dodajte crne kožne cipele ili čizme i jednostavan kaiš."
+    },
+    {
+      "q": "Kako da crne farmerke ostanu crne?",
+      "a": "Perite ih ređe, izvrnute na naličje, u hladnoj vodi i sa tamnim vešom, pa sušite dalje od sunca. Sirće i so ne fiksiraju boju. Kad izblede, možete ih ofarbati bojom za pamuk ili nositi kao sive."
+    }
+  ],
+  "related": [
+    "kako-prati-crne-farmerke",
+    "kako-da-farmerke-ne-izblede",
+    "koju-boju-farmerki-prvo-kupiti",
+    "sta-obuci-uz-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/crne-farmerke",
+      "label": "Crne farmerke"
+    },
+    {
+      "to": "/regular-slim-farmerke",
+      "label": "Regular Slim farmerke"
+    }
+  ],
+  "models": "/crne-farmerke",
+  "photo": "crne-majica",
+  "sources": [
+    {
+      "name": "Levi's Help Center",
+      "url": "https://help.levi.com/hc/en-us/articles/15463553339917-How-to-Wash-and-Care-for-Your-Levi-s-Denim"
+    },
+    {
+      "name": "Iowa State University Extension",
+      "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    }
+  ]
+}

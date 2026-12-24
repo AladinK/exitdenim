@@ -1,0 +1,108 @@
+{
+  "slug": "da-li-su-siroke-farmerke-u-modi",
+  "section": "krojevi",
+  "q": "Da li su široke farmerke u modi?",
+  "title": "Da li su široke farmerke u modi (zima 2026/27)",
+  "description": "Široke muške farmerke su u modi i krajem 2026, ali umerenije: ravna i komotna nogavica potiskuje preterano široku. Za svaki dan su to Relaxed i Bootcut.",
+  "answer": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Relaxed ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par.",
+  "key": [
+    "Ravna i komotna nogavica je sredina koja najduže traje.",
+    "Uži krojevi se vraćaju na piste, pa ne kupujte krajnosti.",
+    "Uz širu nogavicu ide obuća debljeg đona."
+  ],
+  "visual": {
+    "kind": "fits",
+    "show": ["regular", "relaxed", "bootcut", "flare"],
+    "focus": "relaxed",
+    "note": "Relaxed je umerena sredina, Flare najupadljiviji."
+  },
+  "blocks": [
+    {
+      "h": "Šta modni izvori pišu krajem 2026.",
+      "p": [
+        "Real Men Real Style, u tekstu dopunjenom krajem novembra 2026, većini muškaraca savetuje ravan ili opušteno ravan kroj. Zaista široke pantalone ostavlja višima i onima atletske građe, uz odgovarajuću obuću.",
+        "U časopisu prodavnice MR PORTER iz oktobra 2026. dvoje autora se spori. Jedno je zasićeno ogromnim krojevima i raduje se užim. Drugo smatra da udobnost i dalje vodi i zalaže se za ravnu nogavicu. Naš zaključak iz oba teksta: preterano široko je zamorilo, a komotno ostaje."
+      ]
+    },
+    {
+      "h": "Koliko široko, a da nije previše",
+      "p": ["Umesto centimetara, gledajte kako se tkanina ponaša na vama:"],
+      "table": {
+        "head": ["Kroj", "Utisak", "Za koga"],
+        "rows": [
+          ["Ravna nogavica", "uredno, neupadljivo", "posao i svaki dan"],
+          ["Relaxed", "opušteno", "ko ne voli da ga išta steže"],
+          ["Bootcut", "dno prati čizmu", "čizme i deblji đon"],
+          ["Vrlo širok, vrećast", "modni iskaz", "drugi ili treći par"]
+        ]
+      }
+    },
+    {
+      "h": "Šta kupiti da ne zastari za godinu dana",
+      "p": [
+        "Moda se klati između uskog i širokog. Par iz sredine zato preživi i jednu i drugu stranu."
+      ],
+      "list": [
+        "Tamnoplava ili crna, bez rupa i velikih natpisa.",
+        "Mesta u butini, ali pojas koji stoji bez kaiša.",
+        "Porub na cipeli, a ne pod petom.",
+        "Čvršći teksas, jer mekana široka nogavica brzo izgubi liniju."
+      ]
+    },
+    {
+      "h": "Da li da bacite uže farmerke",
+      "p": [
+        "Nema potrebe. Isti tekst iz MR PORTER časopisa podseća da danas jedan dan možete da nosite vrlo široko, a sledeći usko. Nekad je svako birao jednu siluetu i držao je se.",
+        "Praktično rešenje su dva para: jedan uredniji, koji se blago sužava, i jedan komotan. Prvi pokriva posao i večeru, drugi put, šetnju i ceo dan na nogama. Kad se moda pomeri na bilo koju stranu, vi već imate odgovarajući par."
+      ]
+    },
+    {
+      "h": "Greška koja kvari širok kroj",
+      "p": [
+        "Najčešće je to veći broj umesto šireg kroja. Dobijete spušten struk i višak na zadnjici, a nogavica nema pravu liniju. Druga greška je širok gornji deo uz široke farmerke, pa se oblik tela potpuno izgubi. Uzmite svoj broj u [Relaxed kroju](/relaxed-farmerke). Kako da složite ostatak, piše u tekstu [kako nositi široke farmerke](/vodic-za-farmerke/kako-nositi-siroke-farmerke)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Da li muškarac od 40 ili 50 godina može da nosi široke farmerke?",
+      "a": "Može, i često mu stoje bolje od uskih. Neka budu ravne, tamne i bez oštećenja, uz jednostavnu košulju ili džemper. Godine tu ne smetaju, smeta samo preterivanje sa širinom."
+    },
+    {
+      "q": "Da li su široke farmerke praktične zimi?",
+      "a": "Jesu, ako porub ne dodiruje pod. Pod komotnu nogavicu staje i topli donji veš, a dno prelazi preko čizme. Predugačka široka nogavica se po snegu i kiši brzo natopi, pa dužinu proverite u zimskoj obući."
+    }
+  ],
+  "related": [
+    "da-li-su-uske-farmerke-izasle-iz-mode",
+    "sta-je-relaxed-kroj",
+    "koja-je-razlika-izmedju-bootcut-i-flare",
+    "kako-nositi-siroke-farmerke"
+  ],
+  "links": [
+    {
+      "to": "/wide-flare",
+      "label": "Široke farmerke"
+    },
+    {
+      "to": "/relaxed-farmerke",
+      "label": "Relaxed farmerke"
+    },
+    {
+      "to": "/bootcut-farmerke",
+      "label": "Bootcut farmerke"
+    }
+  ],
+  "models": "/wide-flare",
+  "photo": "model-ravne",
+  "sources": [
+    {
+      "name": "Real Men Real Style (dopunjeno 26. 11. 2026)",
+      "url": "https://www.realmenrealstyle.com/slim-vs-wide-trousers/"
+    },
+    {
+      "name": "MR PORTER, The Journal (6. 10. 2026)",
+      "url": "https://www.mrporter.com/en-it/journal/fashion/style-debate-skinny-jeans-25751086"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "sta-ako-mi-velicina-ne-odgovara",
+  "section": "kupovina",
+  "q": "Šta ako mi veličina ne odgovara?",
+  "title": "Zamena veličine farmerki u roku od 7 dana",
+  "description": "Ako broj ne odgovara, menjamo ga u roku od 7 dana i trošak zamene snosi EXIT. Probajte farmerke pre pranja i skraćivanja, pa nam se javite.",
+  "answer": "Ako vam EXIT farmerke ne odgovaraju po broju, šaljemo vam drugi. {{ZAMENA}} Pre nego što se javite, probajte ih kod kuće, bez pranja i skraćivanja, i zapišite šta tačno smeta: struk, butina ili dužina.",
+  "key": [
+    "Nemojte skraćivati nogavice dok ne potvrdite broj",
+    "Ako smeta samo dužina, treba vam krojač, ne zamena",
+    "Kad stežu butine, pomaže drugi kroj pre većeg broja"
+  ],
+  "visual": {
+    "kind": "steps",
+    "items": [
+      {
+        "t": "Probajte odmah",
+        "d": "Zakopčajte do kraja, sedite, čučnite"
+      },
+      {
+        "t": "Javite se u roku od 7 dana",
+        "d": "Telefon, WhatsApp, Viber ili e-mail"
+      },
+      {
+        "t": "Recite šta ne odgovara",
+        "d": "Struk, butina ili dužina"
+      },
+      {
+        "t": "Dogovaramo drugi broj",
+        "d": "Trošak zamene snosi EXIT"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Kako da probate da biste bili sigurni",
+      "p": [
+        "Obucite ih na čistom podu, sa kaišem i patikama koje inače nosite. Prošetajte, sedite na nisku stolicu i čučnite. Nov teksas je čvršći nego posle nekoliko nošenja, pa blag otpor u struku nije razlog za veći broj."
+      ]
+    },
+    {
+      "h": "Da li je problem u broju, kroju ili dužini",
+      "p": [],
+      "table": {
+        "head": ["Šta osećate", "Šta pomaže"],
+        "rows": [
+          ["Dugme se jedva kopča", "veći broj"],
+          ["Pojas spada i sa kaišem", "manji broj"],
+          ["Struk dobar, butine stežu", "isti broj, širi kroj"],
+          ["Sve dobro, nogavica duga", "skraćivanje kod krojača"]
+        ]
+      }
+    },
+    {
+      "h": "Skraćene farmerke ne možemo da zamenimo",
+      "p": [
+        "Kad se nogavica iseče, par više ne može da ode drugom kupcu. Zato je redosled uvek isti: proba, odluka, pa krojač. Ako razmišljate o skraćivanju, pročitajte [kako se to radi](/vodic-za-farmerke/mogu-li-da-skratim-farmerke)."
+      ]
+    },
+    {
+      "h": "Zamena, odustanak i reklamacija nisu isto",
+      "p": ["Ova tri postupka imaju različite rokove i različito se plaćaju."],
+      "list": [
+        "Zamena broja: 7 dana, o trošku EXIT-a.",
+        "Odustanak od kupovine: 14 dana od prijema, bez objašnjenja. Slanje nazad plaćate vi, a novac dobijate nazad.",
+        "Reklamacija: kad roba ima nedostatak. Za to odgovaramo dve godine od isporuke, a odgovor na reklamaciju dobijate za 8 dana."
+      ]
+    },
+    {
+      "h": "Šta da napišete u poruci",
+      "p": [
+        "Dovoljno je nekoliko podataka: broj porudžbine, model, broj koji ste dobili i šta smeta. Dodajte visinu i težinu ako niste sigurni koji broj da tražite, pa ga biramo zajedno."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mogu li da zamenim farmerke za drugi model?",
+      "a": "Pogodnost sa 7 dana odnosi se na veličinu. Ako želite sasvim drugi model ili kroj, javite se u istom roku i pitajte šta je moguće za vašu porudžbinu."
+    },
+    {
+      "q": "Da li smem da operem farmerke pre zamene?",
+      "a": "Nemojte. Probajte ih neoprane i sačuvajte etikete. Pranje i nošenje napolju ostavljaju tragove, pa par više nije kao nov."
+    }
+  ],
+  "related": [
+    "koje-velicine-imate",
+    "sta-ako-sam-izmedju-dve-velicine",
+    "mogu-li-da-skratim-farmerke",
+    "koliko-kosta-dostava"
+  ],
+  "links": [
+    {
+      "to": "/uslovi-kupovine",
+      "label": "Uslovi zamene i odustanka"
+    },
+    {
+      "to": "/moj-kroj",
+      "label": "Pronađite svoj broj"
+    },
+    {
+      "to": "/kontakt",
+      "label": "Javite se"
+    }
+  ],
+  "models": "/farmerke-za-jace-butine",
+  "photo": "model-sedi",
+  "sources": []
+}
