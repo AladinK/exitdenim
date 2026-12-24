@@ -209,6 +209,7 @@ function CityPageView() {
           </nav>
           <h1 className="mt-7 h1-editorial text-background">{city.stores.length ? `EXIT ${city.name}: muške farmerke` : `Muške farmerke u ${city.inName}`}</h1>
           <p className="mt-6 max-w-2xl text-background/80 leading-relaxed">{introFor(city)}</p>
+          {bosnia && <p className="mt-5 text-2xl font-bold text-background">Većina modela oko {km(BA_PRICES[0].rsd)}</p>}
         </div>
       </section>
 
