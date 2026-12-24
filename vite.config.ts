@@ -71,7 +71,12 @@ export default defineConfig(({ mode }) => {
         // a u pozadini proverava da li ima novije verzije.
         routeRules: {
           // Fotografije radnji vide samo partneri na stranama radnji; neka ne ostaju u Google slikama.
-          "/media/radnje/**": { headers: { "x-robots-tag": "noindex" } },
+          "/media/radnje/**": {
+            headers: {
+              "x-robots-tag": "noindex",
+              "cache-control": "public, max-age=604800, stale-while-revalidate=2592000",
+            },
+          },
           "/media/**": {
             headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=2592000" },
           },
