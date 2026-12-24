@@ -1,12 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CategoryLanding, landingHead } from "@/components/CategoryLanding";
-import { landingByPath } from "@/lib/landing-pages";
-import { loadCatalog } from "@/lib/catalog-loader";
-
-const page = landingByPath("/pazarske-farmerke");
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/pazarske-farmerke")({
-  loader: ({ context }) => loadCatalog(context.queryClient),
-  head: ({ loaderData }) => landingHead(page, loaderData),
-  component: () => <CategoryLanding page={page} />,
+  // Isti modeli kao na strani farmerki; tekst je na strani Novog Pazara (24. 12. 2026): trajno preusmerenje, da stari linkovi i Google pređu na novu adresu.
+  beforeLoad: () => { throw redirect({ to: "/muske-farmerke-{$grad}", params: { grad: "novi-pazar" }, statusCode: 301 }); },
 });

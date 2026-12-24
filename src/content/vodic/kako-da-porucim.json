@@ -57,8 +57,28 @@
     {
       "h": "Na kasi",
       "p": [
-        "Upišite ime i prezime, telefon, ulicu i broj, pa mesto. E-mail i napomena za kurira nisu obavezni. Pre slanja još jednom pročitajte brojeve u pregledu, jer je tu greška najlakša za ispravljanje.",
-        "Poslednje dugme zove se „Poruči“, sa napomenom da plaćate pouzećem. Dok ga ne dodirnete, ništa niste poručili. [Šta stiže posle toga](/vodic-za-farmerke/da-li-cu-dobiti-potvrdu-porudzbine) piše na posebnoj strani."
+        "Upišite ime i prezime, telefon, ulicu i broj, pa mesto. Telefon služi za poziv kurira i pitanja oko porudžbine. E-mail, poštanski broj i napomena za kurira nisu obavezni. Pre slanja još jednom pročitajte brojeve u pregledu, jer je tu greška najlakša za ispravljanje.",
+        "Poslednje dugme zove se „Poruči“, sa napomenom da plaćate pouzećem. Dok ga ne dodirnete, ništa niste poručili."
+      ]
+    },
+    {
+      "h": "Da li ću dobiti potvrdu porudžbine?",
+      "p": [
+        "Hoćete. Čim pošaljete porudžbinu, otvara se strana „Porudžbina je primljena“ sa brojem, modelima, veličinama i iznosom. Ako ste upisali e-mail, potvrda stiže i tamo, a javljamo vam i kad paket krene. Bez e-maila porudžbina jednako važi, samo sačuvajte njen broj.",
+        "Status kasnije gledate na strani porudžbine, uz telefon ili e-mail kojim ste poručili. Potvrdu pročitajte odmah, dok paket još nije spakovan:"
+      ],
+      "list": [
+        "Proverite broj uz svaki model, ulicu, broj stana, mesto i ukupan iznos.",
+        "Ako ste pogrešili, javite se što pre preko strane [Kontakt](/kontakt) i navedite broj porudžbine. Dok paket nije poslat, ispravka je jednostavna.",
+        "Ako je paket već krenuo, pogrešnu veličinu menjamo posle prijema: [šta ako veličina ne odgovara](/vodic-za-farmerke/sta-ako-mi-velicina-ne-odgovara).",
+        "Ako e-mail ne stigne, pogledajte neželjenu poštu i karticu „Promocije“ u Gmailu. Možda je i slovna greška u adresi. Ne poručujte ponovo, jer će stići dva paketa."
+      ]
+    },
+    {
+      "h": "Da li moram da napravim nalog?",
+      "p": [
+        "Ne. Porudžbinu šaljete kao gost, bez lozinke i potvrđivanja e-maila, a cene paketa sa dva i tri para važe i tada. Prijava vam treba samo za [točak za popust](/vodic-za-farmerke/da-li-imate-popust) i za listu „Moje porudžbine“. Obrazac za registraciju pita za naziv butika, jer je namenjen prodavnicama koje kupuju na veliko, pa ga slobodno preskočite.",
+        "Dok je na kasi uključena kućica „Zapamti moje podatke na ovom uređaju“, ime i adresa čekaju vas sledeći put u istom pregledaču. Na tuđem ili službenom računaru je isključite, i sajt briše podatke sa tog uređaja. I korpa ostaje na uređaju, pa možete da nastavite kasnije, ali je na drugom telefonu nećete videti."
       ]
     },
     {
@@ -67,7 +87,7 @@
       "list": [
         "Broj ne može da se dodirne: trenutno ga nema u tom modelu, pa pogledajte isti kroj u drugoj boji.",
         "Kasa vas vraća na polje: ispod njega piše šta treba ispraviti, na primer broj telefona.",
-        "Porudžbina nije upisana: ponudiće vam se da je već popunjenu pošaljete na WhatsApp."
+        "Umesto broja porudžbine piše da ona trenutno nije upisana: podaci ostaju u obrascu, pa probajte ponovo ili je kao gotovu poruku pošaljite na WhatsApp. Dok nemate broj, kod nas nije upisana."
       ]
     }
   ],
@@ -79,13 +99,29 @@
     {
       "q": "Kako da poručim dva različita broja?",
       "a": "Dodajte prvi model u korpu, pa drugi u broju koji treba. Svaka stavka ima svoj broj i možete da ga promenite i u korpi."
+    },
+    {
+      "q": "Da li me neko zove da potvrdi porudžbinu?",
+      "a": "Nije pravilo. Porudžbina je primljena čim dobijete broj i ne morate da čekate poziv. Telefon ipak držite uz sebe, zbog kurira."
+    },
+    {
+      "q": "Kako da otkažem porudžbinu?",
+      "a": "Pišite ili pozovite dok paket nije poslat i navedite broj porudžbine. Posle prijema i dalje imate zakonskih 14 dana za odustanak, a slanje robe nazad tada plaćate vi."
+    },
+    {
+      "q": "Kako da nađem porudžbinu ako sam izgubio broj?",
+      "a": "Javite nam se porukom."
+    },
+    {
+      "q": "Da li ću dobijati reklamne poruke ako ostavim telefon?",
+      "a": "Ne. Telefon upisan na kasi koristimo samo za isporuku i dogovor oko porudžbine. Tako piše i u uslovima kupovine, u delu o privatnosti."
     }
   ],
   "related": [
-    "da-li-moram-da-napravim-nalog",
+    "kada-stize-porudzbina",
     "kako-se-placa",
     "koje-velicine-imate",
-    "gde-je-kalkulator-velicine"
+    "kako-da-odaberem-pravu-velicinu"
   ],
   "links": [
     {

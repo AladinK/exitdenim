@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { PullZipper } from "@/components/PullZipper";
 import { Logo } from "@/components/Logo";
 import { LangSwitch } from "@/components/LangSwitch";
 import { openCookieSettings } from "@/components/CookieBanner";
@@ -26,7 +27,9 @@ export function IntlLayout({ lang, children }: { lang: Lang; children: ReactNode
           <LangSwitch label={t.language} />
         </div>
       </header>
-      <main id="main-content" className="flex-1">{children}</main>
+      <PullZipper>
+        <main id="main-content" className="flex-1">{children}</main>
+      </PullZipper>
       <footer className="intl-footer">
         <div className="container-x intl-footer-grid">
           <div>

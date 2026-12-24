@@ -10,8 +10,8 @@ const products = [
 
 describe("stranice kroja bez modela", () => {
   it("prepoznaje kroj koji trenutno nema nijedan model", () => {
-    expect(landingHasModels(landingByPath("/flare-farmerke"), products)).toBe(false);
-    expect(landingHasModels(landingByPath("/bootcut-farmerke"), products)).toBe(false);
+    expect(landingHasModels(landingByPath("/cropped-farmerke"), products)).toBe(false);
+    expect(landingHasModels(landingByPath("/regular-slim-farmerke"), products)).toBe(false);
   });
   it("broji modele po kroju i po kategoriji", () => {
     expect(landingHasModels(landingByPath("/slim-farmerke"), products)).toBe(true);

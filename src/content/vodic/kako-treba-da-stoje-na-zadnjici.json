@@ -96,11 +96,11 @@
       "label": "Farmerke za jače butine"
     },
     {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
+      "to": "/wide-flare",
+      "label": "Široke farmerke, relaxed i bootcut"
     }
   ],
-  "models": "/bootcut-farmerke",
+  "models": "/wide-flare",
   "photo": null,
   "sources": []
 }

@@ -40,6 +40,30 @@
       }
     },
     {
+      "h": "Šta je Flare kroj?",
+      "p": [
+        "Flare je kroj zvonastih nogavica. Prvi su ih nosili mornari: zapis iz 1813. pominje plave pantalone sa zvonastim dnom na američkim fregatama, a britanska mornarica je takav kroj držala u uniformi do 1977. godine.",
+        "U modu su ušle šezdesetih u Londonu, a najtraženije su bile od kraja te decenije i tokom sedamdesetih. Obim dna je tada porastao sa oko 46 cm i do 66 cm. Od početka devedesetih vraćaju se u talasima.",
+        "Koliko je zvono jako, vidite i na slici proizvoda, kad uporedite koleno i dno:"
+      ],
+      "table": {
+        "head": ["Šta vidite", "Kroj"],
+        "rows": [
+          ["dno je široko kao koleno", "ravna nogavica"],
+          ["dno je malo šire od kolena", "Bootcut"],
+          ["dno je upadljivo šire od kolena", "Flare"],
+          ["široko od butine, bez uskog kolena", "široka nogavica, ne Flare"]
+        ]
+      }
+    },
+    {
+      "h": "Kako da probate i nosite Flare",
+      "p": [
+        "Stanite bočno pred ogledalo i vidite da li se tkanina približi nozi baš na kolenu. Ako je nogavica skrojena za višeg čoveka, suženje padne na sredinu lista, a skraćivanje na dnu to ne popravlja. Isto proverite i kod Bootcut kroja, samo je tamo greška blaža.",
+        "Uz Flare obucite jednobojnu majicu, rolku ili kratku jaknu. Tamna, čista tkanina deluje odraslije od izbledele. Porub koji se vuče po podu brzo se iskrza i upija vodu."
+      ]
+    },
+    {
       "h": "Dužina i skraćivanje",
       "p": ["Kod oba kroja važi nekoliko pravila koja za ravne farmerke nisu toliko stroga:"],
       "list": [
@@ -59,37 +83,46 @@
     {
       "h": "Šta da uzmete kod nas",
       "p": [
-        "Flare nemamo u prodaji. Najbliži mu je [Bootcut](/bootcut-farmerke), koji ima isti oblik, samo blaži. Ako čizme ne nosite, pogledajte i Relaxed: ravan je do dna i lakše podnosi grešku u dužini."
+        "Flare nemamo u prodaji. Najbliži mu je Bootcut, koji ima isti oblik, samo blaži. Ako čizme ne nosite ili tražite prostor celom nogom, pogledajte i Relaxed: ravan je do dna i lakše podnosi grešku u dužini. Oba kroja su dovoljno mirna i za posao, a naći ćete ih na strani [široke farmerke](/wide-flare)."
       ]
     }
   ],
   "faq": [
     {
       "q": "Da li su zvoncare isto što i Flare farmerke?",
-      "a": "Jesu. Zvoncare su domaći naziv za pantalone koje se od kolena šire kao zvono, a to je Flare. Bootcut ljudi ponekad isto tako zovu, iako je znatno blaži."
+      "a": "Jesu. Zvoncare i „trapez“ su domaći nazivi za pantalone koje se od kolena šire kao zvono, a to je Flare. Bootcut ljudi ponekad isto tako zovu, iako je znatno blaži."
     },
     {
       "q": "Mogu li Bootcut farmerke uz patike?",
       "a": "Mogu, ako patika ima deblji đon ili punije telo. Uz sasvim tanke, niske patike dno nogavice sklizne preko stopala i vuče se po podu, pa tada izaberite ravan kroj."
+    },
+    {
+      "q": "Da li Flare farmerke mogu da se skrate?",
+      "a": "Mogu. Centimetar ili dva se ne primete, a kod većeg skraćivanja zvono postane manje. Tada je lakše naći model kraće nogavice."
+    },
+    {
+      "q": "Da li Flare stoji nižim muškarcima?",
+      "a": "Teže. Široko dno vuče pogled ka podu i skraćuje nogu, osim kad nogavica pokrije višu obuću. Nižem muškarcu će urednije stajati Cropped ili Regular Slim, a od raširenih krojeva umeren Bootcut."
     }
   ],
   "related": [
     "sta-je-bootcut-kroj",
-    "sta-je-flare-kroj",
+    "da-li-su-siroke-farmerke-u-modi",
     "koje-cipele-idu-uz-farmerke",
     "mogu-li-da-skratim-farmerke"
   ],
   "links": [
     {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
-    },
-    {
       "to": "/wide-flare",
-      "label": "Široke farmerke"
+      "label": "Široke farmerke, relaxed i bootcut"
     }
   ],
-  "models": "/bootcut-farmerke",
+  "models": "/wide-flare",
   "photo": "cipele",
-  "sources": []
+  "sources": [
+    {
+      "name": "Wikipedia: Bell-bottoms",
+      "url": "https://en.wikipedia.org/wiki/Bell-bottoms"
+    }
+  ]
 }

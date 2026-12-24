@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { usePullRefresh } from "@/hooks/usePullRefresh";
 import { Package } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { listMyCustomerOrders } from "@/lib/customer-orders.functions";
@@ -35,6 +36,7 @@ function MyOrders() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => { load({}).then((r) => { setOrders(r); setLoading(false); }).catch(() => setLoading(false)); }, []); // eslint-disable-line
+  usePullRefresh(() => load({}).then(setOrders));
 
   return (
     <Layout>

@@ -83,7 +83,7 @@ export const FIT_MAP: { levis: string[]; exit: string; to: string; why: string }
   {
     levis: ["527 Slim Bootcut"],
     exit: "Bootcut",
-    to: "/bootcut-farmerke",
+    to: "/wide-flare",
     why: "Uži do kolena, pa se nogavica blago širi.",
   },
 ];

@@ -46,7 +46,7 @@ export function fitSummary(products: CatalogItem[]) {
     .filter((f) => f.count > 0);
 }
 
-export type HomeQuestion = { q: string; a: string; link?: { to: string; label: string } };
+export type HomeQuestion = { q: string; a: string; link?: { to: string; label: string; hash?: string } };
 
 /** Homepage questions, in „ti“ like the rest of the homepage (22. 12. 2026). */
 export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
@@ -86,7 +86,7 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
     {
       q: "Kako se plaća i kada stiže paket?",
       a: `Plaćaš pouzećem, kuriru kada paket stigne, bez kartice i bez avansa. Dostava je besplatna po celoj Srbiji: paket šaljemo u roku od 1–2 radna dana, a kurir obično isporučuje dan ili dva posle slanja. Ako veličina ne odgovara, zamena je besplatna u roku od ${SIZE_EXCHANGE.days} dana.`,
-      link: { to: "/faq", label: "Sva pitanja o kupovini" },
+      link: { to: "/vodic-za-farmerke", hash: "kupovina", label: "Sva pitanja o kupovini" },
     },
     {
       q: "Gde mogu da kupim EXIT farmerke u radnji?",

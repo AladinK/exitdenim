@@ -100,10 +100,6 @@
     {
       "to": "/wide-flare",
       "label": "Široke farmerke"
-    },
-    {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
     }
   ],
   "models": "/relaxed-farmerke",

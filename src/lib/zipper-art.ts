@@ -83,7 +83,7 @@ export function createZipper(dpr: number) {
     x.restore();
   };
   const tile = twill(RAW[0], RAW[1], 23);
-  const lining = twill([171, 48, 40], [214, 96, 78], 3);
+  const lining = twill([98, 133, 0], [158, 201, 42], 3); // EXIT zelena (vlasnik, 24. 12. 2026)
   const tooth = sheet(16, 20, dpr, (x) => {
     x.fillStyle = 'rgba(0,0,0,.35)';
     x.beginPath();

@@ -90,10 +90,6 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
     description: "Muške regular fit farmerke ravnog kroja: mesta u butini i nogavica koja se ne sužava. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     intro: "Klasičan kroj sa ravnom nogavicom od kolena do dna i dovoljno mesta u butini. U našem katalogu ga vodimo kao Relaxed.",
   },
-  Bootcut: {
-    title: "Bootcut muške farmerke — kroj i veličine | EXIT Denim",
-    h1: "Bootcut muške farmerke",
-  },
   Cropped: {
     title: "Farmerke za niže muškarce, cropped kroj | EXIT Denim",
     h1: "Cropped farmerke za niže muškarce",
@@ -159,7 +155,7 @@ export const LANDING_PAGES: LandingPage[] = [
     intro: "Relaxed i Bootcut: dva načina da nogavica bude šira.",
     match: fitIs("Relaxed", "Bootcut", "Flare"),
     sections: [
-      { h: "Razlika između relaxed, bootcut i flare", p: "Relaxed je širok od butine do dna. Bootcut je kao regular do kolena, pa se blago širi. Flare je uzak u kolenu i jako širok na dnu." },
+      { h: "Razlika između relaxed, bootcut i flare", p: "Relaxed je širok od butine do dna. Bootcut je kao regular do kolena, pa se blago širi i lepo pada preko čizama i većih patika. Flare je uzak u kolenu i jako širok na dnu; njega trenutno ne šijemo." },
       FABRIC,
     ],
     faq: COMMON_FAQ,
@@ -256,30 +252,10 @@ export const LANDING_PAGES: LandingPage[] = [
       ...COMMON_FAQ,
     ],
   },
-  {
-    path: "/pazarske-farmerke", label: "Pazarske farmerke",
-    title: "Pazarske farmerke direktno iz radionice | EXIT Denim",
-    description: "Pazarske farmerke za muškarce iz radionice EXIT u Novom Pazaru, gde šijemo od 1991. Naruči online od 5.990 din, plati pouzećem, dostava po Srbiji je besplatna.",
-    h1: "Pazarske farmerke",
-    intro: "Prave pazarske, pod svojim imenom. EXIT muške farmerke šiju se u Novom Pazaru od 1991.",
-    match: isJeans, fitOrder: COMFORT_FIRST,
-    sections: [
-      { h: "Šta znači pazarske", p: "Novi Pazar je grad teksasa: ovde se farmerke kroje i šiju decenijama. Pod tim imenom se prodaje svašta, od odličnih farmerki do kopija poznatih marki. Zato gledaj ko ih je sašio i da li stoji iza njih imenom i adresom." },
-      { h: "Ko stoji iza ovih", p: "TRI-B DOO, Save Kovačevića 31b, Novi Pazar. U radionici radi 35 ljudi i mesečno nastane oko 5.000 komada. Radimo sa laserskom obradom španske firme Jeanologia. Možeš da dođeš i probaš, uz najavu." },
-      { h: "Kako da prepoznaš dobre", p: "Pogledaj sastav (naše su 98% pamuk, 2% elastin), pipni debljinu teksasa, izvrni ih i proveri šavove u međunožju i na džepovima. I proveri možeš li da zameniš broj ako ne odgovara." },
-      { h: "Brojevi bez lutrije", p: "Naši brojevi prate Levi's broj struka. Ako kod Levi's-a nosiš 34, uzmi 34. Ako ne pogodiš, zamena veličine je besplatna 7 dana." },
-    ],
-    faq: [
-      { q: "Da li su EXIT farmerke kopija neke marke?", a: "Nisu. EXIT je domaća marka sa svojim krojevima, etiketom i radionicom u Novom Pazaru." },
-      ...COMMON_FAQ,
-    ],
-  },
   ...([
     ["slim", "Slim", "Slim farmerke su uske celom dužinom nogavice i prate liniju noge. Najbolje stoje uz patike ili čizme i daju čist, moderan izgled."],
     ["regular-slim", "Regular Slim", "Regular Slim ima malo više mesta u butini od slim kroja, a nogavica se sužava ka dnu. Udoban kroj za svaki dan."],
     ["relaxed", "Relaxed", "Relaxed farmerke su široke i opuštene od butine do dna. Udobne za ceo dan i idu uz streetwear stil."],
-    ["bootcut", "Bootcut", "Bootcut farmerke su kao regular do kolena, a od kolena se blago šire. Lepo padaju preko čizama i većih patika."],
-    ["flare", "Flare", "Flare farmerke su uske u kolenu i jako široke na dnu. Upečatljiv kroj koji se vratio u modu."],
     ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
   ] as const).map(([slug, fit, text]): LandingPage => ({
     path: `/${slug}-farmerke`, label: `${fit} farmerke`,

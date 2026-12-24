@@ -12,8 +12,8 @@ const FIT_PATHS: Record<string, string> = {
   Slim: "/slim-farmerke",
   "Regular Slim": "/regular-slim-farmerke",
   Relaxed: "/relaxed-farmerke",
-  Bootcut: "/bootcut-farmerke",
-  Flare: "/flare-farmerke",
+  Bootcut: "/wide-flare",
+  Flare: "/wide-flare",
   Cropped: "/cropped-farmerke",
   Cargo: "/cargo",
 };

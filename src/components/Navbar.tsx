@@ -24,7 +24,7 @@ const NAV = [
 ] as const;
 const INFO = [
   { to: "/vodic-za-farmerke", label: "Vodič za farmerke" },
-  { to: "/faq", label: "Kupovina i dostava" },
+  { to: "/vodic-za-farmerke", hash: "kupovina", label: "Kupovina i dostava" },
   { to: "/kontakt", label: "Kontakt i pomoć" },
   { to: "/proizvodnja", label: "O nama i proizvodnji" },
   { to: "/private-label", label: "Izrada za vaš brend" },
@@ -90,7 +90,7 @@ export function Navbar() {
                 <div>{FITS.map(([fit, label]) => <Link key={fit} to="/katalog" search={{ fit }} onClick={() => closeMenu(fit)}>{label}<span>{fit}</span></Link>)}</div>
               </details>
               <nav aria-label="Pomoć i EXIT" className="exit-menu-secondary">
-                {INFO.map((n) => <Link key={n.to} to={n.to} onClick={() => closeMenu(n.label)}>{n.label}</Link>)}
+                {INFO.map((n) => <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : undefined} onClick={() => closeMenu(n.label)}>{n.label}</Link>)}
               </nav>
               {user && <Button variant="ghost" className="exit-menu-promo" onClick={() => { setOpen(false); window.setTimeout(openSpinWheel, 250); }}><Sparkles />Osvojite popust</Button>}
             </div>

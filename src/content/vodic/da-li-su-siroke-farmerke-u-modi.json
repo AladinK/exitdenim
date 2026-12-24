@@ -87,10 +87,6 @@
     {
       "to": "/relaxed-farmerke",
       "label": "Relaxed farmerke"
-    },
-    {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
     }
   ],
   "models": "/wide-flare",

@@ -82,8 +82,8 @@
       "label": "Sve farmerke"
     },
     {
-      "to": "/faq",
-      "label": "Česta pitanja"
+      "to": "/vodic-za-farmerke#kupovina",
+      "label": "Pitanja o kupovini"
     }
   ],
   "models": "/regular-slim-farmerke",

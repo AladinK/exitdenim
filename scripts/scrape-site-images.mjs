@@ -33,7 +33,6 @@ const UA = "Mozilla/5.0 (compatible; EXIT-Denim-rezervna-kopija/1.0)";
 // Stranice bez proizvoda (rade i dok je baza uspavana) i stranice sa proizvodima.
 const STATIC_PAGES = [
   "/kontakt",
-  "/faq",
   "/proizvodnja",
   "/vodic-za-farmerke",
   "/private-label",
@@ -54,8 +53,6 @@ const DATA_PAGES = [
   "/slim-farmerke",
   "/regular-slim-farmerke",
   "/relaxed-farmerke",
-  "/bootcut-farmerke",
-  "/flare-farmerke",
   "/cropped-farmerke",
   "/wide-flare",
 ];

@@ -1,14 +1,14 @@
 {
   "slug": "kako-prati-crne-farmerke",
   "section": "odrzavanje",
-  "q": "Kako prati crne farmerke?",
-  "title": "Kako prati crne farmerke da ne posive",
-  "description": "Crne farmerke perite na naličje, hladnom vodom, sa deterdžentom za tamno i tamnim vešom, u bubnju koji nije pun, pa sušite u hladu da ne posive.",
-  "answer": "Crne farmerke se peru izvrnute na naličje, hladnom vodom, na blagom programu, sa tečnim deterdžentom za tamno rublje i samo sa tamnim stvarima. Bubanj ne punite do vrha, a sušite ih u hladu. Crni teksas brže pokazuje bledenje od plavog, zato ga perite što ređe.",
+  "q": "Kako prati crne i tamnoplave farmerke?",
+  "title": "Kako prati crne i tamnoplave farmerke",
+  "description": "Crne i tamnoplave farmerke perite na naličje, hladnom vodom, uz tamni veš. Nov tamnoplavi par prvi put perite sam, jer indigo pušta boju.",
+  "answer": "Crne i tamnoplave farmerke perite izvrnute na naličje, hladnom vodom, na blagom programu, sa tečnim deterdžentom za tamno i samo sa tamnim stvarima. Nov tamnoplavi par prvi put perite sam, jer svež indigo pušta boju. Bubanj ne punite do vrha, a farmerke sušite u hladu.",
   "key": [
-    "Prvo posive šavovi, ivice džepova i kolena",
+    "Crne perite što ređe, jer brže pokazuju bledenje od plavih",
     "Beličast trag je često deterdžent, a ne izbledela boja",
-    "Isprano crno vraća samo farbanje, pranje ne može"
+    "Nov indigo proverite vlažnom belom krpom, iznutra na porubu"
   ],
   "visual": {
     "kind": "signs",
@@ -33,11 +33,58 @@
       "p": [],
       "list": [
         "Zatvorite rajsferšlus i dugme, ispraznite džepove, izvrnite na naličje.",
-        "Stavite ih sa crnim i tamnosivim stvarima. Peškire i dukseve sa dlakom ostavite za drugo pranje, jer se dlačice hvataju za crno.",
+        "Stavite ih sa drugim tamnim stvarima. Peškire i dukseve sa dlakom ostavite za drugo pranje, jer se dlačice hvataju za crno.",
         "Ostavite mesta da pesnica stane iznad veša. U nabijenom bubnju tkanina ostaje presavijena i na pregibu nastane svetla crta.",
         "Sipajte tečni deterdžent za tamno, po meri sa pakovanja ili malo ispod.",
         "Izvadite ih čim program stane i ispravite nabore rukom."
       ]
+    },
+    {
+      "h": "Prvo pranje tamnoplavih farmerki",
+      "p": [
+        "Indigo se drži uglavnom na površini niti, pa se višak skida trenjem, i kad su farmerke suve. Na engleskom se to zove „crocking“ i nije znak lošeg teksasa. Više o tome piše u odgovoru [zašto farmerke puštaju boju](/vodic-za-farmerke/zasto-farmerke-pustaju-boju).",
+        "Neki proizvođači teksasa savetuju pranje i pre prvog nošenja. Ovim redom:"
+      ],
+      "list": [
+        "Protrljajte porub iznutra vlažnom belom krpom. Ako krpa poplavi, farmerke perite same.",
+        "Vodu ne grejte da bi višak brže izašao: tako odlazi i boja koju želite da zadržite.",
+        "Mokre farmerke ne ostavljajte zgužvane u bubnju, jer boja prelazi dok mokro leži na mokrom.",
+        "Ponovite probu, jer jedno pranje često nije dovoljno. Kad krpa ostane bela, idu uz tamni veš.",
+        "Na maramice za hvatanje boje ne računajte sasvim: Državni univerzitet Ajove upozorava da nisu potpuno pouzdane."
+      ]
+    },
+    {
+      "h": "Da plava boja ne pređe na patike i sedišta",
+      "p": [
+        "Vlaga i trenje zajedno najviše prenose indigo, pa po kiši budite pažljiviji. Dok farmerke puštaju boju, nosite tamniju obuću i torbu.",
+        "Svako sredstvo prvo probajte na mestu koje se ne vidi, na primer ispod sedišta ili na jeziku patike. Pogledajte i uputstvo proizvođača, jer jako sredstvo može da skine zaštitni sloj sa kože u autu. Odmah obrisana fleka se skida mnogo lakše od one koja je stajala celo leto."
+      ],
+      "table": {
+        "head": ["Mesto", "Kako sprečiti", "Ako se već desilo"],
+        "rows": [
+          [
+            "Bele kožne patike",
+            "prvih nedelja podvijte nogavicu ili nosite tamnije patike",
+            "sredstvo za čišćenje kože i meka krpa, kružno i bez jakog pritiska"
+          ],
+          [
+            "Platnene patike",
+            "isto, naročito po kiši",
+            "deterdžent na fleku 15–20 minuta, četka, hladna voda, sušenje na vazduhu"
+          ],
+          [
+            "Svetla kožna sedišta",
+            "prekrivač dok su farmerke nove, pogotovo kad ste mokri",
+            "prvo vlažna krpa, pa sredstvo za kožu, na kraju zaštita za kožu"
+          ],
+          ["Svetli kauč od štofa", "prekrivač", "tapkanje hladnom vlažnom krpom, bez trljanja"],
+          [
+            "Svetla majica u struku",
+            "tamnija majica prvih nekoliko nošenja",
+            "operite je odmah, dok boja nije osušena"
+          ]
+        ]
+      }
     },
     {
       "h": "Izbledele su ili je ostao deterdžent",
@@ -63,18 +110,30 @@
     {
       "q": "Zašto su crne farmerke postale braonkaste?",
       "a": "Crna boja vremenom gubi dubinu, a ton koji ostane može da vuče na braon ili sivo, zavisno od boje kojom je tkanina farbana. Sunce i vruća voda to ubrzavaju, a hladno pranje na naličje usporava."
+    },
+    {
+      "q": "Koliko dugo nove tamne farmerke puštaju boju?",
+      "a": "Zavisi od tkanine i obrade. Kod već opranih modela obično popusti posle nekoliko pranja, a sirovi teksas može da prlja mesecima. Vlažna bela krpa je pouzdanija od brojanja pranja."
+    },
+    {
+      "q": "Da li farmerke mogu da oboje kožu na nogama?",
+      "a": "Mogu, naročito leti kad se znojite. Plav trag na butinama se skida sapunom i vodom. Ako vas to nervira, operite farmerke još jednom pre nošenja po vrućini."
     }
   ],
   "related": [
     "kako-da-farmerke-ne-izblede",
     "koji-deterdzent-je-najbolji-za-farmerke",
-    "kako-prati-tamnoplave-farmerke",
+    "zasto-farmerke-pustaju-boju",
     "da-li-crne-farmerke-idu-uz-crnu-majicu"
   ],
   "links": [
     {
       "to": "/crne-farmerke",
       "label": "Crne farmerke"
+    },
+    {
+      "to": "/tamnoplave-farmerke",
+      "label": "Tamnoplave farmerke"
     },
     {
       "to": "/farmerke-bez-cepanja",
@@ -95,6 +154,14 @@
     {
       "name": "Iowa State University Extension",
       "url": "https://blogs.extension.iastate.edu/answerline/tag/crocking"
+    },
+    {
+      "name": "AGOLDE: What is dye transfer",
+      "url": "https://help.agolde.com/en-US/what-is-dye-transfer-and-how-to-care-for-dark-wash-denim-4438140"
+    },
+    {
+      "name": "Tellason: Guide to removing denim stains",
+      "url": "https://www.tellason.com/the-journal/guide-to-removing-denim-stains/"
     }
   ]
 }

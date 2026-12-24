@@ -1,12 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CategoryLanding, landingHead } from "@/components/CategoryLanding";
-import { landingByPath } from "@/lib/landing-pages";
-import { loadCatalog } from "@/lib/catalog-loader";
-
-const page = landingByPath("/bootcut-farmerke");
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/bootcut-farmerke")({
-  loader: ({ context }) => loadCatalog(context.queryClient),
-  head: ({ loaderData }) => landingHead(page, loaderData),
-  component: () => <CategoryLanding page={page} />,
+  // Bootcut ima jedan model, isti kao na strani širokih farmerki (24. 12. 2026): trajno preusmerenje, da stari linkovi i Google pređu na novu adresu.
+  beforeLoad: () => { throw redirect({ to: "/wide-flare", statusCode: 301 }); },
 });

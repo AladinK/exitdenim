@@ -25,7 +25,7 @@ function joinStores(stores: CityStore[]) {
 }
 
 function titleFor(c: CityPage) {
-  if (c.slug === "novi-pazar") return "Muške farmerke Novi Pazar | EXIT radionica od 1991.";
+  if (c.slug === "novi-pazar") return "Pazarske farmerke: muške farmerke Novi Pazar | EXIT";
   // Kupci ovde kucaju „exit loznica“, „exit backa palanka“ (Search Console), pa ime radnje ide prvo.
   if (c.stores.length > 1) return `EXIT ${c.name}: ${c.stores.length} radnje, muške farmerke`;
   if (c.stores.length === 1) return `EXIT ${c.name}, ${c.stores[0].street} | Muške farmerke`;
@@ -35,7 +35,7 @@ function titleFor(c: CityPage) {
 
 function descriptionFor(c: CityPage) {
   if (c.slug === "novi-pazar")
-    return "Muške farmerke iz Novog Pazara: EXIT radionica, Save Kovačevića 31b, od 1991. Veličine 31–40, proba uz najavu, ili online uz plaćanje pouzećem.";
+    return "Pazarske muške farmerke pravo iz EXIT radionice, Save Kovačevića 31b, od 1991. Veličine 31–40, proba uz najavu ili online uz plaćanje pouzećem.";
   if (c.stores.length)
     return `Muške farmerke u ${c.inName}: ${c.stores.map(storeLine).join(" i ")}. EXIT farmerke iz Novog Pazara, veličine 31–40.`;
   if (c.country === "RS")
@@ -93,6 +93,11 @@ function faqFor(c: CityPage) {
     { q: "Koliko koštaju EXIT muške farmerke?", a: c.country === "BA" ? BA_PRICE_TEXT : `${PRICE_LIST_TEXT} ${bundleSentence()}` },
     { q: "Koje veličine postoje?", a: "31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, uzmite isti broj." },
   ];
+  if (c.slug === "novi-pazar")
+    list.push({
+      q: "Da li su EXIT farmerke kopija neke marke?",
+      a: "Nisu. EXIT je domaća marka sa svojim krojevima, etiketom i radionicom u Novom Pazaru.",
+    });
   if (rs)
     list.push({
       q: `Koliko košta dostava ${c.slug === "novi-pazar" ? "u Novi Pazar" : `za ${c.name}`}?`,
@@ -262,6 +267,23 @@ function CityPageView() {
             <h2 className="eyebrow">EXIT i {city.name}</h2>
             <p className="mt-4 text-foreground/85 leading-relaxed">{city.local}</p>
           </div>
+
+          {city.slug === "novi-pazar" && (
+            <div className="mt-14">
+              <h2 className="eyebrow">Šta su pazarske farmerke</h2>
+              <p className="mt-4 text-foreground/85 leading-relaxed">
+                Novi Pazar je grad teksasa: ovde se farmerke kroje i šiju decenijama. Pod tim imenom se prodaje
+                svašta, od odličnih farmerki do kopija poznatih marki. Zato gledajte ko ih je sašio i da li stoji iza
+                njih imenom i adresom. Iza ovih stoji {BRAND.legalName}, {BRAND.streetAddress}.
+              </p>
+              <h2 className="eyebrow mt-10">Kako da prepoznate dobre</h2>
+              <p className="mt-4 text-foreground/85 leading-relaxed">
+                Pogledajte sastav (naše su 98% pamuk, 2% elastin), pipnite debljinu teksasa, izvrnite ih i proverite
+                šavove u međunožju i na džepovima. I proverite možete li da zamenite broj ako ne odgovara.
+              </p>
+              <Link to="/jeans" className="btn-primary mt-6">Pogledajte pazarske farmerke</Link>
+            </div>
+          )}
 
           {bosnia && (
             <div className="mt-14">

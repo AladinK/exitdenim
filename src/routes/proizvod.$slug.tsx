@@ -294,7 +294,7 @@ function ProductDetail() {
             <Section title="Slični modeli i saveti">
               <ul className="space-y-3">
                 {fitPath(product.fit) && fitPath(product.fit) !== categoryLink(product).to && (
-                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">Sve {product.fit} farmerke</Link></li>
+                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">{fitPath(product.fit) === "/wide-flare" ? "Sve široke farmerke" : `Sve ${product.fit} farmerke`}</Link></li>
                 )}
                 <li><Link to={categoryLink(product).to as any} className="underline underline-offset-4">{categoryLink(product).label}</Link></li>
                 <li><Link to="/vodic-za-farmerke" hash="velicine" className="underline underline-offset-4">Kako izabrati veličinu i dužinu</Link></li>

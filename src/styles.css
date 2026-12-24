@@ -633,7 +633,7 @@
 .storefront :is(h1,h2,h3,h4,p,a,button,span,label,input,select,summary,dt) { letter-spacing: 0; }
 .storefront :is(h1,h2,h3,h4) { font-family: var(--font-sans); }
 .storefront .container-x { max-width: none; padding-inline: 20px; }
-.storefront > main { padding-top: 60px; }
+.storefront main.exit-page-content { padding-top: 60px; }
 .exit-home { --background: oklch(.975 0 0); --border: oklch(.88 0 0); --muted-foreground: oklch(.46 0 0); }
 .exit-navigation { position: fixed; inset: 0 0 auto; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); transition: background 180ms ease, border-color 180ms ease; }
 .exit-navigation-home { background: transparent; border-color: transparent; }
@@ -735,7 +735,7 @@
 }
 @media (min-width: 1280px) {
   .exit-navigation-inner { height: 64px; padding-inline: 30px; }
-  .storefront > main { padding-top: 64px; }
+  .storefront main.exit-page-content { padding-top: 64px; }
   .exit-search-trigger { width: 112px; padding-inline: 12px; justify-content: space-between; }
   .exit-navigation-home .exit-navigation-links { background: var(--control); padding-inline: 4px; border-radius: 8px; }
   .exit-navigation-home .exit-navigation-links > a { color: var(--control-foreground); }
@@ -1773,9 +1773,10 @@ html[data-vt="back"]::view-transition-old(exit-model) { z-index: 1; animation: e
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 ::view-transition-group(exit-nav), ::view-transition-group(exit-bar), ::view-transition-old(exit-nav), ::view-transition-new(exit-nav), ::view-transition-old(exit-bar), ::view-transition-new(exit-bar) { animation-duration: 160ms; }
 
-/* Povuci katalog nadole na telefonu: rajsferšlus (PullZipper). */
-.exit-pull { position: relative; overflow: clip; }
+/* Povuci stranu nadole na telefonu: rajsferšlus (PullZipper, u okviru svake strane). */
+.exit-pull { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .exit-pull > canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 210px; pointer-events: none; visibility: hidden; }
+.exit-pull[data-open] { overflow: clip; }
 .exit-pull[data-open] > canvas { visibility: visible; }
-.exit-pull > div { position: relative; background: var(--background); }
+.exit-pull[data-open] > main { position: relative; background: var(--background) content-box; }
 html[data-pull] { overscroll-behavior-y: contain; }

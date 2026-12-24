@@ -58,11 +58,23 @@ export type GuideSection = { id: string; title: string; lead: string; items: Gui
 
 /** Datum objave i poslednje provere svih tekstova u vodiču. */
 export const GUIDE_PUBLISHED = "2026-12-23";
-export const GUIDE_UPDATED = "2026-12-23";
-export const GUIDE_UPDATED_LABEL = "23. 12. 2026.";
+export const GUIDE_UPDATED = "2026-12-24";
+export const GUIDE_UPDATED_LABEL = "24. 12. 2026.";
 
 export const GUIDE_PATH = "/vodic-za-farmerke";
 export const guidePath = (slug: string) => `${GUIDE_PATH}/${slug}`;
+
+/** Pitanja spojena sa srodnim 24. 12. 2026: stara adresa vodi (301) na stranicu koja sada ima odgovor. */
+export const GUIDE_MERGED: Record<string, string> = {
+  "kako-da-iskoristim-kod-za-popust": "da-li-imate-popust",
+  "gde-je-kalkulator-velicine": "kako-da-odaberem-pravu-velicinu",
+  "sta-je-flare-kroj": "koja-je-razlika-izmedju-bootcut-i-flare",
+  "sta-je-skinny-kroj": "koja-je-razlika-izmedju-slim-i-skinny",
+  "kako-prati-tamnoplave-farmerke": "kako-prati-crne-farmerke",
+  "da-li-dostavljate-u-celu-srbiju": "koliko-kosta-dostava",
+  "da-li-cu-dobiti-potvrdu-porudzbine": "kako-da-porucim",
+  "da-li-moram-da-napravim-nalog": "kako-da-porucim",
+};
 
 /** Cene i uslovi stoje na jednom mestu (brand.ts), a u tekstovima samo oznake. */
 export const fillFacts = (text: string) =>

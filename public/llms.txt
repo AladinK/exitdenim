@@ -35,20 +35,17 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Slim farmerke](/slim-farmerke): Uža nogavica.
 - [Regular Slim farmerke](/regular-slim-farmerke): Više prostora u butini i suženje prema dnu.
 - [Regular fit farmerke ravnog kroja](/relaxed-farmerke): Ravna nogavica i mesta u butini (Relaxed).
-- [Bootcut farmerke](/bootcut-farmerke): Blago širenje od kolena.
 - [Cropped farmerke za niže muškarce](/cropped-farmerke): Skraćena nogavica.
 - [Crne farmerke](/crne-farmerke): Svi crni modeli i održavanje boje.
 - [Tamnoplave farmerke](/tamnoplave-farmerke): Tamnoplavi modeli za posao i svaki dan.
 - [Farmerke za jače butine](/farmerke-za-jace-butine): Regular Slim, ravna nogavica i Bootcut; test čučnja.
 - [Farmerke za visoke muškarce](/farmerke-za-visoke-muskarce): Izbor kroja i provera dužine nogavice.
 - [Farmerke bez cepanja](/farmerke-bez-cepanja): Modeli bez oštećenja na tkanini.
-- [Pazarske farmerke](/pazarske-farmerke): Farmerke iz EXIT radionice u Novom Pazaru.
 
 ## Pomoć pri kupovini
-- [Česta pitanja](/faq): Dostava, plaćanje, veličine i kontakt za zamenu.
 - [Uslovi kupovine](/uslovi-kupovine): Prodavac, cene i paketi EXIT DUO (2 para) i EXIT TRIO (3 para), plaćanje pouzećem, besplatna dostava, zamena veličine, odustanak u roku od 14 dana i reklamacije.
 - [Pronađite svoj broj](/moj-kroj): Broj i kroj farmerki po visini i težini, sa modelima u tom broju.
-- [Vodič za farmerke](/vodic-za-farmerke): 104 pitanja o muškim farmerkama, svako sa svojom stranicom: krojevi, veličine, materijal, pranje, stil i kupovina.
+- [Vodič za farmerke](/vodic-za-farmerke): 96 pitanja o muškim farmerkama, svako sa svojom stranicom: krojevi, veličine, materijal, pranje, stil i kupovina.
 - [Ceo vodič kao tekst](/llms-full.txt): sva pitanja i odgovori u jednom Markdown fajlu.
 - [EXIT ili Levi's](/exit-ili-levis): Isti broj struka kao Levi's, najbliži EXIT kroj za Levi's modele, cene sa datumom i izvorom.
 - [Prodajna mesta](/prodajna-mesta): Gradovi u Srbiji, Bosni i Hercegovini i Crnoj Gori u kojima EXIT farmerke prodaju butici i predstavnici.
@@ -66,7 +63,7 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Muške farmerke Bijelo Polje](/muske-farmerke-bijelo-polje): Butik Exit, Ulica slobode.
 - [Muške farmerke Beograd](/muske-farmerke-beograd): online poručivanje.
 - [Muške farmerke Novi Sad](/muske-farmerke-novi-sad): online poručivanje, najbliža radnja u Bačkoj Palanci.
-- [Muške farmerke Novi Pazar](/muske-farmerke-novi-pazar): EXIT radionica, Save Kovačevića 31b, proba uz najavu.
+- [Muške farmerke Novi Pazar](/muske-farmerke-novi-pazar): EXIT radionica, Save Kovačevića 31b, proba uz najavu; šta su pazarske farmerke i kako prepoznati dobre.
 - [Muške farmerke Kraljevo](/muske-farmerke-kraljevo): online poručivanje.
 - [Muške farmerke Tutin](/muske-farmerke-tutin): online poručivanje, radionica u Novom Pazaru.
 - [Muške farmerke Sjenica](/muske-farmerke-sjenica): partnerski butik, adresa na Viber/WhatsApp.

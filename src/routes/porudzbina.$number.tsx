@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useParams, useSearch } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { usePullRefresh } from "@/hooks/usePullRefresh";
+import { useEffect, useState, useRef } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Package, MapPin } from "lucide-react";
 import { z } from "zod";
@@ -66,12 +67,15 @@ function OrderPage() {
   const [error, setError] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
 
+  const shown = useRef<Who | null>(null);
+
   const fetchOrder = async (who: Who) => {
     setLoading(true); setError(null);
     try {
       const r = await lookup({ data: { orderNumber: number, ...who } });
       if (!r) setError("Porudžbina nije pronađena. Proverite broj porudžbine i email ili telefon.");
       setOrder(r);
+      if (r) shown.current = who;
       setTried(true);
     } catch {
       setError("Porudžbina trenutno ne može da se prikaže. Pokušajte ponovo za minut.");
@@ -85,6 +89,13 @@ function OrderPage() {
     const who = searchEmail ? { email: searchEmail } : readHandoff(number);
     if (who) fetchOrder(who);
   }, []); // eslint-disable-line
+
+  // Povlačenje nadole proverava status; ako ne uspe, porudžbina ostaje kakva je bila na ekranu.
+  usePullRefresh(() =>
+    shown.current
+      ? lookup({ data: { orderNumber: number, ...shown.current } }).then((r) => r && setOrder(r))
+      : undefined,
+  );
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();

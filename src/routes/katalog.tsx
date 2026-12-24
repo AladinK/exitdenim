@@ -5,7 +5,6 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
-import { PullZipper } from "@/components/PullZipper";
 import { keep, recall } from "@/lib/catalog-memory";
 import { matchesQuery } from "@/lib/search";
 import { type ProductWithStock } from "@/lib/products.functions";
@@ -256,7 +255,6 @@ function Katalog() {
 
   return (
     <Layout>
-      <PullZipper>
       {/* Header — denim texture */}
       <section className="exit-category-heading container-x pt-8 pb-5">
         <p className="text-xs text-muted-foreground">Katalog · 2026</p>
@@ -348,7 +346,6 @@ function Katalog() {
         </div>
       </section>
 
-      </PullZipper>
 
       {/* Mobile drawer */}
       {drawerShown && (

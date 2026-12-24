@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
+import { PullZipper } from "./PullZipper";
 import { CheckoutFooter, Footer } from "./Footer";
 
 /**
@@ -16,9 +17,11 @@ export function Layout({
   return (
     <div className="storefront min-h-screen flex flex-col">
       <Navbar />
-      <main id="main-content" className="exit-page-content flex-1 pb-0">
-        {children}
-      </main>
+      <PullZipper>
+        <main id="main-content" className="exit-page-content flex-1 pb-0">
+          {children}
+        </main>
+      </PullZipper>
       {footer === "compact" ? <CheckoutFooter /> : <Footer />}
     </div>
   );

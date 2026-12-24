@@ -73,7 +73,7 @@
     {
       "h": "Čizme: preko ili unutra",
       "p": [
-        "Nogavica ide preko sare. Kod užeg dna teksas zapne za ivicu čizme i ostane podignut kad ustanete. [Bootcut](/bootcut-farmerke) to rešava blagim širenjem od kolena. Uguravanje u čizmu ima smisla u blatu i snegu, ne u gradu."
+        "Nogavica ide preko sare. Kod užeg dna teksas zapne za ivicu čizme i ostane podignut kad ustanete. [Bootcut](/wide-flare) to rešava blagim širenjem od kolena. Uguravanje u čizmu ima smisla u blatu i snegu, ne u gradu."
       ]
     },
     {
@@ -102,15 +102,15 @@
   ],
   "links": [
     {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
+      "to": "/wide-flare",
+      "label": "Široke farmerke, relaxed i bootcut"
     },
     {
       "to": "/tamnoplave-farmerke",
       "label": "Tamnoplave farmerke"
     }
   ],
-  "models": "/bootcut-farmerke",
+  "models": "/wide-flare",
   "photo": "cipele",
   "sources": []
 }

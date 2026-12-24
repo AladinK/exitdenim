@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { runPullRefresh } from "@/hooks/usePullRefresh";
 import type { ZipperFrame } from "@/lib/zipper-art";
 
 const TRIGGER = 118; // otvorena visina na kojoj puštanje pokreće osvežavanje
@@ -7,9 +8,18 @@ const HOLD = 132; // visina dok se osvežava
 const MAX = 210; // više od ovoga ne popušta
 const MIN_MS = 1200;
 
+const SAY: Record<string, [string, string, string]> = {
+  en: ["Refreshing", "Page refreshed", "Refresh failed"],
+  de: ["Wird aktualisiert", "Seite aktualisiert", "Aktualisierung fehlgeschlagen"],
+  sr: ["Osvežavam stranu", "Strana je osvežena", "Osvežavanje nije uspelo"],
+};
+/** Trake zalepljene za dno ekrana unutar strane: transform na strani bi ih odlepio. */
+const PINNED = ".exit-sticky-cta, .exit-store-bar";
+
 /**
- * Katalog na telefonu: povlačenje nadole sa vrha otkopčava rajsferšlus i ponovo učitava modele i
- * stanje po brojevima. Samo na dodir; ne dira obično skrolovanje, a bez dodira ne učitava ništa.
+ * Sve strane prodavnice na telefonu (vlasnik, 24. 12. 2026): povlačenje nadole sa vrha otkopčava
+ * rajsferšlus i ponovo učitava podatke koje strana prikazuje. Samo na dodir; ne dira obično
+ * skrolovanje, upisan tekst ni korpu. Dete je <main> strane, bez dodatnog okvira oko sadržaja.
  */
 export function PullZipper({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
@@ -20,7 +30,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
     const root = rootRef.current;
     if (!root || !matchMedia("(pointer: coarse)").matches) return;
     const canvas = root.querySelector("canvas")!;
-    const body = root.querySelector<HTMLElement>("[data-pull-body]")!;
+    const body = root.querySelector<HTMLElement>("main")!;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const s: ZipperFrame = { state: "idle", p: 0, t: 0, load: 0, out: 0 };
     let paint: ((x: CanvasRenderingContext2D, w: number, h: number, s: ZipperFrame) => void) | null = null;
@@ -28,6 +38,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
     let dead = false;
     let ctx: CanvasRenderingContext2D | null = null;
     let w = 0;
+    let pinned = false;
     let y = 0;
     let v = 0;
     let goal = 0;
@@ -50,6 +61,8 @@ export function PullZipper({ children }: { children: ReactNode }) {
     };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
+      pinned = Boolean(body.querySelector(PINNED));
+      canvas.style.top = getComputedStyle(body).paddingTop;
       if (root.clientWidth === w) return;
       w = root.clientWidth;
       canvas.width = Math.round(w * dpr);
@@ -84,12 +97,13 @@ export function PullZipper({ children }: { children: ReactNode }) {
       s.p = y / TRIGGER;
       if (s.state === "idle" && Math.abs(y) < 0.3 && Math.abs(v) < 4) {
         y = v = s.load = s.out = raf = 0;
-        body.style.transform = "";
+        body.style.transform = body.style.top = "";
         root.removeAttribute("data-open");
         return;
       }
       const h = Math.max(0, y);
-      body.style.transform = `translate3d(0,${h.toFixed(2)}px,0)`;
+      if (pinned) body.style.top = `${h.toFixed(1)}px`;
+      else body.style.transform = `translate3d(0,${h.toFixed(2)}px,0)`;
       if (paint && ctx && h >= 0.5) paint(ctx, w, h, s);
       raf = requestAnimationFrame(frame);
     };
@@ -104,22 +118,23 @@ export function PullZipper({ children }: { children: ReactNode }) {
       s.t = s.out = 0;
       goal = HOLD;
       wake();
-      if (say.current) say.current.textContent = "Osvežavam modele i stanje";
+      const words = SAY[document.documentElement.lang.slice(0, 2)] ?? SAY.sr;
+      if (say.current) say.current.textContent = words[0];
       const [fresh] = await Promise.all([
-        queryClient.refetchQueries({ queryKey: ["catalog"] }, { throwOnError: true }).then(
+        Promise.all([queryClient.refetchQueries({ type: "active" }, { throwOnError: true }), runPullRefresh()]).then(
           () => true,
           () => false,
         ),
         new Promise((r) => setTimeout(r, MIN_MS)),
       ]);
       if (dead) return;
-      if (say.current) say.current.textContent = fresh ? "Modeli i stanje su osveženi" : "Osvežavanje nije uspelo";
+      if (say.current) say.current.textContent = fresh ? words[1] : words[2];
       s.state = "done";
       wake();
     };
 
     const start = (e: TouchEvent) => {
-      if (e.touches.length !== 1 || scrollY > 0 || s.state === "load" || s.state === "done") {
+      if (e.touches.length !== 1 || scrollY > 0 || (e.target as Element).closest(".exit-window, input, select, textarea") || s.state === "load" || s.state === "done") {
         touch = null;
         return;
       }
@@ -177,6 +192,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
       clearTimeout(soon);
       delete document.documentElement.dataset.pull;
       cancelAnimationFrame(raf);
+      body.style.transform = body.style.top = "";
       root.removeEventListener("touchstart", start);
       root.removeEventListener("touchmove", move);
       root.removeEventListener("touchend", end);
@@ -187,7 +203,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
   return (
     <div ref={rootRef} className="exit-pull">
       <canvas aria-hidden="true" />
-      <div data-pull-body>{children}</div>
+      {children}
       <p ref={say} role="status" className="sr-only" />
     </div>
   );

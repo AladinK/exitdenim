@@ -1,8 +1,15 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LANDING_PAGES } from "./landing-pages";
-import { GUIDE_COUNT, GUIDE_ITEMS, GUIDE_PHOTOS, loadGuideArticle } from "./vodic";
+import {
+  GUIDE_COUNT,
+  GUIDE_ITEMS,
+  GUIDE_MERGED,
+  GUIDE_PHOTOS,
+  guideItem,
+  loadGuideArticle,
+} from "./vodic";
 
 const pub = (p: string) => path.join(process.cwd(), "public", p);
 const articles = await Promise.all(GUIDE_ITEMS.map((i) => loadGuideArticle(i.slug)));
@@ -50,6 +57,33 @@ describe("vodič za farmerke", () => {
       expect(existsSync(pub(`/media/vodic/${a!.slug}.jpg`)), `slika za deljenje: ${a!.slug}`).toBe(
         true,
       );
+    }
+  });
+
+  it("spojena pitanja vode na postojeću stranicu i nigde se više ne pominju", () => {
+    const content = path.join(process.cwd(), "src/content");
+    const texts = [
+      "vodic-index.json",
+      ...readdirSync(path.join(content, "vodic")).map((f) => `vodic/${f}`),
+    ].map((f) => [f, readFileSync(path.join(content, f), "utf8")]);
+    for (const [from, to] of Object.entries(GUIDE_MERGED)) {
+      expect(existsSync(path.join(content, `vodic/${from}.json`)), from).toBe(false);
+      expect(existsSync(pub(`/media/vodic/${from}.jpg`)), from).toBe(false);
+      expect(guideItem(to), to).toBeDefined();
+      for (const [f, text] of texts) expect(text.includes(from), `${f}: ${from}`).toBe(false);
+    }
+    for (const [f, text] of texts)
+      expect(text, f).not.toMatch(
+        /["(]\/(bootcut-farmerke|flare-farmerke|pazarske-farmerke|faq)\b/,
+      );
+  });
+
+  it("srodna pitanja i linkovi se ne ponavljaju i ne vode na istu stranicu", () => {
+    for (const a of articles) {
+      expect(new Set(a!.related).size, a!.slug).toBe(a!.related.length);
+      expect(a!.related, a!.slug).not.toContain(a!.slug);
+      expect(new Set(a!.links.map((l) => l.to)).size, a!.slug).toBe(a!.links.length);
+      expect(JSON.stringify(a), a!.slug).not.toContain(`](/vodic-za-farmerke/${a!.slug})`);
     }
   });
 });

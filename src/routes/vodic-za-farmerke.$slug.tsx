@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -11,6 +11,7 @@ import { catalogQuery, productsQuery } from "@/lib/product-queries";
 import {
   GUIDE,
   GUIDE_ITEMS,
+  GUIDE_MERGED,
   GUIDE_PATH,
   GUIDE_PHOTOS,
   GUIDE_PUBLISHED,
@@ -29,6 +30,12 @@ import {
 
 export const Route = createFileRoute("/vodic-za-farmerke/$slug")({
   loader: async ({ params, context }) => {
+    if (Object.hasOwn(GUIDE_MERGED, params.slug))
+      throw redirect({
+        to: "/vodic-za-farmerke/$slug",
+        params: { slug: GUIDE_MERGED[params.slug] },
+        statusCode: 301,
+      });
     const article = await loadGuideArticle(params.slug);
     if (!article) throw notFound();
     // Tekst mora da radi i kad katalog ne odgovara, zato ovde nema statusa 503.
@@ -136,6 +143,12 @@ export const Route = createFileRoute("/vodic-za-farmerke/$slug")({
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 
+/** Putanja iz teksta može da ima i deo strane (/putanja#deo), a ruter ga traži odvojeno. */
+const linkTo = (href: string) => {
+  const [to, hash] = href.split("#");
+  return { to: to as "/", hash };
+};
+
 /** Pasus sa linkovima zapisanim kao [tekst](/putanja). */
 function Text({ children }: { children: string }) {
   const parts: React.ReactNode[] = [];
@@ -143,7 +156,7 @@ function Text({ children }: { children: string }) {
   for (const m of children.matchAll(LINK)) {
     parts.push(
       children.slice(last, m.index),
-      <Link key={m.index} to={m[2] as "/"}>
+      <Link key={m.index} {...linkTo(m[2])}>
         {m[1]}
       </Link>,
     );
@@ -300,7 +313,7 @@ function GuideArticlePage() {
 
             <p className="vodic-links">
               {a.links.map((l) => (
-                <Link key={l.to} to={l.to as "/"} className="vodic-link">
+                <Link key={l.to} {...linkTo(l.to)} className="vodic-link">
                   {l.label} <ArrowRight aria-hidden="true" />
                 </Link>
               ))}

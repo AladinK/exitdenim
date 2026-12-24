@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Layout } from "@/components/Layout";
 import { openCookieSettings } from "@/components/CookieBanner";
 
 export const Route = createFileRoute("/privatnost")({
@@ -17,7 +18,8 @@ export const Route = createFileRoute("/privatnost")({
 
 function Page() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-16 text-foreground">
+    <Layout>
+    <section className="mx-auto max-w-2xl px-5 py-16 text-foreground">
       <h1 className="text-3xl font-semibold">Privatnost i kolačići</h1>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>Podatke iz porudžbine (ime, telefon, e-mail, adresa) koristimo samo za isporuku i kontakt u vezi sa porudžbinom.</p>
@@ -26,6 +28,7 @@ function Page() {
         <p>Pristanak možete povući ili promeniti bilo kada:</p>
         <button className="btn-outline" onClick={openCookieSettings}>Podešavanja kolačića</button>
       </div>
-    </main>
+    </section>
+    </Layout>
   );
 }

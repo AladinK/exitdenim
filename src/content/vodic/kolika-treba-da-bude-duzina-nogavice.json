@@ -83,8 +83,8 @@
       "label": "Cropped farmerke"
     },
     {
-      "to": "/bootcut-farmerke",
-      "label": "Bootcut farmerke"
+      "to": "/wide-flare",
+      "label": "Široke farmerke, relaxed i bootcut"
     }
   ],
   "models": "/cropped-farmerke",

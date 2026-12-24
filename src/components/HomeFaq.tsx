@@ -18,7 +18,7 @@ export function HomeFaq({ questions }: { questions: HomeQuestion[] }) {
           Česta pitanja.
         </h2>
         <Button asChild variant="link" className="mt-5 h-auto p-0 text-foreground">
-          <Link to="/faq">
+          <Link to="/vodic-za-farmerke" hash="kupovina">
             Sva pitanja o kupovini <ArrowRight />
           </Link>
         </Button>
@@ -38,6 +38,7 @@ export function HomeFaq({ questions }: { questions: HomeQuestion[] }) {
               {link && (
                 <Link
                   to={link.to}
+                  hash={link.hash}
                   className="mt-3 inline-block text-sm underline underline-offset-4"
                 >
                   {link.label}

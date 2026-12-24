@@ -55,9 +55,24 @@
       ]
     },
     {
+      "h": "Šta je Skinny kroj?",
+      "p": [
+        "Skinny je najuži kroj farmerki. Na stolu je nogavica tanka traka, gotovo iste širine od kolena do dna. Bez elastina skoro da ne može da se nosi. Još uža verzija zove se Super Skinny.",
+        "Dok stojite, izgleda uredno. Muke počnu tek kad se krene u dan:"
+      ],
+      "list": [
+        "Pri čučnju sva sila ide na šav u preponama, jer butina nema odakle da dobije tkaninu.",
+        "Teksas stalno klizi po koži na unutrašnjoj strani butine i tu se brže tanji.",
+        "Kolena se rastegnu i do večeri ostanu ispupčena.",
+        "Leti je vruće, jer između tkanine i noge nema vazduha.",
+        "Telefon u prednjem džepu ocrtava se celim oblikom."
+      ]
+    },
+    {
       "h": "Zašto mi ne šijemo Skinny",
       "p": [
         "Muškarac u farmerkama vozi, čuči pored gume, penje se uz stepenice i sedi osam sati. Kad kroj nigde nema prostora, sve to mora da izdrži rastezanje tkanine.",
+        "Naš teksas je većinom 98% pamuk i 2% elastin, oko 12 oz. To je čvrsta tkanina koja malo popusti, ali se ne ponaša kao trikotaža. Za Skinny treba tanji i mnogo rastegljiviji materijal, a on se drugačije nosi i troši.",
         "Zato od užih krojeva imamo [Slim](/slim-farmerke) za užu građu i Regular Slim za one kojima treba mesta u butini."
       ]
     },
@@ -75,7 +90,16 @@
         "Noge su vam tanke i volite uzak izgled: Slim.",
         "Nosili ste Skinny, a sad vas nervira: Regular Slim je prirodan sledeći korak.",
         "Bavite se sportom ili puno vozite: Regular Slim ili Relaxed.",
-        "Nosite Levi's 511 ili 512: po opisu kroja najbliži im je naš Slim, u istom broju."
+        "Nosite Levi's 511 ili 512: po opisu kroja najbliži im je naš Slim, u istom broju.",
+        "Volite usko dno uz patike: Regular Slim.",
+        "Hoćete da se patika vidi cela: Cropped."
+      ]
+    },
+    {
+      "h": "Ako Skinny već imate u ormaru",
+      "p": [
+        "Ne morate da ih bacite. Nosite ih kad ne vozite dugo i ne radite u čučnju, uz malo duži i širi gornji deo, na primer duks ili jaknu do kukova. Obuća neka bude niska i jednostavna.",
+        "Povremeno pogledajte unutrašnju stranu butine prema svetlu. Ako se tkanina proredila, odnesite ih krojaču da podmetne zakrpu pre nego što pukne."
       ]
     }
   ],
@@ -87,11 +111,19 @@
     {
       "q": "Da li za Slim kroj treba uzeti veći broj?",
       "a": "Uzmite svoj uobičajeni broj. Ako ste tačno između dva, kod užeg kroja idite na veći. Kad vas u svom broju steže samo butina, bolji potez je Regular Slim."
+    },
+    {
+      "q": "Da li je Skinny loš za zdravlje?",
+      "a": "Preuske farmerke mogu da smetaju: ako ostavljaju tragove na koži, ako vam trnu noge ili bole prepone, skinite ih. To važi za svaki kroj. Ako tegobe ne prođu, javite se lekaru."
+    },
+    {
+      "q": "Kako da proširim preuske Skinny farmerke?",
+      "a": "Trajno skoro nikako. Vlaženje i nošenje rastegnu tkaninu za kratko, a posle pranja se vraća. Krojač može da umetne traku duž šava, ali se to vidi. Isplativije je da pređete na širi kroj."
     }
   ],
   "related": [
     "sta-je-slim-fit",
-    "sta-je-skinny-kroj",
+    "zasto-se-farmerke-cepaju-izmedju-nogu",
     "da-li-su-uske-farmerke-izasle-iz-mode",
     "zasto-elastin-u-farmerkama"
   ],

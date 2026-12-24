@@ -4,7 +4,7 @@
   "q": "Koliko košta dostava?",
   "title": "Besplatna dostava farmerki u Srbiji",
   "description": "Dostava EXIT farmerki je besplatna na svakoj adresi u Srbiji, i za jedan par. Zamenu broja plaća EXIT, a trošak vraćanja kod odustanka snosi kupac.",
-  "answer": "Dostava EXIT farmerki u Srbiji košta 0 dinara, bez obzira na iznos porudžbine i mesto. Važi i za jedan par. Kurir vam naplaćuje samo ono što ste poručili, a uz zamenu veličine u roku od 7 dana trošak slanja takođe snosi EXIT.",
+  "answer": "Dostava EXIT farmerki u celoj Srbiji košta 0 dinara, bez obzira na iznos porudžbine i mesto. Važi i za jedan par. Kurir vam naplaćuje samo ono što ste poručili, a uz zamenu veličine u roku od 7 dana trošak slanja takođe snosi EXIT.",
   "key": [
     "Nema minimalnog iznosa do kog se poštarina plaća",
     "Isto važi za veliki grad i za selo",
@@ -58,8 +58,28 @@
     {
       "h": "Kako da proverite pre slanja",
       "p": [
-        "Pogledajte red „Dostava“ na kasi. Tu treba da piše „Besplatna“, a ukupan iznos je zbir modela umanjen za popust, ako ga imate. Na vratima ne plaćate ništa preko te cifre. Ako vam se cifra ne slaže, pišite pre nego što pošaljete porudžbinu.",
-        "Za adresu van Srbije ovo pravilo ne važi. Bliže vam je možda neko od [prodajnih mesta](/prodajna-mesta) u regionu."
+        "Pogledajte red „Dostava“ na kasi. Tu treba da piše „Besplatna“, a ukupan iznos je zbir modela umanjen za popust, ako ga imate. Na vratima ne plaćate ništa preko te cifre. Ako vam se cifra ne slaže, pišite pre nego što pošaljete porudžbinu."
+      ]
+    },
+    {
+      "h": "Da li dostavljate u celu Srbiju?",
+      "p": [
+        "Da. Kurirska služba nosi paket iz Novog Pazara na svaku adresu u Srbiji, u gradovima, manjim mestima i selima. Ako vas preko dana nema kod kuće, neka stigne na posao, kod roditelja ili kod komšije. Tada upišite telefon osobe koja će otvoriti vrata, ili svoj, pa je najavite.",
+        "Većina promašenih dostava nastane zbog adrese, a ne zbog udaljenosti. Ovo pomaže:"
+      ],
+      "list": [
+        "Upišite mesto u kom zaista živite, a ne staru adresu sa lične karte, pa ulicu, broj, sprat i stan.",
+        "Ako ulica nema broj, u napomenu stavite orijentir: „žuta kuća preko puta škole“.",
+        "Dodajte interfon ili prezime sa vrata ako se razlikuje od vašeg.",
+        "Ostavite telefon na koji se javljate, a ne fiksni ako niste kod kuće. On je važniji od poštanskog broja.",
+        "Poštanski broj za veća mesta sajt popuni sam; gde ga nema, možete da ga preskočite."
+      ]
+    },
+    {
+      "h": "Radnje u Srbiji i regionu",
+      "p": [
+        "Cene i dostava na sajtu postavljene su za Srbiju. Za Bosnu i Hercegovinu i Crnu Goru dostavu ne obećavamo, ali tamo postoje EXIT radnje: u Zvorniku, Bijeljini, Doboju, Posušju i Bijelom Polju.",
+        "U Srbiji farmerke možete da probate uživo u Leskovcu, Loznici, Vranju, Šidu i Bačkoj Palanci. Adrese i telefoni su na strani [Prodajna mesta](/prodajna-mesta), a pre puta pozovite i pitajte za svoj broj."
       ]
     }
   ],
@@ -71,10 +91,14 @@
     {
       "q": "Ko plaća poštarinu ako farmerke imaju grešku?",
       "a": "EXIT. Kod reklamacije zbog nedostatka troškove slanja snosi prodavac. Navedite broj porudžbine i opišite šta nije u redu, najbolje uz fotografiju."
+    },
+    {
+      "q": "Da li mogu lično da preuzmem paket?",
+      "a": "Porudžbine sa sajta idu kurirom na adresu. Ako želite da probate i kupite na licu mesta, posetite jednu od EXIT radnji."
     }
   ],
   "related": [
-    "da-li-dostavljate-u-celu-srbiju",
+    "kako-se-placa",
     "kada-stize-porudzbina",
     "sta-ako-mi-velicina-ne-odgovara",
     "da-li-su-velicine-iste-kod-svih-brendova"
@@ -87,6 +111,10 @@
     {
       "to": "/jeans",
       "label": "Muške farmerke"
+    },
+    {
+      "to": "/prodajna-mesta",
+      "label": "Prodajna mesta"
     }
   ],
   "models": "/tamnoplave-farmerke",
