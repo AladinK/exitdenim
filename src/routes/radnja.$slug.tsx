@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   ChevronLeft,
@@ -13,34 +13,43 @@ import {
   X,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { PartnerOnly } from "@/components/PartnerOnly";
 import { ProductCard } from "@/components/ProductCard";
 import { HERO_POSTER } from "@/components/hero/Hero";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { loadCatalog } from "@/lib/catalog-loader";
 import { landingByPath, landingItems } from "@/lib/landing-pages";
 import { productsQuery } from "@/lib/product-queries";
+import { storeMedia, type StoreMedia, type StorePhoto } from "@/lib/radnje-foto";
 import {
   COUNTRY_NAME,
   HOURS_CHECKED,
+  cityPath,
   findStore,
   mapsUrl,
+  storePath,
+  type CityPage,
   type CityStore,
-  type StoreCity,
-  type StoreMedia,
-  type StoreNetwork,
-  type StorePhoto,
   type WeekHours,
-} from "@/lib/radnje";
+} from "@/lib/gradovi";
 
 // Stranica jedne EXIT radnje (vlasnik, 23. 12. 2026: „napravi da njihovi pageovi budu ko njihove
 // web stranice“ i „njene originalne kontakte sad tu stavi“). Radnja je u prvom planu, kao da je
 // ovo njen sajt: njeno ime, telefon, adresa, radno vreme i Instagram, onako kako ih sama navodi na
 // svom Google profilu i Instagramu. Fotografije i snimci su sadržaj same radnje (vlasnik je
 // 23. 12. 2026. potvrdio da su butici njegovi), vidi src/lib/radnje-foto.ts; radnja koja ih nema
-// dobija stranicu bez fotografije radnje. Od 24. 12. 2026. stranu vidi samo odobren biznis nalog. Ocene i recenzije se ne prikazuju.
+// dobija stranicu bez fotografije radnje. Ocene i recenzije se ne prikazuju.
 
 const DAYS = ["Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota", "Nedelja"] as const;
+const SCHEMA_DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const;
+
 const short = (t: string) => t.replace(/^0/, "").replace(/:00$/, "");
 const span = (h: [string, string] | null) => (h ? `${short(h[0])}–${short(h[1])} h` : "zatvoreno");
 
@@ -58,7 +67,7 @@ function groupedHours(hours: WeekHours) {
   return rows;
 }
 
-const displayName = (s: CityStore, c: StoreCity) =>
+const displayName = (s: CityStore, c: CityPage) =>
   s.name.toLowerCase().includes(c.name.toLowerCase()) ? s.name : `${s.name} ${c.name}`;
 
 /** Da li je radnja sada otvorena, po lokalnom vremenu (Srbija, BiH i Crna Gora su u istoj zoni). */
@@ -92,28 +101,122 @@ function useOpenNow(hours: WeekHours | undefined) {
 }
 
 export const Route = createFileRoute("/radnja/$slug")({
-  loader: async ({ context }) => {
+  loader: async ({ params, context }) => {
+    if (!findStore(params.slug)) throw notFound();
     await loadCatalog(context.queryClient);
+    return { slug: params.slug };
   },
-  // Naslov i opis namerno ne pominju radnju: isti su za svaku adresu, i za nepostojeću.
-  head: () => ({
-    meta: [
-      { title: "EXIT radnja, samo za partnere" },
-      { name: "description", content: "Stranica radnje je dostupna uz odobren biznis nalog." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: StoreRoute,
+  head: ({ loaderData }) => {
+    const found = loaderData ? findStore(loaderData.slug) : undefined;
+    if (!found) return {};
+    const { city, store } = found;
+    const url = `${BRAND.url}${storePath(store.slug)}`;
+    const name = displayName(store, city);
+    const title = `${name}, ${store.street} | EXIT radnja`;
+    const description = `${name}: ${store.street}, ${city.name}.${store.phone ? ` Telefon ${store.phone}.` : ""} Radno vreme, kontakt i EXIT muške farmerke koje možete da probate u radnji.`;
+    const media = storeMedia(store.slug);
+    const share = media ? `${BRAND.url}${media.share}` : undefined;
+    const graph: Record<string, unknown>[] = [
+      {
+        "@type": "ClothingStore",
+        "@id": `${url}#radnja`,
+        name,
+        url,
+        ...(media ? { image: media.photos.map((p) => `${BRAND.url}${p.src}`) } : {}),
+        brand: { "@id": `${BRAND.url}/#organization` },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: store.street,
+          addressLocality: city.name,
+          postalCode: store.postalCode,
+          addressCountry: city.country,
+        },
+        ...(store.lat && store.lon
+          ? { geo: { "@type": "GeoCoordinates", latitude: store.lat, longitude: store.lon } }
+          : {}),
+        hasMap: mapsUrl(store, city.name),
+        ...(store.phoneE164 ? { telephone: store.phoneE164 } : {}),
+        ...(store.instagram ? { sameAs: [store.instagram] } : {}),
+        ...(store.hours
+          ? {
+              openingHoursSpecification: store.hours.flatMap((h, i) =>
+                h
+                  ? [
+                      {
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: SCHEMA_DAYS[i],
+                        opens: h[0],
+                        closes: h[1],
+                      },
+                    ]
+                  : [],
+              ),
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Prodajna mesta",
+            item: `${BRAND.url}/prodajna-mesta`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: city.name,
+            item: `${BRAND.url}${cityPath(city.slug)}`,
+          },
+          { "@type": "ListItem", position: 3, name, item: url },
+        ],
+      },
+    ];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        ...(share
+          ? [
+              { property: "og:image", content: share },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: media!.photos[0].alt },
+              { name: "twitter:image", content: share },
+            ]
+          : []),
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "canonical", href: url },
+        ...(media
+          ? [
+              {
+                rel: "preload",
+                as: "image",
+                href: media.photos[0].src,
+                imageSrcSet: srcSet(media.photos[0]),
+                imageSizes: HERO_SIZES,
+                fetchPriority: "high" as const,
+              },
+            ]
+          : []),
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
+        },
+      ],
+    };
+  },
+  component: StorePage,
 });
-
-function StoreRoute() {
-  const { slug } = Route.useParams();
-  return (
-    <PartnerOnly path={`/radnja/${slug}`}>
-      {(network) => <StorePage key={slug} network={network} slug={slug} />}
-    </PartnerOnly>
-  );
-}
 
 const HERO_SIZES = "(min-width: 900px) 560px, 100vw";
 const srcSet = (p: StorePhoto) =>
@@ -256,34 +359,9 @@ function StoreTour({ media, name }: { media: StoreMedia; name: string }) {
   );
 }
 
-function StorePage({ network, slug }: { network: StoreNetwork; slug: string }) {
-  const found = findStore(network.cities, slug);
-  if (!found) {
-    return (
-      <Layout>
-        <section className="section-pad">
-          <div className="container-x mx-auto max-w-2xl">
-            <h1 className="text-3xl md:text-4xl">Ova radnja nije na spisku</h1>
-            <Link to="/prodajna-mesta" className="btn-outline mt-7 inline-flex">
-              Sva prodajna mesta
-            </Link>
-          </div>
-        </section>
-      </Layout>
-    );
-  }
-  return <StoreView city={found.city} store={found.store} media={network.media[slug]} />;
-}
-
-function StoreView({
-  city,
-  store,
-  media,
-}: {
-  city: StoreCity;
-  store: CityStore;
-  media?: StoreMedia;
-}) {
+function StorePage() {
+  const { slug } = Route.useLoaderData();
+  const { city, store } = findStore(slug)!;
   const { data } = useSuspenseQuery(productsQuery());
   const models = landingItems(landingByPath("/jeans"), data ?? [])
     .filter((p) => p.slug)
@@ -296,6 +374,7 @@ function StoreView({
   const igHandle = store.instagram
     ?.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@")
     .replace(/\/$/, "");
+  const media = storeMedia(store.slug);
   const hero = media?.photos[0];
   const others = city.stores.filter((s) => s.slug !== store.slug);
 
@@ -320,7 +399,9 @@ function StoreView({
             <nav aria-label="Putanja" className="exit-store-crumbs">
               <Link to="/prodajna-mesta">Prodajna mesta</Link>
               <span aria-hidden="true"> › </span>
-              {city.name}
+              <Link to="/muske-farmerke-{$grad}" params={{ grad: city.slug }}>
+                {city.name}
+              </Link>
             </nav>
             <h1 className="exit-store-name">{name}</h1>
             <p className="exit-store-address">{address}</p>

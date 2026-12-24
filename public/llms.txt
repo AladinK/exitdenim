@@ -44,19 +44,39 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Vodič za farmerke](/vodic-za-farmerke): 104 pitanja o muškim farmerkama, svako sa svojom stranicom: krojevi, veličine, materijal, pranje, stil i kupovina.
 - [Ceo vodič kao tekst](/llms-full.txt): sva pitanja i odgovori u jednom Markdown fajlu.
 - [EXIT ili Levi's](/exit-ili-levis): Isti broj struka kao Levi's, najbliži EXIT kroj za Levi's modele, cene sa datumom i izvorom.
+- [Prodajna mesta](/prodajna-mesta): Gradovi u Srbiji, Bosni i Hercegovini i Crnoj Gori u kojima EXIT farmerke prodaju butici i predstavnici.
 
 ## Muške farmerke po gradu
-- [Muške farmerke Leskovac](/muske-farmerke-leskovac): online poručivanje, besplatna dostava.
-- [Muške farmerke Loznica](/muske-farmerke-loznica): online poručivanje, besplatna dostava.
-- [Muške farmerke Vranje](/muske-farmerke-vranje): online poručivanje, besplatna dostava.
-- [Muške farmerke Šid](/muske-farmerke-sid): online poručivanje, besplatna dostava.
-- [Muške farmerke Bačka Palanka](/muske-farmerke-backa-palanka): online poručivanje, besplatna dostava.
+- [Muške farmerke Leskovac](/muske-farmerke-leskovac): dve EXIT radnje, Bulevar Oslobođenja 105 i Južnomoravskih brigada 28.
+- [Muške farmerke Loznica](/muske-farmerke-loznica): EXIT radnja, Pašićeva 4.
+- [Muške farmerke Zvornik](/muske-farmerke-zvornik): EXIT radnja, Svetog Save 14.
+- [Muške farmerke Bijeljina](/muske-farmerke-bijeljina): EXIT Shop, Gavrila Principa 5B.
+- [Muške farmerke Posušje](/muske-farmerke-posusje): Modna kuća EXIT, Ante Starčevića 6.
+- [Muške farmerke Doboj](/muske-farmerke-doboj): Butik EXIT, Cara Dušana 13A.
+- [Muške farmerke Vranje](/muske-farmerke-vranje): Exit Shop Vranje, Kralja Stefana Prvovenčanog 117.
+- [Muške farmerke Šid](/muske-farmerke-sid): Boutique EXIT, Karađorđeva 35.
+- [Muške farmerke Bačka Palanka](/muske-farmerke-backa-palanka): Best fashion Exit, Milana Kurepe 1.
+- [Muške farmerke Bijelo Polje](/muske-farmerke-bijelo-polje): Butik Exit, Ulica slobode.
 - [Muške farmerke Beograd](/muske-farmerke-beograd): online poručivanje.
-- [Muške farmerke Novi Sad](/muske-farmerke-novi-sad): online poručivanje, besplatna dostava.
+- [Muške farmerke Novi Sad](/muske-farmerke-novi-sad): online poručivanje, najbliža radnja u Bačkoj Palanci.
 - [Muške farmerke Novi Pazar](/muske-farmerke-novi-pazar): EXIT radionica, Save Kovačevića 31b, proba uz najavu.
 - [Muške farmerke Kraljevo](/muske-farmerke-kraljevo): online poručivanje.
 - [Muške farmerke Tutin](/muske-farmerke-tutin): online poručivanje, radionica u Novom Pazaru.
-- [Muške farmerke Sjenica](/muske-farmerke-sjenica): online poručivanje, radionica u Novom Pazaru.
+- [Muške farmerke Sjenica](/muske-farmerke-sjenica): partnerski butik, adresa na Viber/WhatsApp.
+- [Muške farmerke Podgorica](/muske-farmerke-podgorica): partnerski butik, adresa na Viber/WhatsApp.
+
+## EXIT radnje
+- [EXIT Shop Leskovac, Bulevar Oslobođenja 105](/radnja/leskovac-exit-shop): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Egzit šop Leskovac, Južnomoravskih brigada 28](/radnja/leskovac-egzit-sop): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Loznica, Pašićeva 4](/radnja/loznica): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Zvornik, Svetog Save 14](/radnja/zvornik): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [EXIT Shop Bijeljina, Gavrila Principa 5B](/radnja/bijeljina): stranica radnje sa adresom.
+- [Modna kuća EXIT Posušje, Ante Starčevića 6](/radnja/posusje): stranica radnje sa adresom i radnim vremenom.
+- [Butik EXIT Doboj, Cara Dušana 13A](/radnja/doboj): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Exit Shop Vranje, Kralja Stefana Prvovenčanog 117](/radnja/vranje): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Boutique EXIT Šid, Karađorđeva 35](/radnja/sid): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Best fashion „Exit“ Bačka Palanka, Milana Kurepe 1](/radnja/backa-palanka): stranica radnje sa adresom, telefonom i radnim vremenom.
+- [Butik „Exit“ Bijelo Polje, Ulica slobode](/radnja/bijelo-polje): stranica radnje sa adresom i radnim vremenom.
 
 ## Optional
 - [Media kit](/media-kit): Javne informacije i materijali brenda.

@@ -10,7 +10,7 @@
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { BUNDLE_OFFERS, bundleSentence } from "@/lib/bundle-pricing";
 import { din, minPrice, soldOut } from "@/lib/home-content";
-import { PLACE_COUNT } from "@/lib/gradovi";
+import { PLACE_COUNT } from "@/lib/prodajna-mesta";
 
 export const LEVIS_CHECKED = "2026-12-03";
 /** Sa tvrdim razmacima, da se datum ne lomi u dva reda. */

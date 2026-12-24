@@ -53,7 +53,7 @@ export function Footer() {
               <li><Link to="/faq" className="hover:text-accent transition-colors">Česta pitanja</Link></li>
               <li><Link to="/vodic-za-farmerke" className="hover:text-accent transition-colors">Vodič za farmerke</Link></li>
               <li><Link to="/exit-ili-levis" className="hover:text-accent transition-colors">EXIT ili Levi's</Link></li>
-              <li><Link to="/prodajna-mesta" className="hover:text-accent transition-colors">Prodajna mesta (za partnere)</Link></li>
+              <li><Link to="/prodajna-mesta" className="hover:text-accent transition-colors">Prodajna mesta</Link></li>
             </ul>
           </div>
 

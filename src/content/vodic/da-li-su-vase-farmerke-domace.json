@@ -68,14 +68,14 @@
     {
       "h": "Gde možete da ih vidite uživo",
       "p": [
-        "EXIT farmerke prodaju i butici u Srbiji, Bosni i Hercegovini i Crnoj Gori. [Pišite nam](/kontakt) iz kog ste mesta i reći ćemo vam gde možete da ih probate. Ako vam nije blizu, poručite preko sajta: dostava u Srbiji je besplatna, a plaćate kuriru kad paket stigne."
+        "EXIT radnje rade u Leskovcu, Loznici, Vranju, Šidu i Bačkoj Palanci, a ima ih i u Bosni i Hercegovini i Crnoj Gori. Spisak je na strani [prodajna mesta](/prodajna-mesta). Ako vam nijedna nije blizu, poručite preko sajta: dostava u Srbiji je besplatna, a plaćate kuriru kad paket stigne."
       ]
     }
   ],
   "faq": [
     {
       "q": "Da li mogu da kupim direktno u radionici u Novom Pazaru?",
-      "a": "Javite se pre dolaska na WhatsApp ili Viber, +381 65 371 6716, da ne dođete uzalud. Radionica je mesto gde se šije. Na kućnu adresu farmerke šaljemo preko sajta."
+      "a": "Javite se pre dolaska na WhatsApp ili Viber, +381 65 371 6716, da ne dođete uzalud. Radionica je mesto gde se šije. Farmerke možete da probate u EXIT radnjama, a na kućnu adresu ih šaljemo preko sajta."
     },
     {
       "q": "Ko stoji iza brenda EXIT Denim?",
@@ -96,6 +96,10 @@
     {
       "to": "/pazarske-farmerke",
       "label": "Pazarske farmerke"
+    },
+    {
+      "to": "/prodajna-mesta",
+      "label": "EXIT radnje"
     }
   ],
   "models": "/jeans",
