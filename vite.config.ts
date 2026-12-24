@@ -70,6 +70,8 @@ export default defineConfig(({ mode }) => {
         // Fotografije u /media/ imaju stalna imena: pregledač ih čuva nedelju dana,
         // a u pozadini proverava da li ima novije verzije.
         routeRules: {
+          // Fotografije radnji vide samo partneri na stranama radnji; neka ne ostaju u Google slikama.
+          "/media/radnje/**": { headers: { "x-robots-tag": "noindex" } },
           "/media/**": {
             headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=2592000" },
           },

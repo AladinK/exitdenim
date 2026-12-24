@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, LogOut, ShoppingBag, Shield, User as UserIcon, Package, ArrowUpRight, Truck, Sparkles } from "lucide-react";
+import { Menu, LogOut, ShoppingBag, Shield, User as UserIcon, Package, ArrowUpRight, Truck, Sparkles, MapPin } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { openSpinWheel } from "./SpinWheel";
 import { Logo } from "./Logo";
@@ -99,6 +99,7 @@ export function Navbar() {
                 <div className="flex flex-wrap gap-2">
                   {profile?.isAdmin && <Button asChild variant="outline"><Link to="/admin" onClick={() => setOpen(false)}><Shield />Administracija</Link></Button>}
                   {isApproved && <Button asChild variant="outline"><Link to="/narudzba" onClick={() => setOpen(false)}>B2B porudžbina</Link></Button>}
+                  {(isApproved || profile?.isAdmin) && <Button asChild variant="outline"><Link to="/prodajna-mesta" onClick={() => setOpen(false)}>Prodajna mesta</Link></Button>}
                   <Button asChild variant="outline"><Link to="/moje-porudzbine" onClick={() => setOpen(false)}><Package />Moje porudžbine</Link></Button>
                   <Button variant="ghost" onClick={signOut}><LogOut />Odjava</Button>
                 </div>
@@ -125,6 +126,7 @@ export function Navbar() {
               <DropdownMenuSeparator />
               {profile?.isAdmin && <DropdownMenuItem asChild><Link to="/admin"><Shield />Administracija</Link></DropdownMenuItem>}
               {isApproved && <DropdownMenuItem asChild><Link to="/narudzba"><ShoppingBag />B2B porudžbina</Link></DropdownMenuItem>}
+              {(isApproved || profile?.isAdmin) && <DropdownMenuItem asChild><Link to="/prodajna-mesta"><MapPin />Prodajna mesta</Link></DropdownMenuItem>}
               <DropdownMenuItem asChild><Link to="/moje-porudzbine"><Package />Moje porudžbine</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => { void signOut(); }}><LogOut />Odjava</DropdownMenuItem>

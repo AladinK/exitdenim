@@ -1,15 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Layout } from "@/components/Layout";
+import { PartnerOnly } from "@/components/PartnerOnly";
 import {
   HEADQUARTERS,
-  PLACES,
-  PLACE_COUNT,
   type Country,
   type Place,
-} from "@/lib/prodajna-mesta";
-import { CITY_PAGES } from "@/lib/gradovi";
-import { storeMedia } from "@/lib/radnje-foto";
+  type StoreNetwork,
+} from "@/lib/radnje";
 import {
   CONTEXT_PATH,
   MAP_HEIGHT,
@@ -19,30 +17,33 @@ import {
 } from "@/lib/prodajna-mesta-mapa";
 
 const PAGE_URL = "https://www.exit.fashion/prodajna-mesta";
-const TITLE = "EXIT prodavnice i butici: Srbija, BiH i Crna Gora";
-const DESCRIPTION = `EXIT butici i prodavnice u ${PLACE_COUNT} gradova: Leskovac, Loznica, Bijeljina, Doboj, Posušje i drugi. Pronađite svoj grad na mapi.`;
-const COUNTRIES = Object.keys(PLACES) as Country[];
+const TITLE = "Prodajna mesta za EXIT partnere";
+const DESCRIPTION = "Spisak butika je dostupan uz odobren biznis nalog.";
+const COUNTRIES: Country[] = ["Srbija", "Bosna i Hercegovina", "Crna Gora"];
 
 export const Route = createFileRoute("/prodajna-mesta")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
+      { name: "robots", content: "noindex" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: PAGE_URL },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
   }),
-  component: ProdajnaMesta,
+  component: () => (
+    <PartnerOnly path="/prodajna-mesta">
+      {(network) => <ProdajnaMesta network={network} />}
+    </PartnerOnly>
+  ),
 });
 
 type Marker = Place & { key: string; country: Country; x: number; y: number };
 
 /** Položaji na mapi; mesta koja bi se preklopila malo se razmaknu da se vide oba logoa. */
-function useMarkers(): Marker[] {
+function useMarkers(PLACES: StoreNetwork["places"]): Marker[] {
   return useMemo(() => {
     const list: Marker[] = COUNTRIES.flatMap((country) =>
       PLACES[country].map((place) => {
@@ -66,7 +67,7 @@ function useMarkers(): Marker[] {
       }
     }
     return list;
-  }, []);
+  }, [PLACES]);
 }
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
@@ -81,8 +82,10 @@ function ExitMark({ className }: { className?: string }) {
   );
 }
 
-function ProdajnaMesta() {
-  const markers = useMarkers();
+function ProdajnaMesta({ network }: { network: StoreNetwork }) {
+  const PLACES = network.places;
+  const PLACE_COUNT = COUNTRIES.reduce((sum, c) => sum + PLACES[c].length, 0);
+  const markers = useMarkers(PLACES);
   const [active, setActive] = useState<string | null>(null);
   const [hqX, hqY] = projectToMap(HEADQUARTERS.lon, HEADQUARTERS.lat);
 
@@ -92,10 +95,10 @@ function ProdajnaMesta() {
         <div className="container-x py-20 md:py-28">
           <div className="text-[10px] uppercase tracking-[0.36em] text-accent">Prodajna mesta</div>
           <h1 className="mt-7 h1-editorial text-background">
-            EXIT prodavnice u vašem <span className="italic">gradu</span>.
+            EXIT butici i prodajna mesta
           </h1>
           <p className="mt-6 max-w-2xl text-background/75 leading-relaxed">
-            Naše farmerke prodaju butici i predstavnici u {PLACE_COUNT} gradova u Srbiji, Bosni i Hercegovini i Crnoj Gori.
+            EXIT farmerke prodaju butici i predstavnici u {PLACE_COUNT} gradova u Srbiji, Bosni i Hercegovini i Crnoj Gori.
           </p>
         </div>
       </section>
@@ -196,7 +199,7 @@ function ProdajnaMesta() {
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
             <h2 className="eyebrow">EXIT radnje: adresa, telefon i radno vreme</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-5">
-              {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s, photo: storeMedia(s.slug)?.photos[0] })))
+              {network.cities.flatMap((c) => c.stores.map((s) => ({ c, s, photo: network.media[s.slug]?.photos[0] })))
                 .filter(({ photo }) => photo)
                 .map(({ c, s, photo }) => (
                   <li key={s.slug} className="exit-store-card">
@@ -210,7 +213,7 @@ function ProdajnaMesta() {
             </ul>
             <p className="mt-10 text-sm font-semibold">Sve radnje</p>
             <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm md:grid-cols-2">
-              {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s })))
+              {network.cities.flatMap((c) => c.stores.map((s) => ({ c, s })))
                 .sort((a, b) => a.c.name.localeCompare(b.c.name, "sr"))
                 .map(({ c, s }) => (
                   <li key={s.slug}>
@@ -221,42 +224,6 @@ function ProdajnaMesta() {
                   </li>
                 ))}
             </ul>
-          </div>
-
-          <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
-            <h2 className="eyebrow">EXIT radnje i gradske stranice</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
-              {[...CITY_PAGES]
-                .sort((a, b) => a.name.localeCompare(b.name, "sr"))
-                .map((c) => (
-                  <li key={c.slug}>
-                    <Link to="/muske-farmerke-{$grad}" params={{ grad: c.slug }} className="underline underline-offset-4">
-                      Muške farmerke {c.name}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </div>
-
-          <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10 grid gap-8 md:grid-cols-2">
-            <div>
-              <div className="eyebrow">Adresa u vašem gradu</div>
-              <p className="mt-4 serif text-2xl leading-tight">
-                Pišite nam na Viber ili WhatsApp i javićemo vam gde u vašem gradu možete da kupite EXIT.
-              </p>
-              <a href="https://wa.me/381653716716" className="btn-outline mt-6 tabular-nums">+381 65 371 6716</a>
-            </div>
-            <div>
-              <div className="eyebrow">Nema nas u vašem gradu?</div>
-              <p className="mt-4 text-foreground/75 leading-relaxed">
-                Poručite online: dostava je besplatna u celoj Srbiji, a plaćate pouzećem.
-              </p>
-              <Link to="/katalog" className="btn-outline mt-6">Pogledajte modele</Link>
-              <p className="mt-8 text-foreground/75 leading-relaxed">
-                Imate butik i želite EXIT u ponudi?{" "}
-                <Link to="/postani-partner" className="text-foreground underline underline-offset-4">Postanite partner</Link>.
-              </p>
-            </div>
           </div>
         </div>
       </section>

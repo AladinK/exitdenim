@@ -3,7 +3,7 @@
 import { BRAND, MANUFACTURING, SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleSentence } from "@/lib/bundle-pricing";
 import { LANDING_PAGES } from "@/lib/landing-pages";
-import { PLACE_COUNT } from "@/lib/prodajna-mesta";
+import { PLACE_COUNT } from "@/lib/gradovi";
 
 type CatalogItem = {
   category?: string | null;
@@ -90,8 +90,8 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
     },
     {
       q: "Gde mogu da kupim EXIT farmerke u radnji?",
-      a: `Naše farmerke prodaju butici i predstavnici u ${PLACE_COUNT} gradova u Srbiji, Bosni i Hercegovini i Crnoj Gori. Spisak gradova je na mapi prodajnih mesta.`,
-      link: { to: "/prodajna-mesta", label: "Mapa prodajnih mesta" },
+      a: `Naše farmerke prodaju butici i predstavnici u ${PLACE_COUNT} gradova u Srbiji, Bosni i Hercegovini i Crnoj Gori. Piši nam na Viber ili WhatsApp i reći ćemo ti gde možeš da ih probaš.`,
+      link: { to: "/kontakt", label: "Piši nam" },
     },
   );
   return questions;

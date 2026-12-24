@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { absoluteUrl, publicImageUrl } from "@/lib/image-urls";
 import { LANDING_PAGES, landingHasModels } from "@/lib/landing-pages";
-import { CITY_PAGES, cityPath, storePath } from "@/lib/gradovi";
-import { storeMedia } from "@/lib/radnje-foto";
+import { CITY_PAGES, cityPath } from "@/lib/gradovi";
 import { GUIDE_ITEMS, GUIDE_PHOTOS, GUIDE_UPDATED, guideImage, guidePath } from "@/lib/vodic";
 import hero from "@/assets/exit-muske-farmerke-kolekcija.webp.asset.json";
 import cityDenim from "@/assets/exit-city-denim.webp.asset.json";
@@ -63,17 +62,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           })),
           { path: "/moj-kroj", changefreq: "monthly", priority: "0.8" },
           { path: "/exit-ili-levis", changefreq: "monthly", priority: "0.7" },
-          { path: "/prodajna-mesta", changefreq: "monthly", priority: "0.7" },
           ...CITY_PAGES.map((c) => ({
             path: cityPath(c.slug),
             changefreq: "monthly" as const,
             priority: "0.7",
-          })),
-          ...CITY_PAGES.flatMap((c) => c.stores).map((st) => ({
-            path: storePath(st.slug),
-            changefreq: "monthly" as const,
-            priority: "0.7",
-            images: storeMedia(st.slug)?.photos.map((p) => `${BASE_URL}${p.src}`),
           })),
           { path: "/kontakt", changefreq: "monthly", priority: "0.5" },
         ];

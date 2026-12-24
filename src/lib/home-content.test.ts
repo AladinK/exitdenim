@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fitSummary, homeFaqSchema, homeQuestions, minPrice, soldOut } from "./home-content";
-import { PLACE_COUNT } from "./prodajna-mesta";
+import { PLACE_COUNT } from "./gradovi";
 
 type Item = {
   category: string;

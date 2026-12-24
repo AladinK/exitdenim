@@ -4,7 +4,7 @@
   "q": "Da li dostavljate u celu Srbiju?",
   "title": "Dostava farmerki u celoj Srbiji, i na selo",
   "description": "Da, EXIT farmerke šaljemo kurirom na svaku adresu u Srbiji, u gradu i na selu, bez poštarine. Evo kako da upišete adresu da vas kurir nađe.",
-  "answer": "EXIT Denim dostavlja farmerke na svaku adresu u Srbiji, u gradovima, manjim mestima i selima. Paket iz Novog Pazara nosi kurirska služba, dostava je besplatna, a plaćate pri preuzimanju. Za Bosnu i Hercegovinu i Crnu Goru dostavu ne obećavamo, ali tamo postoje EXIT radnje.",
+  "answer": "EXIT Denim dostavlja farmerke na svaku adresu u Srbiji, u gradovima, manjim mestima i selima. Paket iz Novog Pazara nosi kurirska služba, dostava je besplatna, a plaćate pri preuzimanju. Za Bosnu i Hercegovinu i Crnu Goru dostavu ne obećavamo, ali nam pišite i proverićemo kako do svog broja možete da dođete.",
   "key": [
     "Isti uslovi važe za Suboticu, Vranje i svako selo",
     "Može i adresa posla, ako ste tamo preko dana",
@@ -43,24 +43,24 @@
     {
       "h": "Šta ako živite van Srbije",
       "p": [
-        "Sajt je napravljen za kupovinu u Srbiji i tako su postavljeni cene i dostava. EXIT radnje u regionu nalaze se u Zvorniku, Bijeljini, Doboju, Posušju i Bijelom Polju. Adrese i telefoni su na strani [Prodajna mesta](/prodajna-mesta), a pre puta pozovite i pitajte za svoj broj."
+        "Sajt je napravljen za kupovinu u Srbiji i tako su postavljeni cene i dostava. EXIT farmerke u regionu prodaju butici. Pišite nam na [WhatsApp ili Viber](/kontakt) iz kog ste mesta i koji broj nosite, pa ćemo vas uputiti."
       ]
     },
     {
       "h": "Radnja ili kurir",
       "p": [
-        "U Srbiji možete i da probate uživo: u Leskovcu, Loznici, Vranju, Šidu i Bačkoj Palanci. Ako vam nijedan grad nije usput, poručite na adresu. Pre toga proverite [kako se bira prava veličina](/vodic-za-farmerke/kako-da-odaberem-pravu-velicinu)."
+        "Ako želite da farmerke probate uživo, [pišite nam](/kontakt) iz kog ste mesta i reći ćemo vam da li ih ima u blizini. Inače poručite na adresu i probajte ih kod kuće. Pre toga proverite [kako se bira prava veličina](/vodic-za-farmerke/kako-da-odaberem-pravu-velicinu)."
       ]
     }
   ],
   "faq": [
     {
       "q": "Da li šaljete farmerke u BiH i Crnu Goru?",
-      "a": "Takvu dostavu ne obećavamo. Najsigurnije je da se obratite EXIT radnji u Zvorniku, Bijeljini, Doboju, Posušju ili Bijelom Polju."
+      "a": "Takvu dostavu ne obećavamo. Pišite nam na WhatsApp ili Viber, pa ćemo vam reći gde u regionu možete da ih kupite."
     },
     {
       "q": "Da li mogu lično da preuzmem paket?",
-      "a": "Porudžbine sa sajta idu kurirom na adresu. Ako želite da probate i kupite na licu mesta, posetite jednu od EXIT radnji."
+      "a": "Porudžbine sa sajta idu kurirom na adresu. Ako želite da probate na licu mesta, najavite dolazak u radionicu u Novom Pazaru."
     }
   ],
   "related": [
@@ -70,10 +70,6 @@
     "kako-da-odaberem-pravu-velicinu"
   ],
   "links": [
-    {
-      "to": "/prodajna-mesta",
-      "label": "Prodajna mesta"
-    },
     {
       "to": "/katalog",
       "label": "Katalog"

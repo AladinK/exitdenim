@@ -89,10 +89,6 @@
     {
       "to": "/proizvodnja",
       "label": "Naša radionica"
-    },
-    {
-      "to": "/prodajna-mesta",
-      "label": "Radnje gde možete da probate"
     }
   ],
   "models": "/jeans",
