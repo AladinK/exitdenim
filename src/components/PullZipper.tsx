@@ -166,6 +166,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
     };
 
     // Spreman pre prvog povlačenja, ali posle svega što kupac čeka.
+    document.documentElement.dataset.pull = "";
     const soon = setTimeout(prepare, 1500);
     root.addEventListener("touchstart", start, { passive: true });
     root.addEventListener("touchmove", move, { passive: false });
@@ -174,6 +175,7 @@ export function PullZipper({ children }: { children: ReactNode }) {
     return () => {
       dead = true;
       clearTimeout(soon);
+      delete document.documentElement.dataset.pull;
       cancelAnimationFrame(raf);
       root.removeEventListener("touchstart", start);
       root.removeEventListener("touchmove", move);

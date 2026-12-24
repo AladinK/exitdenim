@@ -1,4 +1,5 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, type QueryClient } from "@tanstack/react-query";
+import { publicImageUrl } from "@/lib/image-urls";
 import {
   getProductBySlug,
   listProducts,
@@ -46,6 +47,20 @@ const productOptions = (slug: string) => ({
 
 /** Odgovor za jedan proizvod, sa stanjem. */
 export const productResultQuery = (slug: string) => queryOptions(productOptions(slug));
+
+/**
+ * Model koji je kupac već video u listi otvara se odmah iz te liste, bez čekanja baze. Upisuje se
+ * kao zastareo, pa strana u pozadini odmah proverava stanje po brojevima.
+ */
+export function openFromCatalog(queryClient: QueryClient, slug: string) {
+  const key = productOptions(slug).queryKey;
+  if (typeof window === "undefined" || queryClient.getQueryData(key)) return;
+  const catalog = queryClient.getQueryData<Catalog>(catalogOptions.queryKey);
+  const found = catalog?.state === "live" ? catalog.products.find((p) => p.slug === slug) : null;
+  if (!found) return;
+  const gallery = (Array.isArray(found.gallery) ? found.gallery : []).map((url) => publicImageUrl(url, "p"));
+  queryClient.setQueryData<ProductResult>(key, { product: { ...found, gallery }, state: "live" }, { updatedAt: 1 });
+}
 
 /** Samo proizvod (ili null). */
 export const productQuery = (slug: string) =>

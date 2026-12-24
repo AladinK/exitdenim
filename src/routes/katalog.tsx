@@ -15,6 +15,7 @@ import { loadCatalog } from "@/lib/catalog-loader";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getMyProfile } from "@/lib/orders.functions";
 import { Button } from "@/components/ui/button";
+import { useLeave } from "@/hooks/useLeave";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/katalog")({
@@ -100,8 +101,9 @@ function Katalog() {
   useEffect(() => {
     keep({ cat, fit, wide, sizes, query, inStock, sort } satisfies Choice);
   }, [cat, fit, wide, sizes, query, inStock, sort]);
-  const [drawer, setDrawer] = useState<false | "open" | "closing">(false);
-  const closeDrawer = () => setDrawer(matchMedia("(prefers-reduced-motion: reduce)").matches ? false : "closing");
+  const [drawer, setDrawer] = useState(false);
+  const { shown: drawerShown, closing: drawerClosing } = useLeave(drawer);
+  const closeDrawer = () => setDrawer(false);
 
   useEffect(() => {
     if (user) fetchProfile({}).then((r) => setApproved(r.profile?.status === "approved"));
@@ -271,7 +273,7 @@ function Katalog() {
         <div className="container-x flex items-center justify-between py-3 gap-4">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setDrawer("open")}
+              onClick={() => setDrawer(true)}
               className="inline-flex items-center gap-2 px-3 py-2 border border-border text-[11px] uppercase tracking-[0.2em] hover:border-foreground transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" /> Filteri{activeCount > 0 && ` · ${activeCount}`}
@@ -349,10 +351,10 @@ function Katalog() {
       </PullZipper>
 
       {/* Mobile drawer */}
-      {drawer && (
-        <div className="exit-filter fixed inset-0 z-50" data-closing={drawer === "closing" || undefined} onAnimationEnd={(e) => { if (drawer === "closing" && e.animationName === "exit-filter-out") setDrawer(false); }}>
-          <div className="absolute inset-0 exit-filter-shade bg-foreground/40" onClick={() => closeDrawer()} />
-          <div className="exit-filter-panel absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
+      {drawerShown && (
+        <div className="exit-window fixed inset-0 z-50" data-closing={drawerClosing || undefined}>
+          <div className="absolute inset-0 exit-window-shade bg-foreground/40" onClick={() => closeDrawer()} />
+          <div className="exit-window-side absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-border sticky top-0 bg-background">
               <div className="eyebrow">Filteri</div>
               <button onClick={() => closeDrawer()} className="p-1 hover:text-accent"><X className="w-5 h-5" /></button>

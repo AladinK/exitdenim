@@ -126,6 +126,11 @@ export function Gallery({
   const [early] = useState(() => cardImage(slug));
   const track = useRef<HTMLDivElement>(null);
   const many = images.length > 1;
+  const frame = useCallback(() => track.current?.getBoundingClientRect(), []);
+  const loaded = useCallback(
+    (i: number) => track.current?.children[i]?.querySelector<HTMLImageElement>("img[srcset]")?.currentSrc || undefined,
+    [],
+  );
 
   const go = useCallback(
     (i: number, smooth = true) => {
@@ -261,6 +266,8 @@ export function Gallery({
         images={images}
         alt={alt}
         start={zoomFrom}
+        from={frame}
+        loaded={loaded}
         onClose={(i) => {
           setZoomFrom(null);
           go(i, false);

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -24,12 +24,18 @@ export function GalleryLightbox({
   images,
   alt,
   start,
+  from,
+  loaded,
   onClose,
 }: {
   images: string[];
   alt: string;
   /** Fotografija od koje se otvara; null = zatvoreno. */
   start: number | null;
+  /** Okvir u galeriji: fotografija raste iz njega i u njega se vraća. */
+  from?: () => DOMRect | undefined;
+  /** Adresa slike koju je galerija već učitala: stoji ispod dok original ne stigne. */
+  loaded?: (index: number) => string | undefined;
   onClose: (index: number) => void;
 }) {
   const open = start != null;
@@ -64,15 +70,29 @@ export function GalleryLightbox({
     if (el) el.scrollTo({ left: el.clientWidth * n, behavior: "smooth" });
   };
 
+  const attach = useCallback(
+    (el: HTMLDivElement | null) => {
+      track.current = el;
+      const a = el && from?.();
+      if (!a || !el) return;
+      const b = el.getBoundingClientRect();
+      el.style.setProperty("--from-x", `${a.left + a.width / 2 - b.left - b.width / 2}px`);
+      el.style.setProperty("--from-y", `${a.top + a.height / 2 - b.top - b.height / 2}px`);
+      // Obe fotografije staju cele u svoj okvir (4:5), pa je odnos širina odnos veličina.
+      el.style.setProperty("--from-s", String(a.width / Math.min(b.width, b.height * 0.8)));
+    },
+    [from],
+  );
+
   const many = images.length > 1;
 
   return (
     <Dialog.Root open={open} onOpenChange={(o) => !o && onClose(index)}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[100] bg-background" />
+        <Dialog.Overlay className="exit-zoom-shade fixed inset-0 z-[100] bg-background" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-[101] flex flex-col bg-background outline-none"
+          className="exit-zoom fixed inset-0 z-[101] flex flex-col outline-none"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") go(index + 1);
             if (e.key === "ArrowLeft") go(index - 1);
@@ -92,7 +112,7 @@ export function GalleryLightbox({
           </div>
 
           <div
-            ref={track}
+            ref={attach}
             onScroll={(e) => {
               const el = e.currentTarget;
               const i = Math.round(el.scrollLeft / el.clientWidth);
@@ -101,7 +121,7 @@ export function GalleryLightbox({
                 setZoom(null);
               }
             }}
-            className={`flex min-h-0 flex-1 snap-x snap-mandatory scrollbar-none ${zoom ? "overflow-x-hidden" : "overflow-x-auto"}`}
+            className={`exit-zoom-photo flex min-h-0 flex-1 snap-x snap-mandatory scrollbar-none ${zoom ? "overflow-x-hidden" : "overflow-x-auto"}`}
           >
             {images.map((src, i) => {
               const zoomed = zoom && i === index;
@@ -125,6 +145,10 @@ export function GalleryLightbox({
                       }}
                       onPointerMove={(e) => {
                         if (zoomed) setZoom(point(e));
+                      }}
+                      ref={(el) => {
+                        const small = el && !el.complete && loaded?.(i);
+                        if (small) el.style.background = `center / contain no-repeat url("${small}")`;
                       }}
                       style={
                         zoomed

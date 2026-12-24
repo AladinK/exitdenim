@@ -1,3 +1,4 @@
+import { useLeave } from "@/hooks/useLeave";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -44,6 +45,7 @@ export function SpinWheel() {
   const { promo, applyPromo } = useCart();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
+  const { shown, closing } = useLeave(open);
   const [spinning, setSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [result, setResult] = useState<{ pct: number; code: string } | null>(null);
@@ -102,16 +104,17 @@ export function SpinWheel() {
 
   return createPortal(
     <>
-      {open && (
+      {shown && (
         <div
-          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
+          data-closing={closing || undefined}
+          className="exit-window fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="EXIT privilegija — točak popusta"
         >
-          <div className="absolute inset-0 bg-ink/70 backdrop-blur-[2px] animate-in fade-in duration-300" onClick={close} />
+          <div className="absolute inset-0 exit-window-shade bg-ink/70" onClick={close} />
 
-          <div className="relative w-full sm:max-w-[820px] max-h-[94vh] overflow-y-auto bg-background shadow-2xl ring-1 ring-ivory/15 grid sm:grid-cols-[1.05fr_1fr] animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="exit-window-sheet relative w-full sm:max-w-[820px] max-h-[94vh] overflow-y-auto bg-background shadow-2xl ring-1 ring-ivory/15 grid sm:grid-cols-[1.05fr_1fr]">
             <button
               onClick={close}
               disabled={spinning}

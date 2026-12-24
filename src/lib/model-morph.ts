@@ -20,6 +20,7 @@ type ViewTransition = {
   updateCallbackDone: Promise<void>;
   ready: Promise<void>;
   finished: Promise<void>;
+  skipTransition: () => void;
 };
 type VTDocument = Document & { startViewTransition?: (update: () => Promise<void>) => ViewTransition };
 
@@ -27,17 +28,23 @@ let opened: { slug: string; frame: HTMLElement; image: string | null } | null = 
 let previousPath: string | null = null;
 let browserAnimated = false;
 let popped = false;
+let tapped = false;
+const EASE = "cubic-bezier(.32,.72,0,1)";
+const MS = 280;
 let run = 0;
 
 /** Poziva kartica na klik: pamti baš onu karticu koju je kupac dodirnuo. */
 export function rememberCard(slug: string, link: HTMLElement) {
-  const frame = link.querySelector<HTMLElement>("[data-model-card]");
+  const frame = link.matches("[data-model-card]") ? link : link.querySelector<HTMLElement>("[data-model-card]");
   if (!frame) return;
   opened = { slug, frame, image: frame.querySelector("img")?.currentSrc || null };
 }
 
 /** Fotografija koju je kartica već učitala: stoji u galeriji dok velika ne stigne. */
 export const cardImage = (slug: string) => (opened?.slug === slug ? opened.image : null);
+
+/** Da li je ova strana otvorena dodirom na sajtu (ne učitavanjem i ne dugmetom „nazad“). */
+export const openedByTap = () => tapped;
 
 /** Strana sa koje je kupac kliknuo na ovu; null posle „nazad“, jer tada nije poslednja u istoriji. */
 export const cameFrom = () => previousPath;
@@ -53,6 +60,12 @@ const find = (attribute: "card" | "photo", slug: string) =>
 
 export function installModelMorph(router: AnyRouter) {
   if (typeof window === "undefined") return;
+  // Kod strane modela stiže unapred, pa prvi dodir ne čeka preuzimanje.
+  const early = () => {
+    const route = router.routesByPath["/proizvod/$slug"];
+    if (route) void router.loadRouteChunk(route)?.catch(() => {});
+  };
+  addEventListener("load", () => setTimeout(early, 1200), { once: true });
   // Safari sam animira povlačenje sa ivice ekrana; dva prelaza jedan preko drugog bi treperila.
   addEventListener(
     "popstate",
@@ -72,6 +85,7 @@ export function installModelMorph(router: AnyRouter) {
     popped = false;
     if (!from || from === to) return update();
     previousPath = pop ? null : from;
+    tapped = !pop;
 
     const start = (document as VTDocument).startViewTransition;
     if (!start || skip || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
@@ -81,6 +95,8 @@ export function installModelMorph(router: AnyRouter) {
     const forward = toSlug && opened?.slug === toSlug && opened.frame.isConnected && onScreen(opened.frame);
     const source = forward ? opened!.frame : fromSlug ? find("photo", fromSlug) : null;
     const root = document.documentElement;
+    const before = source?.getBoundingClientRect();
+    let after: DOMRect | undefined;
     const id = ++run;
     const marked: HTMLElement[] = [];
     const mark = (el: HTMLElement | null) => {
@@ -90,15 +106,36 @@ export function installModelMorph(router: AnyRouter) {
     };
     const clear = () => marked.splice(0).forEach((el) => el.style.removeProperty("view-transition-name"));
 
-    root.dataset.vt = source && !forward ? "back" : "";
+    root.dataset.vt = forward ? "open" : source ? "back" : "";
     mark(source);
     const transition = start.call(document, async () => {
       await update();
       clear();
       // Mesto na strani je u ovom trenutku već vraćeno, pa se traži kartica koja se zaista vidi.
-      if (source) mark(forward ? find("photo", toSlug) : fromSlug ? find("card", fromSlug) : null);
+      if (!source) return;
+      const target = forward ? find("photo", toSlug) : fromSlug ? find("card", fromSlug) : null;
+      mark(target);
+      after = target?.getBoundingClientRect();
     });
-    transition.ready.catch(() => {});
+    transition.ready
+      .then(() => {
+        // Osigurač: prelaz ne sme da drži stranu duže nego što traje.
+        setTimeout(() => id === run && root.dataset.vt !== undefined && transition.skipTransition(), MS + 500);
+        if (!before || !after) return;
+        // Pomera se samo već nacrtana slika (translate i scale), bez računanja rasporeda u svakom
+        // kadru, pa ostaje glatko i dok se strana ispod dovršava.
+        const group = "::view-transition-group(exit-model)";
+        const at = getComputedStyle(root, group).transform;
+        const dx = before.left + before.width / 2 - after.left - after.width / 2;
+        const dy = before.top + before.height / 2 - after.top - after.height / 2;
+        const scale = before.height / after.height;
+        const end = at === "none" ? "" : at;
+        root.animate(
+          { transform: [`translate(${dx}px, ${dy}px) ${end} scale(${scale})`, `${end} scale(1)`] },
+          { duration: MS, easing: EASE, pseudoElement: group },
+        );
+      })
+      .catch(() => {});
     transition.finished
       .catch(() => {})
       .then(() => {

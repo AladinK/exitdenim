@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { STORAGE_KEY, isConsentRequiredRegion, loadGoogleAds, saveConsent, updateConsent } from "@/lib/google-ads";
 import { langOf } from "@/lib/intl";
 import { INTL_TEXT } from "@/lib/intl-text";
+import { useLeave } from "@/hooks/useLeave";
 import { Button } from "@/components/ui/button";
 
 const SR = {
@@ -15,6 +16,7 @@ const SR = {
 
 export function CookieBanner() {
   const [open, setOpen] = useState(false);
+  const { shown, closing } = useLeave(open);
   const lang = useRouterState({ select: (s) => langOf(s.location.pathname) });
   const t = lang === "sr" ? SR : INTL_TEXT[lang].cookies;
 
@@ -40,11 +42,11 @@ export function CookieBanner() {
     };
   }, []);
 
-  if (!open) return null;
+  if (!shown) return null;
   const choose = (d: "granted" | "denied") => { saveConsent(d); setOpen(false); };
 
   return (
-    <div role="dialog" aria-label={t.label} className="exit-cookie-banner fixed left-3 right-3 md:right-auto bottom-3 z-[60] max-w-sm rounded-lg border border-border bg-background p-4 text-foreground">
+    <div role="dialog" aria-label={t.label} data-closing={closing || undefined} className="exit-cookie-banner fixed left-3 right-3 md:right-auto bottom-3 z-[60] max-w-sm rounded-lg border border-border bg-background p-4 text-foreground">
       <p className="text-sm">
         {t.text}{" "}
         <Link to="/privatnost" className="underline">{t.more}</Link>

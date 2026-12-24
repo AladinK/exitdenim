@@ -1,19 +1,19 @@
 import type React from "react";
 import { createFileRoute, useParams, useRouter, Link, notFound } from "@tanstack/react-router";
 import { Download, ChevronLeft } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 import { Gallery } from "@/components/ProductGallery";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { SizeMatrix } from "@/components/SizeMatrix";
-import { cameFrom } from "@/lib/model-morph";
+import { cameFrom, openedByTap } from "@/lib/model-morph";
 import { ProductCard } from "@/components/ProductCard";
 import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { AddToCart } from "@/components/AddToCart";
 import { getMyProfile } from "@/lib/orders.functions";
 import { generateLineSheet } from "@/lib/line-sheet.functions";
-import { productResultQuery, productsQuery } from "@/lib/product-queries";
+import { openFromCatalog, productResultQuery, productsQuery } from "@/lib/product-queries";
 import { markTemporarilyUnavailable } from "@/lib/http-status";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
@@ -35,6 +35,7 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 export const Route = createFileRoute("/proizvod/$slug")({
   loader: async ({ params, context }) => {
+    openFromCatalog(context.queryClient, params.slug);
     const result = await context.queryClient.ensureQueryData(productResultQuery(params.slug));
     const product = result.product;
     if (!product) {
@@ -138,6 +139,14 @@ function ProductDetail() {
   const fetchProfile = useServerFn(getMyProfile);
   const { user } = useAuth();
   const [approved, setApproved] = useState(false);
+  // Na dodir se prvo pokaže ono što je na ekranu; liste sa dna dolaze čim se prelaz završi.
+  // Pri učitavanju strane i posle „nazad“ sve je tu odmah (Google, isto mesto na strani).
+  const [rest, setRest] = useState(() => !openedByTap());
+  useEffect(() => {
+    if (rest) return;
+    const t = window.setTimeout(() => startTransition(() => setRest(true)), 420);
+    return () => window.clearTimeout(t);
+  }, [rest]);
   const wholesale = useWholesalePrice(product?.id ?? "", approved) ?? product?.wholesale;
 
   const related = useMemo(() => {
@@ -324,6 +333,7 @@ function ProductDetail() {
         </div>
       </section>
 
+      {rest && <>
       <section className="border-t border-border section-pad bg-secondary/50">
         <div className="container-x">
           <div className="eyebrow">Možda vam se svidi i</div>
@@ -335,6 +345,7 @@ function ProductDetail() {
       </section>
 
       <RecentlyViewed current={product.slug} products={all} showB2B={approved} />
+      </>}
 
     </Layout>
   );

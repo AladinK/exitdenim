@@ -3,6 +3,7 @@ import { ChevronDown, Minus, Plus } from "lucide-react";
 import { useCart, type CartItem } from "@/hooks/useCart";
 import { MAX_QTY_PER_LINE, din, type LineInfo } from "@/lib/cart-helpers";
 import { THUMB_WIDTHS } from "@/lib/image-urls";
+import { rememberCard } from "@/lib/model-morph";
 import { SmartImg } from "@/components/SmartImg";
 
 /** Mala fotografija stavke: umanjena kopija kad postoji, a original ako ona ne uspe. */
@@ -108,7 +109,11 @@ export function CartLine({
       <Link
         to="/proizvod/$slug"
         params={{ slug: item.slug }}
-        onClick={onNavigate}
+        onClick={(event) => {
+          rememberCard(item.slug, event.currentTarget);
+          onNavigate?.();
+        }}
+        data-model-card={item.slug}
         className="exit-cart-line-photo"
         tabIndex={-1}
         aria-hidden="true"
@@ -120,7 +125,10 @@ export function CartLine({
           <Link
             to="/proizvod/$slug"
             params={{ slug: item.slug }}
-            onClick={onNavigate}
+            onClick={(event) => {
+              rememberCard(item.slug, event.currentTarget.closest("li")!);
+              onNavigate?.();
+            }}
             className="exit-cart-line-name"
           >
             {item.name}

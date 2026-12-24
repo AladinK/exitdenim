@@ -791,14 +791,48 @@
 :root { --motion-ui: 300ms; --motion-fade: 400ms; --motion-hero: 520ms; --ease-ui: cubic-bezier(.4,0,.2,1); --ease-hero: cubic-bezier(.215,.61,.355,1); }
 @keyframes exit-panel-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes exit-panel-out { from { opacity: 1; } to { opacity: 0; } }
-.exit-menu-panel[data-state=open], .exit-search-dialog[data-state=open] { animation: exit-panel-in var(--motion-ui) ease-in both; }
-.exit-menu-panel[data-state=closed], .exit-search-dialog[data-state=closed] { animation: exit-panel-out var(--motion-ui) ease-in both; }
-.exit-panel-overlay[data-state=open] { animation: exit-panel-in var(--motion-ui) var(--ease-ui) both; }
-.exit-panel-overlay[data-state=closed] { animation: exit-panel-out var(--motion-ui) var(--ease-ui) both; }
-.exit-cart-overlay { transition-duration: var(--motion-ui); transition-timing-function: var(--ease-ui); }
-.exit-cart-drawer { translate: none; transition: opacity var(--motion-ui) var(--ease-ui), transform var(--motion-ui) cubic-bezier(.32,.72,0,1); }
-.exit-cart-drawer[aria-hidden=true] { opacity: 0; transform: translateX(24px); pointer-events: none; }
-.exit-cart-drawer[aria-hidden=false] { opacity: 1; transform: none; }
+/* Svi prozori (vlasnik, 24. 12. 2026): ulaze sa mesta kom pripadaju i tamo se vraćaju, istim pokretom. */
+:root { --move: 260ms; --move-out: 180ms; --ease-move: cubic-bezier(.32,.72,0,1); }
+@keyframes exit-from-left { from { transform: translateX(-100%); } }
+@keyframes exit-to-left { to { transform: translateX(-100%); } }
+@keyframes exit-from-right { from { transform: translateX(100%); } }
+@keyframes exit-to-right { to { transform: translateX(100%); } }
+@keyframes exit-from-below { from { transform: translateY(calc(100% + 24px)); } }
+@keyframes exit-to-below { to { transform: translateY(calc(100% + 24px)); } }
+@keyframes exit-from-top { from { opacity: 0; transform: translateY(-20px) scale(.97); } }
+@keyframes exit-to-top { to { opacity: 0; transform: translateY(-20px) scale(.97); } }
+@keyframes exit-from-photo { from { transform: translate(var(--from-x,0),var(--from-y,0)) scale(var(--from-s,1)); } }
+@keyframes exit-to-photo { to { transform: translate(var(--from-x,0),var(--from-y,0)) scale(var(--from-s,1)); } }
+.exit-panel-overlay[data-state=open], .exit-window-shade, .exit-zoom-shade[data-state=open] { animation: exit-panel-in var(--move) ease-out both; }
+.exit-panel-overlay[data-state=closed], [data-closing] > .exit-window-shade, .exit-zoom-shade[data-state=closed] { animation: exit-panel-out var(--move-out) ease-in both; }
+.exit-menu-panel[data-state=open] { animation: exit-from-left var(--move) var(--ease-move) both; }
+.exit-menu-panel[data-state=closed] { animation: exit-to-left var(--move-out) ease-in both; }
+.exit-search-dialog[data-state=open] { transform-origin: top right; animation: exit-from-top var(--move) var(--ease-move) both; }
+.exit-search-dialog[data-state=closed] { transform-origin: top right; animation: exit-to-top var(--move-out) ease-in both; }
+.exit-window-side { animation: exit-from-right var(--move) var(--ease-move) both; }
+[data-closing] > .exit-window-side { animation: exit-to-right var(--move-out) ease-in both; }
+.exit-window-sheet, .exit-cookie-banner { animation: exit-from-below var(--move) var(--ease-move) both; }
+[data-closing] > .exit-window-sheet, .exit-cookie-banner[data-closing] { animation: exit-to-below var(--move-out) ease-in both; }
+.exit-account-menu { animation-duration: var(--move-out) !important; animation-timing-function: var(--ease-move) !important; }
+.exit-zoom[data-state=open] > :not(.exit-zoom-photo) { animation: exit-panel-in var(--move) ease-out both; }
+.exit-zoom[data-state=closed] { animation: exit-hold var(--move-out) linear both; }
+.exit-zoom[data-state=closed] > :not(.exit-zoom-photo) { opacity: 0; }
+.exit-zoom[data-state=open] > .exit-zoom-photo { animation: exit-from-photo var(--move) var(--ease-move) backwards; }
+.exit-zoom[data-state=closed] > .exit-zoom-photo { animation: exit-to-photo var(--move-out) var(--ease-move) both; }
+@keyframes exit-hold { to { visibility: visible; } }
+.exit-cart-overlay { transition: opacity var(--move) ease-out; }
+.exit-cart-drawer { translate: none; transition: transform var(--move) var(--ease-move); }
+.exit-cart-drawer[aria-hidden=true] { transform: translateX(100%); visibility: hidden; pointer-events: none; transition: transform var(--move-out) ease-in, visibility 0s var(--move-out); }
+.exit-cart-drawer[aria-hidden=false] { transform: none; }
+.exit-store-lightbox { opacity: 0; transform: scale(.94); transition: opacity var(--move-out) ease-out, transform var(--move) var(--ease-move), overlay var(--move) allow-discrete, display var(--move) allow-discrete; }
+.exit-store-lightbox[open] { opacity: 1; transform: none; }
+@starting-style { .exit-store-lightbox[open] { opacity: 0; transform: scale(.94); } }
+/* Sklopljeni delovi se otvaraju do svoje visine, ne iskaču. */
+@supports (interpolate-size: allow-keywords) {
+  .storefront details { interpolate-size: allow-keywords; }
+  .storefront details::details-content { block-size: 0; overflow: clip; transition: block-size var(--move) var(--ease-move), content-visibility var(--move) allow-discrete; }
+  .storefront details[open]::details-content { block-size: auto; }
+}
 .exit-product-alternate { opacity: 0; }
 .exit-product-card img { transition: none; transform: none; }
 .exit-product-card > div:first-child > div:last-child { transform: none; transition: opacity 200ms var(--ease-ui); }
@@ -813,7 +847,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal.reveal-ready { opacity: 1; transform: none; transition: none; }
-  .exit-cart-drawer, .exit-cart-overlay, .exit-panel-overlay, .exit-menu-panel, .exit-search-dialog { animation: none !important; transition: none !important; }
+  .exit-cart-drawer, .exit-cart-overlay, .exit-panel-overlay, .exit-menu-panel, .exit-search-dialog, .exit-window *, .exit-cookie-banner, .exit-zoom, .exit-zoom *, .exit-zoom-shade, .exit-store-lightbox, .exit-account-menu { animation: none !important; transition: none !important; }
+  .storefront details::details-content { transition: none !important; }
 }
 
 /* Unframed storefront navigation: preserve touch targets and focus outlines. */
@@ -1728,24 +1763,19 @@ html[data-vt="back"] .exit-catalog-bar { view-transition-name: exit-bar; backgro
 ::view-transition { pointer-events: none; }
 ::view-transition-group(exit-nav) { z-index: 3; }
 ::view-transition-group(exit-bar) { z-index: 2; }
-::view-transition-group(exit-model) { z-index: 1; animation-duration: 420ms; animation-timing-function: cubic-bezier(.32,.72,0,1); overflow: clip; border-radius: 8px; }
-::view-transition-old(exit-model), ::view-transition-new(exit-model) { width: 100%; height: 100%; object-fit: cover; animation-duration: 260ms; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
-::view-transition-old(exit-nav), ::view-transition-new(exit-nav) { animation-duration: 200ms; }
-
-/* Filteri na telefonu ulaze sa ivice i tamo se i vraćaju. */
-.exit-filter-panel { animation: exit-filter-in 320ms cubic-bezier(.32,.72,0,1); }
-.exit-filter-shade { animation: exit-shade-in 240ms ease-out; }
-.exit-filter[data-closing] .exit-filter-panel { animation: exit-filter-out 220ms ease-in forwards; }
-.exit-filter[data-closing] .exit-filter-shade { animation: exit-shade-out 220ms ease-in forwards; }
-@keyframes exit-filter-in { from { transform: translateX(100%); } }
-@keyframes exit-filter-out { to { transform: translateX(100%); } }
-@keyframes exit-shade-in { from { opacity: 0; } }
-@keyframes exit-shade-out { to { opacity: 0; } }
+::view-transition-group(exit-model) { z-index: 1; animation: none; transform-origin: center; }
+::view-transition-image-pair(exit-model) { overflow: clip; border-radius: 8px; }
+::view-transition-old(exit-model), ::view-transition-new(exit-model) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+/* Napred: odmah prava slika. Nazad: velika slika se gasi preko kartice koja je već tu. Nema providnog duplog kadra. */
+::view-transition-new(exit-model) { animation: none; }
+html[data-vt="open"]::view-transition-old(exit-model) { display: none; }
+html[data-vt="back"]::view-transition-old(exit-model) { z-index: 1; animation: exit-panel-out 180ms ease-out both; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+::view-transition-group(exit-nav), ::view-transition-group(exit-bar), ::view-transition-old(exit-nav), ::view-transition-new(exit-nav), ::view-transition-old(exit-bar), ::view-transition-new(exit-bar) { animation-duration: 160ms; }
 
 /* Povuci katalog nadole na telefonu: rajsferšlus (PullZipper). */
 .exit-pull { position: relative; overflow: clip; }
 .exit-pull > canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 210px; pointer-events: none; visibility: hidden; }
 .exit-pull[data-open] > canvas { visibility: visible; }
 .exit-pull > div { position: relative; background: var(--background); }
-html:has(.exit-pull) { overscroll-behavior-y: contain; }
+html[data-pull] { overscroll-behavior-y: contain; }
