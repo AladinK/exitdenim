@@ -161,6 +161,12 @@
 - One green button at a time, sizes 56 px, main text at least 14 px. On phones a bottom bar (price, one button) shows until the steps are on screen. No thumbnails under the photo on phones (the counter stays), so price and steps sit higher.
 - Everything else is folded in five plain sections below: Opis i materijal, Kome odgovara ovaj kroj, Dostava plaćanje i zamena broja, Šta dobijate za X din, Slični modeli i saveti. Do not add open blocks, tiles or badges around the steps. The introductory-price line under the price must stay. This replaces older notes about `BundleSelector` (three rows, „Preporučeno“), the three trust tiles and the always-visible advisor.
 
+## Motion between pages and the zipper (owner, 24 Dec 2026)
+
+- The owner: „a hard cut makes people find their place again… the card becomes the page, and back goes back. Nothing just appears“. `src/lib/model-morph.ts` wraps the router's `startViewTransition`: the clicked card (`data-model-card`) grows into the gallery (`data-model-photo`) and returns to the same card; other pages get a short cross-fade. No animation with reduced motion, without browser support, or when Safari animates its own edge swipe.
+- „Nazad na katalog“ is a real history back when the customer came from the catalogue. Filters and order are remembered per history entry (`catalog-memory.ts`), only in memory; a new visit starts clean.
+- Pulling the catalogue down on a phone opens a full-width zipper (`PullZipper.tsx`, drawn by `zipper-art.ts`, loaded separately) and refetches models and stock. He approved this one drawn object after hearing it is code, not a photo; he also said „samo gde trebaju da idu“, so do not add the other loaders or pull-to-refresh to pages with nothing to refresh.
+
 ## Size and fit finder (/moj-kroj, owner 15 Dec 2026)
 
 - „Pronađi svoj kroj“ (hero, the service line under it) opens `/moj-kroj` (`src/components/finder/KrojFinder.tsx`, rules in `src/lib/kroj-finder.ts`). It looks like the rest of the store (owner, 16 Dec 2026: „da se sve globalizuje“): the category-page heading, bordered panels like the product-page advisor, the same sliders, outline choice buttons and green action button, and `ProductCard` for the models.

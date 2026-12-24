@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import { SmartImg } from "@/components/SmartImg";
 import { ProductBadge } from "@/components/ProductBadge";
+import { cardImage } from "@/lib/model-morph";
 import type { Badge } from "@/lib/sale";
 import { GALLERY_SIZES, GALLERY_WIDTHS, resizedImageUrl } from "@/lib/image-urls";
 
@@ -104,6 +105,7 @@ export function Gallery({
   images,
   alt,
   sku,
+  slug,
   fit,
   badge,
   caption,
@@ -111,6 +113,7 @@ export function Gallery({
   images: string[];
   alt: string;
   sku: string;
+  slug: string;
   fit: string;
   /** Znak u gornjem desnom uglu (isti kao na kartici u katalogu). */
   badge?: Badge;
@@ -119,6 +122,8 @@ export function Gallery({
 }) {
   const [active, setActive] = useState(0);
   const [zoomFrom, setZoomFrom] = useState<number | null>(null);
+  // Fotografija sa kartice, već učitana: stoji u okviru dok velika ne stigne.
+  const [early] = useState(() => cardImage(slug));
   const track = useRef<HTMLDivElement>(null);
   const many = images.length > 1;
 
@@ -145,7 +150,7 @@ export function Gallery({
       <div className="lg:flex lg:items-start lg:gap-3">
         {many && <Thumbs images={images} active={active} onPick={(i) => go(i)} vertical />}
 
-        <div className="relative min-w-0 lg:max-w-[calc((100svh_-_11rem)_*_0.8)] lg:flex-1">
+        <div data-model-photo={slug} className="relative min-w-0 lg:max-w-[calc((100svh_-_11rem)_*_0.8)] lg:flex-1">
           <div
             ref={track}
             data-gallery-track
@@ -171,6 +176,17 @@ export function Gallery({
                     draggable={false}
                     className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-2xl"
                   />
+                  {i === 0 && early && (
+                    <img
+                      src={early}
+                      alt=""
+                      aria-hidden
+                      loading="eager"
+                      decoding="sync"
+                      draggable={false}
+                      className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+                    />
+                  )}
                   <GalleryImg
                     src={src}
                     widths={GALLERY_WIDTHS}

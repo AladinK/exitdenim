@@ -1,5 +1,6 @@
 import { QueryClient, dehydrate, hydrate } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
+import { installModelMorph } from "@/lib/model-morph";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -16,6 +17,8 @@ export const getRouter = () => {
     dehydrate: () => ({ queryState: JSON.stringify(dehydrate(queryClient, { shouldDehydrateMutation: () => false })) }),
     hydrate: (state) => { hydrate(queryClient, JSON.parse(state.queryState)); },
   });
+
+  installModelMorph(router);
 
   return router;
 };

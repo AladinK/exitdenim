@@ -8,6 +8,7 @@ import { ProductBadge } from "@/components/ProductBadge";
 import { km, useShowKm } from "@/lib/km";
 import { din as inDin, fewSizesLeft, productBadge, saleInfo } from "@/lib/sale";
 import type { ProductWithStock } from "@/lib/products.functions";
+import { rememberCard } from "@/lib/model-morph";
 import { useState } from "react";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 
@@ -39,10 +40,11 @@ export function ProductCard({ product, showB2B, bundle }: { product: ProductWith
       search={(bundle ? { paket: bundle } : undefined) as never}
       className="exit-product-card group block focus-visible:outline-none"
       aria-label={label}
+      onClick={(event) => rememberCard(product.slug, event.currentTarget)}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
       data-alternate={alternateReady}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary ring-0 ring-foreground/0 transition-[box-shadow] duration-500 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
+      <div data-model-card={product.slug} className="relative aspect-[3/4] w-full overflow-hidden bg-secondary ring-0 ring-foreground/0 transition-[box-shadow] duration-500 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
         {product.image_url ? (
           <SmartImg
             src={product.image_url}

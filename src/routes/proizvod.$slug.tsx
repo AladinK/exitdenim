@@ -1,5 +1,5 @@
 import type React from "react";
-import { createFileRoute, useParams, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, useParams, useRouter, Link, notFound } from "@tanstack/react-router";
 import { Download, ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Gallery } from "@/components/ProductGallery";
@@ -7,6 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { SizeMatrix } from "@/components/SizeMatrix";
+import { cameFrom } from "@/lib/model-morph";
 import { ProductCard } from "@/components/ProductCard";
 import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { AddToCart } from "@/components/AddToCart";
@@ -130,6 +131,7 @@ export const Route = createFileRoute("/proizvod/$slug")({
 
 function ProductDetail() {
   const { slug } = useParams({ from: "/proizvod/$slug" });
+  const router = useRouter();
   const { data: result } = useSuspenseQuery(productResultQuery(slug));
   const product = result.product;
   const { data: all = [] } = useQuery(productsQuery());
@@ -172,7 +174,15 @@ function ProductDetail() {
   return (
     <Layout>
       <div className="container-x pt-4 lg:pt-8">
-        <Link to="/katalog" className="min-h-8 text-[13px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors">
+        <Link
+          to="/katalog"
+          onClick={(event) => {
+            // Iz kataloga se vraća pravim „nazad“: ista lista, isti filteri, isto mesto.
+            if (cameFrom() !== "/katalog" || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+            event.preventDefault();
+            router.history.back();
+          }}
+          className="min-h-8 text-[13px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors">
           <ChevronLeft className="w-3.5 h-3.5" /> Nazad na katalog
         </Link>
 
@@ -185,9 +195,11 @@ function ProductDetail() {
         {/* Gallery */}
         <div className="min-w-0 lg:col-span-7">
           <Gallery
+            key={product.slug}
             images={[product.image_url, ...(((product as any).gallery as string[]) || [])].filter(Boolean) as string[]}
             alt={productAlt(product)}
             sku={product.sku}
+            slug={product.slug}
             fit={product.fit}
             badge={badge ?? undefined}
             caption={modelCaption(product.model_height_cm)}

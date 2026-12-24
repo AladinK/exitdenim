@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
+import { PullZipper } from "@/components/PullZipper";
+import { keep, recall } from "@/lib/catalog-memory";
 import { matchesQuery } from "@/lib/search";
 import { type ProductWithStock } from "@/lib/products.functions";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
@@ -45,6 +47,8 @@ type Cat = "all" | "jeans" | "chino" | "cargo";
 type FitFilter = "all" | "Slim" | "Regular Slim" | "Relaxed" | "Bootcut" | "Flare" | "Cargo" | "Cropped";
 type SortKey = "featured" | "bestsellers" | "price-asc" | "price-desc" | "name";
 
+type Choice = { cat: Cat; fit: FitFilter; wide: boolean; sizes: string[]; query: string; inStock: boolean; sort: SortKey };
+
 const CATS: { key: Cat; label: string }[] = [
   { key: "all", label: "Sve" },
   { key: "jeans", label: "Farmerke" },
@@ -65,24 +69,39 @@ function Katalog() {
   const [approved, setApproved] = useState(false);
 
   const search = Route.useSearch();
+  // „Nazad“ sa modela: isti filteri kao kad je kupac otišao, pa je i model na istom mestu.
+  const [before] = useState(() => recall<Choice>());
   const catFromSearch = (): Cat => (search.cat ?? "all") as Cat;
   const fitFromSearch = (): FitFilter =>
     (FITS as string[]).includes(search.fit ?? "") ? (search.fit as FitFilter) : "all";
-  const [cat, setCat] = useState<Cat>(catFromSearch);
-  const [fit, setFit] = useState<FitFilter>(fitFromSearch);
-  const [wide, setWide] = useState(search.group === "wide");
+  const [cat, setCat] = useState<Cat>(() => before?.cat ?? catFromSearch());
+  const [fit, setFit] = useState<FitFilter>(() => before?.fit ?? fitFromSearch());
+  const [wide, setWide] = useState(before?.wide ?? search.group === "wide");
   // Keep filters in sync when the menu navigates within /katalog
+  const link = [search.cat, search.fit, search.group].join();
+  const seenLink = useRef(link);
   useEffect(() => {
+    if (seenLink.current === link) return;
+    seenLink.current = link;
     setCat(catFromSearch());
     setFit(fitFromSearch());
     setWide(search.group === "wide");
-  }, [search.cat, search.fit, search.group]); // eslint-disable-line
-  const [sizes, setSizes] = useState<string[]>([]);
-  const [query, setQuery] = useState(search.q ?? "");
-  useEffect(() => setQuery(search.q ?? ""), [search.q]);
-  const [inStock, setInStock] = useState(false);
-  const [sort, setSort] = useState<SortKey>("featured");
-  const [drawer, setDrawer] = useState(false);
+  }, [link]); // eslint-disable-line
+  const [sizes, setSizes] = useState<string[]>(before?.sizes ?? []);
+  const [query, setQuery] = useState(before?.query ?? search.q ?? "");
+  const seenQuery = useRef(search.q);
+  useEffect(() => {
+    if (seenQuery.current === search.q) return;
+    seenQuery.current = search.q;
+    setQuery(search.q ?? "");
+  }, [search.q]);
+  const [inStock, setInStock] = useState(before?.inStock ?? false);
+  const [sort, setSort] = useState<SortKey>(before?.sort ?? "featured");
+  useEffect(() => {
+    keep({ cat, fit, wide, sizes, query, inStock, sort } satisfies Choice);
+  }, [cat, fit, wide, sizes, query, inStock, sort]);
+  const [drawer, setDrawer] = useState<false | "open" | "closing">(false);
+  const closeDrawer = () => setDrawer(matchMedia("(prefers-reduced-motion: reduce)").matches ? false : "closing");
 
   useEffect(() => {
     if (user) fetchProfile({}).then((r) => setApproved(r.profile?.status === "approved"));
@@ -235,6 +254,7 @@ function Katalog() {
 
   return (
     <Layout>
+      <PullZipper>
       {/* Header — denim texture */}
       <section className="exit-category-heading container-x pt-8 pb-5">
         <p className="text-xs text-muted-foreground">Katalog · 2026</p>
@@ -247,11 +267,11 @@ function Katalog() {
       </section>
 
       {/* Toolbar — sticky */}
-      <div className="sticky top-[76px] z-30 bg-background/85 backdrop-blur-md border-b border-border">
+      <div className="exit-catalog-bar sticky top-[76px] z-30 bg-background/85 backdrop-blur-md border-b border-border">
         <div className="container-x flex items-center justify-between py-3 gap-4">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setDrawer(true)}
+              onClick={() => setDrawer("open")}
               className="inline-flex items-center gap-2 px-3 py-2 border border-border text-[11px] uppercase tracking-[0.2em] hover:border-foreground transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" /> Filteri{activeCount > 0 && ` · ${activeCount}`}
@@ -326,18 +346,20 @@ function Katalog() {
         </div>
       </section>
 
+      </PullZipper>
+
       {/* Mobile drawer */}
       {drawer && (
-        <div className="fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" onClick={() => setDrawer(false)} />
-          <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
+        <div className="exit-filter fixed inset-0 z-50" data-closing={drawer === "closing" || undefined} onAnimationEnd={(e) => { if (drawer === "closing" && e.animationName === "exit-filter-out") setDrawer(false); }}>
+          <div className="absolute inset-0 exit-filter-shade bg-foreground/40" onClick={() => closeDrawer()} />
+          <div className="exit-filter-panel absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-border sticky top-0 bg-background">
               <div className="eyebrow">Filteri</div>
-              <button onClick={() => setDrawer(false)} className="p-1 hover:text-accent"><X className="w-5 h-5" /></button>
+              <button onClick={() => closeDrawer()} className="p-1 hover:text-accent"><X className="w-5 h-5" /></button>
             </div>
             <div className="p-6">{Sidebar}</div>
             <div className="p-5 border-t border-border sticky bottom-0 bg-background">
-              <button onClick={() => setDrawer(false)} className="btn-primary w-full">Prikaži {filtered.length} modela</button>
+              <button onClick={() => closeDrawer()} className="btn-primary w-full">Prikaži {filtered.length} modela</button>
             </div>
           </div>
         </div>
