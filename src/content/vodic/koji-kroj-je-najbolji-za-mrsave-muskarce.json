@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Koji kroj je najbolji za mršave muškarce?",
   "title": "Farmerke za mršave muškarce: koji kroj izabrati",
-  "description": "Mršavim muškarcima najbolje stoji Regular Slim: noga dobija oblik, a tkanina ne visi. Slim je opcija za užu nogu, a Relaxed ako želite volumen.",
-  "answer": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Relaxed dodaje volumen, pod uslovom da vam struk stoji tačno.",
+  "description": "Mršavim muškarcima najbolje stoji Regular Slim: noga dobija oblik, a tkanina ne visi. Slim je opcija za užu nogu, a Regular ako želite volumen.",
+  "answer": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Regular dodaje volumen, pod uslovom da vam struk stoji tačno.",
   "key": [
     "Najpre pogodite struk, pa onda birajte širinu.",
     "Čvršći teksas drži oblik i ne lepi se za tanku nogu.",
@@ -12,9 +12,9 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular-slim", "slim", "relaxed"],
+    "show": ["regular-slim", "slim", "regular"],
     "focus": "regular-slim",
-    "note": "Regular Slim za početak, Slim za užu liniju, Relaxed za više širine."
+    "note": "Regular Slim za početak, Slim za užu liniju, Regular za više širine."
   },
   "blocks": [
     {
@@ -32,14 +32,14 @@
         "rows": [
           ["izgledate uredno, bez viška", "Regular Slim", "niske patike ili cipele"],
           ["istaknete vitku liniju", "Slim", "tanji đon, uže čizme"],
-          ["delujete krupnije", "Relaxed", "masivnije patike"]
+          ["delujete krupnije", "Regular", "masivnije patike"]
         ]
       }
     },
     {
-      "h": "Kad Relaxed stoji dobro, a kad ne",
+      "h": "Kad Regular stoji dobro, a kad ne",
       "p": [
-        "Širok kroj na mršavom čoveku izgleda namerno samo ako pojas stoji gde treba. Kad se pojas pod kaišem nabere, odmah se vidi da je broj veliki. Zato uzmite svoj broj, nikako veći „da bude šire“. Širinu daje [Relaxed kroj](/relaxed-farmerke), a ne broj."
+        "Širok kroj na mršavom čoveku izgleda namerno samo ako pojas stoji gde treba. Kad se pojas pod kaišem nabere, odmah se vidi da je broj veliki. Zato uzmite svoj broj, nikako veći „da bude šire“. Širinu daje [Regular kroj](/relaxed-farmerke), a ne broj."
       ],
       "list": [
         "Pojas leži ravno i bez kaiša.",

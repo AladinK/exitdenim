@@ -3,8 +3,8 @@
   "section": "stil",
   "q": "Kakve farmerke nositi uz duks?",
   "title": "Kakve farmerke nositi uz duks: kroj i boja",
-  "description": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke. Debeo duks traži širu nogavicu, a tanak ide i uz Regular Slim. Najlakši spoj: siv duks i tamnoplave.",
-  "answer": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega.",
+  "description": "Uz duks nosite Regular ili Regular Slim farmerke. Debeo duks traži širu nogavicu, a tanak ide i uz Regular Slim. Najlakši spoj: siv duks i tamnoplave.",
+  "answer": "Uz duks nosite Regular ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega.",
   "key": [
     "Siv duks ide uz svaku boju teksasa",
     "Kapuljača ispod sakoa ili kaputa mora da bude tanka",
@@ -12,8 +12,8 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular-slim", "regular", "relaxed", "cargo"],
-    "focus": "relaxed",
+    "show": ["regular-slim", "regular", "cargo"],
+    "focus": "regular",
     "note": "Što je duks kraći i ravniji, nogavica može da bude šira."
   },
   "blocks": [
@@ -25,9 +25,9 @@
       "table": {
         "head": ["Duks", "Farmerke", "Zašto"],
         "rows": [
-          ["Tanak, bez kapuljače", "Regular Slim, ravne", "uredno, može i na posao"],
-          ["Debeo, sa kapuljačom", "Relaxed, ravne", "noge ne izgledaju tanke"],
-          ["Kratak i širok", "Relaxed, cargo", "pojas se vidi, širina ima meru"],
+          ["Tanak, bez kapuljače", "Regular Slim", "uredno, može i na posao"],
+          ["Debeo, sa kapuljačom", "Regular", "noge ne izgledaju tanke"],
+          ["Kratak i širok", "Regular, cargo", "pojas se vidi, širina ima meru"],
           ["Na rajsferšlus", "Regular Slim, Bootcut", "otkopčan pravi dve uspravne linije"]
         ]
       }
@@ -72,7 +72,7 @@
     },
     {
       "q": "Koje patike nositi uz duks i farmerke?",
-      "a": "Bele ili sive kožne uz Regular Slim, krupnije uz Relaxed. Ako je duks u jakoj boji, patike neka budu neutralne. Jedan upadljiv komad je dovoljan."
+      "a": "Bele ili sive kožne uz Regular Slim, krupnije uz Regular. Ako je duks u jakoj boji, patike neka budu neutralne. Jedan upadljiv komad je dovoljan."
     }
   ],
   "related": [
@@ -84,7 +84,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/regular-slim-farmerke",

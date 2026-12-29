@@ -35,8 +35,6 @@ function NotFoundComponent() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/katalog" className="btn-primary">Pogledajte sve modele</Link>
           <Link to="/jeans" className="btn-outline">Farmerke</Link>
-          <Link to="/chino" className="btn-outline">Chino</Link>
-          <Link to="/cargo" className="btn-outline">Cargo</Link>
         </div>
         <p className="mt-8 text-sm text-muted-foreground">
           Pomoć oko modela ili broja:{" "}
@@ -94,18 +92,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#FAF9F6" },
       { name: "format-detection", content: "telephone=no" },
-      { title: "EXIT Denim — muške farmerke, čino i kargo pantalone" },
-      { name: "description", content: "Premijum muške farmerke, čino i kargo pantalone. Plaćanje pouzećem, dostava širom Srbije." },
-      { property: "og:title", content: "EXIT Denim — muške farmerke, čino i kargo pantalone" },
-      { property: "og:description", content: "Premijum muške farmerke, čino i kargo pantalone. Plaćanje pouzećem, dostava širom Srbije." },
+      { title: "EXIT Denim — domaće muške farmerke" },
+      { name: "description", content: "Muške farmerke iz Novog Pazara. Plaćanje pouzećem, besplatna dostava širom Srbije." },
+      { property: "og:title", content: "EXIT Denim — domaće muške farmerke" },
+      { property: "og:description", content: "Muške farmerke iz Novog Pazara. Plaćanje pouzećem, besplatna dostava širom Srbije." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "EXIT Denim" },
       { property: "og:locale", content: "sr_RS" },
       { property: "og:image", content: SHARE_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE },
-      { name: "twitter:title", content: "EXIT Denim — muške farmerke, čino i kargo pantalone" },
-      { name: "twitter:description", content: "Premijum muške farmerke, čino i kargo pantalone. Plaćanje pouzećem, dostava širom Srbije." },
+      { name: "twitter:title", content: "EXIT Denim — domaće muške farmerke" },
+      { name: "twitter:description", content: "Muške farmerke iz Novog Pazara. Plaćanje pouzećem, besplatna dostava širom Srbije." },
       { name: "google-site-verification", content: "DCaQQtJo89Yh-fBlqH3zmXiNmuE9PQyNuRxoXLYY_DA" },
     ],
     links: [

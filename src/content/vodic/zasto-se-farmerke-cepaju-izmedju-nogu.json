@@ -62,7 +62,7 @@
         "Sajt Heddels preporučuje komotniji kroj i redovno pranje, a brend Nudie Jeans upozorava da se farmerke ne nose prenisko na kukovima."
       ],
       "list": [
-        "Birajte [Regular Slim ili Relaxed](/farmerke-za-jace-butine) ako vam butine popune uže nogavice.",
+        "Birajte [Regular Slim ili Regular](/farmerke-za-jace-butine) ako vam butine popune uže nogavice.",
         "U kabini napravite dug korak. Ako se tkanina zategne kao struna, tražite drugi par.",
         "Perite ih kad se isprljaju. Znoj i prašina ubrzavaju habanje.",
         "Smenjujte dva para, da nijedan ne trpi svaki dan.",
@@ -105,7 +105,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/moj-kroj",

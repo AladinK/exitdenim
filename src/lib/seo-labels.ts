@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 // Shared Serbian search-friendly labels for products, used in titles, descriptions, alt text and internal links.
 type P = { category?: string | null; fit?: string | null; name?: string | null; color?: string | null };
 
@@ -28,7 +29,7 @@ export function categoryLink(p: P) {
 
 export function productAlt(p: P, extra?: string) {
   const kind = productKind(p);
-  const fit = p.fit && p.fit !== "Cargo" ? `, ${p.fit} kroj` : "";
+  const fit = p.fit && p.fit !== "Cargo" ? `, ${fitName(p.fit)} kroj` : "";
   const color = p.color ? `, ${String(p.color).toLowerCase()}` : "";
   return `${p.name} — ${kind}${fit}${color}${extra ? ` — ${extra}` : ""}`;
 }

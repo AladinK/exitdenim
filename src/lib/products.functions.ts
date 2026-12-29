@@ -1,3 +1,4 @@
+import { withClearPhoto } from "@/lib/fit-names";
 import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
@@ -82,7 +83,7 @@ async function readCatalog(): Promise<ProductWithStock[]> {
   if (products.error) throw new Error(products.error.message);
   if (availability.error) throw new Error(availability.error.message);
 
-  const list = products.data ?? [];
+  const list = (products.data ?? []).map(withClearPhoto);
   const stock = stockByProduct(availability.data);
 
   // Galerija u katalogu ostaje kakva je u bazi (kartica proizvoda koristi samo glavnu
@@ -110,8 +111,8 @@ async function readProduct(slug: string): Promise<ProductWithStock | null> {
   ]);
   if (found.error) throw new Error(found.error.message);
   if (availability.error) throw new Error(availability.error.message);
-  const product = found.data;
-  if (!product) return null;
+  if (!found.data) return null;
+  const product = withClearPhoto(found.data);
 
   const stock: Record<string, number> = {};
   for (const row of availability.data ?? []) {

@@ -51,12 +51,8 @@ export type HomeQuestion = { q: string; a: string; link?: { to: string; label: s
 /** Homepage questions, in „ti“ like the rest of the homepage (22. 12. 2026). */
 export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
   const jeans = minPrice(products, "jeans");
-  const chino = minPrice(products, "chino");
-  const cargo = minPrice(products, "cargo");
   const prices = [
     jeans && `farmerke od ${din(jeans)}`,
-    chino && `chino pantalone od ${din(chino)}`,
-    cargo && `džeparke (cargo) od ${din(cargo)}`,
   ].filter(Boolean);
   const monthly = MANUFACTURING.averageMonthlyJeans.toLocaleString("sr-RS");
   const questions: HomeQuestion[] = [
@@ -75,7 +71,7 @@ export function homeQuestions(products: CatalogItem[]): HomeQuestion[] {
   questions.push(
     {
       q: "Kako da izaberem kroj muških farmerki?",
-      a: "Slim je uzak celom dužinom i prati liniju noge. Regular Slim ima više mesta u butini i sužava se ka dnu. Relaxed je širok i opušten, Bootcut se blago širi od kolena, a Cropped ima skraćenu nogavicu.",
+      a: "Slim je uzak celom dužinom i prati liniju noge. Regular Slim ima više mesta u butini i sužava se ka dnu. Regular je opušteniji i širi, ravan do dna, Bootcut se blago širi od kolena, a Cropped ima skraćenu nogavicu.",
       link: { to: "/vodic-za-farmerke", label: "Vodič za kroj i veličinu" },
     },
     {

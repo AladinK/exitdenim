@@ -83,7 +83,7 @@
     {
       "h": "Šta da uzmete kod nas",
       "p": [
-        "Flare nemamo u prodaji. Najbliži mu je Bootcut, koji ima isti oblik, samo blaži. Ako čizme ne nosite ili tražite prostor celom nogom, pogledajte i Relaxed: ravan je do dna i lakše podnosi grešku u dužini. Oba kroja su dovoljno mirna i za posao, a naći ćete ih na strani [široke farmerke](/wide-flare)."
+        "Flare nemamo u prodaji. Najbliži mu je Bootcut, koji ima isti oblik, samo blaži. Ako čizme ne nosite ili tražite prostor celom nogom, pogledajte i Regular: ravan je do dna i lakše podnosi grešku u dužini. Oba kroja su dovoljno mirna i za posao, a naći ćete ih na strani [široke farmerke](/wide-flare)."
       ]
     }
   ],
@@ -114,7 +114,7 @@
   "links": [
     {
       "to": "/wide-flare",
-      "label": "Široke farmerke, relaxed i bootcut"
+      "label": "Široke farmerke, regular i bootcut"
     }
   ],
   "models": "/wide-flare",

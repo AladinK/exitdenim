@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Koji kroj je najbolji za muškarce sa stomakom?",
   "title": "Farmerke za muškarce sa stomakom: koji kroj",
-  "description": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut, sa pojasom koji ne seče dok sedite. Vrlo uske nogavice izbegavajte.",
-  "answer": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete.",
+  "description": "Muškarcima sa stomakom najbolje stoje Regular Slim, Regular i Bootcut, sa pojasom koji ne seče dok sedite. Vrlo uske nogavice izbegavajte.",
+  "answer": "Muškarcima sa stomakom najbolje stoje Regular Slim, Regular i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete.",
   "key": [
     "Probajte ih sedeći, ne samo ispred ogledala.",
     "Vrlo nizak struk gura stomak preko pojasa.",
@@ -41,7 +41,7 @@
         "head": ["Noge", "Kroj", "Zašto"],
         "rows": [
           ["Tanje", "Regular Slim", "nema viška tkanine oko lista"],
-          ["Jače", "Relaxed", "butina i sedište imaju mesta"],
+          ["Jače", "Regular", "butina i sedište imaju mesta"],
           ["Srednje, uz čizme", "Bootcut", "šire dno drži ravnotežu sa ramenima i stomakom"]
         ]
       }
@@ -60,7 +60,7 @@
       "h": "Zašto veći broj nije uvek odgovor",
       "p": [
         "Kad pojas steže, prvo probajte broj više. To je u redu dok sedište i nogavice i dalje stoje kako treba. Kod dva broja više često pojas konačno prija, ali na zadnjici i butinama visi tkanina.",
-        "Tada se vratite broj niže i probajte Relaxed. Druga mogućnost je da zadržite veći broj, a krojač suzi samo nogavice. To je jednostavnija prepravka od diranja pojasa i sedišta."
+        "Tada se vratite broj niže i probajte Regular. Druga mogućnost je da zadržite veći broj, a krojač suzi samo nogavice. To je jednostavnija prepravka od diranja pojasa i sedišta."
       ]
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/moj-kroj",

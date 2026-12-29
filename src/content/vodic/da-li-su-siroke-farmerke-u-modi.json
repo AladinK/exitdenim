@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Da li su široke farmerke u modi?",
   "title": "Da li su široke farmerke u modi (zima 2026/27)",
-  "description": "Široke muške farmerke su u modi i krajem 2026, ali umerenije: ravna i komotna nogavica potiskuje preterano široku. Za svaki dan su to Relaxed i Bootcut.",
-  "answer": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Relaxed ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par.",
+  "description": "Široke muške farmerke su u modi i krajem 2026, ali umerenije: ravna i komotna nogavica potiskuje preterano široku. Za svaki dan su to Regular i Bootcut.",
+  "answer": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Regular ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par.",
   "key": [
     "Ravna i komotna nogavica je sredina koja najduže traje.",
     "Uži krojevi se vraćaju na piste, pa ne kupujte krajnosti.",
@@ -12,9 +12,9 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular", "relaxed", "bootcut", "flare"],
-    "focus": "relaxed",
-    "note": "Relaxed je umerena sredina, Flare najupadljiviji."
+    "show": ["regular", "bootcut", "flare"],
+    "focus": "regular",
+    "note": "Regular je umerena sredina, Flare najupadljiviji."
   },
   "blocks": [
     {
@@ -30,8 +30,7 @@
       "table": {
         "head": ["Kroj", "Utisak", "Za koga"],
         "rows": [
-          ["Ravna nogavica", "uredno, neupadljivo", "posao i svaki dan"],
-          ["Relaxed", "opušteno", "ko ne voli da ga išta steže"],
+          ["Regular, ravna nogavica", "uredno i opušteno", "posao i svaki dan"],
           ["Bootcut", "dno prati čizmu", "čizme i deblji đon"],
           ["Vrlo širok, vrećast", "modni iskaz", "drugi ili treći par"]
         ]
@@ -59,7 +58,7 @@
     {
       "h": "Greška koja kvari širok kroj",
       "p": [
-        "Najčešće je to veći broj umesto šireg kroja. Dobijete spušten struk i višak na zadnjici, a nogavica nema pravu liniju. Druga greška je širok gornji deo uz široke farmerke, pa se oblik tela potpuno izgubi. Uzmite svoj broj u [Relaxed kroju](/relaxed-farmerke). Kako da složite ostatak, piše u tekstu [kako nositi široke farmerke](/vodic-za-farmerke/kako-nositi-siroke-farmerke)."
+        "Najčešće je to veći broj umesto šireg kroja. Dobijete spušten struk i višak na zadnjici, a nogavica nema pravu liniju. Druga greška je širok gornji deo uz široke farmerke, pa se oblik tela potpuno izgubi. Uzmite svoj broj u [Regular kroju](/relaxed-farmerke). Kako da složite ostatak, piše u tekstu [kako nositi široke farmerke](/vodic-za-farmerke/kako-nositi-siroke-farmerke)."
       ]
     }
   ],
@@ -86,7 +85,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     }
   ],
   "models": "/wide-flare",

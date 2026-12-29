@@ -4,7 +4,7 @@
   "q": "Šta je Regular, odnosno ravan kroj?",
   "title": "Regular fit: šta je ravan kroj farmerki",
   "description": "Regular je kroj sa ravnom nogavicom: od kolena do dna širina je približno ista. Ima mesta u butini i sedištu, a ne ocrtava list.",
-  "answer": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“ i nalaze se u grupi Relaxed.",
+  "answer": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“.",
   "key": [
     "Na engleskom ćete videti nazive regular, straight i straight leg",
     "Ravna nogavica pokriva list i kad je on razvijen",
@@ -81,7 +81,7 @@
   "faq": [
     {
       "q": "Da li je Levi's 501 regular kroj?",
-      "a": "501 ima ravnu nogavicu i ide u klasične prave krojeve. Od EXIT modela najbliža mu je, po opisu kroja, ravna nogavica iz grupe Relaxed. Broj struka ostaje isti: W34 je kod nas 34."
+      "a": "501 ima ravnu nogavicu i ide u klasične prave krojeve. Od EXIT modela najbliža mu je, po opisu kroja, kroj Regular. Broj struka ostaje isti: W34 je kod nas 34."
     },
     {
       "q": "Da li ravan kroj čini noge širim?",
@@ -97,7 +97,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed i ravna nogavica"
+      "label": "Regular farmerke"
     },
     {
       "to": "/exit-ili-levis",

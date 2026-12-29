@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, LogOut, ShoppingBag, Shield, User as UserIcon, Package, ArrowUpRight, Truck, Sparkles } from "lucide-react";
@@ -19,8 +20,8 @@ const NAV = [
   { to: "/katalog", label: "Svi modeli" },
   { to: "/jeans", label: "Farmerke" },
   { to: "/wide-flare", label: "Široke farmerke" },
-  { to: "/chino", label: "Chino pantalone" },
-  { to: "/cargo", label: "Džeparke" },
+  { to: "/crne-farmerke", label: "Crne farmerke" },
+  { to: "/farmerke-za-jace-butine", label: "Za jače butine" },
 ] as const;
 const INFO = [
   { to: "/vodic-za-farmerke", label: "Vodič za farmerke" },
@@ -31,8 +32,8 @@ const INFO = [
   { to: "/postani-partner", label: "Veleprodaja" },
 ] as const;
 const FITS = [
-  ["Slim", "Uži kroj"], ["Regular Slim", "Ravan, blago uži"], ["Relaxed", "Opušten kroj"],
-  ["Bootcut", "Blago proširene nogavice"], ["Flare", "Široke nogavice"], ["Cargo", "Džeparke"], ["Cropped", "Kraće nogavice"],
+  ["Regular Slim", "Sužen ka dnu"], ["Relaxed", "Opušteniji, ravan"],
+  ["Bootcut", "Blago proširene nogavice"], ["Cropped", "Kraće nogavice"], ["Slim", "Uži kroj"],
 ] as const;
 
 export function Navbar() {
@@ -87,7 +88,7 @@ export function Navbar() {
               </nav>
               <details className="exit-menu-fits">
                 <summary>Izaberite kroj</summary>
-                <div>{FITS.map(([fit, label]) => <Link key={fit} to="/katalog" search={{ fit }} onClick={() => closeMenu(fit)}>{label}<span>{fit}</span></Link>)}</div>
+                <div>{FITS.map(([fit, label]) => <Link key={fit} to="/katalog" search={{ fit }} onClick={() => closeMenu(fit)}>{label}<span>{fitName(fit)}</span></Link>)}</div>
               </details>
               <nav aria-label="Pomoć i EXIT" className="exit-menu-secondary">
                 {INFO.map((n) => <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : undefined} onClick={() => closeMenu(n.label)}>{n.label}</Link>)}

@@ -4,7 +4,7 @@
   "q": "Da li su farmerke dobre za leto?",
   "title": "Farmerke za leto: koje nositi kad je vruće",
   "description": "Farmerke mogu i leti ako je teksas lakši, kroj širi, a boja svetlija. Iznad 30 °C prijatniji su chino ili tanji teksas od 8–10 oz.",
-  "answer": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Relaxed i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino.",
+  "answer": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Regular i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino.",
   "key": [
     "Komotna nogavica rashlađuje dok hodate",
     "Crni teksas na suncu brzo postane vreo",
@@ -46,7 +46,7 @@
         "head": ["Vreme", "Šta obući", "Napomena"],
         "rows": [
           ["do 25 °C", "uobičajene farmerke oko 12 oz", "uz majicu, bez problema ceo dan"],
-          ["25–30 °C", "komotniji kroj, svetlija plava ili siva", "Relaxed ili Cropped"],
+          ["25–30 °C", "komotniji kroj, svetlija plava ili siva", "Regular ili Cropped"],
           ["preko 30 °C", "teksas 8–10 oz ili chino", "teške farmerke ostavite za veče"],
           [
             "letnje veče",
@@ -102,7 +102,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/chino",

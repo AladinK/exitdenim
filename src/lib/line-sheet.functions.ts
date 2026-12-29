@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
@@ -72,7 +73,7 @@ export const generateLineSheet = createServerFn({ method: "POST" })
     page.drawText(product.color, { x: 310, y: 678, size: 12, font: reg, color: olive });
 
     const specs: [string, string][] = [
-      ["FIT", product.fit],
+      ["FIT", fitName(product.fit)],
       ["TKANINA", product.fabric],
       ["TEZINA", product.weight],
       ["VELICINE", product.sizes.join(", ")],

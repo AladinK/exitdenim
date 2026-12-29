@@ -4,7 +4,7 @@
   "q": "Koji kroj da izaberem za posao?",
   "title": "Farmerke za posao: koji kroj i boju izabrati",
   "description": "Za posao izaberite tamnoplave ili crne farmerke u Regular Slim kroju, bez oštećenja i posvetljenja. Gde farmerke ne prolaze, uzmite chino.",
-  "answer": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Relaxed.",
+  "answer": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Regular.",
   "key": [
     "Boja i čistoća tkanine presuđuju pre kroja.",
     "Porub na cipeli, bez gomile nabora.",
@@ -49,8 +49,8 @@
         "rows": [
           ["Kancelarija", "Regular Slim ili chino", "tamnoplava ili crna"],
           ["Sastanci sa klijentima", "chino ili tamne farmerke uz sako", "tamnoplava, crna"],
-          ["Prodaja, lokal", "Regular Slim ili Relaxed", "crna"],
-          ["Teren i vožnja", "Relaxed", "tamnoplava"],
+          ["Prodaja, lokal", "Regular Slim ili Regular", "crna"],
+          ["Teren i vožnja", "Regular", "tamnoplava"],
           ["Magacin, montaža", "cargo", "tamnija, manje se vidi prljavština"]
         ]
       }

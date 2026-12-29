@@ -26,7 +26,7 @@
         "rows": [
           ["Slim", "na početak obuće", "bez nabora ili jedva vidljiv"],
           ["Regular Slim", "na jezik patike", "jedan blag"],
-          ["Relaxed, ravna", "preko vrha obuće", "jedan, mekši"],
+          ["Regular, ravna", "preko vrha obuće", "jedan, mekši"],
           ["Bootcut", "preko dela pete, ne do poda", "skoro ravna linija"],
           ["Cropped", "iznad članka", "nema ga"]
         ]
@@ -84,7 +84,7 @@
     },
     {
       "to": "/wide-flare",
-      "label": "Široke farmerke, relaxed i bootcut"
+      "label": "Široke farmerke, regular i bootcut"
     }
   ],
   "models": "/cropped-farmerke",

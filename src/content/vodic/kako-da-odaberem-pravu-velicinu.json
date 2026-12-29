@@ -23,7 +23,7 @@
       },
       {
         "t": "Izaberite kroj",
-        "d": "Jače butine traže Regular Slim ili Relaxed"
+        "d": "Jače butine traže Regular Slim ili Regular"
       },
       {
         "t": "Probajte i sednite",
@@ -114,7 +114,7 @@
     },
     {
       "q": "Da li kalkulator radi i za chino i cargo?",
-      "a": "Radi, na strani modela dobijate broj i za njih. Predlog kroja postoji samo za farmerke, jer se tu bira između Slim, Regular Slim, Relaxed, Bootcut i Cropped."
+      "a": "Radi, na strani modela dobijate broj i za njih. Predlog kroja postoji samo za farmerke, jer se tu bira između Slim, Regular Slim, Regular, Bootcut i Cropped."
     },
     {
       "q": "Zašto mi je kalkulator na dva modela predložio različit broj?",

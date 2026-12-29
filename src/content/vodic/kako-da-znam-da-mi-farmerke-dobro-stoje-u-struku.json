@@ -41,7 +41,7 @@
           [
             "Zjapi samo pozadi, butine tesne",
             "uzak kroj za vaše butine",
-            "isti broj, Regular Slim ili Relaxed"
+            "isti broj, Regular Slim ili Regular"
           ],
           ["Pojas klizi ispod stomaka", "nizak struk", "kroj sa višim strukom"]
         ]
@@ -88,7 +88,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     }
   ],
   "models": "/regular-slim-farmerke",

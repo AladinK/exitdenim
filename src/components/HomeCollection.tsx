@@ -19,14 +19,14 @@ export function HomeCollection({ goal = null, onClearGoal }: { goal?: BundleGoal
   const { data: catalogState } = useSuspenseQuery(catalogStateQuery());
   const catalogDown = catalogState === "down" && products.length === 0;
   const [shade, setShade] = useState<string | null>(null);
-  // Samo najskuplji dostupni modeli po punoj ceni (vlasnik, 29. 12. 2026).
+  // Samo farmerke po punoj ceni; cargo i chino su po strani (vlasnik, 29. 12. 2026).
   const picks = homePicks(products);
   const shades = SHADES.map((s) => ({
     ...s,
     count: picks.filter((p) => shadeOf(p.color)?.key === s.key).length,
   })).filter((s) => s.count > 0);
   const chosen = shades.find((s) => s.key === shade) ?? null;
-  const visible = picks.filter((p) => !chosen || shadeOf(p.color)?.key === chosen.key).slice(0, 8);
+  const visible = picks.filter((p) => !chosen || shadeOf(p.color)?.key === chosen.key);
   return (
     <section id="modeli" className="exit-collection px-4 md:px-8 py-9 md:py-14" aria-labelledby="models-heading">
       <div className="flex items-end justify-between gap-4">

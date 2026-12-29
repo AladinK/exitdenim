@@ -33,7 +33,7 @@
           [
             "Crte koje se šire od međunožja",
             "tesno u butini i preponama",
-            "Regular Slim ili Relaxed"
+            "Regular Slim ili Regular"
           ],
           ["Uspravni, mekani nabori", "ima viška tkanine", "manji broj, ako struk dozvoljava"],
           [
@@ -54,7 +54,7 @@
     {
       "h": "Ravna ili punija građa",
       "p": [
-        "Kod ravnije zadnjice veći broj samo doda praznu tkaninu. Držite se svog struka i birajte Regular Slim, koji ima dovoljno mesta, a ne visi. Kod punije zadnjice i jačih butina Slim se zategne preko sedišta i pojas onda zjapi pozadi. Tu su Relaxed i Bootcut mirniji izbor."
+        "Kod ravnije zadnjice veći broj samo doda praznu tkaninu. Držite se svog struka i birajte Regular Slim, koji ima dovoljno mesta, a ne visi. Kod punije zadnjice i jačih butina Slim se zategne preko sedišta i pojas onda zjapi pozadi. Tu su Regular i Bootcut mirniji izbor."
       ]
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "to": "/wide-flare",
-      "label": "Široke farmerke, relaxed i bootcut"
+      "label": "Široke farmerke, regular i bootcut"
     }
   ],
   "models": "/wide-flare",

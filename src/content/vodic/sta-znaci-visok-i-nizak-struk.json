@@ -71,7 +71,7 @@
     {
       "h": "Zašto pojas beži kad čučnete",
       "p": [
-        "Kad se savijete, zadnji deo tela traži više tkanine. Ako je sedište plitko, pojas mora da se spusti. Zatezanje kaiša tu ne pomaže mnogo, jer problem nije u obimu. Pomaže dublje sedište i više mesta pozadi, pa oni koji rade u čučnju ili dugo voze lakše nose [Relaxed](/relaxed-farmerke) nego vrlo uzak kroj.",
+        "Kad se savijete, zadnji deo tela traži više tkanine. Ako je sedište plitko, pojas mora da se spusti. Zatezanje kaiša tu ne pomaže mnogo, jer problem nije u obimu. Pomaže dublje sedište i više mesta pozadi, pa oni koji rade u čučnju ili dugo voze lakše nose [Regular](/relaxed-farmerke) nego vrlo uzak kroj.",
         "Visinu struka gledajte i na fotografiji modela: gde je dugme u odnosu na pupak. Ako niste sigurni za naš model, pitajte nas na WhatsApp pre porudžbine, brže je od zamene."
       ]
     }
@@ -95,7 +95,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/jeans",

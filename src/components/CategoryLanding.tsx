@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
+import { JeansBrowser } from "@/components/JeansBrowser";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { LANDING_PAGES, landingHasModels, landingItems, type LandingPage } from "@/lib/landing-pages";
@@ -86,6 +87,8 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
       <section className="container-x pb-16" aria-label="Modeli">
         {catalogDown ? (
           <CatalogUnavailable />
+        ) : page.path === "/jeans" && items.length ? (
+          <JeansBrowser items={items} />
         ) : items.length ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8 md:gap-y-12">
             {items.map((p, i) => <ProductCard key={p.id} product={p} first={i} />)}

@@ -97,7 +97,7 @@ const FIT_WHY: Record<string, string> = {
   Cropped: "najbolja dužina za vašu visinu",
   Slim: "prati liniju noge",
   "Regular Slim": "više mesta u butini, sužava se ka dnu",
-  Relaxed: "opušten kroz butinu i nogavicu",
+  Relaxed: "opušteniji i širi od Regular Slim, ravan do dna",
   Bootcut: "blago se širi od kolena",
   Flare: "izraženo širenje od kolena",
 };

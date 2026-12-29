@@ -7,6 +7,7 @@
 // Levi's podaci su prepisani sa javne stranice prodavnice na dan LEVIS_CHECKED; kad se menjaju,
 // menja se samo ovaj fajl i datum. EXIT cene nikad ne pišemo ovde: dolaze iz živog kataloga.
 
+import { fitName } from "@/lib/fit-names";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { BUNDLE_OFFERS, bundleSentence } from "@/lib/bundle-pricing";
 import { din, minPrice, soldOut } from "@/lib/home-content";
@@ -76,7 +77,7 @@ export const FIT_MAP: { levis: string[]; exit: string; to: string; why: string }
   },
   {
     levis: ["501 Original", "505 Regular", "514 Straight", "555 Relaxed Straight"],
-    exit: "Relaxed (ravna nogavica)",
+    exit: "Regular (ravna nogavica)",
     to: "/relaxed-farmerke",
     why: "Komotniji kroj sa ravnom nogavicom od butine do dna.",
   },
@@ -161,7 +162,7 @@ export function comparisonRows(products: Item[]): ComparisonRow[] {
     },
     {
       label: "Izbor krojeva",
-      exit: exitFits(products).join(", ") || "Pogledajte u katalogu",
+      exit: exitFits(products).map(fitName).join(", ") || "Pogledajte u katalogu",
       levis: "Veći izbor: 501, 502, 505, 511, 512, 514, 555, 568 i drugi",
     },
     {
@@ -198,7 +199,7 @@ export function comparisonQuestions(products: Item[]): Question[] {
     },
     {
       q: "Nosim Levi's W35, W37 ili W39. Koji EXIT broj da uzmem?",
-      a: "Te brojeve ne šijemo. Za Slim i Regular Slim uzmite prvi veći broj: za W35 36, za W37 38, za W39 40. Za Relaxed i Bootcut, koji su komotniji, možete uzeti i prvi manji broj. Ako ne pogodite, veličinu menjamo o našem trošku.",
+      a: "Te brojeve ne šijemo. Za Slim i Regular Slim uzmite prvi veći broj: za W35 36, za W37 38, za W39 40. Za Regular i Bootcut, koji su komotniji, možete uzeti i prvi manji broj. Ako ne pogodite, veličinu menjamo o našem trošku.",
     },
     {
       q: "Koliko koštaju Levi's farmerke u Srbiji?",

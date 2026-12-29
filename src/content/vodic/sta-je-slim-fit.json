@@ -33,7 +33,7 @@
         "rows": [
           ["Uža građa, volite pripijeniju nogavicu", "dobar izbor", "Slim"],
           ["Prosečna građa, ceo dan na nogama", "moguć", "Regular Slim"],
-          ["Jače butine", "obično tesan", "Regular Slim ili Relaxed"],
+          ["Jače butine", "obično tesan", "Regular Slim ili Regular"],
           ["Čizme ispod nogavice", "dno je usko", "Bootcut"]
         ]
       }
@@ -70,7 +70,7 @@
     },
     {
       "q": "Koje patike idu uz Slim farmerke?",
-      "a": "Niski modeli sa tanjim đonom, jer je dno nogavice usko i leže na jezik patike. Vrlo krupne patike uz usko dno izgledaju još veće. Ako baš njih nosite, prirodnije će stajati Regular Slim ili Relaxed."
+      "a": "Niski modeli sa tanjim đonom, jer je dno nogavice usko i leže na jezik patike. Vrlo krupne patike uz usko dno izgledaju još veće. Ako baš njih nosite, prirodnije će stajati Regular Slim ili Regular."
     }
   ],
   "related": [

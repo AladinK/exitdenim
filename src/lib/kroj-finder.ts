@@ -42,7 +42,7 @@ export function saveBody(body: Body): void {
 const WHY: Record<string, string> = {
   Cropped: "kraća nogavica: ispod 185 cm najbolja dužina",
   "Regular Slim": "više mesta u butini, sužava se ka dnu",
-  Relaxed: "ravna nogavica, najviše mesta u butini",
+  Relaxed: "opušteniji i širi od Regular Slim, ravan do dna",
   Slim: "prati liniju noge",
   Bootcut: "uži do kolena, pa se blago širi",
   Flare: "izraženo se širi od kolena",

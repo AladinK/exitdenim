@@ -1,3 +1,6 @@
+import { FitPicker } from "@/components/FitPicker";
+import { SHADES, shadeOf } from "@/lib/shades";
+import { fitName } from "@/lib/fit-names";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -6,7 +9,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { keep, recall } from "@/lib/catalog-memory";
-import { fullPriceFirst, isFullPrice } from "@/lib/merchandising";
+import { featured, jeansFirst, isFullPrice } from "@/lib/merchandising";
 import { matchesQuery } from "@/lib/search";
 import { type ProductWithStock } from "@/lib/products.functions";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
@@ -48,16 +51,16 @@ type Cat = "all" | "jeans" | "chino" | "cargo" | "promo";
 type FitFilter = "all" | "Slim" | "Regular Slim" | "Relaxed" | "Bootcut" | "Flare" | "Cargo" | "Cropped";
 type SortKey = "featured" | "bestsellers" | "price-asc" | "price-desc" | "name";
 
-type Choice = { cat: Cat; fit: FitFilter; wide: boolean; sizes: string[]; query: string; inStock: boolean; sort: SortKey };
+type Choice = { cat: Cat; fit: FitFilter; wide: boolean; sizes: string[]; shades: string[]; query: string; inStock: boolean; sort: SortKey };
 
 const CATS: { key: Cat; label: string }[] = [
   { key: "all", label: "Sve" },
   { key: "jeans", label: "Farmerke" },
+  { key: "promo", label: "Promotivne cene" },
   { key: "chino", label: "Chino" },
   { key: "cargo", label: "Cargo" },
-  { key: "promo", label: "Promotivne cene" },
 ];
-const FITS: FitFilter[] = ["all", "Slim", "Regular Slim", "Relaxed", "Bootcut", "Flare", "Cargo", "Cropped"];
+const FITS: FitFilter[] = ["all", "Regular Slim", "Relaxed", "Bootcut", "Cropped", "Slim", "Flare", "Cargo"];
 const SIZES = ["31", "32", "33", "34", "36", "38", "40"];
 
 function Katalog() {
@@ -97,6 +100,7 @@ function Katalog() {
     setWide(search.group === "wide");
   }, [link]); // eslint-disable-line
   const [sizes, setSizes] = useState<string[]>(before?.sizes ?? []);
+  const [shades, setShades] = useState<string[]>(before?.shades ?? []);
   const [query, setQuery] = useState(before?.query ?? search.q ?? "");
   const seenQuery = useRef(search.q);
   useEffect(() => {
@@ -107,8 +111,8 @@ function Katalog() {
   const [inStock, setInStock] = useState(before?.inStock ?? false);
   const [sort, setSort] = useState<SortKey>(before?.sort ?? "featured");
   useEffect(() => {
-    keep({ cat, fit, wide, sizes, query, inStock, sort } satisfies Choice);
-  }, [cat, fit, wide, sizes, query, inStock, sort]);
+    keep({ cat, fit, wide, sizes, shades, query, inStock, sort } satisfies Choice);
+  }, [cat, fit, wide, sizes, shades, query, inStock, sort]);
   const [drawer, setDrawer] = useState(false);
   const { shown: drawerShown, closing: drawerClosing } = useLeave(drawer);
   const closeDrawer = () => setDrawer(false);
@@ -117,11 +121,64 @@ function Katalog() {
     if (user) fetchProfile({}).then((r) => setApproved(r.profile?.status === "approved"));
   }, [user]); // eslint-disable-line
 
+  // Chino i cargo nemaju krojeve farmerki, pa izbor kroja tu ne sme da ostavi praznu listu.
+  const pickCat = (key: Cat) => {
+    setCat(key);
+    if (key === "chino" || key === "cargo") {
+      setFit("all");
+      setWide(false);
+    }
+  };
+  // Drugi dodir na isti kroj vraća kategoriju u kojoj je kupac bio.
+  const beforeTile = useRef<Cat>("all");
+  const pickTile = (f: string | null) => {
+    setWide(false);
+    if (f) {
+      if (fit === "all") beforeTile.current = cat;
+      setFit(f as FitFilter);
+      setCat("jeans");
+    } else {
+      setFit("all");
+      setCat(beforeTile.current);
+    }
+  };
+
+  // Prozor sa filterima: fokus ulazi u njega i ostaje u njemu, Escape ga zatvara.
+  const drawerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!drawer) return;
+    const opener = document.activeElement as HTMLElement | null;
+    drawerRef.current?.querySelector<HTMLElement>("button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setDrawer(false);
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const all = drawerRef.current.querySelectorAll<HTMLElement>("button, input, select, a[href]");
+      const first = all[0];
+      const last = all[all.length - 1];
+      const inside = drawerRef.current.contains(document.activeElement);
+      if (e.shiftKey ? document.activeElement === first || !inside : document.activeElement === last || !inside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [drawer]);
+
+  const toggleShade = (s: string) =>
+    setShades((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+  const shadeChoices = SHADES.filter((s) => products.some((p) => shadeOf(p.color)?.key === s.key));
+  // „Samo na stanju“ ima smisla tek kad je neki model rasprodat.
+  const someSoldOut = products.some((p) => !Object.values(p.stock || {}).some((n) => n > 0));
+
   const toggleSize = (s: string) =>
     setSizes((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
 
   const clearAll = () => {
-    setCat("all"); setFit("all"); setWide(false); setSizes([]); setQuery(""); setInStock(false); setSort("featured");
+    setCat("all"); setFit("all"); setWide(false); setSizes([]); setShades([]); setQuery(""); setInStock(false); setSort("featured");
   };
 
   const filtered = useMemo(() => {
@@ -131,18 +188,19 @@ function Katalog() {
       if (fit !== "all" && p.fit !== fit) return false;
       if (wide && !WIDE_FITS.includes(p.fit as string)) return false;
       if (q && !matchesQuery(p, q)) return false;
+      if (shades.length && !shades.includes(shadeOf(p.color)?.key ?? "")) return false;
       if (sizes.length && !sizes.some((s) => (p.stock?.[s] ?? 0) > 0)) return false;
       if (inStock && !Object.values(p.stock || {}).some((n) => n > 0)) return false;
       return true;
     });
-    if (sort === "featured") list = fullPriceFirst(list);
+    if (sort === "featured") list = featured(list);
     // Najprodavaniji prvi (iz stvarnih porudžbina), ostali redom kao „Preporučeno“.
-    if (sort === "bestsellers") list = [...list].sort((a, b) => (a.bestseller || 99) - (b.bestseller || 99));
+    if (sort === "bestsellers") list = jeansFirst([...list].sort((a, b) => (a.bestseller || 99) - (b.bestseller || 99)));
     if (sort === "price-asc") list = [...list].sort((a, b) => Number(a.retail) - Number(b.retail));
     if (sort === "price-desc") list = [...list].sort((a, b) => Number(b.retail) - Number(a.retail));
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "sr"));
     return list;
-  }, [products, cat, fit, wide, sizes, query, inStock, sort]);
+  }, [products, cat, fit, wide, sizes, shades, query, inStock, sort]);
 
   // Kad filteri ništa ne nađu: četiri modela na stanju, umesto prazne strane.
   const suggestions = useMemo(
@@ -154,7 +212,7 @@ function Katalog() {
   );
 
   const activeCount =
-    (cat !== "all" ? 1 : 0) + (fit !== "all" ? 1 : 0) + (wide ? 1 : 0) + sizes.length + (query ? 1 : 0) + (inStock ? 1 : 0);
+    (cat !== "all" ? 1 : 0) + (fit !== "all" ? 1 : 0) + (wide ? 1 : 0) + sizes.length + shades.length + (query ? 1 : 0) + (inStock ? 1 : 0);
 
   const Sidebar = (
     <aside className="space-y-8">
@@ -180,7 +238,7 @@ function Katalog() {
             return (
               <li key={c.key}>
                 <button
-                  onClick={() => setCat(c.key)}
+                  onClick={() => pickCat(c.key)}
                   className={`w-full flex items-center justify-between min-h-11 text-sm transition-colors ${
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
@@ -211,7 +269,7 @@ function Katalog() {
                     : "bg-transparent text-muted-foreground border-border hover:border-foreground hover:text-foreground"
                 }`}
               >
-                {f === "all" ? "Svi" : f}
+                {f === "all" ? "Svi" : fitName(f)}
               </button>
             );
           })}
@@ -239,7 +297,23 @@ function Katalog() {
         </div>
       </FilterBlock>
 
-      <FilterBlock title="Dostupnost">
+      <FilterBlock title="Boja">
+        <ul className="grid grid-cols-2 gap-x-3">
+          {shadeChoices.map((s) => {
+            const active = shades.includes(s.key);
+            return (
+              <li key={s.key}>
+                <button onClick={() => toggleShade(s.key)} aria-pressed={active} className={`flex w-full items-center gap-2.5 min-h-11 text-left text-sm ${active ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                  <span aria-hidden="true" className={`h-6 w-6 shrink-0 rounded-full border ${active ? "ring-2 ring-primary ring-offset-2" : "border-border"}`} style={{ background: s.swatch }} />
+                  {s.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </FilterBlock>
+
+      {someSoldOut && <FilterBlock title="Dostupnost">
         <label className="flex items-center gap-2.5 text-sm cursor-pointer group">
           <span className="relative inline-flex items-center">
             <input
@@ -253,7 +327,7 @@ function Katalog() {
           </span>
           <span className="text-foreground/80 group-hover:text-foreground transition-colors">Samo na stanju</span>
         </label>
-      </FilterBlock>
+      </FilterBlock>}
 
       {activeCount > 0 && (
         <button onClick={clearAll} className="min-h-11 text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground">
@@ -268,11 +342,16 @@ function Katalog() {
       {/* Header — denim texture */}
       <section className="exit-category-heading container-x pt-8 pb-5">
         <h1 className="text-2xl">Svi modeli.</h1>
-        <p className="mt-3 text-sm max-w-xl text-muted-foreground">Farmerke, chino i cargo. Veličine 31–40. Plaćanje pouzećem, besplatna dostava po celoj Srbiji.</p>
+        <p className="mt-3 text-sm max-w-xl text-muted-foreground">Muške farmerke iz naše radionice u Novom Pazaru. Veličine 31–40. Plaćanje pouzećem, besplatna dostava po celoj Srbiji.</p>
         {approved && <p className="text-sm mt-2">Prijavljeni ste kao butik: vidite veleprodajne cene.</p>}
         <div className="flex flex-wrap gap-2 mt-4">
-          {cats.map((c) => <Button key={c.key} variant="fashion" className={`h-11 px-4 text-sm ${cat === c.key ? "bg-primary text-primary-foreground" : ""}`} aria-pressed={cat === c.key} onClick={() => setCat(c.key)}>{c.label}</Button>)}
+          {cats.map((c) => <Button key={c.key} variant="fashion" className={`h-11 px-4 text-sm ${cat === c.key ? "bg-primary text-primary-foreground" : ""}`} aria-pressed={cat === c.key} onClick={() => pickCat(c.key)}>{c.label}</Button>)}
         </div>
+        {(cat === "all" || cat === "jeans") && (
+          <div className="mt-5">
+            <FitPicker products={products} value={fit === "all" ? null : fit} onPick={pickTile} />
+          </div>
+        )}
       </section>
 
       {/* Toolbar — sticky */}
@@ -310,9 +389,10 @@ function Katalog() {
         {activeCount > 0 && (
           <div className="container-x pb-3 flex flex-wrap gap-1.5">
             {cat !== "all" && <Chip onRemove={() => setCat("all")}>{CATS.find((c) => c.key === cat)?.label}</Chip>}
-            {fit !== "all" && <Chip onRemove={() => setFit("all")}>{fit}</Chip>}
+            {fit !== "all" && <Chip onRemove={() => setFit("all")}>{fitName(fit)}</Chip>}
             {wide && <Chip onRemove={() => setWide(false)}>Široke nogavice</Chip>}
             {sizes.map((s) => <Chip key={s} onRemove={() => toggleSize(s)}>Veličina {s}</Chip>)}
+            {shades.map((k) => <Chip key={k} onRemove={() => toggleShade(k)}>{SHADES.find((s) => s.key === k)?.label}</Chip>)}
             {inStock && <Chip onRemove={() => setInStock(false)}>Na stanju</Chip>}
             {query && <Chip onRemove={() => setQuery("")}>„{query}“</Chip>}
           </div>
@@ -334,7 +414,7 @@ function Katalog() {
                     {query.trim() ? <>Nema modela za „{query.trim()}“</> : "Nema modela sa ovim filterima"}
                   </div>
                   <p className="text-sm text-muted-foreground mt-2 px-6">
-                    Probajte kroj (Relaxed, Regular Slim), boju ili broj, ili pogledajte sve modele.
+                    Probajte kroj (Regular, Regular Slim), boju ili broj, ili pogledajte sve modele.
                   </p>
                   <button onClick={clearAll} className="btn-outline mt-6">Prikaži sve modele</button>
                 </div>
@@ -361,14 +441,14 @@ function Katalog() {
       {drawerShown && (
         <div className="exit-window fixed inset-0 z-50" data-closing={drawerClosing || undefined}>
           <div className="absolute inset-0 exit-window-shade bg-foreground/40" onClick={() => closeDrawer()} />
-          <div className="exit-window-side absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
+          <div ref={drawerRef} role="dialog" aria-modal="true" aria-label="Filteri" className="exit-window-side absolute right-0 top-0 h-full w-[86%] max-w-sm bg-background border-l border-border overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-border sticky top-0 bg-background">
               <h2 className="text-lg">Filteri</h2>
               <button onClick={() => closeDrawer()} aria-label="Zatvori filtere" className="-mr-2 grid h-11 w-11 place-items-center"><X className="w-5 h-5" /></button>
             </div>
             <div className="p-6">{Sidebar}</div>
             <div className="p-5 border-t border-border sticky bottom-0 bg-background">
-              <button onClick={() => closeDrawer()} className="btn-primary w-full">Prikaži {filtered.length} modela</button>
+              <button onClick={() => closeDrawer()} className="btn-primary w-full">Prikaži {filtered.length} {filtered.length % 10 === 1 && filtered.length % 100 !== 11 ? "model" : "modela"}</button>
             </div>
           </div>
         </div>
@@ -390,7 +470,7 @@ function Chip({ children, onRemove }: { children: React.ReactNode; onRemove: () 
   return (
     <button
       onClick={onRemove}
-      className="inline-flex items-center gap-1.5 min-h-9 rounded-md px-3 text-sm border border-border bg-background hover:border-foreground transition-colors group"
+      className="inline-flex items-center gap-1.5 min-h-11 rounded-md px-3 text-sm border border-border bg-background hover:border-foreground transition-colors group"
     >
       {children}
       <X className="w-3 h-3 text-muted-foreground group-hover:text-foreground" />

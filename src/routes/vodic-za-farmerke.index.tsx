@@ -79,7 +79,6 @@ const FITS: [FitShape, string][] = [
   ["slim", "sta-je-slim-fit"],
   ["regular-slim", "sta-je-regular-slim"],
   ["regular", "sta-je-regular-odnosno-ravan-kroj"],
-  ["relaxed", "sta-je-relaxed-kroj"],
   ["bootcut", "sta-je-bootcut-kroj"],
   ["cropped", "sta-znaci-cropped"],
   ["cargo", "sta-su-cargo-pantalone"],

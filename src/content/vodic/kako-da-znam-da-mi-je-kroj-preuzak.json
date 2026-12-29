@@ -45,7 +45,7 @@
         "head": ["Šta vidite", "Gde je tesno", "Šta da promenite"],
         "rows": [
           ["zraci iz međunožja ka kukovima", "sedište i prepone", "širi kroj"],
-          ["vodoravne crte preko butine", "butina", "Regular Slim ili Relaxed"],
+          ["vodoravne crte preko butine", "butina", "Regular Slim ili Regular"],
           ["nogavica stoji na listu i ne pada", "list", "ravna nogavica ili Bootcut"],
           ["prednji džepovi zjape", "kukovi", "veći broj ili širi kroj"],
           ["dugme vuče, ostalo je dobro", "struk", "prvi veći broj"]
@@ -106,7 +106,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     }
   ],
   "models": "/farmerke-za-jace-butine",

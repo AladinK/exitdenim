@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -214,7 +215,7 @@ function UpsellCard({
         aria-hidden="true"
       >
         <CartThumb src={p.image_url} sizes="(min-width: 1024px) 200px, 150px" />
-        {p.fit && p.fit !== "Cargo" && <span className="exit-upsell-fit">{p.fit}</span>}
+        {p.fit && p.fit !== "Cargo" && <span className="exit-upsell-fit">{fitName(p.fit)}</span>}
       </Link>
       <Link
         to="/proizvod/$slug"

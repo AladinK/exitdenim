@@ -29,7 +29,7 @@
     {
       "h": "Prvo broj, pa širina",
       "p": [
-        "Najčešća greška je kupovina dva broja većih farmerki da bi bile „široke“. Tada se pojas skuplja pod kaišem, zadnji džepovi padnu nisko, a međunožje visi. [Relaxed](/relaxed-farmerke) je u svom broju već širok tamo gde treba, a u struku stoji kao i svaki drugi kroj.",
+        "Najčešća greška je kupovina dva broja većih farmerki da bi bile „široke“. Tada se pojas skuplja pod kaišem, zadnji džepovi padnu nisko, a međunožje visi. [Regular](/relaxed-farmerke) u svom broju ima dovoljno mesta u butini i ravnu nogavicu, a u struku stoji kao i svaki drugi kroj.",
         "Probajte ovako: zakopčajte ih, izvadite kaiš i napravite nekoliko koraka. Ako ostanu na mestu, broj je dobar, a sve šire od toga dolazi od kroja."
       ]
     },
@@ -55,7 +55,7 @@
           ["Niži", "jedna boja od struka do obuće, tačna dužina", "gomila nabora na patici"],
           [
             "Visoki",
-            "Relaxed ili Bootcut, puna dužina",
+            "Regular ili Bootcut, puna dužina",
             "nogavica koja slučajno stane iznad članka"
           ],
           ["Jača građa", "tamna boja, ravna majica", "preširok duks preko širokih farmerki"],
@@ -79,7 +79,7 @@
     },
     {
       "q": "Da li široke farmerke idu za posao?",
-      "a": "U ležernoj firmi idu tamnoplave ili crne Relaxed farmerke bez izbeljenih šara, sa uvučenom košuljom ili tanjim džemperom i kožnim cipelama debljeg đona. Tamo gde se nosi sako, sigurniji je Regular Slim ili ravna nogavica."
+      "a": "U ležernoj firmi idu tamnoplave ili crne Regular farmerke bez izbeljenih šara, sa uvučenom košuljom ili tanjim džemperom i kožnim cipelama debljeg đona. Tamo gde se nosi sako, sigurniji je Regular Slim."
     },
     {
       "q": "Da li se široke farmerke nose sa kaišem?",
@@ -95,7 +95,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/wide-flare",

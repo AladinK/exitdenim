@@ -12,9 +12,9 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["slim", "regular-slim", "relaxed"],
+    "show": ["slim", "regular-slim", "regular"],
     "focus": "regular-slim",
-    "note": "Butina slobodnija nego kod Slim kroja, dno uže nego kod Relaxed."
+    "note": "Butina slobodnija nego kod Slim kroja, dno uže nego kod Regular."
   },
   "blocks": [
     {
@@ -27,7 +27,7 @@
       "h": "Poređenje sa susednim krojevima",
       "p": ["Razlika se najbrže oseti u ove četiri situacije:"],
       "table": {
-        "head": ["", "Slim", "Regular Slim", "Relaxed"],
+        "head": ["", "Slim", "Regular Slim", "Regular"],
         "rows": [
           ["Sedenje u kolima", "zategnuto", "slobodno", "vrlo slobodno"],
           ["Hod", "tkanina prati nogu", "blago klizi", "njiše se"],
@@ -50,7 +50,7 @@
       "p": [
         "Obucite ih, zakopčajte i hodajte po stanu nekoliko minuta. Zatim pogledajte redom od gore ka dole.",
         "Pojas treba da miruje kad sednete. Sedište ne sme da visi, ali ni da se useca. Na butini tkanina treba da se pomera slobodno, a ispod kolena da se približi nozi bez hvatanja za list. Na kraju pogledajte dno: kod suženog kroja mali višak dužine se zadrži na jeziku patike i ne smeta, a veći napravi nabore jedan iznad drugog. Tada je potreban krojač.",
-        "Ako je sve dobro osim butine, sledeći na redu je Relaxed u istom broju, a ne Regular Slim u većem."
+        "Ako je sve dobro osim butine, sledeći na redu je Regular u istom broju, a ne Regular Slim u većem."
       ]
     },
     {

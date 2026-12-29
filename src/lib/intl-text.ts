@@ -13,12 +13,12 @@ const en = {
     home: {
       title: "EXIT Denim: men's jeans made in Serbia since 1991",
       description:
-        "Men's jeans, chinos and cargo trousers from Novi Pazar, Serbia. Comfortable fits with room in the thighs, sizes 31 to 40, numbered like Levi's.",
+        "Men's jeans from Novi Pazar, Serbia. Comfortable fits with room in the thighs, sizes 31 to 40, numbered like Levi's.",
     },
     shop: {
-      title: "Men's jeans, chinos and cargo trousers | EXIT Denim",
+      title: "Men's jeans | EXIT Denim",
       description:
-        "All EXIT models in one place: Regular Slim, Relaxed straight leg, Bootcut, Cropped and more. Waist sizes 31 to 40, made in Serbia.",
+        "All EXIT models in one place: Regular Slim, Regular straight leg, Bootcut, Cropped and more. Waist sizes 31 to 40, made in Serbia.",
     },
     help: {
       title: "Jeans sizes, fits and how to order | EXIT Denim",
@@ -106,7 +106,7 @@ const en = {
   },
   faq: [
     { q: "Do EXIT sizes match Levi's?", a: "Yes. The waist number follows Levi's: if you wear W34 in Levi's, choose 34." },
-    { q: "Which fit is best for strong thighs?", a: "Relaxed with a straight leg gives the most room. Regular Slim is the next step: room in the thigh and a light taper below the knee. Slim is narrower." },
+    { q: "Which fit is best for strong thighs?", a: "Regular with a straight leg gives the most room. Regular Slim is the next step: room in the thigh and a light taper below the knee. Slim is narrower." },
     { q: "What are the jeans made of?", a: "Most models are 98% cotton and 2% elastane, in denim of around 12 oz. The exact composition is on each model page." },
     { q: "How much do they cost?", a: "Most jeans and chinos cost 5,990 RSD (about €51), models with distressed details 6,990 RSD (about €59) and cargo trousers 7,500 RSD (about €64). These are prices in the Serbian shop." },
     { q: "Do you deliver outside Serbia?", a: "The online checkout is for Serbia. For other countries, write to us on WhatsApp and we will tell you what is possible and the full cost before you order." },
@@ -141,12 +141,12 @@ const de: IntlText = {
     home: {
       title: "EXIT Denim: Herrenjeans aus Serbien seit 1991",
       description:
-        "Herrenjeans, Chinos und Cargohosen aus Novi Pazar, Serbien. Bequeme Schnitte mit Platz am Oberschenkel, Größen 31 bis 40, nummeriert wie Levi's.",
+        "Herrenjeans aus Novi Pazar, Serbien. Bequeme Schnitte mit Platz am Oberschenkel, Größen 31 bis 40, nummeriert wie Levi's.",
     },
     shop: {
-      title: "Herrenjeans, Chinos und Cargohosen | EXIT Denim",
+      title: "Herrenjeans | EXIT Denim",
       description:
-        "Alle EXIT Modelle auf einen Blick: Regular Slim, Relaxed mit geradem Bein, Bootcut, Cropped und mehr. Bundweiten 31 bis 40, hergestellt in Serbien.",
+        "Alle EXIT Modelle auf einen Blick: Regular Slim, Regular mit geradem Bein, Bootcut, Cropped und mehr. Bundweiten 31 bis 40, hergestellt in Serbien.",
     },
     help: {
       title: "Jeansgrößen, Schnitte und Bestellung | EXIT Denim",
@@ -238,7 +238,7 @@ const de: IntlText = {
   },
   faq: [
     { q: "Entsprechen die Größen denen von Levi's?", a: "Ja. Die Bundweite folgt Levi's: Trägst du dort W34, nimm 34." },
-    { q: "Welcher Schnitt passt bei kräftigen Oberschenkeln?", a: "Am meisten Platz bietet Relaxed mit geradem Bein. Danach kommt Regular Slim: Platz am Oberschenkel, ab dem Knie leicht schmaler. Slim ist enger." },
+    { q: "Welcher Schnitt passt bei kräftigen Oberschenkeln?", a: "Am meisten Platz bietet Regular mit geradem Bein. Danach kommt Regular Slim: Platz am Oberschenkel, ab dem Knie leicht schmaler. Slim ist enger." },
     { q: "Woraus bestehen die Jeans?", a: "Die meisten Modelle bestehen aus 98 % Baumwolle und 2 % Elasthan, der Denim wiegt etwa 12 oz. Die genaue Zusammensetzung steht bei jedem Modell." },
     { q: "Was kosten die Jeans?", a: "Die meisten Jeans und Chinos kosten 5.990 RSD (etwa 51 €), Modelle mit Destroyed-Details 6.990 RSD (etwa 59 €) und Cargohosen 7.500 RSD (etwa 64 €). Das sind die Preise im serbischen Shop." },
     { q: "Liefert ihr außerhalb von Serbien?", a: "Die Kasse im Shop ist für Serbien. Für andere Länder schreib uns per WhatsApp. Wir sagen dir vor der Bestellung, was möglich ist und was es insgesamt kostet." },

@@ -1,3 +1,4 @@
+import { jeansFirst } from "@/lib/merchandising";
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { publicImageUrl } from "@/lib/image-urls";
 import {
@@ -28,9 +29,9 @@ const catalogOptions = {
 /** Ceo odgovor kataloga, uključujući stanje (live / stale / down). */
 export const catalogQuery = () => queryOptions(catalogOptions);
 
-/** Samo lista proizvoda; deli isti keš sa catalogQuery. */
+/** Samo lista proizvoda, farmerke prve; deli isti keš sa catalogQuery. */
 export const productsQuery = () =>
-  queryOptions({ ...catalogOptions, select: (catalog: Catalog) => catalog.products });
+  queryOptions({ ...catalogOptions, select: (catalog: Catalog) => jeansFirst(catalog.products) });
 
 /** Samo stanje kataloga; deli isti keš sa catalogQuery. */
 export const catalogStateQuery = () =>

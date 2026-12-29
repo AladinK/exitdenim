@@ -49,7 +49,7 @@ export function IntlHome({ lang }: { lang: Lang }) {
   const { data: products } = useSuspenseQuery(productsQuery());
   // Najudobniji krojevi, po dva modela od svakog, da se odmah vidi razlika.
   const picks = ["Regular Slim", "Relaxed", "Bootcut", "Cropped"]
-    .flatMap((fit) => products.filter((p) => p.fit === fit && hasStock(p)).sort(byComfort).slice(0, 3))
+    .flatMap((fit) => products.filter((p) => intlKind(p) === "jeans" && p.fit === fit && hasStock(p)).sort(byComfort).slice(0, 3))
     .slice(0, 8);
   return (
     <IntlLayout lang={lang}>
@@ -147,7 +147,7 @@ export function IntlShop({ lang }: { lang: Lang }) {
       : intlKind(p) === filter);
   const shown = products
     .filter(matches)
-    .sort((a, b) => Number(hasStock(b)) - Number(hasStock(a)) || byComfort(a, b));
+    .sort((a, b) => Number(hasStock(b)) - Number(hasStock(a)) || Number(intlKind(b) === "jeans") - Number(intlKind(a) === "jeans") || byComfort(a, b));
   const label = (k: Kind) => {
     const text = KIND_LABEL[k][lang];
     return text.charAt(0).toUpperCase() + text.slice(1);

@@ -107,7 +107,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     }
   ],
   "models": "/cargo",

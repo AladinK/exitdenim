@@ -7,7 +7,7 @@
    {
     "slug": "koji-kroj-farmerki-da-odaberem",
     "q": "Koji kroj farmerki da odaberem?",
-    "a": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Relaxed, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped."
+    "a": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Regular, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped."
    },
    {
     "slug": "sta-je-slim-fit",
@@ -17,7 +17,7 @@
    {
     "slug": "sta-je-regular-odnosno-ravan-kroj",
     "q": "Šta je Regular, odnosno ravan kroj?",
-    "a": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“ i nalaze se u grupi Relaxed."
+    "a": "Regular, odnosno ravan kroj, ima nogavicu koja se od butine spušta pravo do dna, bez izrazitog sužavanja i širenja. Noga ima mesta u butini i sedištu, a list se ne ocrtava. Kod EXIT-a se takvi modeli zovu „Regular ravna nogavica“."
    },
    {
     "slug": "sta-je-regular-slim",
@@ -32,7 +32,7 @@
    {
     "slug": "sta-je-relaxed-kroj",
     "q": "Šta je Relaxed kroj?",
-    "a": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno."
+    "a": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno. Kod EXIT-a je najbliži kroj Regular, sa ravnom nogavicom."
    },
    {
     "slug": "sta-je-bootcut-kroj",
@@ -62,22 +62,22 @@
    {
     "slug": "koji-kroj-je-najbolji-za-visoke-muskarce",
     "q": "Koji kroj je najbolji za visoke muškarce?",
-    "a": "Za visoke muškarce najbolje su farmerke ravne nogavice (Relaxed) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj."
+    "a": "Za visoke muškarce najbolje su farmerke ravne nogavice (Regular) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj."
    },
    {
     "slug": "koji-kroj-je-najbolji-za-jace-butine",
     "q": "Koji kroj je najbolji za jače butine?",
-    "a": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Relaxed, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj."
+    "a": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Regular, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj."
    },
    {
     "slug": "koji-kroj-je-najbolji-za-muskarce-sa-stomakom",
     "q": "Koji kroj je najbolji za muškarce sa stomakom?",
-    "a": "Muškarcima sa stomakom najbolje stoje Regular Slim, Relaxed i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete."
+    "a": "Muškarcima sa stomakom najbolje stoje Regular Slim, Regular i Bootcut. Nogavica sa malo više širine slaže se sa gornjim delom tela, dok vrlo uska pravi prevelik kontrast. Jednako je važan pojas: treba da leži ravno i da ne seče stomak kad sednete."
    },
    {
     "slug": "koji-kroj-je-najbolji-za-mrsave-muskarce",
     "q": "Koji kroj je najbolji za mršave muškarce?",
-    "a": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Relaxed dodaje volumen, pod uslovom da vam struk stoji tačno."
+    "a": "Za mršave muškarce najbolji početak je Regular Slim, jer nozi daje oblik, a tkanina ne visi oko butine. Slim je dobar ako volite užu liniju i ne steže vas. Regular dodaje volumen, pod uslovom da vam struk stoji tačno."
    },
    {
     "slug": "kako-da-znam-da-mi-je-kroj-preuzak",
@@ -87,12 +87,12 @@
    {
     "slug": "kako-da-znam-da-mi-je-kroj-presirok",
     "q": "Kako da znam da mi je kroj preširok?",
-    "a": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Širok kroj je nešto drugo: Relaxed ima široku nogavicu, ali u struku i na kukovima stoji čvrsto."
+    "a": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Komotan kroj je nešto drugo: Regular ima ravnu nogavicu i više mesta u butini, ali u struku i na kukovima stoji čvrsto."
    },
    {
     "slug": "da-li-su-siroke-farmerke-u-modi",
     "q": "Da li su široke farmerke u modi?",
-    "a": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Relaxed ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par."
+    "a": "Široke farmerke su u modi i krajem 2026. godine, samo su umerenije nego pre dve-tri sezone. Najsigurniji izbor je ravna, komotna nogavica, dakle Regular ili Bootcut. Preterano širok, vrećast kroj prolazi kao modni izbor, ali ne kao jedini par."
    },
    {
     "slug": "da-li-su-uske-farmerke-izasle-iz-mode",
@@ -117,7 +117,7 @@
    {
     "slug": "koji-kroj-da-izaberem-za-posao",
     "q": "Koji kroj da izaberem za posao?",
-    "a": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Relaxed."
+    "a": "Za posao je najbolji Regular Slim u ujednačenoj tamnoplavoj ili crnoj boji, bez oštećenja i jakih posvetljenja. Uredan je uz košulju, a u njemu možete da sedite ceo dan. Ako firma traži formalniji izgled, uzmite chino. Za rad na nogama praktičniji je Regular."
    }
   ]
  },
@@ -154,7 +154,7 @@
    {
     "slug": "sta-ako-sam-izmedju-dve-velicine",
     "q": "Šta ako sam između dve veličine?",
-    "a": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Relaxed i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija."
+    "a": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Regular i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija."
    },
    {
     "slug": "da-li-farmerke-sa-elastinom-treba-uzeti-manje",
@@ -271,7 +271,7 @@
    {
     "slug": "da-li-su-farmerke-dobre-za-leto",
     "q": "Da li su farmerke dobre za leto?",
-    "a": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Relaxed i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino."
+    "a": "Farmerke su dobre za leto ako izaberete lakši teksas, komotniji kroj i svetliju boju. Vazduh oko noge hladi više nego sama tkanina, zato Regular i Cropped prijaju više od uskih. Kad temperatura pređe 30 °C, mnogima će biti udobniji lagani chino."
    },
    {
     "slug": "da-li-su-farmerke-dobre-za-zimu",
@@ -385,7 +385,7 @@
    {
     "slug": "koje-patike-idu-uz-farmerke",
     "q": "Koje patike idu uz farmerke?",
-    "a": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Relaxed i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje."
+    "a": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Regular i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje."
    },
    {
     "slug": "koje-cipele-idu-uz-farmerke",
@@ -450,7 +450,7 @@
    {
     "slug": "kakve-farmerke-nositi-uz-duks",
     "q": "Kakve farmerke nositi uz duks?",
-    "a": "Uz duks nosite Relaxed, ravne ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega."
+    "a": "Uz duks nosite Regular ili Regular Slim farmerke, jer mekana i puna tkanina gore traži nogavicu sa malo širine. Najlakši spoj je siv duks, tamnoplave farmerke i bele patike. Porub duksa treba da stoji na pojasu ili malo ispod njega."
    },
    {
     "slug": "kako-farmerke-da-izgledaju-skuplje",

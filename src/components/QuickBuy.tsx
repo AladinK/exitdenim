@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -121,7 +122,7 @@ export function QuickBuy({ product }: { product: ProductWithStock }) {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="text-[9px] uppercase tracking-[0.24em] text-muted-foreground">
-                      {product.sku} · {product.fit}
+                      {product.sku} · {fitName(product.fit)}
                     </div>
                     <div className="serif text-lg leading-tight mt-1 truncate">{product.name}</div>
                     <PriceTag product={product} size="bar" className="mt-1" />

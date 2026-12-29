@@ -4,7 +4,7 @@
   "q": "Kako da znam da mi je kroj preširok?",
   "title": "Preširoke farmerke: kako da ih prepoznate",
   "description": "Farmerke su preširoke ako padaju bez kaiša, vise ispod zadnjice ili se pojas nabira. Kod širokog kroja pojas i sedište stoje čvrsto.",
-  "answer": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Širok kroj je nešto drugo: Relaxed ima široku nogavicu, ali u struku i na kukovima stoji čvrsto.",
+  "answer": "Farmerke su preširoke ako bez kaiša klize niz kukove, ako tkanina visi ispod zadnjice ili se pojas pod kaišem skuplja u nabore. Komotan kroj je nešto drugo: Regular ima ravnu nogavicu i više mesta u butini, ali u struku i na kukovima stoji čvrsto.",
   "key": [
     "Širina u nozi je stil, širina u pojasu je greška.",
     "Tkanina koja se gomila na cipeli znači dužinu, ne širinu.",
@@ -67,7 +67,7 @@
       "h": "Šta može da se popravi",
       "p": [
         "Ako je struk tek malo širi, krojač ga suzi na zadnjem šavu. Nogavica se sužava po unutrašnjem šavu, od butine ili od kolena naniže. Kad višak postoji u sedištu, prepravka povlači i džepove i međunožje, pa često košta više nego što vredi.",
-        "Zato nov par koji visi na zadnjici zamenite manjim brojem. Kod Relaxed i Bootcut kroja to je lakše, jer butina i u manjem broju ima mesta. Uži krojevi vas u manjem broju mogu stegnuti."
+        "Zato nov par koji visi na zadnjici zamenite manjim brojem. Kod Regular i Bootcut kroja to je lakše, jer butina i u manjem broju ima mesta. Uži krojevi vas u manjem broju mogu stegnuti."
       ]
     }
   ],
@@ -90,7 +90,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/moj-kroj",

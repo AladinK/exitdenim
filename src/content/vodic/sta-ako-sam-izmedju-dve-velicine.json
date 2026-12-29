@@ -3,8 +3,8 @@
   "section": "velicine",
   "q": "Šta ako sam između dve veličine?",
   "title": "Između dve veličine farmerki: manja ili veća",
-  "description": "Između dve veličine farmerki uzmite veću kod Slim i Regular Slim kroja. Kod Relaxed i Bootcut može i manja, ako vam pojas ne steže kad sednete.",
-  "answer": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Relaxed i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija.",
+  "description": "Između dve veličine farmerki uzmite veću kod Slim i Regular Slim kroja. Kod Regular i Bootcut može i manja, ako vam pojas ne steže kad sednete.",
+  "answer": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Regular i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija.",
   "key": [
     "Mali višak u struku sredi kaiš, a manjak ne sredi ništa",
     "Za Levi's W35 uz uži kroj ide EXIT 36, uz komotniji 34 ili 36",
@@ -22,7 +22,7 @@
         "Ovo je isto pravilo koje koristimo kad nas neko pita za Levi's brojeve kojih nema u EXIT nizu."
       ],
       "table": {
-        "head": ["Nosite", "Slim, Regular Slim", "Relaxed, Bootcut"],
+        "head": ["Nosite", "Slim, Regular Slim", "Regular, Bootcut"],
         "rows": [
           ["W35", "36", "34 ili 36"],
           ["W37", "38", "36 ili 38"],
@@ -34,7 +34,7 @@
       "h": "Zašto uži kroj traži veći broj",
       "p": [
         "Uz broj se ne menja samo pojas. I kuk i butina dobijaju malo prostora. Kod Slim kroja te rezerve nema mnogo, pa manji broj zategne na svim mestima odjednom i farmerke pucaju tamo gde se najviše traži: u međunožju.",
-        "Kod Relaxed kroja butina ima mesta u svakom slučaju. Zato manji broj tu odlučuje samo o pojasu. To je mogućnost, a ne preporuka da se uvek ide naniže. Ako u manjem broju pojas nosite otkopčan čim sednete za volan, odgovor već znate.",
+        "Kod Regular kroja butina ima mesta u svakom slučaju. Zato manji broj tu odlučuje samo o pojasu. To je mogućnost, a ne preporuka da se uvek ide naniže. Ako u manjem broju pojas nosite otkopčan čim sednete za volan, odgovor već znate.",
         "Zato ne važi savet da se uvek uzima manji broj jer će se farmerke razgaziti. Pojas popusti malo, a prostor u preponama koji nije skrojen ne može da se napravi nošenjem."
       ]
     },
@@ -63,7 +63,7 @@
   "faq": [
     {
       "q": "Nosim Levi's 35, koji EXIT broj da uzmem?",
-      "a": "Za Slim i Regular Slim uzmite 36. Za Relaxed i Bootcut može 36 ili 34, u zavisnosti od toga koliko volite da pojas prianja. Sa stomakom birajte 36."
+      "a": "Za Slim i Regular Slim uzmite 36. Za Regular i Bootcut može 36 ili 34, u zavisnosti od toga koliko volite da pojas prianja. Sa stomakom birajte 36."
     },
     {
       "q": "Da li krojač može da suzi struk?",
@@ -87,7 +87,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/regular-slim-farmerke",

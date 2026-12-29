@@ -48,7 +48,7 @@
           ["Derbi", "Regular Slim, Regular", "posao, slava, ručak"],
           ["Mokasina", "Regular Slim, Cropped", "proleće i leto"],
           ["Čelzi čizma", "Regular Slim, Bootcut", "grad, kafana"],
-          ["Radna čizma", "Relaxed, Bootcut", "zima, vikend, put"],
+          ["Radna čizma", "Regular, Bootcut", "zima, vikend, put"],
           ["Oksford", "tamne, ravne farmerke", "samo uz sako"]
         ]
       }
@@ -103,7 +103,7 @@
   "links": [
     {
       "to": "/wide-flare",
-      "label": "Široke farmerke, relaxed i bootcut"
+      "label": "Široke farmerke, regular i bootcut"
     },
     {
       "to": "/tamnoplave-farmerke",

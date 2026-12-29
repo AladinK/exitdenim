@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import type React from "react";
 import { createFileRoute, useParams, useRouter, Link, notFound } from "@tanstack/react-router";
 import { Download, ChevronLeft } from "lucide-react";
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/proizvod/$slug")({
     const name = p?.name ?? params.slug.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(" ");
     const kind = p ? productKind(p) : "muške pantalone";
     const kindCap = kind.charAt(0).toUpperCase() + kind.slice(1);
-    const fitTxt = p?.fit && p.fit !== "Cargo" ? ` ${p.fit}` : "";
+    const fitTxt = p?.fit && p.fit !== "Cargo" ? ` ${fitName(p.fit)}` : "";
     const full = `${kindCap}${fitTxt} — ${name} | EXIT`;
     const title = full.length <= 65 ? full : `${name} — ${kind} | EXIT`;
     const desc = p
@@ -219,7 +220,7 @@ function ProductDetail() {
         <div className="min-w-0 px-5 md:px-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
           <h1 className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05]">{product.name}</h1>
           <p className="mt-1.5 text-[15px] text-muted-foreground">
-            {[product.fit && product.fit !== "Cargo" ? `${product.fit} kroj` : null, product.color]
+            {[product.fit && product.fit !== "Cargo" ? `${fitName(product.fit)} kroj` : null, product.color]
               .filter(Boolean)
               .join(", ")}
           </p>
@@ -294,7 +295,7 @@ function ProductDetail() {
             <Section title="Slični modeli i saveti">
               <ul className="space-y-3">
                 {fitPath(product.fit) && fitPath(product.fit) !== categoryLink(product).to && (
-                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">{fitPath(product.fit) === "/wide-flare" ? "Sve široke farmerke" : `Sve ${product.fit} farmerke`}</Link></li>
+                  <li><Link to={fitPath(product.fit) as any} className="underline underline-offset-4">{fitPath(product.fit) === "/wide-flare" ? "Sve široke farmerke" : `Sve ${fitName(product.fit)} farmerke`}</Link></li>
                 )}
                 <li><Link to={categoryLink(product).to as any} className="underline underline-offset-4">{categoryLink(product).label}</Link></li>
                 <li><Link to="/vodic-za-farmerke" hash="velicine" className="underline underline-offset-4">Kako izabrati veličinu i dužinu</Link></li>

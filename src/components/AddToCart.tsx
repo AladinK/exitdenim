@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "@tanstack/react-router";
@@ -420,7 +421,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
           <div className="exit-buy-bar" data-show={showSticky || undefined} inert={!showSticky}>
             <div className="exit-buy-bar-price">
               <PriceTag product={product} size="bar" />
-              <small>{size ? `Broj ${size}` : product.fit}</small>
+              <small>{size ? `Broj ${size}` : fitName(product.fit)}</small>
             </div>
             <Button
               onClick={() =>

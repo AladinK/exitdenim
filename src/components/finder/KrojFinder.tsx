@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { Link } from "@tanstack/react-router";
 import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
@@ -208,7 +209,7 @@ export function KrojFinder() {
                         aria-pressed={fit === activeFit}
                         onClick={() => setChosenFit(fit)}
                       >
-                        <span className="font-semibold">{fit}</span>
+                        <span className="font-semibold">{fitName(fit)}</span>
                         <span className="text-[12px] text-muted-foreground">
                           {why || fitWhy(fit)}
                           {sizeByFit[fit] !== size ? ` · u ovom kroju broj ${sizeByFit[fit]}` : ""}

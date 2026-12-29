@@ -77,10 +77,10 @@ export function matchesQuery(product: Searchable, query: string): boolean {
 
 /** Brze pretrage u prozoru za pretragu (krojevi i boje koje su u ponudi). */
 export const QUICK_SEARCHES = [
-  "Relaxed",
+  "Regular",
   "Regular Slim",
   "Crne",
   "Bootcut",
   "Cropped",
-  "Cargo",
+  "Tamno plave",
 ] as const;

@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import type { Lang } from "./intl";
 
 type P = {
@@ -46,7 +47,7 @@ export const KIND_LABEL: Record<Kind, T> = {
 export const FIT_LABEL: Record<string, T> = {
   Slim: { en: "Slim", de: "Slim" },
   "Regular Slim": { en: "Regular Slim", de: "Regular Slim" },
-  Relaxed: { en: "Relaxed, straight leg", de: "Relaxed, gerades Bein" },
+  Relaxed: { en: "Regular, straight leg", de: "Regular, gerades Bein" },
   Bootcut: { en: "Bootcut", de: "Bootcut" },
   Flare: { en: "Flare", de: "Flare" },
   Cropped: { en: "Cropped", de: "Cropped" },
@@ -63,7 +64,7 @@ export function intlColor(p: P, lang: Lang) {
 
 export function intlName(p: P, lang: Lang) {
   const kind = intlKind(p);
-  const fit = kind === "jeans" && p.fit ? p.fit : "";
+  const fit = kind === "jeans" && p.fit ? fitName(p.fit) : "";
   const code = modelCode(p);
   const color = intlColor(p, lang);
   return lang === "en"
@@ -226,8 +227,8 @@ export const FIT_TEXT: Record<string, T> = {
     de: "Platz an Bund und Oberschenkeln, ab dem Knie läuft das Bein leicht zu. Ordentlich, ohne einzuengen.",
   },
   Relaxed: {
-    en: "A straight leg with plenty of room in the thigh. It pulls less when you sit, drive or crouch.",
-    de: "Gerades Bein mit viel Platz am Oberschenkel. Spannt weniger beim Sitzen, Autofahren und in der Hocke.",
+    en: "Roomier and wider than Regular Slim, with a straight leg to the hem. It pulls less when you sit, drive or crouch.",
+    de: "Lockerer und weiter als Regular Slim, mit geradem Bein bis zum Saum. Spannt weniger beim Sitzen, Autofahren und in der Hocke.",
   },
   Bootcut: {
     en: "Opens slightly from the knee to the hem, so it sits well over boots or chunky trainers.",
@@ -238,8 +239,8 @@ export const FIT_TEXT: Record<string, T> = {
     de: "Bewusst gekürztes Bein. Wie viel Knöchel man sieht, hängt von deiner Größe ab.",
   },
   Slim: {
-    en: "Follows the line of the leg and is narrower in the thigh. If you have strong thighs, choose Regular Slim or Relaxed instead.",
-    de: "Folgt der Beinlinie und ist am Oberschenkel schmaler. Bei kräftigen Oberschenkeln nimm lieber Regular Slim oder Relaxed.",
+    en: "Follows the line of the leg and is narrower in the thigh. If you have strong thighs, choose Regular Slim or Regular instead.",
+    de: "Folgt der Beinlinie und ist am Oberschenkel schmaler. Bei kräftigen Oberschenkeln nimm lieber Regular Slim oder Regular.",
   },
   Flare: {
     en: "Clearly wider from the knee down.",

@@ -14,6 +14,7 @@
 //    referentnom kroju (uži krojevi ne smeju da guraju manji broj). Zatim ocena sedišta,
 //    butine, kolena i dužine prema proceni tela (iz struka, stomaka, butina i visine).
 // 3. Krojevi se rangiraju po udobnosti i dužini.
+import { fitName } from "@/lib/fit-names";
 import { SIZE_STEPS, WEIGHT_BOUNDS, sizeIndexFor, type Preference } from "./size-calc";
 
 export type Tummy = "ravan" | "prosecan" | "izrazen";
@@ -381,7 +382,7 @@ export function verdictText(own: FitEvaluation, ranked: FitEvaluation[]): Verdic
     return roomy
       ? {
           tone: "other",
-          text: `U struku će vam i najveći broj ovog kroja biti tesan. Probajte ${roomy.fit}.`,
+          text: `U struku će vam i najveći broj ovog kroja biti tesan. Probajte ${fitName(roomy.fit)}.`,
           suggest: roomy.fit,
         }
       : { tone: "other", text: "U struku će vam i najveći broj ovog kroja biti tesan." };
@@ -399,7 +400,7 @@ export function verdictText(own: FitEvaluation, ranked: FitEvaluation[]): Verdic
     return roomy
       ? {
           tone: "other",
-          text: `U ovom kroju biće vam tesno ${tight}. Udobniji je ${roomy.fit}.`,
+          text: `U ovom kroju biće vam tesno ${tight}. Udobniji je ${fitName(roomy.fit)}.`,
           suggest: roomy.fit,
         }
       : { tone: "note", text: `U ovom kroju biće vam tesno ${tight}; broj veći daje više mesta.` };
@@ -418,12 +419,12 @@ export function verdictText(own: FitEvaluation, ranked: FitEvaluation[]): Verdic
     return lengthIssue
       ? {
           tone: "other",
-          text: `${lengthIssue} Bolje vam stoji ${much.fit}${why(much)}.`,
+          text: `${lengthIssue} Bolje vam stoji ${fitName(much.fit)}${why(much)}.`,
           suggest: much.fit,
         }
       : {
           tone: "note",
-          text: `Odgovara vam, ali vam ${much.fit} bolje stoji${why(much)}.`,
+          text: `Odgovara vam, ali vam ${fitName(much.fit)} bolje stoji${why(much)}.`,
           suggest: much.fit,
         };
   }
@@ -437,7 +438,7 @@ export function verdictText(own: FitEvaluation, ranked: FitEvaluation[]): Verdic
     if (shorter) {
       return {
         tone: "other",
-        text: `${lengthIssue} Ako želite bolju dužinu, izaberite ${shorter.fit}.`,
+        text: `${lengthIssue} Ako želite bolju dužinu, izaberite ${fitName(shorter.fit)}.`,
         suggest: shorter.fit,
       };
     }

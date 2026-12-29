@@ -305,7 +305,7 @@ function CityPageView() {
             <ul className="mt-4 space-y-2 text-foreground/85 leading-relaxed">
               <li><strong>Slim:</strong> uzak celom dužinom, prati liniju noge.</li>
               <li><strong>Regular Slim:</strong> više mesta u butini, sužava se ka dnu.</li>
-              <li><strong>Relaxed:</strong> širok i opušten, za udobnost ceo dan.</li>
+              <li><strong>Regular:</strong> opušteniji i širi od Regular Slim, ravan do dna.</li>
             </ul>
             <p className="mt-4 text-foreground/85 leading-relaxed">
               Brojevi prate Levi's veličine.{" "}

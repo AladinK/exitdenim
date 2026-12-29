@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -389,7 +390,7 @@ export function FitAdvisor({
                       to={fitPath(verdict.suggest)!}
                       className="font-semibold underline underline-offset-4"
                     >
-                      {verdict.suggest} modeli
+                      {fitName(verdict.suggest)} modeli
                     </Link>
                   </>
                 )}
@@ -442,7 +443,7 @@ export function FitAdvisor({
                               {i + 1}.
                             </span>
                             <span className="min-w-0">
-                              <span className="font-semibold">{f.fit}</span>
+                              <span className="font-semibold">{fitName(f.fit)}</span>
                               {own && <span className="text-muted-foreground"> (ovaj model)</span>}
                               <span className="text-muted-foreground"> · {f.why}</span>
                             </span>
@@ -451,7 +452,7 @@ export function FitAdvisor({
                             <Link
                               to={fitPath(f.fit)!}
                               className="flex shrink-0 items-center gap-1 px-1.5 text-[12px] font-semibold underline underline-offset-4"
-                              aria-label={`${f.fit} modeli`}
+                              aria-label={`${fitName(f.fit)} modeli`}
                             >
                               Modeli <ArrowRight className="h-3 w-3" aria-hidden />
                             </Link>

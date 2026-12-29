@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Koji kroj farmerki da odaberem?",
   "title": "Koji kroj farmerki da odaberem: vodič za muškarce",
-  "description": "Kroj birajte po butini, pa po dnu nogavice. Regular Slim je najsigurniji početak, Relaxed daje više mesta, a Bootcut ide uz čizme.",
-  "answer": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Relaxed, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped.",
+  "description": "Kroj birajte po butini, pa po dnu nogavice. Regular Slim je najsigurniji početak, Regular daje više mesta, a Bootcut ide uz čizme.",
+  "answer": "Kroj farmerki birajte prvo po butini, pa po dnu nogavice i obući. Ako niste sigurni, krenite od kroja Regular Slim: ima mesta u butini, a dno je uredno. Za jače noge uzmite Regular, za čizme Bootcut, a ako su vam nogavice stalno predugačke, Cropped.",
   "key": [
     "Butina i sedište odlučuju o udobnosti, dno nogavice o izgledu",
     "Broj rešava struk, kroj rešava nogu: to su dve odluke",
@@ -12,7 +12,7 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular-slim", "relaxed", "bootcut", "cropped", "slim"],
+    "show": ["regular-slim", "regular", "bootcut", "cropped", "slim"],
     "focus": "regular-slim",
     "note": "Gledajte dva mesta: širinu u butini i širinu na dnu."
   },
@@ -27,7 +27,7 @@
         "rows": [
           [
             "Steže u butini, a struk je dobar",
-            "Regular Slim ili Relaxed",
+            "Regular Slim ili Regular",
             "isti broj, više tkanine oko noge"
           ],
           [
@@ -62,7 +62,7 @@
     {
       "h": "Kad su vam dva kroja podjednako dobra",
       "p": [
-        "Pogledajte šta već imate u ormaru. Uz košulje i uže jakne lakše se slaže Regular Slim, uz širi duks i krupne patike Relaxed. Ako kupujete prvi par posle dugo vremena, uzmite tamnu boju i kroj u sredini, pa sledeći put idite šire ili uže."
+        "Pogledajte šta već imate u ormaru. Uz košulje i uže jakne lakše se slaže Regular Slim, uz širi duks i krupne patike Regular. Ako kupujete prvi par posle dugo vremena, uzmite tamnu boju i kroj u sredini, pa sledeći put idite šire ili uže."
       ]
     },
     {

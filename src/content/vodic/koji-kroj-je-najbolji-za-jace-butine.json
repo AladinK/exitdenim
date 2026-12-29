@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Koji kroj je najbolji za jače butine?",
   "title": "Farmerke za jače butine: koji kroj ne steže",
-  "description": "Za jače butine uzmite Regular Slim, Relaxed ili Bootcut. Ako vas steže butina, menjajte kroj, a ne broj, jer veći broj širi i struk.",
-  "answer": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Relaxed, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj.",
+  "description": "Za jače butine uzmite Regular Slim, Regular ili Bootcut. Ako vas steže butina, menjajte kroj, a ne broj, jer veći broj širi i struk.",
+  "answer": "Za jače butine najbolji je Regular Slim, jer ima više mesta u butini i sedištu, a dno ostaje uredno. Ko voli komotnije, neka uzme Regular, a uz čizme Bootcut. Kad butina steže, a struk je dobar, promenite kroj i zadržite svoj broj.",
   "key": [
     "Struk dobar, butina tesna: problem je kroj.",
     "Struk i butina tesni: treba vam veći broj.",
@@ -12,7 +12,7 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular-slim", "relaxed", "bootcut"],
+    "show": ["regular-slim", "regular", "bootcut"],
     "focus": "regular-slim",
     "note": "Sva tri kroja imaju više mesta u butini nego Slim."
   },
@@ -25,7 +25,7 @@
       "table": {
         "head": ["Šta osećate", "Uzrok", "Rešenje"],
         "rows": [
-          ["Butina steže, struk je dobar", "kroj je uzak", "isti broj, Regular Slim ili Relaxed"],
+          ["Butina steže, struk je dobar", "kroj je uzak", "isti broj, Regular Slim ili Regular"],
           ["Steže i butina i struk", "broj je mali", "prvi veći broj"],
           [
             "Butina je dobra, struk zjapi",
@@ -36,10 +36,10 @@
       }
     },
     {
-      "h": "Regular Slim, Relaxed ili Bootcut",
+      "h": "Regular Slim, Regular ili Bootcut",
       "p": [
         "Regular Slim je za čoveka koji trenira noge, igra fudbal ili vozi bicikl, a hoće urednu nogavicu za posao i grad. Prostor je u butini, gde i treba, a prema dnu se nogavica blago sužava.",
-        "Relaxed ostaje ravan do dna. Tkanina ne prijanja ni na butinu ni na list, pa je najmirniji za ceo dan u kolima ili na nogama. [Bootcut](/wide-flare) se od kolena blago širi, pa se butina i dno bolje slažu po širini."
+        "Regular ostaje ravan do dna. Tkanina ne prijanja ni na butinu ni na list, pa je najmirniji za ceo dan u kolima ili na nogama. [Bootcut](/wide-flare) se od kolena blago širi, pa se butina i dno bolje slažu po širini."
       ]
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "q": "Koje farmerke su dobre za one koji treniraju noge?",
-      "a": "Regular Slim ako želite uredno dno, Relaxed ako vam i listovi traže mesto. Broj uzmite prema struku. U kalkulatoru možete da označite da imate jače butine, pa predlog kroja to uzima u obzir."
+      "a": "Regular Slim ako želite uredno dno, Regular ako vam i listovi traže mesto. Broj uzmite prema struku. U kalkulatoru možete da označite da imate jače butine, pa predlog kroja to uzima u obzir."
     }
   ],
   "related": [

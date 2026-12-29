@@ -4,7 +4,7 @@
   "q": "Šta je Relaxed kroj?",
   "title": "Relaxed fit farmerke: šta znači Relaxed kroj",
   "description": "Relaxed je komotan kroj sa više mesta u sedištu, butini i nogavici. Pojas ostaje vaš broj, a dodatna širina je samo u nozi.",
-  "answer": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno.",
+  "answer": "Relaxed je komotan kroj farmerki: ima više prostora u sedištu, butini i celoj nogavici, pa ne steže kad sednete ili čučnete. Širina je u nozi, a ne u struku, zato se uzima uobičajen broj. Odgovara jačim butinama i svakome ko ne voli pripijeno. Kod EXIT-a je najbliži kroj Regular, sa ravnom nogavicom.",
   "key": [
     "Kod EXIT-a je u ovoj grupi i ravna nogavica",
     "Prevelik broj i Relaxed kroj nisu isto",
@@ -89,7 +89,7 @@
   "links": [
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     },
     {
       "to": "/farmerke-za-jace-butine",

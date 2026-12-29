@@ -1,0 +1,75 @@
+import { FitSilhouette } from "@/components/FitSilhouette";
+import { SmartImg } from "@/components/SmartImg";
+import { fitName } from "@/lib/fit-names";
+import { CARD_WIDTHS } from "@/lib/image-urls";
+import { COMFORT_FIRST } from "@/lib/merchandising";
+import type { ProductWithStock } from "@/lib/products.functions";
+
+/** Po čemu se kroj razlikuje od ostalih, u jednom pogledu (vlasnik, 29. 12. 2026). */
+export const FIT_NOTE: Record<string, string> = {
+  "Regular Slim": "Sužava se od kolena ka dnu",
+  Relaxed: "Opušteniji i širi, ravan do dna",
+  Bootcut: "Širi se od kolena",
+  Cropped: "Kraća nogavica",
+  Slim: "Uz nogu celom dužinom",
+};
+
+type Tile = { fit: string; model: ProductWithStock; count: number };
+
+/** Krojevi koji imaju farmerke, komotniji prvi; slika je pravi model tog kroja (najprodavaniji). */
+export function fitTiles(products: readonly ProductWithStock[]): Tile[] {
+  return COMFORT_FIRST.flatMap((fit) => {
+    const own = products.filter((p) => p.category === "jeans" && p.fit === fit && p.image_url);
+    if (!own.length) return [];
+    const model = [...own].sort((a, b) => (a.bestseller || 99) - (b.bestseller || 99))[0];
+    return [{ fit, model, count: own.length }];
+  });
+}
+
+/** Izbor kroja slikom: fotografija, crtež nogavice i razlika u nekoliko reči. */
+export function FitPicker({
+  products,
+  value,
+  onPick,
+}: {
+  products: readonly ProductWithStock[];
+  value: string | null;
+  onPick: (fit: string | null) => void;
+}) {
+  const tiles = fitTiles(products);
+  if (tiles.length < 2) return null;
+  return (
+    <div className="exit-fit-picker" role="group" aria-label="Izaberite kroj farmerki">
+      {tiles.map(({ fit, model, count }) => {
+        const active = value === fit;
+        return (
+          <button
+            key={fit}
+            type="button"
+            className="exit-fit-tile"
+            aria-pressed={active}
+            aria-label={`${fitName(fit)}: ${FIT_NOTE[fit]}. ${count} ${count === 1 ? "model" : "modela"}`}
+            onClick={() => onPick(active ? null : fit)}
+          >
+            <span className="exit-fit-photo">
+              <SmartImg
+                src={model.image_url}
+                widths={CARD_WIDTHS}
+                sizes="(min-width: 1024px) 230px, 40vw"
+                alt=""
+                loading="eager"
+              />
+            </span>
+            <span className="exit-fit-text">
+              <span>
+                <b>{fitName(fit)}</b>
+                <small>{FIT_NOTE[fit]}</small>
+              </span>
+              <FitSilhouette fit={fit} className="exit-fit-shape" />
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

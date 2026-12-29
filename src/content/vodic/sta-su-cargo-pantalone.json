@@ -12,7 +12,7 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["regular-slim", "relaxed", "cargo"],
+    "show": ["regular-slim", "regular", "cargo"],
     "focus": "cargo",
     "note": "Cargo se prepoznaje po velikom džepu sa strane."
   },
@@ -82,7 +82,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed, ako hoćete širinu bez džepova"
+      "label": "Regular, ako hoćete širinu bez džepova"
     }
   ],
   "models": "/cargo",

@@ -31,10 +31,10 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Muške farmerke](/jeans): Denim kolekcija.
 - [Chino pantalone](/chino): Muške chino pantalone.
 - [Cargo pantalone](/cargo): Džeparke sa bočnim džepovima, 7.500 din.
-- [Široke farmerke](/wide-flare): Relaxed i bootcut modeli.
+- [Široke farmerke](/wide-flare): Regular i bootcut modeli.
 - [Slim farmerke](/slim-farmerke): Uža nogavica.
 - [Regular Slim farmerke](/regular-slim-farmerke): Više prostora u butini i suženje prema dnu.
-- [Regular fit farmerke ravnog kroja](/relaxed-farmerke): Ravna nogavica i mesta u butini (Relaxed).
+- [Regular fit farmerke ravnog kroja](/relaxed-farmerke): Ravna nogavica i mesta u butini.
 - [Cropped farmerke za niže muškarce](/cropped-farmerke): Skraćena nogavica.
 - [Crne farmerke](/crne-farmerke): Svi crni modeli i održavanje boje.
 - [Tamnoplave farmerke](/tamnoplave-farmerke): Tamnoplavi modeli za posao i svaki dan.

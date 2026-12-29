@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { RefreshCw } from "lucide-react";
 import { CartThumb } from "@/components/CartLine";
 import type { BundlePartner } from "@/hooks/useBundlePartners";
@@ -38,7 +39,7 @@ export function BundlePartners({
                 <span className="exit-partner-step">{STEP[slot] ?? "Još jedan par"}</span>
                 <span className="exit-partner-name">{p.product.name}</span>
                 <span className="exit-partner-meta">
-                  {p.product.fit && p.product.fit !== "Cargo" && <span>{p.product.fit}</span>}
+                  {p.product.fit && p.product.fit !== "Cargo" && <span>{fitName(p.product.fit)}</span>}
                   <label className="exit-partner-size" data-missing={missing || undefined}>
                     <span>Broj</span>
                     <select

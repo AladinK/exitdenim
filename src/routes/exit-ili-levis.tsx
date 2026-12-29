@@ -215,7 +215,7 @@ function Comparison() {
               <tr className="border-b border-border text-left align-bottom">
                 <th scope="col" className="p-3 font-semibold">Levi's</th>
                 <th scope="col" className="p-3 font-semibold">Slim i Regular Slim</th>
-                <th scope="col" className="p-3 font-semibold">Relaxed i Bootcut</th>
+                <th scope="col" className="p-3 font-semibold">Regular i Bootcut</th>
               </tr>
             </thead>
             <tbody>

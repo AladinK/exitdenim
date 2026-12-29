@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { productAlt } from "@/lib/seo-labels";
@@ -65,7 +66,7 @@ export function ProductCard({ product, showB2B, bundle, promo = false, first }: 
         {hovered && alternate && <SmartImg src={alternate} widths={CARD_WIDTHS} sizes={CARD_SIZES} alt="" aria-hidden="true" loading="eager" onLoad={() => setAlternateReady(true)} className="exit-product-alternate absolute inset-0 h-full w-full object-cover" />}
 
         <span className="exit-fit-chip absolute bg-background/85 backdrop-blur-sm font-medium uppercase text-foreground">
-          {product.fit}
+          {fitName(product.fit)}
         </span>
         <div className="exit-card-flags absolute right-0 top-0 flex justify-end">
           {badge && <ProductBadge badge={badge} />}

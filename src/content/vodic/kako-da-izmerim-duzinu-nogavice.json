@@ -65,7 +65,7 @@
         "rows": [
           ["Slim", "Slim, uz oprez Regular Slim"],
           ["Regular Slim", "Regular Slim, Slim"],
-          ["Relaxed", "Relaxed, ravna nogavica"],
+          ["Regular", "samo Regular"],
           ["Bootcut", "samo Bootcut"]
         ]
       }

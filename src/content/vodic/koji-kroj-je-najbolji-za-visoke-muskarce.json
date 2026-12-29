@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Koji kroj je najbolji za visoke muškarce?",
   "title": "Farmerke za visoke muškarce: koji kroj izabrati",
-  "description": "Visokim muškarcima najbolje stoje ravna nogavica (Relaxed) i Bootcut, a vitkima i Regular Slim. Dužinu nogavice proverite pre kupovine.",
-  "answer": "Za visoke muškarce najbolje su farmerke ravne nogavice (Relaxed) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj.",
+  "description": "Visokim muškarcima najbolje stoje ravna nogavica (Regular) i Bootcut, a vitkima i Regular Slim. Dužinu nogavice proverite pre kupovine.",
+  "answer": "Za visoke muškarce najbolje su farmerke ravne nogavice (Regular) i Bootcut, jer širina prati dugu nogu, pa figura deluje uravnoteženo. Visok i vitak muškarac može da nosi i Regular Slim. Pre kroja ipak proverite dužinu: prekratka nogavica pokvari svaki kroj.",
   "key": [
     "Merite unutrašnji šav farmerki koje vam već dobro stoje.",
     "Cropped preskočite, osim ako namerno želite otkriven članak.",
@@ -12,8 +12,8 @@
   ],
   "visual": {
     "kind": "fits",
-    "show": ["relaxed", "bootcut", "regular-slim"],
-    "focus": "relaxed",
+    "show": ["regular", "bootcut", "regular-slim"],
+    "focus": "regular",
     "note": "Što je noga duža, to se širina nogavice lakše nosi."
   },
   "blocks": [
@@ -30,7 +30,7 @@
       "table": {
         "head": ["Građa", "Kroj za početak", "Na šta da pazite"],
         "rows": [
-          ["Visok i krupan", "Relaxed", "da pojas ne zjapi pozadi"],
+          ["Visok i krupan", "Regular", "da pojas ne zjapi pozadi"],
           ["Visok, nosi čizme", "Bootcut", "porub mora da stigne do pete"],
           ["Visok i vitak", "Regular Slim", "da se dno ne popne na list kad sednete"]
         ]
@@ -84,7 +84,7 @@
     },
     {
       "to": "/wide-flare",
-      "label": "Široke farmerke, relaxed i bootcut"
+      "label": "Široke farmerke, regular i bootcut"
     },
     {
       "to": "/moj-kroj",

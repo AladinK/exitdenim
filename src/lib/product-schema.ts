@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { BRAND, returnPolicySchema } from "./brand";
 import { absoluteUrl } from "./image-urls";
 
@@ -41,7 +42,7 @@ export function productSchema(p: PublicProduct, url: string) {
     brand: { "@type": "Brand", name: BRAND.name },
     ...(images.length ? { image: images } : {}),
     additionalProperty: [
-      ...(p.fit ? [{ "@type": "PropertyValue", name: "Kroj", value: p.fit }] : []),
+      ...(p.fit ? [{ "@type": "PropertyValue", name: "Kroj", value: fitName(p.fit) }] : []),
       ...(p.weight ? [{ "@type": "PropertyValue", name: "Težina tkanine", value: p.weight }] : []),
     ],
     offers: {

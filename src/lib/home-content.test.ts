@@ -33,7 +33,7 @@ describe("home content", () => {
   it("links only the jeans fits on sale, with the landing page labels", () => {
     expect(fitSummary(catalog).map((f) => [f.label, f.to, f.count])).toEqual([
       ["Slim farmerke", "/slim-farmerke", 2],
-      ["Relaxed farmerke", "/relaxed-farmerke", 1],
+      ["Regular farmerke", "/relaxed-farmerke", 1],
     ]);
   });
 
@@ -41,7 +41,7 @@ describe("home content", () => {
     const questions = homeQuestions(catalog);
     const price = questions.find((q) => q.q.startsWith("Koliko"));
     expect(price?.a).toContain("farmerke od 5.990 din");
-    expect(price?.a).toContain("džeparke (cargo) od 7.500 din");
+    expect(price?.a).not.toContain("cargo");
     expect(questions.find((q) => q.q.includes("u radnji"))?.a).toContain(`${PLACE_COUNT} gradova`);
     expect(homeQuestions([]).some((q) => q.q.startsWith("Koliko"))).toBe(false);
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { fullPriceFirst, homePicks, isFullPrice } from "./merchandising";
+import { featured, fullPriceFirst, homePicks, isFullPrice, jeansFirst } from "./merchandising";
 
 const now = new Date("2026-12-29T12:00:00Z");
-const m = (id: string, retail: number, more = {}) => ({ id, retail, stock: { "32": 1, "34": 1 }, ...more });
+const m = (id: string, retail: number, more = {}) => ({ id, retail, category: "jeans", fit: "Regular Slim", stock: { "32": 1, "34": 1 }, ...more });
 const intro = { intro_regular_price: 8450, intro_until: "2027-02-12" };
 const sale = { on_sale: true, sale_reference_price: 7500, sale_started_at: "2026-12-20T00:00:00Z" };
 
@@ -18,21 +18,28 @@ describe("redosled po punoj ceni", () => {
     expect(fullPriceFirst(list, now).map((p) => p.id)).toEqual(["a", "b", "p1", "p2"]);
   });
 
-  it("početna: samo najviši cenovni rang, dostupno, od najskupljeg", () => {
-    const list = [
-      m("osnovni", 5990),
-      m("promo", 6990, { ...intro }),
-      m("rasprodat", 7500, { stock: { "32": 0 } }),
-      m("a", 6990, { stock: { "32": 1 } }),
-      m("b", 6990),
-      m("c", 7500),
-      m("d", 6990, { bestseller: 1 }),
-    ];
-    expect(homePicks(list, 4, now).map((p) => p.id)).toEqual(["c", "d", "b", "a"]);
+  it("farmerke su uvek prve, bez drugog mešanja", () => {
+    const list = [m("cargo", 7500, { category: "cargo" }), m("a", 5990), m("chino", 5990, { category: "chino" }), m("b", 5990)];
+    expect(jeansFirst(list).map((p) => p.id)).toEqual(["a", "b", "cargo", "chino"]);
   });
 
-  it("premalo skupljih modela: svi po punoj ceni; prazan katalog ne puca", () => {
-    expect(homePicks([m("a", 5990), m("b", 7500)], 4, now).map((p) => p.id)).toEqual(["b", "a"]);
+  it("preporučeno: farmerke, puna cena, komotniji kroj", () => {
+    const list = [m("cargo", 7500, { category: "cargo", fit: "Cargo" }), m("uski", 6990, { fit: "Slim" }), m("promo", 5990, intro), m("a", 5990)];
+    expect(featured(list, now).map((p) => p.id)).toEqual(["a", "uski", "promo", "cargo"]);
+  });
+
+  it("početna: samo dostupne farmerke po punoj ceni, uski kroj na kraju", () => {
+    const list = [
+      m("cargo", 7500, { category: "cargo", fit: "Cargo" }),
+      m("promo", 6990, intro),
+      m("rasprodat", 6990, { stock: { "32": 0 } }),
+      m("uski", 6990, { fit: "Slim" }),
+      m("cropped", 6990, { fit: "Cropped" }),
+      m("a", 5990),
+      m("b", 5990, { bestseller: 1 }),
+      m("c", 5990, { fit: "Slim" }),
+    ];
+    expect(homePicks(list, 4, now).map((p) => p.id)).toEqual(["b", "a", "cropped", "uski"]);
     expect(homePicks([], 4, now)).toEqual([]);
   });
 });

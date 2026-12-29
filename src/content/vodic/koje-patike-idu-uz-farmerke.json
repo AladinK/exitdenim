@@ -3,8 +3,8 @@
   "section": "stil",
   "q": "Koje patike idu uz farmerke?",
   "title": "Koje patike idu uz farmerke za muškarce",
-  "description": "Bele kožne patike bez velikog logotipa idu uz sve farmerke. Uz Regular Slim nosite niske i srednje modele, uz Relaxed i Bootcut krupnije, sa debljim đonom.",
-  "answer": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Relaxed i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje.",
+  "description": "Bele kožne patike bez velikog logotipa idu uz sve farmerke. Uz Regular Slim nosite niske i srednje modele, uz Regular i Bootcut krupnije, sa debljim đonom.",
+  "answer": "Uz farmerke najlakše idu jednobojne kožne patike niskog profila, bele, crne ili sive. Uz Regular Slim nosite niske i srednje masivne modele, a uz Regular i Bootcut krupnije patike sa debljim đonom, jer ih šira nogavica ne proguta. Trkačke patike u jakim bojama ostavite za trčanje.",
   "key": [
     "Prvi par: bele kožne; drugi: crne ili sive",
     "Šira nogavica traži deblji đon",
@@ -22,7 +22,7 @@
       ]
     },
     "right": {
-      "t": "Uz Relaxed i Bootcut",
+      "t": "Uz Regular i Bootcut",
       "items": ["krupnije patike", "deblji đon", "puniji vrh", "nogavica pokriva pertle"]
     }
   },
@@ -36,7 +36,7 @@
         "head": ["Kroj", "Patike", "Zašto"],
         "rows": [
           ["Regular Slim", "niske kožne ili retro patike", "nogavica se sužava i legne na jezik"],
-          ["Relaxed", "krupnije, sa debljim đonom", "drže težinu šireg dna"],
+          ["Regular", "krupnije, sa debljim đonom", "drže težinu šireg dna"],
           ["Bootcut", "punije, jednobojne", "dno pada preko pertli"],
           ["Cropped", "niske, čiste", "patika se vidi cela"],
           ["Slim", "tanje, niske", "ne odudaraju od uskog dna"]
@@ -88,7 +88,7 @@
     },
     {
       "q": "Da li duboke patike idu uz farmerke?",
-      "a": "Idu uz Relaxed i Bootcut, jer dno pređe preko gornje ivice. Uz užu nogavicu teksas zapinje za kragnu patike i pravi prsten oko članka, pa je niži model praktičniji."
+      "a": "Idu uz Regular i Bootcut, jer dno pređe preko gornje ivice. Uz užu nogavicu teksas zapinje za kragnu patike i pravi prsten oko članka, pa je niži model praktičniji."
     }
   ],
   "related": [
@@ -104,7 +104,7 @@
     },
     {
       "to": "/relaxed-farmerke",
-      "label": "Relaxed farmerke"
+      "label": "Regular farmerke"
     }
   ],
   "models": "/jeans",

@@ -1,3 +1,4 @@
+import { fitName } from "@/lib/fit-names";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { BRAND } from "@/lib/brand";
@@ -49,7 +50,7 @@ function productItems(p: Row, inStock: Record<string, boolean>): string[] {
   if (!images.length) return [];
 
   const kind = productKind(p);
-  const fit = p.fit && p.fit !== "Cargo" ? ` ${p.fit}` : "";
+  const fit = p.fit && p.fit !== "Cargo" ? ` ${fitName(p.fit)}` : "";
   const color = p.color ? `, ${p.color.toLowerCase()}` : "";
   const title = `${p.name} – ${kind}${fit}${color}`.slice(0, 150);
   const description = (p.description || `${cap(kind)}${fit} ${BRAND.name}.`).slice(0, 5000);

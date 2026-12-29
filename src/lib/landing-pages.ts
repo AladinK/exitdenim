@@ -1,4 +1,5 @@
-import { fullPriceFirst } from "@/lib/merchandising";
+import { fitName } from "@/lib/fit-names";
+import { COMFORT_FIRST, fullPriceFirst } from "@/lib/merchandising";
 import type { IntroFields } from "@/lib/sale";
 import { fitGuidance } from "@/lib/fit-guidance";
 import { PRICE_LIST_TEXT, SIZE_EXCHANGE_TEXT } from "@/lib/brand";
@@ -49,7 +50,6 @@ const DAMAGE = /oštećen|ostecen|pocepan|iscepan|poderan|pohaban|destroy/i;
 const isClean = (p: LandingProduct) => isJeans(p) && !!p.description?.trim() && !DAMAGE.test(p.description);
 
 /** Udobniji krojevi prvi (vlasnik: ne guramo uske krojeve). */
-const COMFORT_FIRST = ["Regular Slim", "Relaxed", "Bootcut", "Cropped", "Slim"] as const;
 
 /** Puna cena ispred promotivne; gde strana ima redosled krojeva, on je jači. */
 export const landingItems = <T extends LandingProduct>(page: LandingPage, products: readonly T[]): T[] => {
@@ -91,7 +91,7 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
     title: "Muške regular fit farmerke ravnog kroja | EXIT Denim",
     h1: "Regular fit farmerke ravnog kroja",
     description: "Muške regular fit farmerke ravnog kroja: mesta u butini i nogavica koja se ne sužava. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
-    intro: "Klasičan kroj sa ravnom nogavicom od kolena do dna i dovoljno mesta u butini. U našem katalogu ga vodimo kao Relaxed.",
+    intro: "Opušteniji i širi od Regular Slim kroja: ravna nogavica do dna i više mesta u butini.",
   },
   Cropped: {
     title: "Farmerke za niže muškarce, cropped kroj | EXIT Denim",
@@ -109,12 +109,12 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/jeans", label: "Muške farmerke",
     title: "Muške farmerke online — slim, regular i široke | EXIT Denim",
-    description: "Muške farmerke od teksasa sa 98% pamuka, u slim, regular slim, relaxed, bootcut i cropped kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Muške farmerke od teksasa sa 98% pamuka, u regular, regular slim, bootcut, cropped i slim kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Muške farmerke",
     intro: "Muške farmerke (ili farmerice, kako ih zove pola Srbije) iz naše radionice u Novom Pazaru. Naruči online, a platiš kuriru kad stignu.",
     match: catIs("jeans"),
     sections: [
-      { h: "Kako da izabereš kroj farmerki", p: "Slim je uzak celom dužinom i ide uz telo. Regular Slim ima malo više mesta u butini, a sužava se ka dnu. Relaxed je širok i opušten. Bootcut se blago širi od kolena, a Flare je uzak u kolenu i najširi na dnu. Cropped ima skraćenu nogavicu." },
+      { h: "Kako da izabereš kroj farmerki", p: "Slim je uzak celom dužinom i ide uz telo. Regular Slim ima malo više mesta u butini, a sužava se ka dnu. Regular je opušteniji i širi od njega, sa ravnom nogavicom do dna. Bootcut se blago širi od kolena, a Flare je uzak u kolenu i najširi na dnu. Cropped ima skraćenu nogavicu." },
       { h: "Muške farmerke sa elastinom", p: "Sve naše farmerke imaju 98% pamuka i 2% elastina. Pamuk daje čvrst, pravi teksas, a elastin da tkanina popusti kad sedneš, čučneš ili voziš. Čisto pamučne farmerke su kruće, a one sa mnogo elastina liče na helanke. Tačan sastav piše na strani svakog modela." },
       MADE,
     ],
@@ -152,13 +152,13 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     path: "/wide-flare", label: "Široke farmerke",
-    title: "Široke muške farmerke — relaxed i bootcut | EXIT Denim",
-    description: "Široke muške farmerke u relaxed i bootcut kroju, od teksasa sa 98% pamuka. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    title: "Široke muške farmerke — regular i bootcut | EXIT Denim",
+    description: "Široke muške farmerke u regular i bootcut kroju, od teksasa sa 98% pamuka. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Široke muške farmerke",
-    intro: "Relaxed i Bootcut: dva načina da nogavica bude šira.",
+    intro: "Regular i Bootcut: dva načina da nogavica bude šira.",
     match: fitIs("Relaxed", "Bootcut", "Flare"),
     sections: [
-      { h: "Razlika između relaxed, bootcut i flare", p: "Relaxed je širok od butine do dna. Bootcut je kao regular do kolena, pa se blago širi i lepo pada preko čizama i većih patika. Flare je uzak u kolenu i jako širok na dnu; njega trenutno ne šijemo." },
+      { h: "Razlika između regular, bootcut i flare", p: "Regular ima ravnu nogavicu od butine do dna. Bootcut je isti do kolena, pa se blago širi i lepo pada preko čizama i većih patika. Flare je uzak u kolenu i jako širok na dnu; njega trenutno ne šijemo." },
       FABRIC,
     ],
     faq: COMMON_FAQ,
@@ -208,7 +208,7 @@ export const LANDING_PAGES: LandingPage[] = [
     intro: "Ako te farmerke stežu u butini, a zjape u struku, problem je kroj, ne ti. Ovde su samo krojevi koji ostavljaju mesta.",
     match: (p) => isJeans(p) && fitIs("Regular Slim", "Relaxed", "Bootcut")(p), fitOrder: COMFORT_FIRST,
     sections: [
-      { h: "Koji kroj za jače butine", p: "Regular Slim ima više mesta u butini od slim kroja, a sužava se ka dnu, pa izgleda uredno. Ravna nogavica (Relaxed) je najkomotnija i ne sužava se. Bootcut se širi od kolena, pa butina i dno nogavice deluju ujednačeno. Slim namerno nije na ovoj strani." },
+      { h: "Koji kroj za jače butine", p: "Regular Slim ima više mesta u butini od slim kroja, a sužava se ka dnu, pa izgleda uredno. Ravna nogavica (Regular) je najkomotnija i ne sužava se. Bootcut se širi od kolena, pa butina i dno nogavice deluju ujednačeno. Slim namerno nije na ovoj strani." },
       { h: "Test čučnja", p: "Kad ih probaš, čučni i sedi kao u kolima. Ako te seku u preponi ili se tkanina zateže u vodoravne nabore preko butine, kroj je preuzak. Ako klize sa struka, uzmi manji broj u komotnijem kroju, a ne veći broj u uskom." },
       { h: "Zašto pucaju između nogu", p: "Butine se pri hodu taru i vremenom istanje tkaninu, najbrže kad je zategnuta. Više mesta u butini i čvršći teksas usporavaju to habanje. Nijedne farmerke nisu večne, ali preuske prve stradaju." },
       MADE,
@@ -258,10 +258,10 @@ export const LANDING_PAGES: LandingPage[] = [
   ...([
     ["slim", "Slim", "Slim farmerke su uske celom dužinom nogavice i prate liniju noge. Najbolje stoje uz patike ili čizme i daju čist, moderan izgled."],
     ["regular-slim", "Regular Slim", "Regular Slim ima malo više mesta u butini od slim kroja, a nogavica se sužava ka dnu. Udoban kroj za svaki dan."],
-    ["relaxed", "Relaxed", "Relaxed farmerke su široke i opuštene od butine do dna. Udobne za ceo dan i idu uz streetwear stil."],
+    ["relaxed", "Relaxed", "Regular farmerke imaju ravnu nogavicu od butine do dna i dovoljno mesta u butini. Udobne za ceo dan, na poslu i za volanom."],
     ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
   ] as const).map(([slug, fit, text]): LandingPage => ({
-    path: `/${slug}-farmerke`, label: `${fit} farmerke`,
+    path: `/${slug}-farmerke`, label: `${fitName(fit)} farmerke`,
     title: `Muške ${fit} farmerke — kroj i veličine | EXIT Denim`,
     description: `${text.split(". ")[0]}. Teksas sa 98% pamuka, od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.`.slice(0, 160),
     h1: `${fit} farmerke`,
