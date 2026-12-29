@@ -15,7 +15,7 @@ import { loadCatalog } from "@/lib/catalog-loader";
 import { keep, recall } from "@/lib/catalog-memory";
 import { fitName } from "@/lib/fit-names";
 import { fitPhoto } from "@/lib/fit-photos";
-import { featured, isFullPrice, jeansFirst } from "@/lib/merchandising";
+import { NEAR, featured, isFullPrice, jeansFirst } from "@/lib/merchandising";
 import { getMyProfile } from "@/lib/orders.functions";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import { type ProductWithStock } from "@/lib/products.functions";
@@ -94,14 +94,6 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: "price-asc", label: "Prvo niža cena" },
   { key: "price-desc", label: "Prvo viša cena" },
 ];
-/** Kad kroj ima malo modela, ispod idu modeli najsličnijeg kroja. */
-const NEAR: Record<string, string[]> = {
-  "Regular Slim": ["Relaxed", "Slim"],
-  Relaxed: ["Bootcut", "Regular Slim"],
-  Bootcut: ["Relaxed", "Regular Slim"],
-  Cropped: ["Regular Slim", "Slim"],
-  Slim: ["Regular Slim", "Cropped"],
-};
 const GRID = "grid grid-cols-2 md:grid-cols-4 gap-x-3 md:gap-x-4 gap-y-8 md:gap-y-10";
 
 const models = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "model" : "modela"}`;

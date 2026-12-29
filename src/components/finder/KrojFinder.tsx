@@ -1,19 +1,19 @@
 import { fitName } from "@/lib/fit-names";
 import { Link } from "@tanstack/react-router";
-import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BuyCard } from "@/components/BuyCard";
+import { Choice, Measure } from "@/components/finder/measures";
 import { Button } from "@/components/ui/button";
+import { useFitSizes } from "@/hooks/useFitSizes";
 import { ecommerce } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
-import { adviseFit } from "@/lib/fit.functions";
 import { FIT_ADVISOR, PREFS, THIGHS, TUMMY, adviseSize, type Body } from "@/lib/fit-advisor";
 import { START_BODY, finderFits, fitWhy, readBody, saveBody } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
-import { SIZE_STEPS } from "@/lib/size-calc";
 
 // Birač „Pronađite svoj broj“ (/moj-kroj; vlasnik, 15. 12. 2026): kupac upiše visinu i težinu i
 // dobije broj, krojeve i modele u tom broju, spremne za korpu jednim dodirom. Jedan ulaz, jedna
@@ -24,18 +24,6 @@ import { SIZE_STEPS } from "@/lib/size-calc";
 // kupcu), inače važi javno pravilo vlasnika.
 
 const { height: H, weight: W } = FIT_ADVISOR;
-
-function useSettled<T>(value: T, ms: number): T {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const t = setTimeout(() => setSettled(value), ms);
-    return () => clearTimeout(t);
-  }, [value, ms]);
-  return settled;
-}
-
-const fill = (value: number, min: number, max: number) =>
-  ({ "--fill": `${((value - min) / (max - min)) * 100}%` }) as CSSProperties;
 
 const inStockAny = (p: ProductWithStock) => Object.values(p.stock ?? {}).some((n) => n > 0);
 const isJeans = (p: ProductWithStock) => p.category === "jeans" && p.active !== false;
@@ -74,39 +62,7 @@ export function KrojFinder() {
   const fits = finderFits(body, fitsInStock);
   const publicSize = adviseSize({ ...body, waistCm: null }).ideal;
 
-  // Broj po krojevima iz naših šablona (server); dok ne stigne, ili kad kroj nema šablon, važi
-  // javno pravilo. Jedan zahtev po kroju, tek kad kupac stane.
-  const settledBody = useSettled(JSON.stringify(body), 600);
-  const exact = useQueries({
-    queries: (known ? fits : []).map(({ fit }) => ({
-      queryKey: ["moj-kroj", fit, settledBody],
-      queryFn: () => {
-        const b = JSON.parse(settledBody) as Body;
-        return adviseFit({
-          data: {
-            height: b.height,
-            weight: b.weight,
-            waistCm: null,
-            tummy: b.tummy,
-            thighs: b.thighs,
-            pref: b.pref,
-            fit,
-            sizes: [...SIZE_STEPS],
-            fits: [],
-          },
-        });
-      },
-      staleTime: Infinity,
-      gcTime: 10 * 60_000,
-      retry: false,
-      refetchOnWindowFocus: false,
-    })),
-  });
-  const sizeByFit: Record<string, string> = {};
-  fits.forEach(({ fit }, i) => {
-    const data = exact[i]?.data;
-    sizeByFit[fit] = data && data.ok ? data.size.ideal : publicSize;
-  });
+  const { sizeByFit } = useFitSizes(body, fits.map((f) => f.fit), known);
 
   const activeFit =
     chosenFit && fits.some((f) => f.fit === chosenFit) ? chosenFit : (fits[0]?.fit ?? null);
@@ -286,93 +242,5 @@ function FinderCard({ product, size }: { product: ProductWithStock; size: string
     <li className="exit-finder-card">
       <BuyCard product={product} size={size} source="finder_add" />
     </li>
-  );
-}
-
-function Measure({
-  label,
-  unit,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  unit: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (value: number) => void;
-}) {
-  const id = useId();
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
-  return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="text-[12px] text-muted-foreground">
-        {label}
-      </label>
-      <div className="exit-finder-number">
-        <input
-          id={id}
-          inputMode="numeric"
-          autoComplete="off"
-          value={draft}
-          onChange={(event) => {
-            const text = event.target.value.replace(/\D/g, "").slice(0, 3);
-            setDraft(text);
-            const n = Number(text);
-            if (n >= min && n <= max) onChange(n);
-          }}
-          onBlur={() => setDraft(String(value))}
-          onFocus={(event) => event.target.select()}
-        />
-        <span>{unit}</span>
-      </div>
-      <input
-        type="range"
-        className="exit-fit-range"
-        min={min}
-        max={max}
-        value={value}
-        style={fill(value, min, max)}
-        aria-label={label}
-        aria-valuetext={`${value} ${unit}`}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </div>
-  );
-}
-
-/** Izbor kao u savetniku na strani modela: oznaka levo, dugmad desno. */
-function Choice<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: readonly { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div className="exit-finder-choice" role="group" aria-label={label}>
-      <span className="text-[12px] text-muted-foreground">{label}</span>
-      <div>
-        {options.map((option) => (
-          <Button
-            key={option.value}
-            type="button"
-            variant="outline"
-            aria-pressed={value === option.value}
-            onClick={() => onChange(option.value)}
-            className="px-2 py-1.5 text-[13px]"
-          >
-            {option.label}
-          </Button>
-        ))}
-      </div>
-    </div>
   );
 }

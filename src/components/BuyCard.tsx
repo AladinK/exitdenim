@@ -4,8 +4,8 @@ import { ChoiceSheet } from "@/components/ChoiceSheet";
 import { ProductCard } from "@/components/ProductCard";
 import { SizeGrid } from "@/components/SizeGrid";
 import { Button } from "@/components/ui/button";
+import { useBuy } from "@/hooks/useBuy";
 import { useCart } from "@/hooks/useCart";
-import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import { cardModel, cardName } from "@/lib/card-name";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { rememberSize } from "@/lib/shopper-context";
@@ -29,7 +29,8 @@ export function BuyCard({
   promo?: boolean;
   showB2B?: boolean;
 }) {
-  const { add, setOpen } = useCart();
+  const { setOpen } = useCart();
+  const put = useBuy();
   const [added, setAdded] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const stock = product.stock ?? {};
@@ -39,29 +40,9 @@ export function BuyCard({
 
   const buy = (s: string) => {
     setAsking(false);
-    add(
-      {
-        productId: product.id!,
-        sku: product.sku!,
-        slug: product.slug!,
-        name: product.name!,
-        size: s,
-        unitPrice: Number(product.retail),
-        image: product.image_url,
-        bundle: product.bundle_offer !== false,
-      },
-      1,
-    );
-    rememberSize(s);
+    put(product, s, source);
     setAdded(s);
     setOpen(true);
-    ecommerce.addToCart(
-      itemFromProduct(
-        { ...product, name: product.name!, retail: product.retail! },
-        { item_variant: s },
-      ),
-    );
-    ecommerce.cta(source, product.fit ?? "");
   };
 
   const inCart = added !== null && (!ready || added === ready);

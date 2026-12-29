@@ -23,6 +23,7 @@ import { Route as FarmerkeBezCepanjaRouteImport } from './routes/farmerke-bez-ce
 import { Route as FarmerkeZaJaceButineRouteImport } from './routes/farmerke-za-jace-butine'
 import { Route as FarmerkeZaVisokeMuskarceRouteImport } from './routes/farmerke-za-visoke-muskarce'
 import { Route as FlareFarmerkeRouteImport } from './routes/flare-farmerke'
+import { Route as IzaberiRouteImport } from './routes/izaberi'
 import { Route as JeansRouteImport } from './routes/jeans'
 import { Route as KasaRouteImport } from './routes/kasa'
 import { Route as KatalogRouteImport } from './routes/katalog'
@@ -141,6 +142,11 @@ const FarmerkeZaVisokeMuskarceRoute =
 const FlareFarmerkeRoute = FlareFarmerkeRouteImport.update({
   id: '/flare-farmerke',
   path: '/flare-farmerke',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IzaberiRoute = IzaberiRouteImport.update({
+  id: '/izaberi',
+  path: '/izaberi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JeansRoute = JeansRouteImport.update({
@@ -405,6 +411,7 @@ export interface FileRoutesByFullPath {
   '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
   '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
+  '/izaberi': typeof IzaberiRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
   '/katalog': typeof KatalogRoute
@@ -469,6 +476,7 @@ export interface FileRoutesByTo {
   '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
   '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
+  '/izaberi': typeof IzaberiRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
   '/katalog': typeof KatalogRoute
@@ -535,6 +543,7 @@ export interface FileRoutesById {
   '/farmerke-za-jace-butine': typeof FarmerkeZaJaceButineRoute
   '/farmerke-za-visoke-muskarce': typeof FarmerkeZaVisokeMuskarceRoute
   '/flare-farmerke': typeof FlareFarmerkeRoute
+  '/izaberi': typeof IzaberiRoute
   '/jeans': typeof JeansRoute
   '/kasa': typeof KasaRoute
   '/katalog': typeof KatalogRoute
@@ -601,6 +610,7 @@ export interface FileRouteTypes {
     | '/farmerke-za-jace-butine'
     | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
+    | '/izaberi'
     | '/jeans'
     | '/kasa'
     | '/katalog'
@@ -665,6 +675,7 @@ export interface FileRouteTypes {
     | '/farmerke-za-jace-butine'
     | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
+    | '/izaberi'
     | '/jeans'
     | '/kasa'
     | '/katalog'
@@ -730,6 +741,7 @@ export interface FileRouteTypes {
     | '/farmerke-za-jace-butine'
     | '/farmerke-za-visoke-muskarce'
     | '/flare-farmerke'
+    | '/izaberi'
     | '/jeans'
     | '/kasa'
     | '/katalog'
@@ -796,6 +808,7 @@ export interface RootRouteChildren {
   FarmerkeZaJaceButineRoute: typeof FarmerkeZaJaceButineRoute
   FarmerkeZaVisokeMuskarceRoute: typeof FarmerkeZaVisokeMuskarceRoute
   FlareFarmerkeRoute: typeof FlareFarmerkeRoute
+  IzaberiRoute: typeof IzaberiRoute
   JeansRoute: typeof JeansRoute
   KasaRoute: typeof KasaRoute
   KatalogRoute: typeof KatalogRoute
@@ -941,6 +954,13 @@ declare module '@tanstack/react-router' {
       path: '/flare-farmerke'
       fullPath: '/flare-farmerke'
       preLoaderRoute: typeof FlareFarmerkeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/izaberi': {
+      id: '/izaberi'
+      path: '/izaberi'
+      fullPath: '/izaberi'
+      preLoaderRoute: typeof IzaberiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jeans': {
@@ -1321,6 +1341,7 @@ const rootRouteChildren: RootRouteChildren = {
   FarmerkeZaJaceButineRoute: FarmerkeZaJaceButineRoute,
   FarmerkeZaVisokeMuskarceRoute: FarmerkeZaVisokeMuskarceRoute,
   FlareFarmerkeRoute: FlareFarmerkeRoute,
+  IzaberiRoute: IzaberiRoute,
   JeansRoute: JeansRoute,
   KasaRoute: KasaRoute,
   KatalogRoute: KatalogRoute,

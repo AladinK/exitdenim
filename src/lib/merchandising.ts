@@ -54,3 +54,12 @@ export function homePicks<T extends Item>(products: readonly T[], count = 8, now
     .slice(0, count)
     .sort((a, b) => comfort(a) - comfort(b) || Number(b.retail) - Number(a.retail));
 }
+
+/** Kad kroj ima malo modela, ispod idu modeli najsličnijeg kroja. */
+export const NEAR: Record<string, string[]> = {
+  "Regular Slim": ["Relaxed", "Slim"],
+  Relaxed: ["Bootcut", "Regular Slim"],
+  Bootcut: ["Relaxed", "Regular Slim"],
+  Cropped: ["Regular Slim", "Slim"],
+  Slim: ["Regular Slim", "Cropped"],
+};
