@@ -7,6 +7,7 @@ import { Gallery } from "@/components/ProductGallery";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
+import { ViewOffer } from "@/components/ViewOffer";
 import { SizeMatrix } from "@/components/SizeMatrix";
 import { cameFrom, openedByTap } from "@/lib/model-morph";
 import { ProductCard } from "@/components/ProductCard";
@@ -183,6 +184,7 @@ function ProductDetail() {
 
   return (
     <Layout>
+      <ViewOffer key={product.slug} price={Number(product.retail)} />
       <div className="container-x pt-4 lg:pt-8">
         <Link
           to="/katalog"

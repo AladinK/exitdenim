@@ -33,9 +33,26 @@ export function clearStoredPromo() {
   } catch {}
 }
 
-export function makeCode(pct: number): string {
+export function makeCode(pct: number, kind: "TOCAK" | "POPUST" = "TOCAK"): string {
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `TOCAK-${pct}-${rand}`;
+  return `${kind}-${pct}-${rand}`;
+}
+
+/** Ponuda od 10% na strani modela: odbijena jednom, ne nudi se ponovo na ovom uređaju. */
+const DECLINED_KEY = "exit_popust_odbijen_v1";
+export function offerDeclined(): boolean {
+  try {
+    return localStorage.getItem(DECLINED_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+export function declineOffer() {
+  try {
+    localStorage.setItem(DECLINED_KEY, "1");
+  } catch {
+    /* privatni režim: bez pamćenja */
+  }
 }
 
 export function discountFor(subtotal: number, pct: number): number {

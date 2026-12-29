@@ -2,6 +2,7 @@
 // Isto pravilo koriste korpa (prikaz) i server (naplata), pa se iznosi uvek slažu.
 // Kupac ne unosi nikakav kod: paket se obračunava sam.
 import { ALLOWED_PCT } from "@/lib/promo";
+import { isSecondPair } from "@/lib/second-pair";
 import { bundleForLines, bundlePlan, type BundleLine, type BundlePlan } from "@/lib/bundle-pricing";
 
 /** Kod koji je do 15. 12. 2026. upisivan uz popust „10% za 2+ komada“ (stare porudžbine). */
@@ -67,6 +68,8 @@ export function bundleCode(plan: BundlePlan): string | null {
 export function discountLabel(code: string | null | undefined): string {
   if (code === LEGACY_BUNDLE_CODE) return "Popust za 2+ komada";
   if (code?.includes("EXIT DUO") || code?.includes("EXIT TRIO")) return `Paket ${code}`;
+  if (isSecondPair(code)) return `Drugi par uz porudžbinu ${code!.split(" ").pop()}`;
+  if (code?.startsWith("POPUST-")) return `Popust ${code.split("-")[1]}% (${code})`;
   if (code?.startsWith("TOCAK-")) return `Točak sreće (${code})`;
   return code ? `Popust (${code})` : "Popust";
 }

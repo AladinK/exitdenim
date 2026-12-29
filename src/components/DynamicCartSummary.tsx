@@ -18,7 +18,7 @@ export function DiscountRow({
   if (discount <= 0 || !discountSource) return null;
   const label =
     discountSource === "wheel"
-      ? `Točak sreće ${discountPct}%${showCode && promo ? ` · ${promo.code}` : ""}`
+      ? `${promo?.code.startsWith("POPUST-") ? "Popust" : "Točak sreće"} ${discountPct}%${showCode && promo ? ` · ${promo.code}` : ""}`
       : `Paket ${bundle.label}`;
   return (
     <div className="exit-sum-row exit-sum-discount">
@@ -26,7 +26,7 @@ export function DiscountRow({
       <dd>
         −{din(discount)}
         {removable && discountSource === "wheel" && (
-          <button type="button" onClick={clearPromo} aria-label="Ukloni popust sa točka sreće">
+          <button type="button" onClick={clearPromo} aria-label="Ukloni popust">
             <X aria-hidden="true" />
           </button>
         )}

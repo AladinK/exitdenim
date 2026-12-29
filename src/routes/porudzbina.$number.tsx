@@ -9,6 +9,7 @@ import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { phoneHref, whatsappHref } from "@/lib/contact";
 import { discountLabel } from "@/lib/discounts";
 import { CheckoutSteps } from "@/components/CartPerks";
+import { SecondPairOffer } from "@/components/SecondPairOffer";
 
 // Stari linkovi su nosili email u adresi; i dalje rade, ali kasa ga više tu ne stavlja.
 const search = (s: Record<string, unknown>): { email?: string } =>
@@ -112,6 +113,9 @@ function OrderPage() {
         {order ? (
           <>
             <CheckoutSteps current={3} />
+            {order.secondPair > 0 && shown.current && (
+              <SecondPairOffer key={order.order_number} order={order} who={shown.current} />
+            )}
             <div className="flex items-start gap-4">
               <div className="exit-order-check">
                 <CheckCircle2 aria-hidden="true" />
