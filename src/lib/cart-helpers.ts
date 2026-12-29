@@ -84,6 +84,9 @@ export function lineInfo(
 /** Telefon: samo cifre (i + na početku). Dozvoljeno 8 do 15 cifara. */
 export function isValidPhone(value: string): boolean {
   const digits = value.replace(/\D/g, "");
+  // Domaći mobilni: 06x i 6–7 cifara.
+  const local = nationalPhone(value);
+  if (/^06/.test(local) && (local.length < 9 || local.length > 10)) return false;
   return digits.length >= 8 && digits.length <= 15 && !/[^\d\s+()./-]/.test(value.trim());
 }
 

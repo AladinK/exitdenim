@@ -1,18 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import laserVideo from "@/assets/jeanologia_laser_finishing.mp4.asset.json";
 import laserPoster from "@/assets/jeanologia_laser_poster.jpg.asset.json";
 
 export function EcoProduction({ language = "sr" }: { language?: "sr" | "en" }) {
   const en = language === "en";
+  // Snimak i njegova prva slika (107 KB) se učitavaju tek kad im se kupac približi.
+  const video = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!video.current) return;
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "400px" });
+    io.observe(video.current);
+    return () => io.disconnect();
+  }, []);
   return (
     <section lang={language} className="exit-eco border-y border-border bg-background py-12 md:py-16" aria-label={en ? "Environmental approach to manufacturing" : "Ekološki pristup proizvodnji"}>
       <Reveal className="container-x grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
         <div>
-          <p className="mt-4 text-sm text-muted-foreground">{en ? "EXIT · Responsible manufacturing" : "EXIT · Odgovornija proizvodnja"}</p>
-          <h2 className="mt-3 text-2xl md:text-3xl leading-tight tracking-normal">{en ? "An environmental approach." : "Ekološki pristup."}<br />{en ? "Laser precision." : "Preciznost lasera."}</h2>
+          <h2 className="text-2xl md:text-3xl leading-tight tracking-normal">{en ? "Laser finishing in our own workshop." : "Laserska obrada u našoj radionici."}</h2>
         </div>
         <div>
           <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
@@ -23,7 +32,7 @@ export function EcoProduction({ language = "sr" }: { language?: "sr" | "en" }) {
           </Button>
         </div>
         <figure className="md:col-span-2 overflow-hidden rounded-md bg-muted">
-          <video className="block aspect-video w-full object-cover" src={laserVideo.url} poster={laserPoster.url} autoPlay muted loop playsInline preload="none" aria-label={en ? "Denim laser finishing using Jeanologia technology" : "Laserska obrada denima Jeanologia tehnologijom"} />
+          <video ref={video} className="block aspect-video w-full object-cover" src={near ? laserVideo.url : undefined} poster={near ? laserPoster.url : undefined} autoPlay muted loop playsInline preload="none" aria-label={en ? "Denim laser finishing using Jeanologia technology" : "Laserska obrada denima Jeanologia tehnologijom"} />
           <figcaption className="px-1 pt-2 text-xs text-muted-foreground">{en ? "Laser finishing in EXIT denim production." : "Laserska obrada denima u proizvodnji EXIT."}</figcaption>
         </figure>
       </Reveal>

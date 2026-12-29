@@ -27,7 +27,7 @@ export function Footer() {
 
           <div className="md:col-span-2">
             <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold">Prodavnica</div>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="exit-footer-links mt-3 text-sm">
               <li><Link to="/katalog" className="hover:text-accent transition-colors">Svi modeli</Link></li><li><Link to="/wide-flare" className="hover:text-accent transition-colors">Široke farmerke</Link></li>
               <li><Link to="/crne-farmerke" className="hover:text-accent transition-colors">Crne farmerke</Link></li><li><Link to="/farmerke-bez-cepanja" className="hover:text-accent transition-colors">Bez cepanja</Link></li><li><Link to="/farmerke-za-jace-butine" className="hover:text-accent transition-colors">Za jače butine</Link></li>
               <li><Link to="/jeans" className="hover:text-accent transition-colors">Farmerke</Link></li><li><Link to="/chino" className="hover:text-accent transition-colors">Chino</Link></li><li><Link to="/cargo" className="hover:text-accent transition-colors">Cargo (džeparke)</Link></li>
@@ -36,21 +36,15 @@ export function Footer() {
 
           <div className="md:col-span-2">
             <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold">EXIT</div>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="exit-footer-links mt-3 text-sm">
               <li><Link to="/postani-partner" className="hover:text-accent transition-colors">Veleprodaja (B2B)</Link></li>
               <li><Link to="/proizvodnja" className="hover:text-accent transition-colors">Proizvodnja</Link></li>
                <li><Link to="/private-label" className="hover:text-accent transition-colors">Izrada za vaš brend</Link></li>
-              <li><Link to="/en/manufacturing" lang="en" hrefLang="en" className="hover:text-accent transition-colors">Manufacturing · EN</Link></li>
-              <li><Link to="/en/private-label" lang="en" hrefLang="en" className="hover:text-accent transition-colors">Private label · EN</Link></li>
               <li>
-                <a href="https://www.google.com/preferences/source?q=exit.fashion" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent transition-colors">
-                  Omiljeni izvor na Google-u
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-3.5 w-3.5 shrink-0">
-                    <path d="M7 17 17 7M7 7h10v10" />
-                  </svg>
+                <a href="https://www.google.com/preferences/source?q=exit.fashion" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap hover:text-accent transition-colors">
+                  Pratite nas na Google-u
                 </a>
               </li>
-              <li><Link to="/media-kit" className="hover:text-accent transition-colors">Media kit</Link></li>
               <li><Link to="/vodic-za-farmerke" hash="kupovina" className="hover:text-accent transition-colors">Česta pitanja</Link></li>
               <li><Link to="/vodic-za-farmerke" className="hover:text-accent transition-colors">Vodič za farmerke</Link></li>
               <li><Link to="/exit-ili-levis" className="hover:text-accent transition-colors">EXIT ili Levi's</Link></li>
@@ -60,7 +54,7 @@ export function Footer() {
 
           <div className="md:col-span-3">
             <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold">Kontakt</div>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="exit-footer-links mt-3 text-sm">
               <li>Ahmed Kurtanović</li>
               <li className="text-muted-foreground">EXIT Denim — TRI-B DOO</li>
               <li>Srbija</li>

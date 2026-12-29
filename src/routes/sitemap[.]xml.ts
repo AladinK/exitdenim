@@ -49,7 +49,6 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.6",
           })),
           { path: "/en/private-label", changefreq: "monthly", priority: "0.8" },
-          { path: "/media-kit", changefreq: "monthly", priority: "0.5" },
           { path: "/uslovi-kupovine", changefreq: "yearly", priority: "0.4" },
           {
             path: "/vodic-za-farmerke",

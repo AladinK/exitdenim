@@ -13,12 +13,16 @@ import { useState } from "react";
 import { euro, useWholesalePrice } from "@/hooks/useWholesale";
 
 /** `bundle`: kupac je na početnoj izabrao EXIT DUO (2) ili TRIO (3); strana modela ga otvara već izabranog. */
-export function ProductCard({ product, showB2B, bundle }: { product: ProductWithStock; showB2B?: boolean; bundle?: 2 | 3 }) {
+/** `first`: kartica u prvom redu strane; slika ne čeka skrol (0 je prva i ima prednost). */
+/** `promo`: kartica u kategoriji promotivnih cena; samo tu stoji i procenat (vlasnik, 29. 12. 2026). */
+export function ProductCard({ product, showB2B, bundle, promo = false, first }: { product: ProductWithStock; showB2B?: boolean; bundle?: 2 | 3; promo?: boolean; first?: number }) {
   const stock = (product.stock || {}) as Record<string, number>;
   const sizes = Object.keys(stock).sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
   const soldOut = sizes.length > 0 && !sizes.some((s) => stock[s] > 0);
   const fewLeft = soldOut ? null : fewSizesLeft(stock);
-  const badge = productBadge(product, soldOut);
+  // Cena paketa se kaže na strani modela i u korpi; na kartici stoji samo cena (29. 12. 2026).
+  const flag = productBadge(product, soldOut, undefined, promo);
+  const badge = flag?.kind === "bundle" ? null : flag;
   const sale = saleInfo(product);
   const din = useShowKm() ? km : inDin;
   const [hovered, setHovered] = useState(false);
@@ -51,6 +55,8 @@ export function ProductCard({ product, showB2B, bundle }: { product: ProductWith
             widths={CARD_WIDTHS}
             sizes={CARD_SIZES}
             alt={productAlt(product)}
+            loading={first === undefined || first > 1 ? "lazy" : "eager"}
+            fetchPriority={first === 0 ? "high" : undefined}
             className={`exit-product-primary absolute inset-0 h-full w-full object-cover ${soldOut ? "opacity-60 grayscale" : ""}`}
           />
         ) : (
@@ -68,7 +74,7 @@ export function ProductCard({ product, showB2B, bundle }: { product: ProductWith
         {!soldOut && sizes.length > 0 && (
           <div className="absolute inset-x-3 bottom-3 hidden translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 md:block">
             <div className="bg-background/95 backdrop-blur-md px-4 py-3">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>Dostupne veličine</span>
                 <ArrowRight className="h-3.5 w-3.5 text-foreground transition-transform duration-300 group-hover:translate-x-0.5" />
               </div>

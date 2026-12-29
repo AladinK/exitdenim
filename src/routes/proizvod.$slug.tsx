@@ -336,7 +336,7 @@ function ProductDetail() {
       {rest && <>
       <section className="border-t border-border section-pad bg-secondary/50">
         <div className="container-x">
-          <div className="eyebrow">Možda vam se svidi i</div>
+          <h2 className="text-xl">Možda vam se svidi i</h2>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-12">
             {related.length === 0 && [0,1,2,3].map((i) => <div key={i} className="aspect-[4/5] bg-secondary animate-pulse" />)}
             {related.map((p) => <ProductCard key={p.id} product={p} showB2B={approved} />)}

@@ -300,7 +300,7 @@ function Comparison() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link to="/jeans" className="btn-primary">Pogledajte EXIT farmerke</Link>
-            <a href={BRAND.whatsapp} className="btn-outline">Pitaj na WhatsApp-u</a>
+            <a href={BRAND.whatsapp} className="btn-outline">Pitajte na WhatsApp-u</a>
           </div>
         </section>
 

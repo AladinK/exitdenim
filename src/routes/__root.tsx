@@ -5,10 +5,11 @@ import {
   createRootRouteWithContext,
   useRouter,
   useRouterState,
-  HeadContent,
+  useTags,
+  Asset,
   Scripts,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -110,9 +111,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       ...hreflangLinks(matches[matches.length - 1]?.pathname ?? ""),
       ...(SUPABASE_ORIGIN ? [{ rel: "preconnect", href: SUPABASE_ORIGIN }] : []),
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap" },
       { rel: "stylesheet", href: appCss },
     ],
     scripts: [
@@ -127,12 +125,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/**
+ * Isti tagovi kao <HeadContent />, samo drugim redom: JavaScript (modulepreload) ide poslednji i sa
+ * niskim prioritetom, da na sporoj mreži ne uzima protok CSS-u i glavnoj fotografiji. Korpa i kasa
+ * se crtaju tek u pregledaču (iz localStorage), pa tamo JavaScript zadržava običan prioritet.
+ */
+function Head() {
+  const tags = useTags();
+  const needsJs = useRouterState({ select: (s) => /^\/(kasa|korpa)\/?$/.test(s.location.pathname) });
+  const isScript = (t: (typeof tags)[number]) => t.tag === "link" && t.attrs?.rel === "modulepreload";
+  return [...tags.filter((t) => !isScript(t)), ...tags.filter(isScript)].map((t) => (
+    <Asset key={JSON.stringify(t)} {...t} {...(isScript(t) && !needsJs ? { attrs: { ...t.attrs, fetchPriority: "low" } } : {})} />
+  ));
+}
+
 function RootShell({ children }: { children: ReactNode }) {
   const lang = useRouterState({ select: (s) => langOf(s.location.pathname) });
   return (
     <html lang={lang === "sr" ? "sr-Latn" : lang}>
       <head>
-        <HeadContent />
+        <Head />
       </head>
       <body>
         {children}
@@ -142,8 +154,30 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Prodavnica koristi Arial; ova dva fonta trebaju samo administraciji i točku popusta. Zato njihov
+// CSS stiže tek kad je strana učitana i ne zadržava prvi prikaz.
+const FONTS_CSS =
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap";
+
+function useLateFonts() {
+  useEffect(() => {
+    const add = () => {
+      if (document.querySelector("link[data-late-fonts]")) return;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = FONTS_CSS;
+      link.dataset.lateFonts = "";
+      document.head.appendChild(link);
+    };
+    if (document.readyState === "complete") return add();
+    window.addEventListener("load", add, { once: true });
+    return () => window.removeEventListener("load", add);
+  }, []);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useLateFonts();
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

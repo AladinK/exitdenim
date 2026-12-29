@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { Check, ChevronDown, Loader2, Plus, RefreshCcw } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -11,6 +12,7 @@ import { createCustomerOrder } from "@/lib/customer-orders.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { ecommerce } from "@/lib/analytics";
 import { reportPurchaseConversion } from "@/lib/google-ads";
+import { productsQuery } from "@/lib/product-queries";
 import { orderMessage, phoneHref, whatsappHref } from "@/lib/contact";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import {
@@ -74,7 +76,7 @@ const FIELD_ORDER: FieldKey[] = ["name", "phone", "email", "address", "city", "p
 const SAVED_KEY = "exit_checkout_v1";
 /** Kupac je isključio pamćenje podataka na ovom uređaju. */
 const NO_SAVE_KEY = "exit_checkout_nosave";
-type Saved = Pick<Form, FieldKey>;
+type Saved = Pick<Form, FieldKey> & { note?: string };
 
 function readSaved(): Saved | null {
   try {
@@ -84,6 +86,36 @@ function readSaved(): Saved | null {
     return s && typeof s === "object" ? (s as Saved) : null;
   } catch {
     return null;
+  }
+}
+
+const TRY_KEY = "exit_checkout_try";
+const TRY_TTL_MS = 2 * 3600_000;
+/** Otisak korpe i dostave: samo broj, bez ličnih podataka. */
+function printOf(items: CartItem[], delivery: string): string {
+  const source = items.map((i) => `${i.productId}:${i.size}:${i.quantity}`).join("|") + delivery;
+  let hash = 5381;
+  for (let i = 0; i < source.length; i++) hash = ((hash * 33) ^ source.charCodeAt(i)) >>> 0;
+  return hash.toString(36);
+}
+/**
+ * Zabeleži slanje i javi da li je ista porudžbina već slata, a potvrda nije stigla (prekinuta veza,
+ * zatvoren pregledač). Server tada vraća već upisanu porudžbinu umesto da upiše drugu.
+ */
+function markTry(print: string): boolean {
+  try {
+    const last = JSON.parse(localStorage.getItem(TRY_KEY) || "null");
+    localStorage.setItem(TRY_KEY, JSON.stringify({ print, at: Date.now() }));
+    return last?.print === print && Date.now() - Number(last.at) < TRY_TTL_MS;
+  } catch {
+    return false;
+  }
+}
+function clearTry() {
+  try {
+    localStorage.removeItem(TRY_KEY);
+  } catch {
+    /* pregledač bez skladišta */
   }
 }
 
@@ -159,6 +191,9 @@ function CheckoutPage() {
   const typingTimer = useRef<number | undefined>(undefined);
   const refs = useRef<Partial<Record<FieldKey, HTMLInputElement | null>>>({});
   const restored = useRef(false);
+  const started = useRef(false);
+  const sending = useRef(false);
+  const queryClient = useQueryClient();
   const submitRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
   const submitVisible = useInView(submitRef, items.length > 0);
@@ -180,6 +215,7 @@ function CheckoutPage() {
           if (typeof v === "string" && v && (!f[k] || (k === "country" && f[k] === "Srbija")))
             next[k] = v;
         }
+        if (typeof saved.note === "string" && saved.note && !f.note) next.note = saved.note;
         return next;
       });
       if (saved.country && norm(saved.country) !== "srbija") setCountryOpen(true);
@@ -205,6 +241,7 @@ function CheckoutPage() {
             city: form.city,
             postal: form.postal,
             country: form.country,
+            note: form.note,
           };
           localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
         } else {
@@ -244,7 +281,14 @@ function CheckoutPage() {
     if (serverError) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [serverError]);
 
+  const markStarted = () => {
+    if (started.current) return;
+    started.current = true;
+    ecommerce.checkoutForm(total);
+  };
+
   const set = (k: keyof Form, v: string) => {
+    markStarted();
     setForm((f) => ({ ...f, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
@@ -255,6 +299,7 @@ function CheckoutPage() {
   };
 
   const onCity = (v: string) => {
+    markStarted();
     setForm((f) => {
       const code = postalFor(v);
       const prevAuto = postalFor(f.city);
@@ -281,10 +326,11 @@ function CheckoutPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
+    if (sending.current) return;
     setServerError(null);
     setOrderFailed(false);
     if (blocking) {
+      ecommerce.checkoutError("rasprodato u korpi", total);
       setServerError(
         "U korpi je veličina koje više nema. Promenite je ili uklonite model u korpi, pa pošaljite porudžbinu.",
       );
@@ -298,6 +344,7 @@ function CheckoutPage() {
         if (k && !fe[k]) fe[k] = iss.message;
       });
       setErrors(fe);
+      ecommerce.checkoutError(`polja: ${Object.keys(fe).join(", ")}`, total);
       setTouched(Object.fromEntries(FIELD_ORDER.map((k) => [k, true])));
       focusFirstError(fe);
       return;
@@ -305,7 +352,14 @@ function CheckoutPage() {
     setErrors({});
     ecommerce.addShippingInfo(gaItems(), total);
     ecommerce.addPaymentInfo(gaItems(), total);
+    sending.current = true;
     setSubmitting(true);
+    const again = markTry(
+      printOf(
+        items,
+        [parsed.data.phone, parsed.data.address, parsed.data.city, parsed.data.name].join("|"),
+      ),
+    );
     const email = parsed.data.email;
     try {
       const res = await submit({
@@ -323,6 +377,7 @@ function CheckoutPage() {
           promo: promo ? { code: promo.code, pct: promo.pct } : null,
           // Iznos koji kupac vidi na dugmetu i u zbiru; server ne naplaćuje više od toga.
           shownTotal: total,
+          retry: again,
         },
       });
       ecommerce.purchase(res.orderNumber, gaItems(), res.total ?? total, shipping);
@@ -336,6 +391,7 @@ function CheckoutPage() {
       } catch {
         /* pregledač bez skladišta (privatni režim): radi i bez pamćenja */
       }
+      clearTry();
       clear();
       clearPromo();
       navigate({ to: "/porudzbina/$number", params: { number: res.orderNumber } });
@@ -347,14 +403,47 @@ function CheckoutPage() {
       setServerError(
         forCustomer
           ? message
-          : "Porudžbina trenutno nije upisana. Vaši podaci su sačuvani u ovom obrascu: pokušajte ponovo ili je pošaljite porukom.",
+          : "Nismo dobili potvrdu da je porudžbina stigla. Vaši podaci su sačuvani. Pošaljite ponovo: ako je prva već upisana, druga se neće napraviti.",
       );
+      ecommerce.checkoutError(forCustomer ? message.split(" ")[0] : "upis nije uspeo", total);
       setOrderFailed(!forCustomer);
+      // Server je odbio porudžbinu, pa ništa nije upisano; stanje i cene se čitaju ponovo.
+      if (forCustomer) {
+        clearTry();
+        void queryClient.invalidateQueries({ queryKey: productsQuery().queryKey });
+      }
+      sending.current = false;
       setSubmitting(false);
     }
   };
 
+  // Dok se korpa ne pročita iz pregledača (i u HTML-u sa servera) vidi se gde je kupac.
+  if (!ready)
+    return (
+      <Layout footer="compact">
+        <section className="exit-checkout container-x" aria-busy="true">
+          <CheckoutSteps current={2} />
+          <header className="exit-checkout-head">
+            <h1>Podaci za dostavu</h1>
+            <p>Bez naloga i bez kartice. Plaćate kuriru kad stigne paket.</p>
+          </header>
+          <div className="min-h-[60vh]" />
+        </section>
+      </Layout>
+    );
   if (items.length === 0) return null;
+
+  // Enter u polju vodi na sledeće polje. Porudžbina se šalje samo dugmetom, pored koga piše iznos.
+  const onEnter = (e: React.KeyboardEvent) => {
+    const el = e.target;
+    if (e.key !== "Enter" || !(el instanceof HTMLInputElement) || el.type === "checkbox") return;
+    e.preventDefault();
+    const next = FIELD_ORDER.slice(FIELD_ORDER.indexOf(el.name as FieldKey) + 1)
+      .map((k) => refs.current[k])
+      .find((f) => f && f.offsetParent !== null);
+    if (next) next.focus();
+    else el.blur();
+  };
 
   const fieldProps = (k: FieldKey) => ({
     name: k,
@@ -409,6 +498,7 @@ function CheckoutPage() {
         <form
           id="kasa-form"
           onSubmit={onSubmit}
+          onKeyDown={onEnter}
           onFocus={onFocusIn}
           onBlur={onFocusOut}
           noValidate
@@ -454,11 +544,6 @@ function CheckoutPage() {
             <section aria-labelledby="kasa-kontakt" className="exit-co-section">
               <div className="exit-co-section-head">
                 <h2 id="kasa-kontakt">Kontakt</h2>
-                {!user && (
-                  <Link to="/auth" className="exit-co-login">
-                    Imate nalog? Prijavite se
-                  </Link>
-                )}
               </div>
               <Field
                 label="Ime i prezime"
@@ -498,6 +583,13 @@ function CheckoutPage() {
                 onChange={(v) => set("address", v)}
                 autoComplete="street-address"
                 placeholder="npr. Njegoševa 12, stan 4"
+                hint={
+                  touched.address &&
+                  form.address.trim().length > 2 &&
+                  !/\d|\bbb\b/i.test(form.address)
+                    ? "Fali broj? Dodajte ga ili upišite „bb“, da vas kurir lakše nađe."
+                    : undefined
+                }
               />
               <div className="exit-co-row">
                 <Field
@@ -621,6 +713,11 @@ function CheckoutPage() {
               {serverError && (
                 <div ref={errorRef} role="alert" className="exit-co-error">
                   {serverError}
+                  {!orderFailed && (
+                    <Link to="/korpa" className="mt-2 block underline underline-offset-4">
+                      Otvori korpu
+                    </Link>
+                  )}
                 </div>
               )}
               {orderFailed && (

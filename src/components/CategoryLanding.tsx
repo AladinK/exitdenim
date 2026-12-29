@@ -88,10 +88,10 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
           <CatalogUnavailable />
         ) : items.length ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8 md:gap-y-12">
-            {items.map((p) => <ProductCard key={p.id} product={p} />)}
+            {items.map((p, i) => <ProductCard key={p.id} product={p} first={i} />)}
           </div>
         ) : (
-          <p className="text-muted-foreground">Novi modeli stižu uskoro. <Link to="/katalog" className="underline">Pogledajte sve modele</Link>.</p>
+          <p className="text-muted-foreground">Novi modeli stižu uskoro. <Link to="/katalog" className="underline">Pogledaj sve modele</Link>.</p>
         )}
       </section>
 
@@ -117,7 +117,7 @@ export function CategoryLanding({ page }: { page: LandingPage }) {
       </section>
 
       <section className="container-x pb-20">
-        <h2 className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Pogledajte i</h2>
+        <h2 className="text-xl">Pogledaj još</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {LANDING_PAGES.filter((l) => l.path !== page.path && (catalogDown || landingHasModels(l, data ?? []))).map((l) => (
             <li key={l.path}><a href={l.path} className="inline-block border border-border px-3 py-1.5 text-sm hover:border-foreground">{l.label}</a></li>

@@ -22,6 +22,35 @@ export function recallSnapshot<T>(key: string): T | undefined {
   return entry.value;
 }
 
+// Kopija na CDN-u. Memorija servera je prazna posle svakog hladnog starta, pa je kupac tada, ako
+// baza baš u tom trenutku ćuti, video obaveštenje umesto modela (44 puta za 7 dana, 29. 12. 2026).
+const SHARED_URL = "https://www.exit.fashion/api/katalog-snimak";
+const WARM_EVERY_MS = 10 * 60 * 1000;
+let warmedAt = 0;
+
+/** Poslednji katalog sa CDN-a, ili undefined. Nikad ne baca grešku i ne čeka duže od 2 s. */
+export async function recallShared<T>(): Promise<T | undefined> {
+  try {
+    const response = await fetch(SHARED_URL, { signal: AbortSignal.timeout(2_000) });
+    if (!response.ok) return undefined;
+    const { products } = (await response.json()) as { products?: T };
+    return Array.isArray(products) && products.length ? products : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Povremeno osveži kopiju na CDN-u, posle odgovora kupcu (waitUntil na Vercel-u). */
+export function warmShared(): void {
+  if (process.env.VERCEL_ENV !== "production" || Date.now() - warmedAt < WARM_EVERY_MS) return;
+  warmedAt = Date.now();
+  const holder = (globalThis as Record<symbol, { get?: () => { waitUntil?: (p: Promise<unknown>) => void } }>)[
+    Symbol.for("@vercel/request-context")
+  ];
+  const work = fetch(SHARED_URL, { signal: AbortSignal.timeout(8_000) }).then((r) => r.arrayBuffer()).catch(() => {});
+  holder?.get?.()?.waitUntil?.(work);
+}
+
 // Osigurač: posle neuspelog čitanja baza se preskače kratko vreme, da svaki sledeći
 // posetilac ne čeka na isti istek roka. Posle pauze sledeći zahtev proba ponovo.
 // Svaka vrsta podataka ima svoj osigurač, a greška u podešavanju ga ne aktivira.

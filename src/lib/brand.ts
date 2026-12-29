@@ -90,7 +90,6 @@ export const organizationSchema = {
   },
   areaServed: { "@type": "Country", name: "Srbija" },
   sameAs: [BRAND.instagram],
-  subjectOf: { "@type": "WebPage", url: `${BRAND.url}/media-kit`, name: "EXIT Denim media kit" },
   knowsAbout: [
     "muške farmerke",
     "chino pantalone",

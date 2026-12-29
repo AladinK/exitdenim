@@ -16,7 +16,9 @@ export function track(event: string, params: Params = {}) {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
-  if (typeof window.gtag === "function") window.gtag("event", event, params);
+  // gtag (GA4, Google Ads) čita iznos i stavke na prvom nivou, GTM pod „ecommerce“.
+  const { ecommerce: shop, ...rest } = params as Params & { ecommerce?: Params };
+  if (typeof window.gtag === "function") window.gtag("event", event, { ...rest, ...shop });
 }
 
 function sessionId() {
@@ -27,16 +29,24 @@ function sessionId() {
   } catch { return null; }
 }
 
+/**
+ * Koraci kase u bazi (checkout_form, checkout_error, order_sent) čekaju pravilo iz
+ * supabase/na-cekanju/20261229150000_levak_kase.sql; bez njega baza odbija te redove.
+ */
+const FUNNEL_LOG = false;
+
 /** Persist key funnel events so the admin can see them. */
-function logEvent(event: "add_to_cart" | "begin_checkout", items: TrackedItem[], value: number) {
+type LoggedEvent = "add_to_cart" | "begin_checkout" | "checkout_form" | "checkout_error" | "order_sent";
+function logEvent(event: LoggedEvent, items: TrackedItem[], value: number, reason?: string) {
   if (typeof window === "undefined") return;
+  if (!FUNNEL_LOG && event !== "add_to_cart" && event !== "begin_checkout") return;
   if (event === "begin_checkout" && !window.location.pathname.startsWith("/kasa")) return;
   const device = window.matchMedia("(max-width: 767px)").matches ? "telefon" : "računar";
   const sid = sessionId();
   import("@/integrations/supabase/client").then(({ supabase }) => {
     const rows = (items.length ? items : [null]).map((it) => ({
       event,
-      product_name: it?.item_name ?? null,
+      product_name: reason ?? it?.item_name ?? null,
       size: event === "add_to_cart" ? (it?.item_variant ?? null) : null,
       price: it?.price ?? null,
       value,
@@ -77,6 +87,19 @@ export function itemFromProduct(p: {
   };
 }
 
+/** Isti korak sa istim sadržajem korpe broji se jednom u poseti. */
+function firstTime(event: string, items: TrackedItem[]): boolean {
+  const key = `exit_once_${event}`;
+  const cart = items.map((i) => `${i.item_id}:${i.item_variant}:${i.quantity ?? 1}`).join("|");
+  try {
+    if (sessionStorage.getItem(key) === cart) return false;
+    sessionStorage.setItem(key, cart);
+  } catch {
+    /* pregledač bez skladišta: događaj se šalje */
+  }
+  return true;
+}
+
 export const ecommerce = {
   viewItemList: (listName: string, items: TrackedItem[]) =>
     track("view_item_list", { item_list_name: listName, ecommerce: { items } }),
@@ -92,11 +115,22 @@ export const ecommerce = {
       ecommerce: { currency: CURRENCY, value: item.price * (item.quantity ?? 1), items: [item] },
     });
   },
-  viewCart: (items: TrackedItem[], value: number) =>
-    track("view_cart", { ecommerce: { currency: CURRENCY, value, items } }),
+  viewCart: (items: TrackedItem[], value: number) => {
+    if (!firstTime("view_cart", items)) return;
+    track("view_cart", { ecommerce: { currency: CURRENCY, value, items } });
+  },
+  /** Jednom po poseti za istu korpu: povratak i osvežavanje kase nisu novi početak. */
   beginCheckout: (items: TrackedItem[], value: number) => {
-    logEvent("begin_checkout", items, value);
+    if (!firstTime("begin_checkout", items)) return;
+    logEvent("begin_checkout", items.slice(0, 1), value);
     track("begin_checkout", { ecommerce: { currency: CURRENCY, value, items } });
+  },
+  /** Kupac je počeo da popunjava kasu (jednom po ulasku). */
+  checkoutForm: (value: number) => logEvent("checkout_form", [], value),
+  /** Slanje nije uspelo: samo vrsta greške ili nazivi polja, nikad ono što je kupac upisao. */
+  checkoutError: (reason: string, value: number) => {
+    logEvent("checkout_error", [], value, reason);
+    track("checkout_error", { reason });
   },
   addShippingInfo: (items: TrackedItem[], value: number) =>
     track("add_shipping_info", { ecommerce: { currency: CURRENCY, value, items } }),
@@ -104,10 +138,12 @@ export const ecommerce = {
     track("add_payment_info", {
       ecommerce: { currency: CURRENCY, value, payment_type: "COD", items },
     }),
-  purchase: (transactionId: string, items: TrackedItem[], value: number, shipping: number) =>
+  purchase: (transactionId: string, items: TrackedItem[], value: number, shipping: number) => {
+    logEvent("order_sent", [], value);
     track("purchase", {
       ecommerce: { transaction_id: transactionId, currency: CURRENCY, value, shipping, items },
-    }),
+    });
+  },
   search: (term: string) => track("search", { search_term: term }),
   filterUse: (filter: string, value: string) => track("filter_use", { filter_name: filter, filter_value: value }),
   cta: (label: string, location: string) => track("cta_click", { cta_label: label, cta_location: location }),

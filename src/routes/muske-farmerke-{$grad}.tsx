@@ -222,7 +222,7 @@ function CityPageView() {
         <div className="container-x mx-auto max-w-4xl">
           {city.stores.length > 0 && (
             <>
-              <h2 className="eyebrow">
+              <h2 className="text-xl font-semibold md:text-2xl">
                 {city.stores.length > 1 ? `EXIT radnje u ${city.inName}` : `EXIT radnja u ${city.inName}`}
               </h2>
               <ul className="mt-5 grid gap-5 md:grid-cols-2">
@@ -264,19 +264,19 @@ function CityPageView() {
           )}
 
           <div className={city.stores.length ? "mt-14" : ""}>
-            <h2 className="eyebrow">EXIT i {city.name}</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">EXIT i {city.name}</h2>
             <p className="mt-4 text-foreground/85 leading-relaxed">{city.local}</p>
           </div>
 
           {city.slug === "novi-pazar" && (
             <div className="mt-14">
-              <h2 className="eyebrow">Šta su pazarske farmerke</h2>
+              <h2 className="text-xl font-semibold md:text-2xl">Šta su pazarske farmerke</h2>
               <p className="mt-4 text-foreground/85 leading-relaxed">
                 Novi Pazar je grad teksasa: ovde se farmerke kroje i šiju decenijama. Pod tim imenom se prodaje
                 svašta, od odličnih farmerki do kopija poznatih marki. Zato gledajte ko ih je sašio i da li stoji iza
                 njih imenom i adresom. Iza ovih stoji {BRAND.legalName}, {BRAND.streetAddress}.
               </p>
-              <h2 className="eyebrow mt-10">Kako da prepoznate dobre</h2>
+              <h2 className="mt-10 text-xl font-semibold">Kako da prepoznate dobre</h2>
               <p className="mt-4 text-foreground/85 leading-relaxed">
                 Pogledajte sastav (naše su 98% pamuk, 2% elastin), pipnite debljinu teksasa, izvrnite ih i proverite
                 šavove u međunožju i na džepovima. I proverite možete li da zamenite broj ako ne odgovara.
@@ -287,7 +287,7 @@ function CityPageView() {
 
           {bosnia && (
             <div className="mt-14">
-              <h2 className="eyebrow">Cijene u konvertibilnim markama</h2>
+              <h2 className="text-xl font-semibold md:text-2xl">Cijene u konvertibilnim markama</h2>
               <dl className="mt-4 max-w-md">
                 {BA_PRICES.map((p) => (
                   <div key={p.label} className="flex items-baseline justify-between gap-6 border-b border-border py-3">
@@ -301,7 +301,7 @@ function CityPageView() {
           )}
 
           <div className="mt-14">
-            <h2 className="eyebrow">Koji kroj da izaberete</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">Koji kroj da izaberete</h2>
             <ul className="mt-4 space-y-2 text-foreground/85 leading-relaxed">
               <li><strong>Slim:</strong> uzak celom dužinom, prati liniju noge.</li>
               <li><strong>Regular Slim:</strong> više mesta u butini, sužava se ka dnu.</li>
@@ -316,7 +316,7 @@ function CityPageView() {
           </div>
 
           <div className="mt-14">
-            <h2 className="eyebrow">{rs ? `Poručite online ${city.slug === "novi-pazar" ? "u Novom Pazaru" : `za ${city.name}`}` : "Pitanja o kupovini"}</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">{rs ? `Poručite online ${city.slug === "novi-pazar" ? "u Novom Pazaru" : `za ${city.name}`}` : "Pitanja o kupovini"}</h2>
             {rs ? (
               <ul className="mt-4 space-y-2 text-foreground/85 leading-relaxed">
                 <li>Besplatna dostava na adresu, plaćanje pouzećem, bez kartice i avansa.</li>
@@ -335,7 +335,7 @@ function CityPageView() {
           </div>
 
           <div className="mt-14">
-            <h2 className="eyebrow">Česta pitanja</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">Česta pitanja</h2>
             <dl className="mt-4 space-y-5">
               {faq.map(({ q, a }) => (
                 <div key={q}>
@@ -347,7 +347,7 @@ function CityPageView() {
           </div>
 
           <div className="mt-14 border-t border-border pt-10">
-            <h2 className="eyebrow">EXIT u drugim gradovima</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">EXIT u drugim gradovima</h2>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {near.map((n) => (
                 <li key={n.slug}>

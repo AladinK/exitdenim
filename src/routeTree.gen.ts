@@ -53,6 +53,7 @@ import { Route as AuthenticatedCekanjeRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMojePorudzbineRouteImport } from './routes/_authenticated/moje-porudzbine'
 import { Route as AuthenticatedNarudzbaRouteImport } from './routes/_authenticated/narudzba'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
+import { Route as ApiKatalogSnimakRouteImport } from './routes/api/katalog-snimak'
 import { Route as ApiStatusObavestenjaRouteImport } from './routes/api/status-obavestenja'
 import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as DeGroessenUndBestellungRouteImport } from './routes/de.groessen-und-bestellung'
@@ -294,6 +295,11 @@ const ApiGeoRoute = ApiGeoRouteImport.update({
   path: '/api/geo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiKatalogSnimakRoute = ApiKatalogSnimakRouteImport.update({
+  id: '/api/katalog-snimak',
+  path: '/api/katalog-snimak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStatusObavestenjaRoute = ApiStatusObavestenjaRouteImport.update({
   id: '/api/status-obavestenja',
   path: '/api/status-obavestenja',
@@ -429,6 +435,7 @@ export interface FileRoutesByFullPath {
   '/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -492,6 +499,7 @@ export interface FileRoutesByTo {
   '/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -557,6 +565,7 @@ export interface FileRoutesById {
   '/_authenticated/moje-porudzbine': typeof AuthenticatedMojePorudzbineRoute
   '/_authenticated/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -622,6 +631,7 @@ export interface FileRouteTypes {
     | '/moje-porudzbine'
     | '/narudzba'
     | '/api/geo'
+    | '/api/katalog-snimak'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -685,6 +695,7 @@ export interface FileRouteTypes {
     | '/moje-porudzbine'
     | '/narudzba'
     | '/api/geo'
+    | '/api/katalog-snimak'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -749,6 +760,7 @@ export interface FileRouteTypes {
     | '/_authenticated/moje-porudzbine'
     | '/_authenticated/narudzba'
     | '/api/geo'
+    | '/api/katalog-snimak'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -810,6 +822,7 @@ export interface RootRouteChildren {
   UsloviKupovineRoute: typeof UsloviKupovineRoute
   WideFlareRoute: typeof WideFlareRoute
   ApiGeoRoute: typeof ApiGeoRoute
+  ApiKatalogSnimakRoute: typeof ApiKatalogSnimakRoute
   ApiStatusObavestenjaRoute: typeof ApiStatusObavestenjaRoute
   DeGroessenUndBestellungRoute: typeof DeGroessenUndBestellungRoute
   DeProduktionRoute: typeof DeProduktionRoute
@@ -1140,6 +1153,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/katalog-snimak': {
+      id: '/api/katalog-snimak'
+      path: '/api/katalog-snimak'
+      fullPath: '/api/katalog-snimak'
+      preLoaderRoute: typeof ApiKatalogSnimakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/status-obavestenja': {
       id: '/api/status-obavestenja'
       path: '/api/status-obavestenja'
@@ -1327,6 +1347,7 @@ const rootRouteChildren: RootRouteChildren = {
   UsloviKupovineRoute: UsloviKupovineRoute,
   WideFlareRoute: WideFlareRoute,
   ApiGeoRoute: ApiGeoRoute,
+  ApiKatalogSnimakRoute: ApiKatalogSnimakRoute,
   ApiStatusObavestenjaRoute: ApiStatusObavestenjaRoute,
   DeGroessenUndBestellungRoute: DeGroessenUndBestellungRoute,
   DeProduktionRoute: DeProduktionRoute,

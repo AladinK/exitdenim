@@ -5,6 +5,8 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/media-kit")({
   head: () => ({
     meta: [
+      // Fajlovi još nisu postavljeni: strana nije u podnožju, mapi sajta ni pretrazi.
+      { name: "robots", content: "noindex, follow" },
       { property: "og:description", content: "Foto materijal proizvoda, Instagram story šabloni i gotovi caption-i za EXIT Denim B2B partnere. Osvežavanje svake sezone." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -61,7 +63,7 @@ function MediaKit() {
         </div>
 
         <div className="container-x mt-16">
-          <div className="eyebrow">Brending · pasta bojâ</div>
+          <div className="eyebrow">Brending · boje</div>
           <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
               ["#1B1A17", "Ink"],

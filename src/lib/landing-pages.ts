@@ -1,3 +1,5 @@
+import { fullPriceFirst } from "@/lib/merchandising";
+import type { IntroFields } from "@/lib/sale";
 import { fitGuidance } from "@/lib/fit-guidance";
 import { PRICE_LIST_TEXT, SIZE_EXCHANGE_TEXT } from "@/lib/brand";
 
@@ -49,8 +51,9 @@ const isClean = (p: LandingProduct) => isJeans(p) && !!p.description?.trim() && 
 /** Udobniji krojevi prvi (vlasnik: ne guramo uske krojeve). */
 const COMFORT_FIRST = ["Regular Slim", "Relaxed", "Bootcut", "Cropped", "Slim"] as const;
 
+/** Puna cena ispred promotivne; gde strana ima redosled krojeva, on je jači. */
 export const landingItems = <T extends LandingProduct>(page: LandingPage, products: readonly T[]): T[] => {
-  const items = products.filter(page.match);
+  const items: T[] = fullPriceFirst(products.filter(page.match) as (T & IntroFields)[]);
   const order = page.fitOrder;
   if (!order) return items;
   const rank = (p: T) => {

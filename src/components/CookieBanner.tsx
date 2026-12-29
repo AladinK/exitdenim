@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { STORAGE_KEY, isConsentRequiredRegion, loadGoogleAds, saveConsent, updateConsent } from "@/lib/google-ads";
 import { langOf } from "@/lib/intl";
-import { INTL_TEXT } from "@/lib/intl-text";
 import { useLeave } from "@/hooks/useLeave";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +17,17 @@ export function CookieBanner() {
   const [open, setOpen] = useState(false);
   const { shown, closing } = useLeave(open);
   const lang = useRouterState({ select: (s) => langOf(s.location.pathname) });
-  const t = lang === "sr" ? SR : INTL_TEXT[lang].cookies;
+  // Engleski i nemački tekst se učitava tek kad ga obaveštenje na tim stranama zatreba.
+  const [intl, setIntl] = useState<{ lang: string; text: typeof SR } | null>(null);
+  useEffect(() => {
+    if (!open || lang === "sr") return;
+    let current = true;
+    void import("@/lib/intl-text").then(({ INTL_TEXT }) => {
+      if (current) setIntl({ lang, text: INTL_TEXT[lang].cookies });
+    });
+    return () => { current = false; };
+  }, [open, lang]);
+  const t = lang === "sr" ? SR : intl?.lang === lang ? intl.text : null;
 
   useEffect(() => {
     void loadGoogleAds();
@@ -42,7 +51,7 @@ export function CookieBanner() {
     };
   }, []);
 
-  if (!shown) return null;
+  if (!shown || !t) return null;
   const choose = (d: "granted" | "denied") => { saveConsent(d); setOpen(false); };
 
   return (

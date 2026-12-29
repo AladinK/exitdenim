@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/useCart";
-import { ecommerce } from "@/lib/analytics";
+import { ecommerce, itemFromProduct } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
 import { adviseFit } from "@/lib/fit.functions";
@@ -302,6 +302,7 @@ function FinderCard({ product, size }: { product: ProductWithStock; size: string
     rememberSize(size);
     setAdded(true);
     setOpen(true);
+    ecommerce.addToCart(itemFromProduct({ ...product, name: product.name!, retail: product.retail! }, { item_variant: size }));
     ecommerce.cta("finder_add", product.fit ?? "");
   };
   return (

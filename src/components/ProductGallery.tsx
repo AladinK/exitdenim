@@ -213,8 +213,8 @@ export function Gallery({
             ))}
           </div>
 
-          <span className="pointer-events-none absolute left-3 top-3 bg-background text-foreground px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
-            {fit} fit
+          <span className="pointer-events-none absolute left-3 top-3 bg-background text-foreground px-2 py-1 text-[11px] font-medium">
+            {fit}
           </span>
           {badge && <ProductBadge badge={badge} className="exit-gallery-badge" />}
           <button

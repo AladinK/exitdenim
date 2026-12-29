@@ -128,14 +128,12 @@ function HomePage() {
         <section className="exit-cargo-story relative isolate overflow-hidden text-cover-foreground" aria-labelledby="cargo-story-title">
           <img src={cargoStudio.url} alt="Muške maslinastozelene EXIT džeparke sa bočnim džepovima, model u pokretu" width={900} height={945} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="exit-cargo-shade absolute inset-0 -z-10" aria-hidden="true" />
-          <div className="px-5 md:px-12 py-8 md:py-12 flex h-full flex-col items-start justify-between">
-            <p className="mono text-xs">02 / DŽEPARKE</p>
-            <div><h2 id="cargo-story-title" className="text-4xl md:text-6xl text-cover-foreground">Sloboda<br />u pokretu.</h2><Button asChild variant="secondary" className="mt-6 rounded-none h-12"><Link to="/cargo">Pogledaj džeparke <ArrowRight /></Link></Button></div>
+          <div className="px-5 md:px-12 py-8 md:py-12 flex h-full flex-col items-start justify-end">
+            <div><h2 id="cargo-story-title" className="text-4xl md:text-6xl text-cover-foreground">Džeparke sa<br />bočnim džepovima.</h2><Button asChild variant="secondary" className="mt-6 rounded-none h-12"><Link to="/cargo">Pogledaj džeparke <ArrowRight /></Link></Button></div>
           </div>
         </section>
         <section className="exit-fit-note px-5 md:px-12 py-10 md:py-16 border-y border-border grid gap-8 md:grid-cols-[1.2fr_1fr] items-center">
           <div>
-            <p className="text-xs text-muted-foreground mb-4">PRE NEGO ŠTO IZABEREŠ</p>
             <h2 className="text-3xl md:text-5xl leading-tight">Dobar izbor počinje<br /><span className="text-muted-foreground">pravom veličinom.</span></h2>
           </div>
           <div className="max-w-md md:justify-self-end">

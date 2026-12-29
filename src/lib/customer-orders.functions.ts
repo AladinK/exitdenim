@@ -53,9 +53,18 @@ const orderInput = z.object({
     .object({ code: z.string().trim().min(4).max(40), pct: z.number().int() })
     .optional()
     .nullable(),
+  /** Prethodno slanje iste porudžbine nije dobilo odgovor (vidi existingOrder). */
+  retry: z.boolean().optional(),
   /** Iznos „Ukupno“ koji je kupac video pre slanja; server nikad ne naplaćuje više od toga. */
   shownTotal: z.number().nonnegative().max(100_000_000).optional(),
 });
+
+/** Stavke porudžbine kao jedan red, bez obzira na redosled. */
+const lineKey = (items: { product_id: string | null; size: string; quantity: number }[]) =>
+  items
+    .map((i) => `${i.product_id}:${i.size}:${i.quantity}`)
+    .sort()
+    .join("|");
 
 const FREE_SHIPPING_OVER = 0; // free shipping on all orders
 const SHIPPING_FLAT = 0;
@@ -70,6 +79,36 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     const { createPublicServerClient, supabaseAdmin } =
       await import("@/integrations/supabase/client.server");
     const sb = createPublicServerClient();
+
+    // Odgovor na prvo slanje je možda izgubljen na mreži, a porudžbina upisana. Kad pregledač javi
+    // ponovno slanje, ista porudžbina (telefon, adresa, stavke) od pre najviše dva sata se vraća
+    // umesto da se upiše druga.
+    if (data.retry) {
+      const { data: recent, error } = await supabaseAdmin
+        .from("customer_orders")
+        .select(
+          "id, order_number, subtotal, shipping_cost, total, customer_order_items(product_id, size, quantity)",
+        )
+        .eq("customer_phone", data.contact.phone)
+        .eq("shipping_address", data.shipping.address)
+        .eq("shipping_city", data.shipping.city)
+        .eq("status", "pending")
+        .gte("created_at", new Date(Date.now() - 2 * 3600_000).toISOString())
+        .order("created_at", { ascending: false })
+        .limit(5);
+      if (error) console.error("[porudžbina] provera ponovnog slanja nije uspela:", error.message);
+      const wanted = lineKey(data.items.map((i) => ({ ...i, product_id: i.productId })));
+      const same = recent?.find((o) => lineKey(o.customer_order_items) === wanted);
+      if (same) {
+        return {
+          orderNumber: same.order_number,
+          id: same.id,
+          subtotal: Number(same.subtotal),
+          shipping_cost: Number(same.shipping_cost),
+          total: Number(same.total),
+        };
+      }
+    }
 
     // Try to read authenticated user from bearer, if any
     let userId: string | null = null;
@@ -119,7 +158,10 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     const bundleLines: { price: number; quantity: number; eligible: boolean }[] = [];
     const items = data.items.map((i) => {
       const p = products?.find((x) => x.id === i.productId);
-      if (!p || !p.active) throw new Error(`Artikal nije dostupan (${i.productId})`);
+      if (!p || !p.active)
+        throw new Error(
+          `Artikal ${p?.name ? `${p.name} ` : ""}više nije u prodaji. Uklonite ga iz korpe, pa pošaljite porudžbinu.`,
+        );
       if (!p.sizes?.includes(i.size))
         throw new Error(`Veličina ${i.size} nije dostupna za ${p.name}`);
       if (inStock && !inStock.has(`${p.id}:${i.size}`)) {
@@ -168,7 +210,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     // (cena ili učešće u paketu promenjeni dok je kasa bila otvorena), porudžbina se ne upisuje.
     if (data.shownTotal != null && total > data.shownTotal) {
       throw new Error(
-        "Iznos porudžbine se u međuvremenu promenio. Osvežite stranu da vidite novi iznos, pa pošaljite ponovo.",
+        "Iznos je promenjen dok je kasa bila otvorena. Proverite novi iznos i pošaljite ponovo.",
       );
     }
 
@@ -205,108 +247,130 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
     const { error: iErr } = await insertClient
       .from("customer_order_items")
       .insert(items.map((it) => ({ ...it, order_id: order.id })));
-    if (iErr) throw new Error(iErr.message);
-
-    // Obaveštenja idu paralelno i nikad ne obaraju porudžbinu: ona je već upisana.
-    // Vlasnik dobija Telegram poruku i e-mail (dva kanala, da nijedna ne promakne),
-    // kupac potvrdu na e-mail.
-    const fullAddress = `${data.shipping.address}, ${data.shipping.postal} ${data.shipping.city}`;
-    const [{ notifyOrderTelegram }, { sendTemplateEmail }, mail] = await Promise.all([
-      import("./telegram.server"),
-      import("@/lib/email-templates/send-email"),
-      import("@/lib/email-templates/format"),
-    ]);
-    // Slike i linkovi modela za e-mailove; preporuke samo u potvrdi kupcu. Porudžbina
-    // je već upisana, pa greška u pripremi e-maila samo vraća obične stavke.
-    const CAMPAIGN = "potvrda-porudzbine";
-    let ownerItems: unknown[] = items;
-    let customerItems: unknown[] = items;
-    let recommendations: unknown[] = [];
-    try {
-      if (catalogRead?.error) {
-        console.error("[porudžbina] katalog za preporuke nije učitan:", catalogRead.error.message);
-      }
-      const catalog =
-        catalogRead && !catalogRead.error
-          ? mail.withStock(catalogRead.data, sErr ? null : availability)
-          : [];
-      ownerItems = mail.emailItems(items, products ?? []);
-      customerItems = mail.emailItems(items, [...(products ?? []), ...catalog], CAMPAIGN);
-      recommendations = mail.emailRecommendations(catalog, items, CAMPAIGN);
-    } catch (error) {
-      console.error("[porudžbina] podaci za e-mail nisu pripremljeni:", error);
+    if (iErr) {
+      // Porudžbina bez stavki ne sme da ostane: ponovno slanje bi je vratilo kao uspešnu.
+      await insertClient.from("customer_orders").delete().eq("id", order.id);
+      throw new Error(iErr.message);
     }
-    const outcomes = await Promise.allSettled([
-      notifyOrderTelegram({
-        orderNumber: order.order_number,
-        name: data.contact.name,
-        phone: data.contact.phone,
-        email: data.contact.email,
-        address: data.shipping.address,
-        city: data.shipping.city,
-        postal: data.shipping.postal,
-        items,
-        shipping: shipping_cost,
-        discount,
-        promoCode,
-        total,
-        note: data.note,
-      }),
-      sendTemplateEmail("order-notification", process.env.ORDER_NOTIFY_EMAIL || BRAND.email, {
-        templateData: {
+
+    const notify = async () => {
+      // Obaveštenja idu paralelno i nikad ne obaraju porudžbinu: ona je već upisana.
+      // Vlasnik dobija Telegram poruku i e-mail (dva kanala, da nijedna ne promakne),
+      // kupac potvrdu na e-mail.
+      const fullAddress = `${data.shipping.address}, ${data.shipping.postal} ${data.shipping.city}`;
+      const [{ notifyOrderTelegram }, { sendTemplateEmail }, mail] = await Promise.all([
+        import("./telegram.server"),
+        import("@/lib/email-templates/send-email"),
+        import("@/lib/email-templates/format"),
+      ]);
+      // Slike i linkovi modela za e-mailove; preporuke samo u potvrdi kupcu. Porudžbina
+      // je već upisana, pa greška u pripremi e-maila samo vraća obične stavke.
+      const CAMPAIGN = "potvrda-porudzbine";
+      let ownerItems: unknown[] = items;
+      let customerItems: unknown[] = items;
+      let recommendations: unknown[] = [];
+      try {
+        if (catalogRead?.error) {
+          console.error(
+            "[porudžbina] katalog za preporuke nije učitan:",
+            catalogRead.error.message,
+          );
+        }
+        const catalog =
+          catalogRead && !catalogRead.error
+            ? mail.withStock(catalogRead.data, sErr ? null : availability)
+            : [];
+        ownerItems = mail.emailItems(items, products ?? []);
+        customerItems = mail.emailItems(items, [...(products ?? []), ...catalog], CAMPAIGN);
+        recommendations = mail.emailRecommendations(catalog, items, CAMPAIGN);
+      } catch (error) {
+        console.error("[porudžbina] podaci za e-mail nisu pripremljeni:", error);
+      }
+      const outcomes = await Promise.allSettled([
+        notifyOrderTelegram({
           orderNumber: order.order_number,
           name: data.contact.name,
           phone: data.contact.phone,
           email: data.contact.email,
-          address: fullAddress,
-          items: ownerItems,
-          subtotal,
+          address: data.shipping.address,
+          city: data.shipping.city,
+          postal: data.shipping.postal,
+          items,
           shipping: shipping_cost,
           discount,
           promoCode,
           total,
           note: data.note,
-          createdAt: new Date().toISOString(),
-        },
-        idempotencyKey: `order-notification-${order.id}`,
-        replyTo: data.contact.email || undefined,
-      }),
-      // Potvrda kupcu ide samo ako je upisao email.
-      data.contact.email
-        ? sendTemplateEmail("order-confirmation", data.contact.email, {
-            templateData: {
-              name: data.contact.name,
-              orderNumber: order.order_number,
-              items: customerItems,
-              recommendations,
-              subtotal,
-              shipping: shipping_cost,
-              discount,
-              promoCode,
-              total,
-              address: fullAddress,
-              phone: data.contact.phone,
-            },
-            idempotencyKey: `order-confirmation-${order.id}`,
-          })
-        : Promise.resolve({ sent: false, skipped: true }),
-    ]);
-    outcomes.forEach((outcome, index) => {
-      if (outcome.status === "rejected") {
+        }),
+        sendTemplateEmail("order-notification", process.env.ORDER_NOTIFY_EMAIL || BRAND.email, {
+          templateData: {
+            orderNumber: order.order_number,
+            name: data.contact.name,
+            phone: data.contact.phone,
+            email: data.contact.email,
+            address: fullAddress,
+            items: ownerItems,
+            subtotal,
+            shipping: shipping_cost,
+            discount,
+            promoCode,
+            total,
+            note: data.note,
+            createdAt: new Date().toISOString(),
+          },
+          idempotencyKey: `order-notification-${order.id}`,
+          replyTo: data.contact.email || undefined,
+        }),
+        // Potvrda kupcu ide samo ako je upisao email.
+        data.contact.email
+          ? sendTemplateEmail("order-confirmation", data.contact.email, {
+              templateData: {
+                name: data.contact.name,
+                orderNumber: order.order_number,
+                items: customerItems,
+                recommendations,
+                subtotal,
+                shipping: shipping_cost,
+                discount,
+                promoCode,
+                total,
+                address: fullAddress,
+                phone: data.contact.phone,
+              },
+              idempotencyKey: `order-confirmation-${order.id}`,
+            })
+          : Promise.resolve({ sent: false, skipped: true }),
+      ]);
+      outcomes.forEach((outcome, index) => {
+        if (outcome.status === "rejected") {
+          console.error(
+            `[porudžbina ${order.order_number}] obaveštenje ${index + 1}/3 nije poslato:`,
+            outcome.reason,
+          );
+        }
+      });
+      const ownerNotified =
+        (outcomes[0].status === "fulfilled" && outcomes[0].value === true) ||
+        (outcomes[1].status === "fulfilled" && outcomes[1].value.sent);
+      if (!ownerNotified) {
         console.error(
-          `[porudžbina ${order.order_number}] obaveštenje ${index + 1}/3 nije poslato:`,
-          outcome.reason,
+          `[porudžbina ${order.order_number}] VLASNIK NIJE OBAVEŠTEN: podesite TELEGRAM_BOT_TOKEN ili RESEND_API_KEY.`,
         );
       }
-    });
-    const ownerNotified =
-      (outcomes[0].status === "fulfilled" && outcomes[0].value === true) ||
-      (outcomes[1].status === "fulfilled" && outcomes[1].value.sent);
-    if (!ownerNotified) {
-      console.error(
-        `[porudžbina ${order.order_number}] VLASNIK NIJE OBAVEŠTEN: podesite TELEGRAM_BOT_TOKEN ili RESEND_API_KEY.`,
-      );
-    }
+    };
+    // Kupac ne čeka Telegram i e-mail: na Vercel-u se šalju posle odgovora (waitUntil), a gde toga
+    // nema, pre odgovora, da nijedna porudžbina ne ostane bez obaveštenja.
+    const work = notify().catch((error) =>
+      console.error(`[porudžbina ${order.order_number}] obaveštenja nisu poslata:`, error),
+    );
+    const context = (
+      globalThis as Record<
+        symbol,
+        { get?: () => { waitUntil?: (p: Promise<unknown>) => void } } | undefined
+      >
+    )[Symbol.for("@vercel/request-context")]?.get?.();
+    if (context?.waitUntil) context.waitUntil(work);
+    else await work;
 
     return { orderNumber: order.order_number, id: order.id, subtotal, shipping_cost, total };
   });

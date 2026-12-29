@@ -16,7 +16,15 @@ import { warmImageVariants } from "@/lib/image-warm";
 import { INTRO_MAX_DAYS, MIN_PRICE, SALE_MAX_DAYS, dateLabel, priceFloorError, saleInfo } from "@/lib/sale";
 import { introInputError, introLastDay } from "@/lib/promotion-validator";
 
-type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; created_at: string };
+type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; session_id: string | null; created_at: string };
+
+const EVENT_LABEL: Record<string, string> = {
+  add_to_cart: "Korpa",
+  begin_checkout: "Kasa",
+  checkout_form: "Popunjava podatke",
+  checkout_error: "Slanje nije prošlo",
+  order_sent: "Poručeno",
+};
 
 function ActivityTab() {
   const [rows, setRows] = useState<CartEv[]>([]);
@@ -24,14 +32,27 @@ function ActivityTab() {
   const [days, setDays] = useState(7);
   useEffect(() => {
     const since = new Date(Date.now() - days * 86400000).toISOString();
-    supabase.from("cart_events").select("event, product_name, size, device, created_at")
+    supabase.from("cart_events").select("event, product_name, size, device, session_id, created_at")
       .gte("created_at", since).order("created_at", { ascending: false }).limit(5000)
       .then(({ data }) => setRows((data as CartEv[]) || []));
     supabase.from("customer_orders").select("created_at").gte("created_at", since)
       .then(({ data }) => setOrders((data || []).map((o) => o.created_at)));
   }, [days]);
   const atc = rows.filter((r) => r.event === "add_to_cart");
-  const bc = rows.filter((r) => r.event === "begin_checkout");
+  // Koraci se broje po poseti, ne po redu: jedna poseta može imati više redova.
+  const count = (event: string) =>
+    new Set(rows.filter((r) => r.event === event).map((r) => r.session_id ?? r.created_at)).size;
+  const reasons = Object.entries(
+    rows
+      .filter((r) => r.event === "checkout_error")
+      .reduce<Record<string, number>>((m, r) => {
+        const k = r.product_name || "nepoznato";
+        m[k] = (m[k] || 0) + 1;
+        return m;
+      }, {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5) as [string, number][];
   const top = (key: "product_name" | "size") => {
     const m: Record<string, number> = {};
     atc.forEach((r) => { const k = r[key] || "—"; m[k] = (m[k] || 0) + 1; });
@@ -47,7 +68,7 @@ function ActivityTab() {
         ))}
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[["Dodato u korpu", atc.length], ["Započeta kupovina", bc.length], ["Završene porudžbine", orders.length], ["Korpa → porudžbina", pct(orders.length, atc.length)]].map(([l, v]) => (
+        {[["Dodali u korpu", count("add_to_cart")], ["Ušli u kasu", count("begin_checkout")], ["Počeli da popunjavaju", count("checkout_form")], ["Neuspelo slanje", count("checkout_error")], ["Završene porudžbine", orders.length], ["Korpa → porudžbina", pct(orders.length, count("add_to_cart"))]].map(([l, v]) => (
           <div key={l as string} className="border border-border p-6 bg-card">
             <div className="text-4xl font-display font-bold tabular-nums">{v}</div>
             <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2">{l}</div>
@@ -55,7 +76,7 @@ function ActivityTab() {
         ))}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
-        {([["Najčešće dodavani modeli", top("product_name")], ["Najčešće veličine", top("size")]] as const).map(([t, list]) => (
+        {([["Najčešće dodavani modeli", top("product_name")], ["Najčešće veličine", top("size")], ["Zašto kasa ne prolazi", reasons]] as const).map(([t, list]) => (
           <div key={t} className="border border-border p-6">
             <div className="eyebrow mb-3">{t}</div>
             {list.length === 0 ? <div className="text-sm text-muted-foreground">Još nema podataka.</div> :
@@ -67,7 +88,7 @@ function ActivityTab() {
         <div className="eyebrow mb-3">Poslednja aktivnost</div>
         {rows.slice(0, 20).map((r, i) => (
           <div key={i} className="flex justify-between text-sm py-1 gap-3">
-            <span>{r.event === "add_to_cart" ? "Korpa" : "Kasa"} · {r.product_name || "—"} {r.size ? `· ${r.size}` : ""}</span>
+            <span>{EVENT_LABEL[r.event] ?? r.event} · {r.product_name || "—"} {r.size ? `· ${r.size}` : ""}</span>
             <span className="text-muted-foreground whitespace-nowrap">{r.device} · {new Date(r.created_at).toLocaleString("sr-RS")}</span>
           </div>
         ))}

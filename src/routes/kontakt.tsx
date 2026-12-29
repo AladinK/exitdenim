@@ -49,8 +49,8 @@ function Kontakt() {
               <a key={c.label} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex items-center gap-6 border border-border bg-card p-6 md:p-7 hover:bg-secondary hover:border-foreground/40 transition-colors group">
                 <c.icon className="w-5 h-5 text-accent shrink-0" strokeWidth={1.25} />
                 <div className="flex-1 min-w-0">
-                  <div className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">{c.label}</div>
-                  <div className="serif text-xl md:text-2xl mt-1.5 tabular-nums break-all group-hover:text-accent transition-colors">{c.value}</div>
+                  <div className="text-xs text-muted-foreground">{c.label}</div>
+                  <div className="serif text-xl md:text-2xl mt-1.5 tabular-nums [overflow-wrap:anywhere] group-hover:text-accent transition-colors">{c.value}</div>
                 </div>
               </a>
             ))}

@@ -52,7 +52,6 @@ function ResetPassword() {
     <Layout>
       <section className="min-h-[70vh] flex items-center justify-center p-6">
         <form onSubmit={submit} className="w-full max-w-sm space-y-4">
-          <div className="eyebrow text-accent">B2B Portal</div>
           <h1 className="text-3xl">Postavite novu lozinku</h1>
           {!ready && <p className="text-sm text-muted-foreground">Otvaram sesiju za reset...</p>}
           {done && <p className="text-sm text-accent">Lozinka ažurirana. Preusmeravam...</p>}

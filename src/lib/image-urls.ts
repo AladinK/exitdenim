@@ -146,7 +146,9 @@ export function parseVariantRequest(
 
 /** Glavna fotografija na strani modela: 828 telefoni (DPR 2), 1080 Android, 1440 iPhone i računar. */
 export const GALLERY_WIDTHS: readonly ImageWidth[] = [828, 1080, 1440];
-export const GALLERY_SIZES = "(min-width: 1024px) 720px, 100vw";
+// Jedan piksel manje od širine ekrana: telefoni od 412 px (DPR 2,625 = 1081,5 px) inače zbog jednog i
+// po piksela uzimaju kopiju od 1440 (122 KB umesto 52 KB).
+export const GALLERY_SIZES = "(min-width: 1024px) 720px, calc(100vw - 1px)";
 /** Kartice modela: dve kolone na telefonu, četiri na računaru. */
 export const CARD_WIDTHS: readonly ImageWidth[] = [384, 640, 828];
 export const CARD_SIZES = "(min-width: 768px) 25vw, calc(50vw - 24px)";

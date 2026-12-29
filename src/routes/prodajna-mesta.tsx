@@ -166,7 +166,7 @@ function ProdajnaMesta() {
           <div className="mx-auto mt-16 grid max-w-5xl gap-10 md:grid-cols-3">
             {COUNTRIES.map((country) => (
               <div key={country}>
-                <h2 className="eyebrow">
+                <h2 className="text-xl font-semibold md:text-2xl">
                   {country} <span className="text-muted-foreground">· {PLACES[country].length}</span>
                 </h2>
                 <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -194,7 +194,7 @@ function ProdajnaMesta() {
           </div>
 
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
-            <h2 className="eyebrow">EXIT radnje: adresa, telefon i radno vreme</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">EXIT radnje: adresa, telefon i radno vreme</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-5">
               {CITY_PAGES.flatMap((c) => c.stores.map((s) => ({ c, s, photo: storeMedia(s.slug)?.photos[0] })))
                 .filter(({ photo }) => photo)
@@ -224,7 +224,7 @@ function ProdajnaMesta() {
           </div>
 
           <div className="mx-auto mt-16 max-w-5xl border-t border-border pt-10">
-            <h2 className="eyebrow">EXIT radnje i gradske stranice</h2>
+            <h2 className="text-xl font-semibold md:text-2xl">EXIT radnje i gradske stranice</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
               {[...CITY_PAGES]
                 .sort((a, b) => a.name.localeCompare(b.name, "sr"))

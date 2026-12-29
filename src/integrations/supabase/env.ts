@@ -124,8 +124,8 @@ function isConnectionFailure(error: unknown): boolean {
  *
  * Čitanja se jednom ponavljaju kada veza zakaže. Serverska funkcija se između poseta
  * "zamrzne", pa prvi zahtev posle pauze ume da dobije staru, mrtvu vezu i zaglavi se
- * do isteka roka, iako je baza zdrava. Prvi pokušaj zato ima kraći rok, a ponovljeni
- * ide novom vezom. Upisi se nikad ne ponavljaju automatski (rizik od duplog upisa).
+ * do isteka roka, iako je baza zdrava. Zato posle kratke tišine uz prvi kreće i drugi
+ * zahtev, novom vezom. Upisi se nikad ne ponavljaju automatski (rizik od duplog upisa).
  */
 /**
  * Kako server šalje zahtev ka Supabase-u. `fresh` traži sasvim novu vezu (ponovljeni
@@ -167,30 +167,61 @@ export function createSupabaseFetch(
     const repeatable = !isRequestObject && isRepeatableRead(method, url);
     const attempts = repeatable ? 2 : 1;
 
-    for (let attempt = 1; ; attempt++) {
-      const ms =
-        attempt === 1 && repeatable
-          ? Math.min(options.firstAttemptTimeoutMs ?? options.timeoutMs, options.timeoutMs)
-          : options.timeoutMs;
-      const timeout = AbortSignal.timeout(ms);
-      const signal = init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
-      try {
-        // Ponovljeni pokušaj ide sasvim novom vezom (ako transport to podržava).
-        return await send({ ...init, headers, signal }, attempt > 1);
-      } catch (error) {
-        const callerGaveUp = Boolean(init?.signal?.aborted);
-        if (attempt >= attempts || callerGaveUp || !isConnectionFailure(error)) throw error;
+    const once = (fresh: boolean, giveUp?: AbortSignal) => {
+      const signals = [AbortSignal.timeout(options.timeoutMs!)];
+      if (init?.signal) signals.push(init.signal);
+      if (giveUp) signals.push(giveUp);
+      return send({ ...init, headers, signal: AbortSignal.any(signals) }, fresh);
+    };
+    if (!repeatable) return once(false);
+
+    // Čitanje: ako prvi zahtev ćuti, drugi kreće novom vezom, a prvi se NE prekida. Ko prvi
+    // odgovori, taj važi. Spora baza tako ne gubi vreme, a mrtva veza ne čeka do isteka roka.
+    return new Promise<Response>((resolve, reject) => {
+      const giveUp = [new AbortController(), new AbortController()];
+      let running = 0;
+      let retried = false;
+      let settled = false;
+      const run = (n: 0 | 1) => {
+        running++;
+        once(n === 1, giveUp[n].signal).then(
+          (response) => {
+            running--;
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            giveUp[n === 0 ? 1 : 0].abort();
+            resolve(response);
+          },
+          (error) => {
+            running--;
+            if (settled) return;
+            const callerGaveUp = Boolean(init?.signal?.aborted);
+            if (!retried && !callerGaveUp && isConnectionFailure(error)) return retry("prekinute veze");
+            if (running > 0 && !callerGaveUp) return;
+            settled = true;
+            clearTimeout(timer);
+            reject(error);
+          },
+        );
+      };
+      const retry = (why: string) => {
+        if (retried || settled) return;
+        retried = true;
+        clearTimeout(timer);
         let where = url;
         try {
           where = new URL(url).pathname;
         } catch {
           /* ostaje cela adresa */
         }
-        console.warn(
-          `[baza] ponavljam čitanje posle ${timeout.aborted ? `isteka roka (${ms} ms)` : "prekinute veze"}: ${method.toUpperCase()} ${where}`,
-        );
-      }
-    }
+        console.warn(`[baza] ponavljam čitanje posle ${why}: ${method.toUpperCase()} ${where}`);
+        run(1);
+      };
+      const wait = Math.min(options.firstAttemptTimeoutMs ?? options.timeoutMs!, options.timeoutMs!);
+      const timer = setTimeout(() => retry(`${wait} ms tišine`), wait);
+      run(0);
+    });
   };
 }
 
@@ -198,6 +229,6 @@ export function createSupabaseFetch(
 export const SERVER_REQUEST_TIMEOUT_MS = 5_000;
 /**
  * Rok za prvi pokušaj čitanja. Normalan odgovor iz Frankfurta stiže za 20–150 ms, a
- * zaglavljena veza ne odgovara uopšte, pa je kratak rok dovoljan i štedi čekanje.
+ * zaglavljena veza ne odgovara uopšte, pa posle kratke tišine kreće i drugi zahtev, novom vezom.
  */
-export const SERVER_FIRST_READ_TIMEOUT_MS = 1_500;
+export const SERVER_FIRST_READ_TIMEOUT_MS = 900;

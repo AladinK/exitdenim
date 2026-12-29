@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
@@ -97,6 +97,9 @@ async function readCatalog(): Promise<ProductWithStock[]> {
   })) as ProductWithStock[];
 }
 
+/** Za /api/katalog-snimak: sveže iz baze, bez rezervnih kopija (inače bi kopija čuvala kopiju). */
+export const readCatalogForSnapshot = createServerOnlyFn(readCatalog);
+
 async function readProduct(slug: string): Promise<ProductWithStock | null> {
   const { createPublicServerClient } = await serverClients();
   const sb = createPublicServerClient();
@@ -131,16 +134,18 @@ async function readProduct(slug: string): Promise<ProductWithStock | null> {
 /** Javni katalog. Nikad ne baca grešku: ispad baze se vraća kao stanje. */
 export const listProducts = createServerFn({ method: "GET" }).handler(
   async (): Promise<Catalog> => {
-    const { rememberSnapshot, recallSnapshot, guarded, BackendCoolingDownError } =
+    const { rememberSnapshot, recallSnapshot, recallShared, warmShared, guarded, BackendCoolingDownError } =
       await import("./catalog-snapshot.server");
     try {
       const products = await guarded(CATALOG_KEY, readCatalog);
       rememberSnapshot(CATALOG_KEY, products);
+      warmShared();
       return { products, state: "live" };
     } catch (error) {
       if (!(error instanceof BackendCoolingDownError))
         console.error("[katalog] baza nije dostupna:", error);
-      const snapshot = recallSnapshot<ProductWithStock[]>(CATALOG_KEY);
+      const snapshot =
+        recallSnapshot<ProductWithStock[]>(CATALOG_KEY) ?? (await recallShared<ProductWithStock[]>());
       return snapshot ? { products: snapshot, state: "stale" } : { products: [], state: "down" };
     }
   },
@@ -150,7 +155,7 @@ export const listProducts = createServerFn({ method: "GET" }).handler(
 export const getProductBySlug = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }): Promise<ProductResult> => {
-    const { recallSnapshot, guarded, BackendCoolingDownError } =
+    const { recallSnapshot, recallShared, guarded, BackendCoolingDownError } =
       await import("./catalog-snapshot.server");
     try {
       return { product: await guarded(CATALOG_KEY, () => readProduct(data.slug)), state: "live" };
@@ -158,7 +163,8 @@ export const getProductBySlug = createServerFn({ method: "GET" })
       if (!(error instanceof BackendCoolingDownError)) {
         console.error(`[katalog] proizvod "${data.slug}" nije učitan:`, error);
       }
-      const snapshot = recallSnapshot<ProductWithStock[]>(CATALOG_KEY);
+      const snapshot =
+        recallSnapshot<ProductWithStock[]>(CATALOG_KEY) ?? (await recallShared<ProductWithStock[]>());
       const product = snapshot?.find((p) => p.slug === data.slug) ?? null;
       return { product, state: product ? "stale" : "down" };
     }

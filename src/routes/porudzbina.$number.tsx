@@ -3,7 +3,6 @@ import { usePullRefresh } from "@/hooks/usePullRefresh";
 import { useEffect, useState, useRef } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Package, MapPin } from "lucide-react";
-import { z } from "zod";
 import { Layout } from "@/components/Layout";
 import { lookupCustomerOrder } from "@/lib/customer-orders.functions";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
@@ -12,10 +11,11 @@ import { discountLabel } from "@/lib/discounts";
 import { CheckoutSteps } from "@/components/CartPerks";
 
 // Stari linkovi su nosili email u adresi; i dalje rade, ali kasa ga više tu ne stavlja.
-const search = z.object({ email: z.string().email().optional() });
+const search = (s: Record<string, unknown>): { email?: string } =>
+  typeof s.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email) ? { email: s.email } : {};
 
 export const Route = createFileRoute("/porudzbina/$number")({
-  validateSearch: (s) => search.parse(s),
+  validateSearch: search,
   head: () => ({
     meta: [
       { property: "og:title", content: "Vaša porudžbina — EXIT Denim" },

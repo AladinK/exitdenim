@@ -170,6 +170,8 @@ export function productBadge(
   },
   soldOut: boolean,
   now: Date = new Date(),
+  /** Procenat promotivne cene u uglu fotografije; van promotivne kategorije se izostavlja. */
+  showIntro = true,
 ): Badge | null {
   if (soldOut)
     return {
@@ -187,7 +189,7 @@ export function productBadge(
     };
   }
   const intro = introInfo(p, now);
-  if (intro && intro.pct >= 1) {
+  if (showIntro && intro && intro.pct >= 1) {
     return {
       kind: "intro",
       // Samo procenat, bez natpisa (direktor, 15. 12. 2026). Procenat je razlika prema redovnoj

@@ -10,6 +10,8 @@ export const SHADES: Shade[] = [
   { key: "tamna", label: "Tamno plava", swatch: "#243450", match: ["tamno plava", "navy"] },
   { key: "siva", label: "Siva", swatch: "#80848a", match: ["siva", "tamno siva", "grey", "gray"] },
   { key: "crna", label: "Crna", swatch: "#1d1d20", match: ["crna", "black"] },
+  { key: "maslinasta", label: "Maslinasta", swatch: "#6f7657", match: ["maslinasta", "olive"] },
+  { key: "pescana", label: "Bež i peščana", swatch: "#c3b092", match: ["bež", "beige", "peščana", "sand"] },
 ];
 
 export function shadeOf(color: string | null | undefined): Shade | null {

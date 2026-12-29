@@ -1,12 +1,12 @@
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { requirePublicConfig } from "@/integrations/supabase/env";
 import { Layout } from "@/components/Layout";
 import { Logo } from "@/components/Logo";
 
-const search = z.object({ redirect: z.string().optional() });
+const search = (s: Record<string, unknown>): { redirect?: string } =>
+  typeof s.redirect === "string" ? { redirect: s.redirect } : {};
 
 export const Route = createFileRoute("/auth")({
   validateSearch: search,
@@ -127,7 +127,7 @@ function Auth() {
             <p className="mt-5 text-background/70 max-w-md leading-relaxed">
               {mode === "login"
                 ? "Prijavite se za pristup veleprodajnim cenama i matrici veličina."
-                : "Prijava traje 2 minuta. Naš tim proverava nalog u roku 24h."}
+                : "Nalog proveravamo pre nego što otvorimo veleprodajne cene."}
             </p>
           </div>
           <div className="text-xs text-background/50">EXIT Denim</div>
@@ -136,6 +136,7 @@ function Auth() {
 
         <div className="flex items-center justify-center p-6 md:p-12 bg-background">
           <form onSubmit={submit} className="w-full max-w-md space-y-4">
+            <h2 className="text-2xl lg:hidden">{mode === "login" ? "Prijava" : "Registracija butika"}</h2>
             <div className="flex gap-2 border border-border rounded-sm p-1">
               <button
                 type="button"

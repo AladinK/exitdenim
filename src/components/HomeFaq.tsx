@@ -13,7 +13,6 @@ export function HomeFaq({ questions }: { questions: HomeQuestion[] }) {
       aria-labelledby="home-faq-title"
     >
       <div>
-        <p className="text-xs text-muted-foreground mb-4">PRE KUPOVINE</p>
         <h2 id="home-faq-title" className="text-2xl leading-[1.2]">
           Česta pitanja.
         </h2>

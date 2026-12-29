@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SmartImg } from "@/components/SmartImg";
 import { WIDE_WIDTHS } from "@/lib/image-urls";
-import { Factory, ShieldCheck, Scissors, Truck } from "lucide-react";
+import { Factory, Scissors, Truck } from "lucide-react";
 import { useSiteAssets } from "@/hooks/useSiteAsset";
 import { EcoProduction } from "@/components/EcoProduction";
 import { BRAND_HISTORY_TEXT, EXPORT_TEXT, MANUFACTURING, organizationSchema } from "@/lib/brand";
@@ -49,13 +49,11 @@ function Proizvodnja() {
             {workshopSrc && <SmartImg src={workshopSrc} widths={WIDE_WIDTHS} sizes="(min-width: 1024px) 58vw, 100vw" alt="EXIT Denim atelje" className="w-full h-full object-cover" />}
           </div>
           <div className="lg:col-span-5">
-            <div className="eyebrow">Čime se kvalitet drži</div>
-            <h2 className="mt-5 h2-editorial">Šta drži kvalitet.</h2>
+            <h2 className="h2-editorial">Kako radimo</h2>
             <div className="mt-10 space-y-7">
               {[
                 { icon: Factory, t: "Proizvodnja u Novom Pazaru", d: "Save Kovačevića 31b, Novi Pazar, Srbija." },
                 { icon: Scissors, t: "Proizvodnja jeansa", d: "U proseku oko 5.000 komada mesečno. Količine i rokovi za vašu kolekciju potvrđuju se dogovorom." },
-                { icon: ShieldCheck, t: "Sertifikacija", d: "Za informacije o sertifikaciji relevantnoj za vašu kolekciju kontaktirajte EXIT." },
                 { icon: Truck, t: "Izvoz u EU i region", d: EXPORT_TEXT },
               ].map((f) => (
                 <div key={f.t} className="flex gap-5 pb-7 border-b border-border last:border-0 last:pb-0">
@@ -90,15 +88,15 @@ function Proizvodnja() {
 
       <section className="bg-foreground text-background border-t border-background/10">
         <div className="container-x py-24">
-          <div className="grid md:grid-cols-3 gap-px bg-background/10">
+          <div className="grid gap-10 md:grid-cols-3">
             {[
               ["1991", "Godina osnivanja brenda"],
               [MANUFACTURING.averageMonthlyJeans.toLocaleString("sr-RS"), "Komada jeansa mesečno u proseku"],
               [String(MANUFACTURING.employees), "Zaposlenih"],
             ].map(([v, l]) => (
-              <div key={l} className="bg-foreground p-10 text-center">
-                <div className="serif text-6xl text-accent tabular-nums">{v}</div>
-                <div className="mt-4 text-[11px] uppercase tracking-[0.28em] text-background/65">{l}</div>
+              <div key={l} className="text-center">
+                <div className="text-5xl font-semibold tabular-nums">{v}</div>
+                <div className="mt-3 text-sm">{l}</div>
               </div>
             ))}
           </div>
