@@ -1,4 +1,4 @@
-import { fitName } from "@/lib/fit-names";
+import { cardModel, cardName } from "@/lib/card-name";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { productAlt } from "@/lib/seo-labels";
@@ -65,9 +65,6 @@ export function ProductCard({ product, showB2B, bundle, promo = false, first }: 
         )}
         {hovered && alternate && <SmartImg src={alternate} widths={CARD_WIDTHS} sizes={CARD_SIZES} alt="" aria-hidden="true" loading="eager" onLoad={() => setAlternateReady(true)} className="exit-product-alternate absolute inset-0 h-full w-full object-cover" />}
 
-        <span className="exit-fit-chip absolute bg-background/85 backdrop-blur-sm font-medium uppercase text-foreground">
-          {fitName(product.fit)}
-        </span>
         <div className="exit-card-flags absolute right-0 top-0 flex justify-end">
           {badge && <ProductBadge badge={badge} />}
         </div>
@@ -92,14 +89,14 @@ export function ProductCard({ product, showB2B, bundle, promo = false, first }: 
       </div>
 
       <div className="exit-card-info">
-        <h3 className="exit-card-name line-clamp-2">{product.name}</h3>
-        <PriceTag product={product} size="card" />
+        <h3 className="exit-card-name">{cardName(product)}</h3>
         <div className="exit-card-meta">
-          <span className="truncate">{product.color}</span>
+          <span className="truncate">{cardModel(product)}</span>
           {showB2B && (
             <span className="shrink-0 uppercase tracking-[0.16em] text-accent tabular-nums">B2B {euro(wholesale)}</span>
           )}
         </div>
+        <PriceTag product={product} size="card" />
         {fewLeft && (
           <div className="exit-card-few">Još samo {fewLeft.length === 1 ? "broj" : "brojevi"} {fewLeft.join(" i ")}</div>
         )}

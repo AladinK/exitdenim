@@ -1,12 +1,11 @@
 import { fitName } from "@/lib/fit-names";
 import { Link } from "@tanstack/react-router";
 import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ProductCard } from "@/components/ProductCard";
+import { BuyCard } from "@/components/BuyCard";
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/hooks/useCart";
-import { ecommerce, itemFromProduct } from "@/lib/analytics";
+import { ecommerce } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
 import { adviseFit } from "@/lib/fit.functions";
@@ -14,7 +13,6 @@ import { FIT_ADVISOR, PREFS, THIGHS, TUMMY, adviseSize, type Body } from "@/lib/
 import { START_BODY, finderFits, fitWhy, readBody, saveBody } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
-import { rememberSize } from "@/lib/shopper-context";
 import { SIZE_STEPS } from "@/lib/size-calc";
 
 // Birač „Pronađite svoj broj“ (/moj-kroj; vlasnik, 15. 12. 2026): kupac upiše visinu i težinu i
@@ -284,45 +282,9 @@ export function KrojFinder() {
 }
 
 function FinderCard({ product, size }: { product: ProductWithStock; size: string }) {
-  const { add, setOpen } = useCart();
-  const [added, setAdded] = useState(false);
-  const buy = () => {
-    add(
-      {
-        productId: product.id!,
-        sku: product.sku!,
-        slug: product.slug!,
-        name: product.name!,
-        size,
-        unitPrice: Number(product.retail),
-        image: product.image_url,
-        bundle: product.bundle_offer !== false,
-      },
-      1,
-    );
-    rememberSize(size);
-    setAdded(true);
-    setOpen(true);
-    ecommerce.addToCart(itemFromProduct({ ...product, name: product.name!, retail: product.retail! }, { item_variant: size }));
-    ecommerce.cta("finder_add", product.fit ?? "");
-  };
   return (
-    <li className="exit-finder-card" onClickCapture={() => rememberSize(size)}>
-      <ProductCard product={product} />
-      <Button
-        type="button"
-        variant={added ? "outline" : "default"}
-        className="mt-2 w-full"
-        onClick={buy}
-      >
-        {added ? (
-          <>
-            <Check /> U korpi · broj {size}
-          </>
-        ) : (
-          `Dodaj · broj ${size}`
-        )}
-      </Button>
+    <li className="exit-finder-card">
+      <BuyCard product={product} size={size} source="finder_add" />
     </li>
   );
 }

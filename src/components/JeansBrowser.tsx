@@ -1,10 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import { BuyCard } from "@/components/BuyCard";
 import { FIT_NOTE, FitPicker, fitTiles } from "@/components/FitPicker";
-import { ProductCard } from "@/components/ProductCard";
 import { keep, recall } from "@/lib/catalog-memory";
 import { fitName } from "@/lib/fit-names";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { SHADES, shadeOf } from "@/lib/shades";
+import { rememberSize } from "@/lib/shopper-context";
 
 type Choice = { fit: string | null; size: string | null; shade: string | null };
 const EMPTY: Choice = { fit: null, size: null, shade: null };
@@ -61,7 +62,10 @@ export function JeansBrowser({ items }: { items: ProductWithStock[] }) {
                 className="exit-quick-size"
                 aria-pressed={choice.size === s}
                 disabled={choice.size !== s && count({ size: s }) === 0}
-                onClick={() => set({ size: choice.size === s ? null : s })}
+                onClick={() => {
+                  if (choice.size !== s) rememberSize(s);
+                  set({ size: choice.size === s ? null : s });
+                }}
               >
                 {s}
               </button>
@@ -107,7 +111,7 @@ export function JeansBrowser({ items }: { items: ProductWithStock[] }) {
           </div>
           <div className={GRID}>
             {list.map((p) => (
-              <ProductCard key={p.id} product={p} first={choice.fit ? order++ : undefined} />
+              <BuyCard key={p.id} product={p} size={choice.size} source="farmerke" first={choice.fit ? order++ : undefined} />
             ))}
           </div>
         </section>

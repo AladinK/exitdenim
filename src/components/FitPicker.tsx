@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { Check } from "lucide-react";
 import { FitSilhouette } from "@/components/FitSilhouette";
 import { SmartImg } from "@/components/SmartImg";
 import { fitName } from "@/lib/fit-names";
@@ -38,9 +40,23 @@ export function FitPicker({
   onPick: (fit: string | null) => void;
 }) {
   const tiles = fitTiles(products);
+  // Na telefonu pločice idu u stranu: izabrani kroj uvek dolazi na sredinu, bez pomeranja strane.
+  const row = useRef<HTMLDivElement>(null);
+  const placed = useRef(false);
+  useEffect(() => {
+    const box = row.current;
+    const tile = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const smooth = placed.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    placed.current = true;
+    if (!box || !tile || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({
+      left: tile.offsetLeft - (box.clientWidth - tile.offsetWidth) / 2,
+      behavior: smooth ? "smooth" : "instant",
+    });
+  }, [value]);
   if (tiles.length < 2) return null;
   return (
-    <div className="exit-fit-picker" role="group" aria-label="Izaberite kroj farmerki">
+    <div ref={row} className="exit-fit-picker" role="group" aria-label="Izaberite kroj farmerki">
       {tiles.map(({ fit, model, count }) => {
         const active = value === fit;
         const photo = fitPhoto(fit);
@@ -72,6 +88,7 @@ export function FitPicker({
                   loading="eager"
                 />
               )}
+              {active && <Check className="exit-fit-check" aria-hidden="true" />}
             </span>
             <span className="exit-fit-text">
               <span>
