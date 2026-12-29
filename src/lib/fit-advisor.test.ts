@@ -3,6 +3,7 @@ import {
   FIT_ADVISOR,
   adviseFits,
   adviseSize,
+  storeBody,
   hemOffsetForDrawing,
   lengthBand,
   parseStoredBody,
@@ -127,6 +128,12 @@ describe("crtež i pamćenje", () => {
     expect(hemOffsetForDrawing(175, "Slim")).toBeGreaterThan(5);
     expect(Math.abs(hemOffsetForDrawing(192, "Slim"))).toBeLessThan(1);
     expect(hemOffsetForDrawing(195, "Cropped")).toBeLessThan(-5);
+  });
+
+  it("polazi od komotnijeg broja; „uže“ važi samo kad ga je kupac sam izabrao", () => {
+    const old = parseStoredBody(JSON.stringify({ height: 182, weight: 94, pref: "usko" }))!;
+    expect(adviseSize(old).ideal).toBe("36");
+    expect(parseStoredBody(storeBody({ ...old, pref: "usko" }))!.pref).toBe("usko");
   });
 
   it("čita sačuvan unos i odbacuje neispravan", () => {

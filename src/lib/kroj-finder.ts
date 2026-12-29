@@ -8,6 +8,7 @@ import {
   FIT_STORAGE_KEY,
   lengthBand,
   parseStoredBody,
+  storeBody,
   type Body,
   type FitAdvice,
 } from "./fit-advisor";
@@ -17,7 +18,7 @@ export const START_BODY: Body = {
   weight: FIT_ADVISOR.weight.start,
   tummy: "prosecan",
   thighs: "prosecne",
-  pref: "usko",
+  pref: "komotno",
   waistCm: null,
 };
 
@@ -32,7 +33,7 @@ export function readBody(): Body | null {
 
 export function saveBody(body: Body): void {
   try {
-    localStorage.setItem(FIT_STORAGE_KEY, JSON.stringify(body));
+    localStorage.setItem(FIT_STORAGE_KEY, storeBody(body));
   } catch {
     /* privatni režim ili pun prostor: bez pamćenja */
   }
@@ -68,7 +69,7 @@ export function finderFits(
     order =
       body.pref === "usko"
         ? ["Regular Slim", "Relaxed", "Slim"]
-        : ["Relaxed", "Regular Slim", "Bootcut"];
+        : ["Regular Slim", "Relaxed", "Bootcut"];
   if (lengthBand(body.height) === "cropped") order.unshift("Cropped");
   const have = new Set(available);
   return order

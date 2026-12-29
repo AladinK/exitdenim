@@ -198,10 +198,16 @@ export function hemOffsetForDrawing(height: number, fit?: string | null) {
 /** Sačuvan unos kupca (na uređaju), da savetnik pamti mere sa modela na model. */
 export const FIT_STORAGE_KEY = "exit_fit_v1";
 
+/**
+ * Zapis za uređaj. `v: 2`: od 29. 12. 2026. polazi se od komotnijeg broja (vlasnik: „uvek preporuči
+ * malo komotniji“). U starijim zapisima „uže“ je bilo podrazumevano, ne izbor kupca, pa se ne čita.
+ */
+export const storeBody = (body: Body) => JSON.stringify({ ...body, v: 2 });
+
 export function parseStoredBody(raw: string | null): Body | null {
   if (!raw) return null;
   try {
-    const v = JSON.parse(raw) as Partial<Body>;
+    const v = JSON.parse(raw) as Partial<Body> & { v?: number };
     const h = Number(v.height),
       w = Number(v.weight);
     const { height: H, weight: W, waist: WA } = FIT_ADVISOR;
@@ -212,7 +218,7 @@ export function parseStoredBody(raw: string | null): Body | null {
       weight: Math.round(w),
       tummy: TUMMY.some((t) => t.value === v.tummy) ? (v.tummy as Tummy) : "prosecan",
       thighs: THIGHS.some((t) => t.value === v.thighs) ? (v.thighs as Thighs) : "prosecne",
-      pref: v.pref === "komotno" ? "komotno" : "usko",
+      pref: v.v === 2 && v.pref === "usko" ? "usko" : "komotno",
       waistCm: waist != null && waist >= WA.min && waist <= WA.max ? Math.round(waist) : null,
     };
   } catch {

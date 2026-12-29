@@ -429,7 +429,8 @@ function SizeStep({
           <p className="exit-guide-advice" role="status">
             {has(advised) ? (
               <>
-                Za {body.height} cm i {body.weight} kg uzmi <b>broj {advised}</b>.
+                Za {body.height} cm i {body.weight} kg uzmi <b>broj {advised}</b>
+                {body.pref === "komotno" && ", malo komotniji"}.
               </>
             ) : (
               <>

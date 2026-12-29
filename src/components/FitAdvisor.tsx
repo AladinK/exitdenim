@@ -19,6 +19,7 @@ import {
   TUMMY,
   adviseFits,
   adviseSize,
+  storeBody,
   hemOffsetForDrawing,
   parseStoredBody,
   verdictFor,
@@ -30,7 +31,7 @@ const START: Body = {
   weight: FIT_ADVISOR.weight.start,
   tummy: "prosecan",
   thighs: "prosecne",
-  pref: "usko",
+  pref: "komotno",
   waistCm: null,
 };
 
@@ -103,7 +104,7 @@ export function FitAdvisor({
   useEffect(() => {
     if (!touched) return;
     try {
-      localStorage.setItem(FIT_STORAGE_KEY, JSON.stringify(body));
+      localStorage.setItem(FIT_STORAGE_KEY, storeBody(body));
     } catch {
       /* bez pamćenja */
     }
