@@ -49,7 +49,10 @@ export function useFitSizes(body: Body, fits: readonly string[], known: boolean)
   const sizeByFit: Record<string, string> = {};
   fits.forEach((fit, i) => {
     const data = exact[i]?.data;
-    sizeByFit[fit] = data && data.ok ? data.size.ideal : publicSize;
+    sizeByFit[fit] =
+      data && data.ok
+        ? data.size.ideal
+        : adviseSize({ ...body, waistCm: null }, SIZE_STEPS, fit).ideal;
   });
   return { sizeByFit, publicSize };
 }

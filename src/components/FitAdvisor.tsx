@@ -170,7 +170,11 @@ export function FitAdvisor({
   const exact = touched && exactQuery.data?.ok ? exactQuery.data : null;
   const pending = exact != null && (settledKey !== requestKey || exactQuery.isFetching);
 
-  const local = adviseSize(useWaist ? body : { ...body, waistCm: null }, available);
+  const local = adviseSize(
+    useWaist ? body : { ...body, waistCm: null },
+    available,
+    isJeans ? (product.fit ?? undefined) : undefined,
+  );
   const size = exact ? { ideal: exact.size.ideal, size: exact.size.pick } : local;
   const fits: { fit: string; why: string; length?: string }[] = exact
     ? exact.fits

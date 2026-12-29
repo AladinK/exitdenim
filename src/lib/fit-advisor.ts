@@ -87,11 +87,24 @@ export type SizeAdvice = {
   basis: "struk" | "visina";
 };
 
-export function adviseSize(body: Body, available: string[] = SIZE_STEPS): SizeAdvice {
+/**
+ * Jače noge traže veći broj, u Cropped najviše (vlasnik, 29. 12. 2026: 175 cm, 78 kg, nabijenije
+ * noge → Cropped 36 komforno, 34 knap). Tačno po kroju računa server; ovo važi dok on ne odgovori.
+ */
+const thighKg = (thighs: Thighs, fit?: string) =>
+  thighs !== "jace" ? 0 : fit === "Cropped" ? 10 : 4;
+
+export function adviseSize(body: Body, available: string[] = SIZE_STEPS, fit?: string): SizeAdvice {
   const byWaist = body.waistCm != null && body.waistCm > 0;
   const i = byWaist
     ? stepForWaist(body.waistCm!, body.pref)
-    : sizeIndexFor(body.height, body.weight, body.pref, body.tummy === "izrazen");
+    : sizeIndexFor(
+        body.height,
+        body.weight,
+        body.pref,
+        body.tummy === "izrazen",
+        thighKg(body.thighs, fit),
+      );
   return {
     size: sizeAtStep(i, available),
     ideal: SIZE_STEPS[i],

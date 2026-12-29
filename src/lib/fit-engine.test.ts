@@ -115,6 +115,21 @@ describe("savetnik po merama kroja", () => {
     expect(komotno).toBeGreaterThan(usko);
   });
 
+  it("jače noge podižu broj kad je kroj uzak u butini, ostali ostaju na broju po struku", () => {
+    const withThigh: FitModel = {
+      ...model,
+      params: { ...model.params, thighEase: { usko: 0, komotno: 3 } },
+    };
+    let bigger = 0;
+    for (const b of grid) {
+      const usual = Number(evaluate(withThigh, b, "Cropped")!.ideal);
+      const strong = Number(evaluate(withThigh, { ...b, thighs: "jace" }, "Cropped")!.ideal);
+      expect(strong).toBeGreaterThanOrEqual(usual);
+      if (strong > usual) bigger += 1;
+    }
+    expect(bigger).toBeGreaterThan(0);
+  });
+
   it("dužina: kraći kroj za niže, pune dužine za više", () => {
     expect(evaluate(model, body({ height: 165 }), "Cropped")!.length).toBe("cropped-taman");
     expect(evaluate(model, body({ height: 165 }), "Regular Slim")!.length).toBe("duze");

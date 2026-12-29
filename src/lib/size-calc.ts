@@ -31,8 +31,9 @@ export function sizeIndexFor(
   weightKg: number,
   pref: Preference = "usko",
   bigTummy = false,
+  extraKg = 0,
 ) {
-  const kg = weightAtReference(heightCm, weightKg, bigTummy);
+  const kg = weightAtReference(heightCm, weightKg, bigTummy) + extraKg;
   const bounds = boundsFor(pref);
   const i = bounds.findIndex((bound) => kg < bound);
   return i === -1 ? bounds.length : i;

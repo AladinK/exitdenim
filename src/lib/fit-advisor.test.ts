@@ -40,6 +40,12 @@ describe("broj", () => {
     expect(adviseSize(body({ pref: "komotno" })).size).toBe("36");
   });
 
+  it("vlasnikov primer: 175 cm, 78 kg, jače noge → Cropped 36 komforno, 34 knap", () => {
+    const b = body({ height: 175, weight: 78, thighs: "jace" });
+    expect(adviseSize({ ...b, pref: "komotno" }, undefined, "Cropped").ideal).toBe("36");
+    expect(adviseSize({ ...b, pref: "usko" }, undefined, "Cropped").ideal).toBe("34");
+  });
+
   it("izraženiji stomak podiže broj za jedan korak", () => {
     expect(adviseSize(body({ tummy: "izrazen" })).size).toBe("36");
     expect(adviseSize(body({ tummy: "ravan" })).size).toBe("34");

@@ -27,6 +27,7 @@ const schema = z.object({
     reference: z.string(),
     stretch: n,
     ease: z.object({ usko: n, komotno: n }),
+    thighEase: z.object({ usko: n, komotno: n }).optional(),
     hipRatio: byTummy,
     hipThighs: byThighs,
     thighRatio: byThighs,

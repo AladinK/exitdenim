@@ -62,6 +62,8 @@ export type FitParams = {
   reference: string;
   stretch: number;
   ease: Record<Preference, number>;
+  /** Koliko butina farmerki mora da bude šira od noge (vlasnikov primer za jače noge). */
+  thighEase?: Record<Preference, number>;
   hipRatio: Record<Tummy, number>;
   hipThighs: Record<Thighs, number>;
   thighRatio: Record<Thighs, number>;
@@ -166,6 +168,27 @@ function sizeFor(model: FitModel, pattern: Pattern, needed: number): string {
   return sizes.find((s) => num(s) >= num(floor)) ?? last;
 }
 
+/** Procena bokova iz struka, stomaka i butina. */
+function bodyHip(model: FitModel, body: FitBody): number {
+  const p = model.params;
+  const bodyWaist =
+    body.waistCm && body.waistCm > 0
+      ? body.waistCm
+      : waistNeeded(model, body, false) - (p.ease.usko - p.stretch);
+  return bodyWaist / p.hipRatio[body.tummy] + p.hipThighs[body.thighs];
+}
+
+/** Broj za kupca u ovom kroju: mora da odgovara i u struku i u butini. */
+function sizeForBody(model: FitModel, pattern: Pattern, body: FitBody): string {
+  const p = model.params;
+  const byWaist = sizeFor(model, pattern, waistNeeded(model, body));
+  if (!p.thighEase) return byWaist;
+  const thigh = bodyHip(model, body) * p.thighRatio[body.thighs] + p.thighEase[body.pref];
+  const sizes = sortedSizes(pattern);
+  const byThigh = sizes.find((s) => circ(pattern.sizes[s].t) >= thigh) ?? sizes[sizes.length - 1];
+  return num(byThigh) > num(byWaist) ? byThigh : byWaist;
+}
+
 function zone(ease: number, z: Band): Zone {
   if (ease < z.tight) return "tesno";
   if (ease < z.snug) return "pripijeno";
@@ -193,7 +216,7 @@ export function evaluate(
   const needed = waistNeeded(model, body);
   const target = needed + pattern.easeOffset;
 
-  const ideal = opts.size ?? sizeFor(model, pattern, needed);
+  const ideal = opts.size ?? sizeForBody(model, pattern, body);
   const m = pattern.sizes[ideal];
   if (!m) return null;
 
@@ -208,11 +231,7 @@ export function evaluate(
           : "sirok";
 
   // Procena tela: struk bez želje „komotnije“, pa bokovi, butina i koleno iz građe.
-  const bodyWaist =
-    body.waistCm && body.waistCm > 0
-      ? body.waistCm
-      : waistNeeded(model, body, false) - (p.ease.usko - p.stretch);
-  const hip = bodyWaist / p.hipRatio[body.tummy] + p.hipThighs[body.thighs];
+  const hip = bodyHip(model, body);
   const seat = zone(circ(m.h) - hip, p.seatZone);
   const thigh = zone(circ(m.t) - hip * p.thighRatio[body.thighs], p.thighZone);
   const knee = zone(circ(m.k) - hip * p.kneeRatio[body.thighs], p.kneeZone);
@@ -505,7 +524,7 @@ export function advise(model: FitModel, input: AdviceInput, inseams: InseamsByFi
   const own = evaluate(model, body, input.fit, { inseam: ownInseam });
   if (!own) return { ok: false };
   const pick = inStockFrom(model, input.fit, own.ideal, input.sizes);
-  const usual = sizeFor(model, model.patterns[model.params.reference], waistNeeded(model, body));
+  const usual = sizeForBody(model, model.patterns[model.params.reference], body);
   // Opisne ocene važe za broj koji kupac zaista može da uzme.
   const atPick =
     (pick &&
