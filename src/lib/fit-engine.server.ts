@@ -178,15 +178,38 @@ function bodyHip(model: FitModel, body: FitBody): number {
   return bodyWaist / p.hipRatio[body.tummy] + p.hipThighs[body.thighs];
 }
 
+/** Po čemu je broj određen: „butina“ kad bi broj po struku stezao u nozi. */
+export type SizeBy = "struk" | "butina";
+
 /** Broj za kupca u ovom kroju: mora da odgovara i u struku i u butini. */
-function sizeForBody(model: FitModel, pattern: Pattern, body: FitBody): string {
+function sizeAndReason(
+  model: FitModel,
+  pattern: Pattern,
+  body: FitBody,
+): { size: string; by: SizeBy } {
   const p = model.params;
   const byWaist = sizeFor(model, pattern, waistNeeded(model, body));
-  if (!p.thighEase) return byWaist;
+  if (!p.thighEase) return { size: byWaist, by: "struk" };
   const thigh = bodyHip(model, body) * p.thighRatio[body.thighs] + p.thighEase[body.pref];
   const sizes = sortedSizes(pattern);
   const byThigh = sizes.find((s) => circ(pattern.sizes[s].t) >= thigh) ?? sizes[sizes.length - 1];
-  return num(byThigh) > num(byWaist) ? byThigh : byWaist;
+  return num(byThigh) > num(byWaist)
+    ? { size: byThigh, by: "butina" }
+    : { size: byWaist, by: "struk" };
+}
+
+const sizeForBody = (model: FitModel, pattern: Pattern, body: FitBody): string =>
+  sizeAndReason(model, pattern, body).size;
+
+/** Oba broja za kroj: „komotno“ (preporuka) i „usko“ (ko voli uže), i po čemu je preporuka. */
+export type SizePair = { komotno: string; usko: string; by: SizeBy };
+
+export function sizePair(model: FitModel, body: FitBody, fit: string): SizePair | null {
+  const pattern = model.patterns[fit];
+  if (!pattern) return null;
+  const roomy = sizeAndReason(model, pattern, { ...body, pref: "komotno" });
+  const snug = sizeForBody(model, pattern, { ...body, pref: "usko" });
+  return { komotno: roomy.size, usko: snug, by: roomy.by };
 }
 
 function zone(ease: number, z: Band): Zone {
@@ -352,7 +375,7 @@ export const ZONE_TEXT = {
     "malo-duze": "malo duža, blago se nabira",
     duze: "duža, nabira se na cipeli",
     "cropped-kratko": "dosta iznad članka",
-    "cropped-taman": "iznad članka, kako je zamišljeno",
+    "cropped-taman": "do članka, kako je zamišljeno",
     "cropped-duze": "skoro do cipele",
   },
 } as const;
@@ -381,7 +404,7 @@ export function whyText(e: FitEvaluation, onlyGood = false): string {
     "malo-duze": "malo duža nogavica",
     duze: "duža nogavica",
     "cropped-kratko": "dosta iznad članka",
-    "cropped-taman": "iznad članka",
+    "cropped-taman": "do članka",
     "cropped-duze": "skoro do cipele",
   }[e.length];
   if (onlyGood) {
@@ -434,7 +457,9 @@ export function verdictText(own: FitEvaluation, ranked: FitEvaluation[]): Verdic
     kratko: "Nogavica će vam biti kraća.",
     "cropped-kratko": "Na vašoj visini nogavica će biti dosta iznad članka.",
   }[own.length as "duze" | "kratko" | "cropped-kratko"];
-  const much = others.find((e) => comfy(e) && e.score > own.score + 2);
+  // Cropped u pravoj dužini je naša prva preporuka ispod 185 cm (vlasnik), pa ne šaljemo dalje.
+  const best = own.length === "cropped-taman";
+  const much = best ? undefined : others.find((e) => comfy(e) && e.score > own.score + 2);
   const why = (e: FitEvaluation) => {
     const text = whyText(e, true);
     return text ? ` (${text})` : "";
@@ -498,7 +523,7 @@ export type AdviceOut =
   | {
       ok: true;
       /** Broj po meri u ovom kroju, broj na stanju i uobičajeni broj (referentni kroj). */
-      size: { ideal: string; pick: string | null; usual: string };
+      size: { ideal: string; pick: string | null; usual: string } & SizePair;
       zones: { struk: string; sediste: string; butina: string; duzina: string };
       lengthClass: LengthClass;
       verdict: VerdictOut;
@@ -535,7 +560,7 @@ export function advise(model: FitModel, input: AdviceInput, inseams: InseamsByFi
   const ranked = rankFits(model, body, fits, own, inseams);
   return {
     ok: true,
-    size: { ideal: own.ideal, pick, usual },
+    size: { ideal: own.ideal, pick, usual, ...sizePair(model, body, input.fit)! },
     zones: {
       struk: ZONE_TEXT.waist[atPick.waist],
       sediste: ZONE_TEXT.seat[atPick.seat],

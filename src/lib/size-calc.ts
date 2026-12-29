@@ -39,6 +39,20 @@ export function sizeIndexFor(
   return i === -1 ? bounds.length : i;
 }
 
+/**
+ * Mere van naših brojeva (procena): iznad ove granice je i 40 verovatno tesan, ispod druge je i 31
+ * verovatno širok. Kupcu to kažemo pre porudžbine, umesto da mu ćutke damo krajnji broj.
+ */
+const LARGEST_FITS_TO = 120;
+const SMALLEST_FITS_FROM = 58;
+export type SizeLimit = "najveci" | "najmanji" | null;
+
+export function sizeLimit(heightCm: number, weightKg: number, bigTummy = false): SizeLimit {
+  const kg = weightAtReference(heightCm, weightKg, bigTummy);
+  if (kg > LARGEST_FITS_TO) return "najveci";
+  return kg < SMALLEST_FITS_FROM ? "najmanji" : null;
+}
+
 /** Broj za korak; kad ga nema na stanju, sledeći veći koji ima (null kad nema nijednog). */
 export function sizeAtStep(i: number, available: string[] = SIZE_STEPS) {
   i = Math.max(0, Math.min(SIZE_STEPS.length - 1, i));

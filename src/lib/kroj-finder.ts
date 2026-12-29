@@ -41,7 +41,7 @@ export function saveBody(body: Body): void {
 
 /** Zašto baš taj kroj, u „ti“ obliku i bez obećanja o dužini koja važi za svakoga. */
 const WHY: Record<string, string> = {
-  Cropped: "kraća nogavica: ispod 185 cm najbolja dužina",
+  Cropped: "do članka: ispod 185 cm najbolja dužina",
   "Regular Slim": "više mesta u butini, sužava se ka dnu",
   Relaxed: "opušteniji i širi od Regular Slim, ravan do dna",
   Slim: "prati liniju noge",
@@ -80,3 +80,21 @@ export function finderFits(
 
 /** Opis kroja za karticu kroja u biraču (i kad kroj stigne sa servera bez opisa). */
 export const fitWhy = (fit: string) => WHY[fit] ?? "";
+
+/** Krojevi farmerki koje sada imamo na stanju. */
+export function fitsInStock(
+  products: {
+    category?: string | null;
+    active?: boolean | null;
+    fit?: string | null;
+    stock?: Record<string, number> | null;
+  }[],
+): string[] {
+  const jeans = products.filter(
+    (p) =>
+      p.category === "jeans" &&
+      p.active !== false &&
+      Object.values(p.stock ?? {}).some((n) => n > 0),
+  );
+  return [...new Set(jeans.map((p) => p.fit).filter((fit): fit is string => Boolean(fit)))];
+}

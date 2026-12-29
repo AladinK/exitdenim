@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { recommendSize, sizeIndexFor } from "./size-calc";
+import { recommendSize, sizeIndexFor, sizeLimit } from "./size-calc";
 
 describe("recommendSize", () => {
   it("180–185 cm, 94 kg, uže → 34", () => {
@@ -24,6 +24,12 @@ describe("recommendSize", () => {
   it("ko tek ulazi u svoj broj ne dobija broj više", () => {
     expect(recommendSize(182, 88, "komotno")).toBe("34");
     expect(recommendSize(182, 98, "komotno")).toBe("36");
+  });
+  it("mere van naših brojeva: kupcu se to kaže pre porudžbine", () => {
+    expect(sizeLimit(180, 130)).toBe("najveci");
+    expect(sizeLimit(190, 56)).toBe("najmanji");
+    expect(sizeLimit(180, 94)).toBeNull();
+    expect(sizeLimit(182, 110)).toBeNull();
   });
   it("skips sizes that are out of stock to the next larger", () => {
     expect(recommendSize(182, 94, "usko", ["33", "36"])).toBe("36");

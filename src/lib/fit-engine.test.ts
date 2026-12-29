@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   advise,
+  sizePair,
   evaluate,
   inStockFrom,
   rankFits,
@@ -104,7 +105,7 @@ describe("savetnik po merama kroja", () => {
     expect(evaluate(model, b, "Regular Slim")!.ideal).toBe("32");
     expect(evaluate(model, b, "Slim")!.ideal).toBe("33");
     const out = advise(model, { ...b, fit: "Slim", sizes: [...SIZE_STEPS], fits: FITS });
-    expect(out.ok && out.size).toEqual({ ideal: "33", pick: "33", usual: "32" });
+    expect(out.ok && out.size).toMatchObject({ ideal: "33", pick: "33", usual: "32", by: "struk" });
   });
 
   it("po obimu struka; „komotnije“ daje veći broj", () => {
@@ -128,6 +129,25 @@ describe("savetnik po merama kroja", () => {
       if (strong > usual) bigger += 1;
     }
     expect(bigger).toBeGreaterThan(0);
+  });
+
+  it("oba broja odjednom: komotniji nikad manji od užeg, isti kao zaseban savet", () => {
+    const withThigh: FitModel = {
+      ...model,
+      params: { ...model.params, thighEase: { usko: 0, komotno: 3 } },
+    };
+    const reasons = new Set<string>();
+    for (const b of grid.slice(0, 600)) {
+      const strong = { ...b, thighs: "jace" as const };
+      for (const fit of FITS) {
+        const pair = sizePair(withThigh, strong, fit)!;
+        expect(Number(pair.komotno)).toBeGreaterThanOrEqual(Number(pair.usko));
+        expect(pair[b.pref]).toBe(evaluate(withThigh, strong, fit)!.ideal);
+        reasons.add(pair.by);
+      }
+    }
+    expect([...reasons].sort()).toEqual(["butina", "struk"]);
+    expect(sizePair(model, body(), "Bootcut")).toBeNull();
   });
 
   it("dužina: kraći kroj za niže, pune dužine za više", () => {

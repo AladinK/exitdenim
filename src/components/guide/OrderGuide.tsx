@@ -7,14 +7,14 @@ import { FIT_NOTE, fitTiles } from "@/components/FitPicker";
 import { PriceTag } from "@/components/PriceTag";
 import { ProductBadge } from "@/components/ProductBadge";
 import { SmartImg } from "@/components/SmartImg";
-import { Choice, Measure } from "@/components/finder/measures";
+import { BodyForm, OtherSize, SizeWhy } from "@/components/finder/measures";
 import { useBuy } from "@/hooks/useBuy";
 import { useCart } from "@/hooks/useCart";
 import { useFitSizes } from "@/hooks/useFitSizes";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { cardModel, cardName } from "@/lib/card-name";
-import { FIT_ADVISOR, THIGHS, type Body } from "@/lib/fit-advisor";
+import type { Body } from "@/lib/fit-advisor";
 import { fitName } from "@/lib/fit-names";
 import { fitPhoto } from "@/lib/fit-photos";
 import { fitSlug, guideModels, guideStep, type GuideSearch, type GuideStep } from "@/lib/guide";
@@ -26,7 +26,6 @@ import { inBundleOffer } from "@/lib/promotion-validator";
 import { din, productBadge } from "@/lib/sale";
 import { rememberSize } from "@/lib/shopper-context";
 
-const { height: H, weight: W } = FIT_ADVISOR;
 const models = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "model" : "modela"}`;
 
 /**
@@ -217,31 +216,8 @@ type Measures = { body: Body; known: boolean; update: (part: Partial<Body>) => v
 
 function Measuring({ body, update }: Omit<Measures, "known">) {
   return (
-    <div className="exit-finder exit-guide-measures">
-      <div className="grid grid-cols-2 gap-3">
-        <Measure
-          label="Visina"
-          unit="cm"
-          value={body.height}
-          min={H.min}
-          max={H.max}
-          onChange={(height) => update({ height })}
-        />
-        <Measure
-          label="Težina"
-          unit="kg"
-          value={body.weight}
-          min={W.min}
-          max={W.max}
-          onChange={(weight) => update({ weight })}
-        />
-      </div>
-      <Choice
-        label="Butine"
-        options={THIGHS}
-        value={body.thighs}
-        onChange={(thighs) => update({ thighs })}
-      />
+    <div className="exit-guide-measures">
+      <BodyForm body={body} update={update} ti />
     </div>
   );
 }
@@ -257,7 +233,7 @@ function MeasureStep({
     body,
     tiles.map((t) => t.fit),
   ).map((f) => f.fit);
-  const { sizeByFit } = useFitSizes(body, fits, known);
+  const { byFit, pending } = useFitSizes(body, fits, known);
   return (
     <>
       <Head title="Preporučićemo ti kroj">
@@ -282,7 +258,7 @@ function MeasureStep({
                     {i === 0 && <mark>Preporuka</mark>}
                   </b>
                   <small>{FIT_NOTE[fit]}</small>
-                  <small>Broj {sizeByFit[fit]}</small>
+                  <small data-pending={pending || undefined}>Broj {byFit[fit].size}</small>
                 </span>
                 <ArrowRight aria-hidden="true" />
               </Link>
@@ -290,7 +266,7 @@ function MeasureStep({
           </>
         ) : (
           <p className="exit-guide-wait">
-            Pomeri klizače ili upiši brojke, pa ti se ovde pokažu krojevi.
+            Prevuci metar ili upiši brojke, pa ti se ovde pokažu krojevi.
           </p>
         )}
       </div>
@@ -391,8 +367,9 @@ function SizeStep({
 }: Measures & { model: ProductWithStock; search: GuideSearch }) {
   const navigate = useNavigate();
   const fit = String(model.fit);
-  const { sizeByFit } = useFitSizes(body, [fit], known);
-  const advised = known ? sizeByFit[fit] : null;
+  const { byFit, pending } = useFitSizes(body, [fit], known);
+  const sizing = byFit[fit];
+  const advised = known ? sizing.size : null;
   const [measuring, setMeasuring] = useState(false);
   const stock = model.stock ?? {};
   const sizes = Object.keys(stock).sort((a, b) => Number(a) - Number(b));
@@ -426,7 +403,12 @@ function SizeStep({
         </p>
         <Head title="Koji broj nosiš?" />
         {advised && (
-          <p className="exit-guide-advice" role="status">
+          <p
+            className="exit-guide-advice"
+            role="status"
+            aria-busy={pending}
+            data-pending={pending || undefined}
+          >
             {has(advised) ? (
               <>
                 Za {body.height} cm i {body.weight} kg uzmi <b>broj {advised}</b>
@@ -444,6 +426,18 @@ function SizeStep({
               </>
             )}
           </p>
+        )}
+        {advised && (
+          <>
+            <OtherSize
+              komotno={sizing.komotno}
+              usko={sizing.usko}
+              pref={body.pref}
+              onPref={(pref) => update({ pref })}
+              ti
+            />
+            <SizeWhy body={body} by={sizing.by} ti />
+          </>
         )}
         <div className="exit-size-grid">
           {sizes.map((s) => (
@@ -465,8 +459,7 @@ function SizeStep({
           aria-expanded={measuring}
           onClick={() => setMeasuring(!measuring)}
         >
-          {known ? "Promeni visinu i težinu" : "Ne znam svoj broj"}{" "}
-          <ChevronDown aria-hidden="true" />
+          {known ? "Promeni svoje mere" : "Ne znam svoj broj"} <ChevronDown aria-hidden="true" />
         </button>
         {measuring && <Measuring body={body} update={update} />}
         <p className="exit-guide-note">

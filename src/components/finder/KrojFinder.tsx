@@ -2,16 +2,16 @@ import { fitName } from "@/lib/fit-names";
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { BuyCard } from "@/components/BuyCard";
-import { Choice, Measure } from "@/components/finder/measures";
+import { BodyForm, OtherSize, SizeWhy } from "@/components/finder/measures";
 import { Button } from "@/components/ui/button";
 import { useFitSizes } from "@/hooks/useFitSizes";
 import { ecommerce } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
-import { FIT_ADVISOR, PREFS, THIGHS, TUMMY, adviseSize, type Body } from "@/lib/fit-advisor";
-import { START_BODY, finderFits, fitWhy, readBody, saveBody } from "@/lib/kroj-finder";
+import { adviseSize, type Body } from "@/lib/fit-advisor";
+import { START_BODY, finderFits, fitWhy, fitsInStock, readBody, saveBody } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 
@@ -22,8 +22,6 @@ import type { ProductWithStock } from "@/lib/products.functions";
 // Mere ostaju na uređaju kupca (exit_fit_v1, exit_size_v1), pa strane modela same biraju njegov
 // broj. Broj po krojevima računa server po našim šablonima kad su dostupni (mere se nikad ne šalju
 // kupcu), inače važi javno pravilo vlasnika.
-
-const { height: H, weight: W } = FIT_ADVISOR;
 
 const inStockAny = (p: ProductWithStock) => Object.values(p.stock ?? {}).some((n) => n > 0);
 const isJeans = (p: ProductWithStock) => p.category === "jeans" && p.active !== false;
@@ -46,35 +44,40 @@ export function KrojFinder() {
     }
   }, []);
 
-  const update = (patch: Partial<Body>) => {
+  /** `keep`: promena „uže/komotnije“ ne sme da prebaci kupca na drugi kroj. */
+  const update = (patch: Partial<Body>, keep: string | null = null) => {
     const next = { ...body, ...patch, waistCm: null };
     setBody(next);
     setKnown(true);
-    setChosenFit(null);
+    setChosenFit(keep);
     saveBody(next);
   };
 
   const jeans = useMemo(() => products.filter((p) => isJeans(p) && inStockAny(p)), [products]);
-  const fitsInStock = useMemo(
-    () => [...new Set(jeans.map((p) => p.fit).filter(Boolean) as string[])],
-    [jeans],
+  const available = useMemo(() => fitsInStock(products), [products]);
+  const fits = finderFits(body, available);
+  const { byFit, pending } = useFitSizes(
+    body,
+    fits.map((f) => f.fit),
+    known,
   );
-  const fits = finderFits(body, fitsInStock);
-  const publicSize = adviseSize({ ...body, waistCm: null }).ideal;
-
-  const { sizeByFit } = useFitSizes(body, fits.map((f) => f.fit), known);
 
   const activeFit =
     chosenFit && fits.some((f) => f.fit === chosenFit) ? chosenFit : (fits[0]?.fit ?? null);
-  const size = (activeFit && sizeByFit[activeFit]) || publicSize;
+  const active = activeFit ? byFit[activeFit] : null;
+  const size = active?.size ?? adviseSize({ ...body, waistCm: null }).ideal;
+  // Modeli se menjaju tek kad je broj konačan, da metar ide glatko i lista ne treperi.
+  const settledSize = useRef(size);
+  if (!pending) settledSize.current = size;
+  const listSize = settledSize.current;
 
   const shown = useMemo(() => {
     if (!known || !activeFit) return [];
     return jeans
-      .filter((p) => p.fit === activeFit && (p.stock?.[size] ?? 0) > 0)
+      .filter((p) => p.fit === activeFit && (p.stock?.[listSize] ?? 0) > 0)
       .sort((a, b) => (a.bestseller ?? 9) - (b.bestseller ?? 9))
       .slice(0, 8);
-  }, [known, activeFit, size, jeans]);
+  }, [known, activeFit, listSize, jeans]);
 
   const showModels = () => {
     resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -83,7 +86,7 @@ export function KrojFinder() {
 
   return (
     <div className="exit-finder">
-      <section className="exit-category-heading container-x pt-10 md:pt-16 pb-6 md:pb-8">
+      <section className="exit-category-heading container-x pt-6 md:pt-14 pb-4 md:pb-8">
         <nav
           aria-label="Putanja"
           className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
@@ -93,68 +96,57 @@ export function KrojFinder() {
           </Link>{" "}
           / <span>Pronađite svoj broj</span>
         </nav>
-        <h1 className="mt-4 text-[clamp(2.25rem,6vw,4.5rem)] leading-none">Pronađite svoj broj</h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Upišite visinu i težinu. Za deset sekundi znate koji broj i kroj da naručite.
+        <h1 className="mt-3 md:mt-4 text-[clamp(2.25rem,6vw,4.5rem)] leading-none">
+          Pronađite svoj broj
+        </h1>
+        <p className="mt-3 md:mt-4 max-w-2xl text-muted-foreground">
+          Prevucite metar na svoju visinu i težinu. Broj vidite odmah.
         </p>
       </section>
 
       <section className="container-x pb-10 md:pb-16" aria-label="Unos mera">
         <div className="exit-finder-layout">
           <div className="exit-finder-panel">
-            <div className="exit-finder-form">
-              <div className="grid grid-cols-2 gap-3">
-                <Measure
-                  label="Visina"
-                  unit="cm"
-                  value={body.height}
-                  min={H.min}
-                  max={H.max}
-                  onChange={(height) => update({ height })}
-                />
-                <Measure
-                  label="Težina"
-                  unit="kg"
-                  value={body.weight}
-                  min={W.min}
-                  max={W.max}
-                  onChange={(weight) => update({ weight })}
-                />
-              </div>
-              <Choice
-                label="Butine"
-                options={THIGHS}
-                value={body.thighs}
-                onChange={(thighs) => update({ thighs })}
-              />
-              <details className="exit-finder-more">
-                <summary>Još preciznije: stomak i kako volite da sede</summary>
-                <div className="mt-3 space-y-2">
-                  <Choice
-                    label="Stomak"
-                    options={TUMMY}
-                    value={body.tummy}
-                    onChange={(tummy) => update({ tummy })}
-                  />
-                  <Choice
-                    label="Da sede"
-                    options={PREFS}
-                    value={body.pref}
-                    onChange={(pref) => update({ pref })}
-                  />
-                </div>
-              </details>
-            </div>
+            <BodyForm body={body} update={update} />
           </div>
 
-          <aside className="exit-finder-result" aria-live="polite">
-            <p className="text-[12px] text-muted-foreground">Vaš broj</p>
-            <p className="exit-finder-size" data-known={known}>
-              <span key={known ? size : "-"}>{known ? size : "?"}</span>
-            </p>
-            {known ? (
-              <>
-                <p className="mt-4 text-[12px] text-muted-foreground">Krojevi za vas</p>
+          <aside className="exit-finder-result">
+            {/* Na telefonu ovaj red stoji uz dno ekrana dok kupac podešava mere, pa broj uvek vidi. */}
+            <div className="exit-finder-answer" data-known={known} aria-live="polite">
+              <p
+                className="exit-finder-size"
+                data-known={known}
+                data-pending={pending || undefined}
+                aria-busy={pending}
+              >
+                <span key={known ? size : "-"}>{known ? size : "?"}</span>
+              </p>
+              <p className="exit-finder-label">
+                <b>Vaš broj</b>
+                <span>
+                  {known && activeFit
+                    ? `${fitName(activeFit)}, ${body.pref === "komotno" ? "komotno" : "uže"}`
+                    : "Podesite mere"}
+                </span>
+              </p>
+              {known && (
+                <Button type="button" onClick={showModels}>
+                  Modeli <ArrowDown />
+                </Button>
+              )}
+            </div>
+            {known && (
+              <div className="exit-finder-rest">
+                {active && (
+                  <OtherSize
+                    komotno={active.komotno}
+                    usko={active.usko}
+                    pref={body.pref}
+                    onPref={(pref) => update({ pref }, activeFit)}
+                  />
+                )}
+                <SizeWhy body={body} by={active?.by ?? "struk"} />
+                <p className="mt-4 text-[14px] font-semibold">Krojevi za vas</p>
                 <ul className="exit-finder-fits">
                   {fits.map(({ fit, why }) => (
                     <li key={fit}>
@@ -163,23 +155,19 @@ export function KrojFinder() {
                         aria-pressed={fit === activeFit}
                         onClick={() => setChosenFit(fit)}
                       >
-                        <span className="font-semibold">{fitName(fit)}</span>
-                        <span className="text-[12px] text-muted-foreground">
-                          {why || fitWhy(fit)}
-                          {sizeByFit[fit] !== size ? ` · u ovom kroju broj ${sizeByFit[fit]}` : ""}
+                        <span>
+                          <b>{fitName(fit)}</b>
+                          <small>{why || fitWhy(fit)}</small>
                         </span>
+                        <strong>
+                          <span className="sr-only">broj </span>
+                          {byFit[fit].size}
+                        </strong>
                       </button>
                     </li>
                   ))}
                 </ul>
-                <Button type="button" size="lg" className="mt-4 w-full" onClick={showModels}>
-                  Pogledajte modele u broju {size} <ArrowDown />
-                </Button>
-              </>
-            ) : (
-              <p className="mt-2 text-[13px] text-muted-foreground">
-                Pomerite klizače ili upišite svoje mere.
-              </p>
+              </div>
             )}
           </aside>
         </div>
@@ -194,24 +182,24 @@ export function KrojFinder() {
         {known && activeFit ? (
           <>
             <h2 className="text-lg md:text-xl">
-              {activeFit} u broju {size}
+              {fitName(activeFit)} u broju {listSize}
             </h2>
             {shown.length ? (
               <ul className="exit-finder-grid exit-showroom-grid">
                 {shown.map((product) => (
-                  <FinderCard key={product.id} product={product} size={size} />
+                  <FinderCard key={product.id} product={product} size={listSize} />
                 ))}
               </ul>
             ) : (
               <p className="mt-4 text-muted-foreground">
-                U kroju {activeFit} broj {size} je trenutno rasprodat. Izaberite drugi kroj iznad
-                ili{" "}
+                U kroju {fitName(activeFit)} broj {listSize} je trenutno rasprodat. Izaberite drugi
+                kroj iznad ili{" "}
                 <Link
                   to="/katalog"
-                  search={{ q: size }}
+                  search={{ q: listSize }}
                   className="text-foreground underline underline-offset-4"
                 >
-                  pogledajte sve modele u broju {size}
+                  pogledajte sve modele u broju {listSize}
                 </Link>
                 .
               </p>
@@ -224,10 +212,10 @@ export function KrojFinder() {
             <p className="mt-4 text-sm">
               <Link
                 to="/katalog"
-                search={{ q: size }}
+                search={{ q: listSize }}
                 className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4"
               >
-                Svi modeli u broju {size} <ArrowRight className="h-4 w-4" />
+                Svi modeli u broju {listSize} <ArrowRight className="h-4 w-4" />
               </Link>
             </p>
           </>
@@ -237,10 +225,16 @@ export function KrojFinder() {
   );
 }
 
-function FinderCard({ product, size }: { product: ProductWithStock; size: string }) {
+const FinderCard = memo(function FinderCard({
+  product,
+  size,
+}: {
+  product: ProductWithStock;
+  size: string;
+}) {
   return (
     <li className="exit-finder-card">
       <BuyCard product={product} size={size} source="finder_add" />
     </li>
   );
-}
+});

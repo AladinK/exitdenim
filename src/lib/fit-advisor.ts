@@ -1,4 +1,4 @@
-// Savetnik za broj i kroj na strani modela (vlasnik, 4. 12. 2026): kupac klizačima podesi
+// Savetnik za broj i kroj na strani modela (vlasnik, 4. 12. 2026): kupac metrom podesi
 // visinu, težinu i građu, a savetnik preporuči broj i kroj.
 //
 // Pravila vlasnika:
@@ -91,8 +91,11 @@ export type SizeAdvice = {
  * Jače noge traže veći broj, u Cropped najviše (vlasnik, 29. 12. 2026: 175 cm, 78 kg, nabijenije
  * noge → Cropped 36 komforno, 34 knap). Tačno po kroju računa server; ovo važi dok on ne odgovori.
  */
-const thighKg = (thighs: Thighs, fit?: string) =>
-  thighs !== "jace" ? 0 : fit === "Cropped" ? 10 : 4;
+const fitKg = (thighs: Thighs, fit?: string) => {
+  if (thighs === "jace") return fit === "Cropped" ? 10 : 4;
+  // Slim je uži u struku, pa na granici traži broj više.
+  return fit === "Slim" ? 2 : 0;
+};
 
 export function adviseSize(body: Body, available: string[] = SIZE_STEPS, fit?: string): SizeAdvice {
   const byWaist = body.waistCm != null && body.waistCm > 0;
@@ -103,7 +106,7 @@ export function adviseSize(body: Body, available: string[] = SIZE_STEPS, fit?: s
         body.weight,
         body.pref,
         body.tummy === "izrazen",
-        thighKg(body.thighs, fit),
+        fitKg(body.thighs, fit),
       );
   return {
     size: sizeAtStep(i, available),

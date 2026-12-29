@@ -19,7 +19,7 @@ export const HERO_POSTER = {
 export const HERO_PHOTO = { url: wide.url, width: 1400, height: 933, alt: ALT } as const;
 
 /** `from` je najniža cena iz kataloga; bez kataloga cenu ne prikazujemo. */
-export function Hero({ from }: { from: number | null }) {
+export function Hero({ from, fits }: { from: number | null; fits: string[] }) {
   return (
     <section className="exit-hero" aria-labelledby="hero-title">
       <picture className="exit-hero-photo">
@@ -42,7 +42,7 @@ export function Hero({ from }: { from: number | null }) {
           Dosta si se ti prilagođavao pantalonama. <span>Sad je red na njih.</span>
         </h1>
         <p className="exit-hero-lead">Podesi visinu i težinu. Odmah vidiš koji broj ti treba.</p>
-        <HeroFinder from={from} />
+        <HeroFinder from={from} fits={fits} />
       </div>
     </section>
   );

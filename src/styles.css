@@ -456,21 +456,12 @@
 .exit-hero h1 span { display: block; color: var(--hero-soft); }
 .exit-hero .exit-hero-lead { margin: 0; font-size: 17px; line-height: 1.45; color: var(--hero-ink); }
 .exit-hero-box { display: grid; gap: 14px; margin-top: 6px; }
-.exit-hero-steps { display: grid; gap: 12px; }
-.exit-step { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px 8px; border: 1px solid rgb(31 27 23 / .14); border-radius: 12px; background: rgb(255 255 255 / .62); }
-.exit-hero .exit-step-label { font-size: 17px; font-weight: 500; color: var(--hero-ink); }
-.exit-step-ctrl { display: flex; align-items: center; gap: 10px; }
-.exit-step-ctrl button { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1px solid rgb(31 27 23 / .22); border-radius: 999px; background: #fff; color: var(--hero-ink); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.exit-step-ctrl button svg { width: 22px; height: 22px; }
-.exit-step-ctrl button:active { background: #ebe3d9; }
-.exit-step-ctrl button:disabled { opacity: .35; cursor: default; }
-.exit-step-ctrl output { min-width: 4.6ch; text-align: center; font-size: 26px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--hero-ink); }
-.exit-step-ctrl output small { font-size: 15px; font-weight: 500; color: var(--hero-soft); }
-.exit-step .exit-fit-range { grid-column: 1 / -1; touch-action: pan-y; }
-.exit-hero .exit-step .exit-fit-range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--action) var(--fill, 50%), rgb(31 27 23 / .18) var(--fill, 50%)); }
-.exit-hero .exit-step .exit-fit-range::-moz-range-track { background: rgb(31 27 23 / .18); }
+.exit-hero-form { padding: 14px; border: 1px solid rgb(31 27 23 / .14); border-radius: 12px; background: rgb(255 255 255 / .62); }
+.exit-hero .exit-measures { --measure-soft: var(--hero-soft); --measure-line: rgb(31 27 23 / .22); }
+.exit-hero-answer { display: grid; gap: 2px; }
 .exit-hero-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 4px 2px; }
 .exit-hero .exit-hero-result span { font-size: 17px; color: var(--hero-soft); }
+.exit-hero-result small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.3; color: var(--hero-soft); }
 .exit-hero .exit-hero-result strong { font-size: 56px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: rgb(31 27 23 / .32); }
 .exit-hero .exit-hero-result[data-known="true"] span { color: var(--hero-ink); }
 .exit-hero .exit-hero-result[data-known="true"] strong { color: var(--hero-ink); }
@@ -488,14 +479,31 @@
   .exit-hero h1 { font-size: clamp(38px, 3.5vw, 54px); }
   .exit-hero .exit-hero-lead { font-size: 18px; }
   .exit-hero-box { grid-template-columns: 1fr 1fr; gap: 14px 16px; }
-  .exit-hero-steps { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
-  .exit-step { grid-template-columns: 1fr; justify-items: start; }
-  .exit-step-ctrl { width: 100%; justify-content: space-between; }
+  .exit-hero-form { grid-column: 1 / -1; padding: 18px; }
+  .exit-hero-answer { display: contents; }
+  .exit-hero-answer .exit-hero-result { grid-area: 2 / 1; }
+  .exit-hero-answer .exit-size-other { grid-area: 3 / 1 / 4 / -1; min-height: 32px; margin-top: -8px; padding: 0 4px; }
+  .exit-hero-answer .exit-size-why { grid-area: 4 / 1 / 5 / -1; margin-top: -8px; padding: 0 4px; }
+  .exit-hero-answer .exit-size-why[data-warn] { margin: 0; padding: 10px 12px; }
   .exit-hero-result { padding: 0 4px; }
-  .exit-hero .exit-hero-go { height: 64px; align-self: center; }
+  .exit-hero .exit-hero-go { grid-area: 2 / 2; height: 64px; align-self: center; }
   .exit-hero-sure { grid-column: 1 / -1; }
 }
-@media (max-width: 349px) { .exit-hero-body { padding: 0 14px 32px; } .exit-step-ctrl button { width: 46px; height: 46px; } }
+/* Računar: jedan red po meri (naziv, metar, broj). Uz miša i tastaturu − i + nisu potrebni. */
+@media (min-width: 768px) and (hover: hover) {
+  .exit-hero-form .exit-measures { gap: 14px; }
+  .exit-hero-form .exit-measure { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; }
+  .exit-hero-form .exit-measure-top { display: contents; }
+  .exit-hero-form .exit-measure-row { grid-area: 1 / 2; grid-template-columns: minmax(0, 1fr); margin: 0; }
+  .exit-hero-form .exit-measure-row > button { display: none; }
+  .exit-hero-form .exit-measure-value { grid-area: 1 / 3; }
+  .exit-hero-form .exit-measure-wrong { grid-column: 2 / -1; margin: 0; }
+}
+/* Tablet: podloga pod tekstom ide dalje udesno, da se i duži redovi čitaju preko fotografije. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .exit-hero-photo::after { background: linear-gradient(to right, rgb(243 236 228 / .97) 0, rgb(243 236 228 / .93) 48%, rgb(243 236 228 / .6) 62%, rgb(243 236 228 / 0) 82%); }
+}
+@media (max-width: 349px) { .exit-hero-body { padding: 0 14px 32px; } }
 /* Broj se blago pojavi kad se promeni. */
 @media (prefers-reduced-motion: no-preference) {
   :is(.exit-hero-result strong, .exit-finder-size span) { animation: exit-film-rise 260ms cubic-bezier(.16, 1, .3, 1) both; }
@@ -504,23 +512,24 @@
 
 /* Birač /moj-kroj: isti izgled kao savetnik na strani modela i ostatak prodavnice (vlasnik,
    16. 12.: „da se sve globalizuje“): okviri, dugmad, klizači i kartice modela sajta. */
-.exit-finder-layout { display: grid; gap: 16px; }
-.exit-finder-panel, .exit-finder-result { border: 1px solid var(--border); padding: 16px; }
-.exit-finder-form { display: flex; flex-direction: column; gap: 16px; }
-.exit-finder-number { position: relative; margin-top: 4px; }
-.exit-finder .exit-finder-number input { width: 100%; min-width: 0; height: 52px; padding: 0 40px 0 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.exit-finder .exit-finder-number input:focus { outline: 2px solid var(--action); outline-offset: 1px; }
-.exit-finder-number span { position: absolute; top: 50%; right: 14px; font-size: 13px; color: var(--muted-foreground); transform: translateY(-50%); pointer-events: none; }
-.exit-finder-choice { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; }
-.exit-finder-choice > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.exit-finder-choice > div > * { flex: 1 1 0; min-width: 0; }
-.exit-finder-more summary { cursor: pointer; font-size: 13px; color: var(--muted-foreground); }
-@media (hover: hover) { .exit-finder-more summary:hover { color: var(--foreground); } }
+.exit-finder-layout { display: flex; flex-direction: column; gap: 16px; }
+.exit-finder-panel { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.exit-finder-result { display: contents; }
+/* Telefon: red sa brojem stoji uz dno ekrana dok kupac podešava mere, a na svom mestu se spusti. */
+.exit-finder-answer { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-inline: -20px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border-block: 1px solid var(--border); background: var(--background); }
+.exit-finder-answer[data-known="false"] { position: static; }
+.exit-finder .exit-finder-answer .exit-finder-size { margin: 0; font-size: 48px; }
+.exit-finder-label b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.exit-finder-label span { display: block; font-size: 14px; line-height: 1.3; color: var(--muted-foreground); }
+.exit-finder-answer [data-ui-button] { height: 52px; padding-inline: 18px; font-size: 16px; }
 .exit-finder-size { margin: 2px 0 0; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
 .exit-finder-size span { display: inline-block; }
 .exit-finder-size[data-known="true"] { color: var(--foreground); }
-.exit-finder-fits { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
-.exit-finder .exit-finder-fits button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font-size: 14px; text-align: left; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+.exit-finder-fits { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.exit-finder .exit-finder-fits button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); text-align: left; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+.exit-finder-fits b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.exit-finder-fits small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted-foreground); }
+.exit-finder-fits strong { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .exit-finder .exit-finder-fits button:hover { border-color: var(--foreground); } }
 .exit-finder .exit-finder-fits button[aria-pressed="true"] { border-color: var(--action); background: var(--action-soft); }
 .exit-finder .exit-finder-fits button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
@@ -528,9 +537,12 @@
 .exit-finder-grid { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 28px 8px; }
 .exit-finder-card { display: flex; flex-direction: column; min-width: 0; }
 @media (min-width: 900px) {
-  .exit-finder-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .exit-finder-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; max-width: 1120px; }
   .exit-finder-panel, .exit-finder-result { padding: 24px; }
-  .exit-finder-result { position: sticky; top: 88px; }
+  .exit-finder-result { position: sticky; top: 88px; display: block; border: 1px solid var(--border); border-radius: 8px; }
+  .exit-finder-answer { position: static; margin: 0; padding: 0; border: 0; }
+  .exit-finder .exit-finder-answer .exit-finder-size { font-size: 64px; }
+  .exit-finder-rest { margin-top: 12px; }
   .exit-finder-grid { gap: 32px 12px; }
 }
 .exit-denim-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
@@ -890,16 +902,51 @@
 .exit-navigation-links > a::after { background: var(--action); }
 
 
-/* Savetnik za broj i kroj (FitAdvisor): tanki klizači u boji akcije. */
-.exit-fit-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; }
-.exit-fit-range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, var(--action) var(--fill, 50%), var(--border) var(--fill, 50%)); }
-.exit-fit-range::-moz-range-track { height: 2px; border-radius: 2px; background: var(--border); }
-.exit-fit-range::-moz-range-progress { height: 2px; border-radius: 2px; background: var(--action); }
-.exit-fit-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--background); border: 2px solid var(--foreground); box-shadow: 0 1px 3px rgb(0 0 0 / .18); transition: transform 150ms ease; }
-.exit-fit-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--background); border: 2px solid var(--foreground); box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
-.exit-fit-range:active::-webkit-slider-thumb { transform: scale(1.12); }
-.exit-fit-range:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; border-radius: 4px; }
-@media (prefers-reduced-motion: reduce) { .exit-fit-range::-webkit-slider-thumb { transition: none; } }
+/* Mere kupca: krojački metar koji se prevlači (Tape.tsx), dugmad − i +, i broj koji može da se
+   upiše. Isto na naslovnoj, u biraču, u vođenoj kupovini i na strani modela. */
+.exit-measures { --measure-soft: var(--muted-foreground); --measure-line: var(--border); display: grid; gap: 18px; }
+.exit-measure { min-width: 0; }
+.exit-measure-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exit-measure-top label { font-size: 17px; font-weight: 500; line-height: 1.2; }
+.exit-measure-value { position: relative; display: block; flex: none; }
+.storefront .exit-measure-value input { width: 112px; height: 44px; padding: 0 42px 0 8px; border: 1px solid var(--measure-line, var(--border)); border-radius: 8px; background: var(--card); color: var(--foreground); font-size: 24px; font-weight: 600; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.storefront .exit-measure-value input:focus { outline: 2px solid var(--action); outline-offset: 1px; }
+.exit-measure-value > span { position: absolute; top: 50%; right: 12px; font-size: 15px; color: var(--measure-soft, var(--muted-foreground)); transform: translateY(-50%); pointer-events: none; }
+.exit-measure-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 8px; margin-top: 8px; }
+.exit-measure-row > button { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--measure-line, var(--border)); border-radius: 50%; background: var(--card); color: var(--foreground); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.exit-measure-row > button svg { width: 21px; height: 21px; }
+.exit-measure-row > button:active { background: var(--action-soft); }
+.exit-measure-row > button:disabled { opacity: .35; cursor: default; }
+.exit-measure-row > button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.exit-measure-wrong { margin-top: 6px; font-size: 14px; color: var(--destructive); }
+.exit-tape { position: relative; height: 52px; overflow: hidden; border: solid var(--measure-line, var(--border)); border-width: 1px 0; background: var(--card); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.exit-tape:active { cursor: grabbing; }
+.exit-tape:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.exit-tape-strip { position: absolute; inset: 0 auto 0 50%; will-change: transform;
+  background:
+    linear-gradient(90deg, var(--foreground) 1px, transparent 1px) var(--ten) 100% / 100px 20px repeat-x,
+    linear-gradient(90deg, var(--foreground) 1px, transparent 1px) var(--five) 100% / 50px 14px repeat-x,
+    linear-gradient(90deg, var(--measure-soft, var(--muted-foreground)) 1px, transparent 1px) 0 100% / 10px 8px repeat-x; }
+.exit-tape-strip span { position: absolute; top: 6px; font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--foreground); font-variant-numeric: tabular-nums; transform: translateX(-50%); }
+/* Zelena crta kojom se čita broj; počinje ispod cifara da ih ne precrta. */
+.exit-tape::after { content: ""; position: absolute; inset: 24px auto 0 50%; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--action); pointer-events: none; }
+.exit-tape::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--card), transparent 26px calc(100% - 26px), var(--card)); pointer-events: none; }
+.exit-measure-choice p { font-size: 14px; line-height: 1.4; color: var(--measure-soft, var(--muted-foreground)); }
+.exit-measure-choice p b { margin-right: 4px; font-size: 17px; font-weight: 500; color: var(--foreground); }
+.exit-measure-choice > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.exit-measure-choice [data-ui-button] { height: 48px; padding: 0 4px; font-size: 16px; }
+.exit-size-other { display: flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.35; color: var(--muted-foreground); }
+.exit-size-other button { min-height: 44px; font-size: 15px; color: var(--foreground); text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.exit-size-other b { font-weight: 700; }
+.exit-guide .exit-size-why { margin-bottom: 14px; }
+.exit-size-why { font-size: 14px; line-height: 1.45; color: var(--foreground); }
+.exit-size-why[data-warn] { padding: 10px 12px; border-radius: 8px; background: var(--action-soft); }
+.exit-size-why a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.exit-fit-waist { min-height: 44px; margin-top: 8px; font-size: 14px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.exit-fit-answer { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
+/* Broj je bled dok se računa, pun kad je tačan po merama kroja. */
+[data-pending] { transition: opacity 160ms ease; }
+.exit-finder-size[data-pending] span, .exit-hero-result[data-pending] strong, .exit-fit-answer .exit-finder-size[data-pending], .exit-guide-advice[data-pending], .exit-guide-option small[data-pending] { opacity: .45; }
 
 /* Korpa i kasa (vlasnik, 8.12.2026: „previše zastrašujuće i zbunjujuće za novog kupca“).
    Mirno i jasno: neutralne površine, jedan zeleni taster po ekranu, svaka pogodnost rečena jednom.
@@ -1970,8 +2017,7 @@ body:has(.exit-choice) .exit-cookie-banner { visibility: hidden; }
 .exit-guide-unsure span { font-size: 14px; line-height: 1.45; }
 .exit-guide-unsure em { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .exit-guide-unsure svg { width: 16px; height: 16px; flex: none; }
-.exit-guide-measures { display: grid; gap: 18px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
-.exit-guide-measures [data-ui-button] { min-height: 44px; }
+.exit-guide-measures { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
 .exit-guide-option img { width: 64px; height: 80px; }
 .exit-guide-option b { font-size: 17px; font-weight: 600; }
 .exit-guide-option small { font-size: 14px; }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Layout } from "@/components/Layout";
 import type { BundleGoal } from "@/components/AddToCart";
 import { HERO_PHOTO, HERO_POSTER, Hero } from "@/components/hero/Hero";
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { BRAND, BRAND_HISTORY_TEXT, EXPORT_TEXT, organizationSchema } from "@/lib/brand";
 import { loadHome } from "@/lib/catalog-loader";
 import { din, fitSummary, homeFaqSchema, homeQuestions, minPrice } from "@/lib/home-content";
+import { fitsInStock } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import share from "@/assets/exit-muske-farmerke-kolekcija-share.jpg.asset.json";
@@ -110,6 +111,7 @@ function HomePage() {
   const { questions } = Route.useLoaderData();
   const { data: products } = useSuspenseQuery(productsQuery());
   const fits = fitSummary(products);
+  const jeansFits = useMemo(() => fitsInStock(products), [products]);
   const { from } = Route.useLoaderData();
   const [goal, setGoal] = useState<BundleGoal | null>(null);
   const pick = (next: BundleGoal) => {
@@ -120,7 +122,7 @@ function HomePage() {
   return (
     <Layout>
       <div className="exit-home bg-background">
-        <Hero from={from} />
+        <Hero from={from} fits={jeansFits} />
         <HomeCollection goal={goal} onClearGoal={() => setGoal(1)} />
         <CategorySlider />
         <DenimEditorial />
