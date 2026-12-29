@@ -126,8 +126,8 @@ describe("savetnik po merama kroja", () => {
     const b = body({ height: 190 });
     const input = { ...b, fit: "Regular Slim", sizes: [...SIZE_STEPS], fits: FITS };
     const plain = advise(model, input);
-    const catalog = advise(model, input, { "Regular Slim": { "33": 95 } });
-    const own = advise(model, { ...input, inseam: { "33": 87 } }, { "Regular Slim": { "33": 95 } });
+    const catalog = advise(model, input, { "Regular Slim": { "32": 95 } });
+    const own = advise(model, { ...input, inseam: { "32": 87 } }, { "Regular Slim": { "32": 95 } });
     expect(plain.ok && plain.lengthClass).toBe("taman");
     expect(catalog.ok && catalog.lengthClass).toBe("duze");
     expect(own.ok && own.lengthClass).toBe("taman");

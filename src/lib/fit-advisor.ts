@@ -60,9 +60,16 @@ export function lengthBand(height: number): LengthBand {
   return "sve";
 }
 
-/** Broj po obimu struka: Levi's W je obim u inčima (naši brojevi prate Levi's). */
-export function stepForWaist(waistCm: number) {
+/**
+ * Broj po obimu struka: Levi's W je obim u inčima (naši brojevi prate Levi's). „Uže“ je najbliži
+ * broj, „komotnije“ prvi koji nije uži od struka.
+ */
+export function stepForWaist(waistCm: number, pref: Preference = "usko") {
   const inches = waistCm / 2.54;
+  if (pref === "komotno") {
+    const i = SIZE_STEPS.findIndex((s) => Number(s) >= inches - 0.25);
+    return i === -1 ? SIZE_STEPS.length - 1 : i;
+  }
   let best = 0;
   SIZE_STEPS.forEach((s, i) => {
     const d = Math.abs(Number(s) - inches);
@@ -82,10 +89,9 @@ export type SizeAdvice = {
 
 export function adviseSize(body: Body, available: string[] = SIZE_STEPS): SizeAdvice {
   const byWaist = body.waistCm != null && body.waistCm > 0;
-  let i = byWaist ? stepForWaist(body.waistCm!) : sizeIndexFor(body.height, body.weight);
-  if (!byWaist && body.tummy === "izrazen") i += 1;
-  if (body.pref === "komotno") i += 1;
-  i = Math.max(0, Math.min(SIZE_STEPS.length - 1, i));
+  const i = byWaist
+    ? stepForWaist(body.waistCm!, body.pref)
+    : sizeIndexFor(body.height, body.weight, body.pref, body.tummy === "izrazen");
   return {
     size: sizeAtStep(i, available),
     ideal: SIZE_STEPS[i],

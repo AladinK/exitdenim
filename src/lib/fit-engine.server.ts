@@ -15,7 +15,13 @@
 //    butine, kolena i dužine prema proceni tela (iz struka, stomaka, butina i visine).
 // 3. Krojevi se rangiraju po udobnosti i dužini.
 import { fitName } from "@/lib/fit-names";
-import { SIZE_STEPS, WEIGHT_BOUNDS, sizeIndexFor, type Preference } from "./size-calc";
+import {
+  SIZE_STEPS,
+  boundsFor,
+  sizeIndexFor,
+  weightAtReference,
+  type Preference,
+} from "./size-calc";
 
 export type Tummy = "ravan" | "prosecan" | "izrazen";
 export type Thighs = "uze" | "prosecne" | "jace";
@@ -26,7 +32,7 @@ export type FitBody = {
   waistCm?: number | null;
   tummy: Tummy;
   thighs: Thighs;
-  /** „usko“ je vlasnikov osnovni broj („uže“), „komotno“ broj više. */
+  /** „usko“ je vlasnikov osnovni broj („uže“), „komotno“ malo više mesta. */
   pref: Preference;
 };
 
@@ -104,10 +110,10 @@ const sortedSizes = (p: Pattern) => Object.keys(p.sizes).sort((a, b) => num(a) -
 const circ = (half: number) => half * 2;
 
 /** Položaj težine unutar koraka vlasnikovog pravila (0 na početku koraka, do 1 na kraju). */
-function weightFraction(weight: number): number {
-  const first = WEIGHT_BOUNDS[0];
-  const last = WEIGHT_BOUNDS[WEIGHT_BOUNDS.length - 1];
-  const bounds = [Math.min(first - 12, weight), ...WEIGHT_BOUNDS, Math.max(last + 16, weight + 1)];
+function weightFraction(weight: number, steps: readonly number[]): number {
+  const first = steps[0];
+  const last = steps[steps.length - 1];
+  const bounds = [Math.min(first - 12, weight), ...steps, Math.max(last + 16, weight + 1)];
   for (let i = 0; i < bounds.length - 1; i++) {
     if (weight < bounds[i + 1]) {
       const f = (weight - bounds[i]) / (bounds[i + 1] - bounds[i]);
@@ -133,14 +139,13 @@ export function waistNeeded(model: FitModel, body: FitBody, withPref = true): nu
   const p = model.params;
   const pref: Preference = withPref ? body.pref : "usko";
   if (body.waistCm && body.waistCm > 0) return body.waistCm + p.ease[pref] - p.stretch;
-  let step = sizeIndexFor(body.height, body.weight);
-  if (body.tummy === "izrazen") step += 1;
-  if (pref === "komotno") step += 1;
-  step = Math.max(0, Math.min(SIZE_STEPS.length - 1, step));
+  const bigTummy = body.tummy === "izrazen";
+  const step = sizeIndexFor(body.height, body.weight, pref, bigTummy);
+  const kg = weightAtReference(body.height, body.weight, bigTummy);
   const lo = referenceWaist(model, step - 1);
   const hi = referenceWaist(model, step);
   // Između struka prethodnog i ovog broja: referentni kroj daje tačno vlasnikov broj.
-  return lo + Math.max(0.01, weightFraction(body.weight) * (hi - lo));
+  return lo + Math.max(0.01, weightFraction(kg, boundsFor(pref)) * (hi - lo));
 }
 
 /** Broj u referentnom kroju; null kad je i najmanji broj dovoljan (tada nema donje granice). */
