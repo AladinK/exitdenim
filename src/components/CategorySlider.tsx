@@ -6,10 +6,12 @@ import { productsQuery } from "@/lib/product-queries";
 import { productAlt } from "@/lib/seo-labels";
 import { Button } from "@/components/ui/button";
 import { SmartImg } from "@/components/SmartImg";
+import { fitName } from "@/lib/fit-names";
+import { fitPhoto } from "@/lib/fit-photos";
 import { WIDE_WIDTHS } from "@/lib/image-urls";
 
-// Samo farmerke, po kroju (vlasnik, 29. 12. 2026: cargo i chino su po strani). Slika je prva
-// fotografija modela tog kroja iz kataloga; kroj bez modela se ne prikazuje.
+// Samo farmerke, po kroju (vlasnik, 29. 12. 2026: cargo i chino su po strani). Slika pokazuje
+// kroj (fit-photos.ts); kroj bez modela u katalogu se ne prikazuje.
 const FITS = [
   { to: "/regular-slim-farmerke", fit: "Regular Slim", name: "Regular Slim" },
   { to: "/relaxed-farmerke", fit: "Relaxed", name: "Regular, opušteniji i ravan" },
@@ -21,7 +23,7 @@ export function CategorySlider() {
   const { data: products } = useSuspenseQuery(productsQuery());
   const slides = FITS.flatMap((f) => {
     const model = products.find((p) => p.category === "jeans" && p.fit === f.fit && p.image_url);
-    return model ? [{ ...f, model }] : [];
+    return model ? [{ ...f, model, photo: fitPhoto(f.fit) }] : [];
   });
   const track = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -49,10 +51,12 @@ export function CategorySlider() {
         if (event.target !== event.currentTarget) return;
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowLeft" ? -1 : 1); }
       }}>
-        {slides.map(({ to, fit, name, model }) => (
+        {slides.map(({ to, fit, name, model, photo }) => (
           <Link key={fit} to={to} className="exit-category-entry group block relative overflow-hidden rounded-lg">
             <div className="exit-category-image overflow-hidden bg-secondary">
-              <SmartImg src={model.image_url} widths={WIDE_WIDTHS} sizes="(min-width: 768px) 44vw, 86vw" alt={productAlt(model)} width={1000} height={1500} className="h-full w-full object-cover" />
+              {photo
+                ? <img {...photo} sizes="(min-width: 768px) 44vw, 86vw" alt={`Muške farmerke, kroj ${fitName(fit)}`} width={800} height={1000} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                : <SmartImg src={model.image_url} widths={WIDE_WIDTHS} sizes="(min-width: 768px) 44vw, 86vw" alt={productAlt(model)} width={1000} height={1500} className="h-full w-full object-cover" />}
             </div>
             <div className="exit-category-label px-4 py-2"><h3 className="text-base font-normal">{name}</h3></div>
           </Link>

@@ -1,6 +1,7 @@
 import { FitSilhouette } from "@/components/FitSilhouette";
 import { SmartImg } from "@/components/SmartImg";
 import { fitName } from "@/lib/fit-names";
+import { fitPhoto } from "@/lib/fit-photos";
 import { CARD_WIDTHS } from "@/lib/image-urls";
 import { COMFORT_FIRST } from "@/lib/merchandising";
 import type { ProductWithStock } from "@/lib/products.functions";
@@ -10,13 +11,13 @@ export const FIT_NOTE: Record<string, string> = {
   "Regular Slim": "Sužava se od kolena ka dnu",
   Relaxed: "Opušteniji i širi, ravan do dna",
   Bootcut: "Širi se od kolena",
-  Cropped: "Kraća nogavica",
+  Cropped: "Nogavica do članka",
   Slim: "Uz nogu celom dužinom",
 };
 
 type Tile = { fit: string; model: ProductWithStock; count: number };
 
-/** Krojevi koji imaju farmerke, komotniji prvi; slika je pravi model tog kroja (najprodavaniji). */
+/** Krojevi koji imaju farmerke, komotniji prvi; `model` je najprodavaniji (rezerva za sliku). */
 export function fitTiles(products: readonly ProductWithStock[]): Tile[] {
   return COMFORT_FIRST.flatMap((fit) => {
     const own = products.filter((p) => p.category === "jeans" && p.fit === fit && p.image_url);
@@ -42,6 +43,7 @@ export function FitPicker({
     <div className="exit-fit-picker" role="group" aria-label="Izaberite kroj farmerki">
       {tiles.map(({ fit, model, count }) => {
         const active = value === fit;
+        const photo = fitPhoto(fit);
         return (
           <button
             key={fit}
@@ -52,13 +54,24 @@ export function FitPicker({
             onClick={() => onPick(active ? null : fit)}
           >
             <span className="exit-fit-photo">
-              <SmartImg
-                src={model.image_url}
-                widths={CARD_WIDTHS}
-                sizes="(min-width: 1024px) 230px, 40vw"
-                alt=""
-                loading="eager"
-              />
+              {photo ? (
+                <img
+                  {...photo}
+                  sizes="(min-width: 1024px) 230px, 40vw"
+                  width={800}
+                  height={1000}
+                  alt=""
+                  decoding="async"
+                />
+              ) : (
+                <SmartImg
+                  src={model.image_url}
+                  widths={CARD_WIDTHS}
+                  sizes="(min-width: 1024px) 230px, 40vw"
+                  alt=""
+                  loading="eager"
+                />
+              )}
             </span>
             <span className="exit-fit-text">
               <span>

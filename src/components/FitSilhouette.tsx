@@ -12,8 +12,8 @@ const SHAPES: Record<string, { t: number; k: number; e: number }> = {
 export function FitSilhouette({ fit, className }: { fit: string; className?: string }) {
   const s = SHAPES[fit] ?? SHAPES["Regular Slim"];
   const h = (n: number) => n / 2;
-  // Cropped se završava iznad članka, pa mu je i crtež kraći.
-  const end = fit === "Cropped" ? 132 : 156;
+  // Cropped ide do članka, pa mu je i crtež kraći.
+  const end = fit === "Cropped" ? 146 : 156;
   const d = [
     "M20 4 H80",
     `L${65 + h(s.t)} 52`,

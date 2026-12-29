@@ -3,8 +3,8 @@
   "section": "krojevi",
   "q": "Šta znači Cropped?",
   "title": "Šta znači Cropped kod muških farmerki",
-  "description": "Cropped znači kraća nogavica, ne uži kroj. Višem muškarcu staje iznad članka, a nižem često padne kao obična puna dužina.",
-  "answer": "Cropped znači da je nogavica farmerki skrojena kraće nego kod običnih modela. Reč opisuje dužinu, a ne širinu. Na višem muškarcu Cropped staje iznad članka i otkriva patiku, a na nižem može da padne kao obična dužina, bez gomilanja na obući.",
+  "description": "Cropped znači kraća nogavica, ne uži kroj. Višem muškarcu ide do članka, a nižem često padne kao obična puna dužina.",
+  "answer": "Cropped znači da je nogavica farmerki skrojena kraće nego kod običnih modela. Reč opisuje dužinu, a ne širinu. Na višem muškarcu Cropped ide do članka i otkriva patiku, a na nižem može da padne kao obična dužina, bez gomilanja na obući.",
   "key": [
     "Isti Cropped par izgleda drugačije na 172 i na 190 cm visine",
     "Kraća dužina je deo kroja, a ne naknadna prepravka",
@@ -44,7 +44,7 @@
         "rows": [
           ["ispod 185 cm", "blizu obične dužine, malo ili nimalo nabora"],
           ["185–189 cm", "kraće, dno oko članka ili iznad njega"],
-          ["od 190 cm", "jasno iznad članka, namerno kratko"]
+          ["od 190 cm", "kod članka, vidno kraće od obične"]
         ]
       }
     },
