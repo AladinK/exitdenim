@@ -52,7 +52,8 @@ export const Route = createFileRoute("/katalog")({
   validateSearch: (
     s: Record<string, unknown>,
   ): { q?: string; fit?: string; group?: "wide"; cat?: "jeans" | "chino" | "cargo" | "promo" } => ({
-    q: typeof s.q === "string" ? s.q : undefined,
+    // „?q=34“ iz poruke ili oglasa stiže kao broj, ne kao tekst.
+    q: typeof s.q === "string" || typeof s.q === "number" ? String(s.q) : undefined,
     fit: typeof s.fit === "string" ? s.fit : undefined,
     group: s.group === "wide" ? ("wide" as const) : undefined,
     cat:
