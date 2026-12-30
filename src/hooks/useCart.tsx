@@ -1,7 +1,17 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { FitTrace } from "@/lib/fit/types";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { readPromo, clearStoredPromo, type Promo } from "@/lib/promo";
 import { bestDiscount, type DiscountSource } from "@/lib/discounts";
 import { bundleLines, clampQty, lineKey, type CatalogProduct } from "@/lib/cart-helpers";
+import { addLine, moveLine, parseCart } from "@/lib/cart-lines";
 import type { BundlePlan } from "@/lib/bundle-pricing";
 import { track } from "@/lib/analytics";
 
@@ -16,6 +26,8 @@ export type CartItem = {
   quantity: number;
   /** false kad model ne učestvuje u paketima EXIT DUO / EXIT TRIO (iz kataloga). */
   bundle?: boolean;
+  /** Šta je savetnik preporučio kad je par dodat (bez mera tela); prati se uz porudžbinu. */
+  fit?: FitTrace;
 };
 
 export type RemovedLine = { item: CartItem; index: number };
@@ -65,14 +77,7 @@ const Ctx = createContext<CartCtx | null>(null);
 
 function readStoredItems(): CartItem[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter((x) => x && typeof x.productId === "string" && typeof x.size === "string")
-      .map((x) => ({ ...x, quantity: clampQty(Number(x.quantity) || 0), unitPrice: Number(x.unitPrice) || 0 }))
-      .filter((x) => x.quantity > 0);
+    return parseCart(localStorage.getItem(STORAGE_KEY));
   } catch {
     return [];
   }
@@ -95,7 +100,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {}
   }, [items, hydrated]);
 
   // Korpa otvorena u dve kartice ostaje ista u obe.
@@ -107,14 +114,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  useEffect(() => () => { if (undoTimer.current) clearTimeout(undoTimer.current); }, []);
+  useEffect(
+    () => () => {
+      if (undoTimer.current) clearTimeout(undoTimer.current);
+    },
+    [],
+  );
 
   const value = useMemo<CartCtx>(() => {
     const subtotal = items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
     const count = items.reduce((s, i) => s + i.quantity, 0);
     const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
     const d = bestDiscount(bundleLines(items), promo?.pct ?? 0);
-    const same = (x: CartItem, productId: string, size: string) => x.productId === productId && x.size === size;
+    const same = (x: CartItem, productId: string, size: string) =>
+      x.productId === productId && x.size === size;
     return {
       items,
       ready: hydrated,
@@ -130,15 +143,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       open,
       setOpen,
       add: (item, qty = 1) => {
-        setItems((cur) => {
-          const idx = cur.findIndex((x) => same(x, item.productId, item.size));
-          if (idx >= 0) {
-            const next = [...cur];
-            next[idx] = { ...next[idx], quantity: clampQty(next[idx].quantity + qty) };
-            return next;
-          }
-          return [...cur, { ...item, quantity: Math.max(1, clampQty(qty)) }];
-        });
+        setItems((cur) => addLine(cur, item, qty));
         setLastAdded({ key: lineKey(item), at: Date.now() });
       },
       update: (productId, size, qty) => {
@@ -150,21 +155,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       },
       changeSize: (productId, size, newSize) => {
         if (size === newSize) return;
-        setItems((cur) => {
-          const from = cur.findIndex((x) => same(x, productId, size));
-          if (from < 0) return cur;
-          const moving = cur[from];
-          const to = cur.findIndex((x) => same(x, productId, newSize));
-          if (to >= 0) {
-            const next = cur.filter((_, i) => i !== from);
-            const target = next.findIndex((x) => same(x, productId, newSize));
-            next[target] = { ...next[target], quantity: clampQty(next[target].quantity + moving.quantity) };
-            return next;
-          }
-          const next = [...cur];
-          next[from] = { ...moving, size: newSize };
-          return next;
-        });
+        setItems((cur) => moveLine(cur, productId, size, newSize));
         track("change_size_in_cart", { item_id: productId, from_size: size, to_size: newSize });
       },
       remove: (productId, size) => {
@@ -179,7 +170,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
           ecommerce: {
             currency: "RSD",
             value: item.unitPrice * item.quantity,
-            items: [{ item_id: item.sku, item_name: item.name, item_variant: item.size, price: item.unitPrice, quantity: item.quantity }],
+            items: [
+              {
+                item_id: item.sku,
+                item_name: item.name,
+                item_variant: item.size,
+                price: item.unitPrice,
+                quantity: item.quantity,
+              },
+            ],
           },
         });
       },
@@ -209,7 +208,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
             const name = p.name ?? i.name;
             const slug = p.slug ?? i.slug;
             const bundle = p.bundle_offer !== false;
-            if (unitPrice === i.unitPrice && image === (i.image ?? null) && name === i.name && slug === i.slug && bundle === (i.bundle !== false)) return i;
+            if (
+              unitPrice === i.unitPrice &&
+              image === (i.image ?? null) &&
+              name === i.name &&
+              slug === i.slug &&
+              bundle === (i.bundle !== false)
+            )
+              return i;
             changed = true;
             return { ...i, unitPrice, image, name, slug, bundle };
           });

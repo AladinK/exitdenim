@@ -223,8 +223,8 @@ export const LOOKS: Record<string, T> = {
 
 export const FIT_TEXT: Record<string, T> = {
   "Regular Slim": {
-    en: "Room at the waist and thighs, then a gentle taper from the knee down. Tidy without squeezing.",
-    de: "Platz an Bund und Oberschenkeln, ab dem Knie läuft das Bein leicht zu. Ordentlich, ohne einzuengen.",
+    en: "Room in the seat and thighs, then a gentle taper from the knee down. Tidy without squeezing.",
+    de: "Platz an Gesäß und Oberschenkeln, ab dem Knie läuft das Bein leicht zu. Ordentlich, ohne einzuengen.",
   },
   Relaxed: {
     en: "Roomier and wider than Regular Slim, with a straight leg to the hem. It pulls less when you sit, drive or crouch.",
@@ -235,8 +235,8 @@ export const FIT_TEXT: Record<string, T> = {
     de: "Wird ab dem Knie zum Saum etwas weiter und fällt gut über Stiefel oder kräftige Sneaker.",
   },
   Cropped: {
-    en: "A shortened leg by design. How much ankle it shows depends on your height.",
-    de: "Bewusst gekürztes Bein. Wie viel Knöchel man sieht, hängt von deiner Größe ab.",
+    en: "A shorter leg that reaches the ankle. Worth a look if jeans are usually too long for you or you like that length.",
+    de: "Kürzeres Bein, das bis zum Knöchel reicht. Passt, wenn dir Jeans sonst zu lang sind oder du diese Länge magst.",
   },
   Slim: {
     en: "Follows the line of the leg and is narrower in the thigh. If you have strong thighs, choose Regular Slim or Regular instead.",

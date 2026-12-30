@@ -654,6 +654,10 @@ export type Database = {
       }
     }
     Functions: {
+      delete_garment_measurement: {
+        Args: { p_id: string; p_user: string }
+        Returns: Json
+      }
       get_bestsellers: {
         Args: never
         Returns: {
@@ -662,6 +666,7 @@ export type Database = {
         }[]
       }
       get_fit_model: { Args: never; Returns: Json }
+      get_garment_measurements: { Args: never; Returns: Json }
       get_stock_availability: {
         Args: never
         Returns: {
@@ -676,6 +681,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      save_garment_measurements: {
+        Args: { p_rows: Json; p_user: string }
+        Returns: Json
       }
     }
     Enums: {

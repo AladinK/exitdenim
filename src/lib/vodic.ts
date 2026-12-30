@@ -58,8 +58,8 @@ export type GuideSection = { id: string; title: string; lead: string; items: Gui
 
 /** Datum objave i poslednje provere svih tekstova u vodiču. */
 export const GUIDE_PUBLISHED = "2026-12-23";
-export const GUIDE_UPDATED = "2026-12-24";
-export const GUIDE_UPDATED_LABEL = "24. 12. 2026.";
+export const GUIDE_UPDATED = "2026-12-30";
+export const GUIDE_UPDATED_LABEL = "30. 12. 2026.";
 
 export const GUIDE_PATH = "/vodic-za-farmerke";
 export const guidePath = (slug: string) => `${GUIDE_PATH}/${slug}`;

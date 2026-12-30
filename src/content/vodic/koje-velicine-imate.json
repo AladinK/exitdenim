@@ -4,7 +4,7 @@
   "q": "Koje veličine imate?",
   "title": "Brojevi muških farmerki: 31 do 40",
   "description": "EXIT farmerke šijemo u brojevima 31, 32, 33, 34, 36, 38 i 40, po Levi's broju struka. Nema 35, 37 i 39: pogledajte šta tada da uzmete.",
-  "answer": "EXIT farmerke se šiju u veličinama 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's broj struka, takozvani W, pa ko nosi Levi's W33 uzima EXIT 33. Brojeve 35, 37 i 39 ne šijemo. Na strani modela vidi se šta je trenutno na stanju.",
+  "answer": "EXIT farmerke se šiju u veličinama 31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's broj struka, takozvani W, pa je uz Levi's W33 polazna tačka EXIT 33. Brojeve 35, 37 i 39 ne šijemo. Na strani modela vidi se šta je trenutno na stanju.",
   "key": [
     "Od 31 do 34 ide svaki broj, od 34 naviše svaki drugi",
     "Birate samo broj struka, dužina se ne bira posebno",
@@ -18,7 +18,9 @@
   "blocks": [
     {
       "h": "Koji EXIT broj odgovara vašem starom paru",
-      "p": ["Pogledajte etiketu farmerki koje vam sada dobro stoje i nađite oznaku W."],
+      "p": [
+        "Pogledajte etiketu farmerki koje vam sada dobro stoje i nađite oznaku W. Tabela je polazna tačka, a broj još proverite za kroj koji birate."
+      ],
       "table": {
         "head": ["Levi's", "EXIT"],
         "rows": [
@@ -45,7 +47,7 @@
       ],
       "list": [
         "Prvo pogledajte etiketu starog para.",
-        "Ako je nema, upišite visinu i težinu u „Ne znam svoj broj“.",
+        "Ako je nema, izmerite taj par ravno na stolu ili upišite visinu i težinu u „Ne znam svoj broj“.",
         "Ako se dva odgovora razlikuju, pitajte nas pre poručivanja."
       ]
     },
@@ -67,7 +69,7 @@
     },
     {
       "q": "Da li su brojevi isti za chino i cargo?",
-      "a": "Raspon je isti, od 31 do 40. Kako kroj pada može da se razlikuje, pa pogledajte savetnik na strani baš tog modela."
+      "a": "Raspon je isti, od 31 do 40, ali broj sa farmerki ne mora da vam odgovara i tamo. Izmerene brojeve za chino i cargo još nemamo, pa nas pitajte pre porudžbine."
     }
   ],
   "related": [

@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { TAPE_PX, clampTo, releaseSpeed, restingPlace, withEdges, type Sample } from "@/lib/tape";
+import {
+  clampTo,
+  pxPerUnit,
+  releaseSpeed,
+  restingPlace,
+  showNumber,
+  snapTo,
+  withEdges,
+  type Sample,
+} from "@/lib/tape";
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const at = (pos: number, min: number) => `translate3d(${(min - pos) * TAPE_PX}px, 0, 0)`;
 
 /** Kratak otkucaj na telefonima koji ga imaju (Android); iPhone ga ne podržava. */
 function tick() {
@@ -10,41 +18,52 @@ function tick() {
 }
 
 /**
- * Krojački metar: kupac ga prevlači pod zelenom crtom, a svaki centimetar (kilogram) ima 10 px. Zato
- * je jednako tačan na uskom telefonu i na računaru; običan klizač na telefonu ima 2–4 px po
- * kilogramu i broj pobegne kad se podigne prst. Zamah ga nosi dalje, dodir na broj ga dovodi pod
- * crtu, a strelice na tastaturi pomeraju po jedan. Skrol strane nagore i nadole ostaje slobodan.
+ * Krojački metar: kupac ga prevlači pod zelenom crtom, a svaka crtica (centimetar, kilogram ili pola
+ * centimetra) ima 10 px. Zato je jednako tačan na uskom telefonu i na računaru; običan klizač na
+ * telefonu ima 2–4 px po kilogramu i broj pobegne kad se podigne prst. Zamah ga nosi dalje, dodir na
+ * broj ga dovodi pod crtu, a strelice na tastaturi pomeraju po jednu crticu. Skrol strane nagore i
+ * nadole ostaje slobodan.
+ *
+ * `value` je `null` dok kupac nije rekao meru: metar stoji na `start`, ali to nije njegova mera.
  */
 export function Tape({
   label,
   unit,
   value,
+  start,
   min,
   max,
+  step = 1,
   onChange,
 }: {
   label: string;
   unit: string;
-  value: number;
+  value: number | null;
+  /** Gde metar stoji dok mera nije podešena. */
+  start?: number;
   min: number;
   max: number;
+  step?: number;
   onChange: (value: number) => void;
 }) {
+  const px = pxPerUnit(step);
+  const at = (place: number) => `translate3d(${(min - place) * px}px, 0, 0)`;
+  const shown = value ?? start ?? min;
   const strip = useRef<HTMLDivElement>(null);
-  const pos = useRef(value);
-  const sent = useRef(value);
+  const pos = useRef(shown);
+  const sent = useRef(shown);
   const frame = useRef(0);
   const drag = useRef<{ x: number; from: number; moved: boolean; samples: Sample[] } | null>(null);
   const change = useRef(onChange);
   change.current = onChange;
   // React postavlja samo početno mesto; dalje ga pomera `paint`, da se prevlačenje ne trza.
-  const [start] = useState(() => at(value, min));
+  const [origin] = useState(() => at(shown));
 
   const paint = () => {
-    if (strip.current) strip.current.style.transform = at(pos.current, min);
+    if (strip.current) strip.current.style.transform = at(pos.current);
   };
   const emit = (felt: boolean) => {
-    const next = clampTo(Math.round(pos.current), min, max);
+    const next = clampTo(snapTo(pos.current, step), min, max);
     if (next === sent.current) return;
     sent.current = next;
     if (felt) tick();
@@ -60,25 +79,25 @@ export function Tape({
       return;
     }
     const began = performance.now();
-    const step = (now: number) => {
+    const next = (now: number) => {
       const t = Math.min(1, (now - began) / ms);
       pos.current = from + (to - from) * (1 - (1 - t) ** 3);
       paint();
       if (speak) emit(false);
-      if (t < 1) frame.current = requestAnimationFrame(step);
+      if (t < 1) frame.current = requestAnimationFrame(next);
     };
-    frame.current = requestAnimationFrame(step);
+    frame.current = requestAnimationFrame(next);
   };
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
-  // Broj promenjen spolja (dugmad, kucanje, zapamćene mere): metar dođe na njega.
+  // Broj promenjen spolja (dugmad, kucanje, zapamćene ili obrisane mere): metar dođe na njega.
   useEffect(() => {
-    if (value === sent.current || drag.current) return;
-    sent.current = value;
-    glide(value, 200, false);
+    if (shown === sent.current || drag.current) return;
+    sent.current = shown;
+    glide(shown, 200, false);
     // `glide` čita samo reference.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }, [shown]);
 
   const down = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
@@ -96,7 +115,7 @@ export function Tape({
     }
     d.samples.push({ t: event.timeStamp, x: event.clientX });
     if (d.samples.length > 12) d.samples.shift();
-    pos.current = withEdges(d.from - (event.clientX - d.x) / TAPE_PX, min, max);
+    pos.current = withEdges(d.from - (event.clientX - d.x) / px, min, max, step);
     paint();
     emit(true);
   };
@@ -106,25 +125,28 @@ export function Tape({
     drag.current = null;
     let to: number;
     if (d.moved) {
-      to = restingPlace(pos.current, releaseSpeed(d.samples, event.timeStamp), min, max);
+      to = restingPlace(pos.current, releaseSpeed(d.samples, event.timeStamp), min, max, step);
     } else {
       const box = event.currentTarget.getBoundingClientRect();
-      const off = (event.clientX - (box.left + box.width / 2)) / TAPE_PX;
-      to = clampTo(Math.round(pos.current + off), min, max);
+      const off = (event.clientX - (box.left + box.width / 2)) / px;
+      to = clampTo(snapTo(pos.current + off, step), min, max);
     }
     // I kad broj ostane isti, kupac ga je potvrdio dodirom.
     if (to === sent.current) change.current(to);
-    glide(to, clampTo(200 + Math.abs(to - pos.current) * 22, 200, 700), true);
+    glide(to, clampTo(200 + (Math.abs(to - pos.current) / step) * 22, 200, 700), true);
   };
   const cancel = () => {
     if (!drag.current) return;
     drag.current = null;
-    glide(clampTo(Math.round(pos.current), min, max), 160, true);
+    glide(clampTo(snapTo(pos.current, step), min, max), 160, true);
   };
 
+  // Broj na svakoj desetoj crtici, srednja crtica na svakoj petoj (kod 0,5 cm: na 5 cm i na 1 cm).
+  const ten = step < 1 ? 5 : 10;
+  const five = step < 1 ? 1 : 5;
   const labels: number[] = [];
-  for (let n = Math.ceil(min / 10) * 10; n <= max; n += 10) labels.push(n);
-  const offset = (step: number) => `${((step - (min % step)) % step) * TAPE_PX}px`;
+  for (let n = Math.ceil(min / ten) * ten; n <= max; n += ten) labels.push(n);
+  const offset = (every: number) => `${((every - (min % every)) % every) * px}px`;
 
   return (
     <div
@@ -134,26 +156,32 @@ export function Tape({
       aria-label={`${label}, metar`}
       aria-valuemin={min}
       aria-valuemax={max}
-      aria-valuenow={value}
-      aria-valuetext={`${value} ${unit}`}
+      aria-valuenow={shown}
+      aria-valuetext={
+        value === null ? `nije podešeno, metar stoji na ${shown}` : `${showNumber(value)} ${unit}`
+      }
+      data-unset={value === null || undefined}
+      data-half={step < 1 || undefined}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}
       onPointerCancel={cancel}
       onKeyDown={(event) => {
         const by = {
-          ArrowRight: 1,
-          ArrowUp: 1,
-          ArrowLeft: -1,
-          ArrowDown: -1,
-          PageUp: 5,
-          PageDown: -5,
-          Home: min - value,
-          End: max - value,
+          ArrowRight: step,
+          ArrowUp: step,
+          ArrowLeft: -step,
+          ArrowDown: -step,
+          PageUp: five,
+          PageDown: -five,
+          Home: min - shown,
+          End: max - shown,
+          // Potvrda mesta na kom metar već stoji.
+          Enter: 0,
         }[event.key];
         if (by === undefined) return;
         event.preventDefault();
-        change.current(clampTo(value + by, min, max));
+        change.current(clampTo(shown + by, min, max));
       }}
     >
       <div
@@ -161,15 +189,15 @@ export function Tape({
         className="exit-tape-strip"
         style={
           {
-            width: (max - min) * TAPE_PX + 1,
-            transform: start,
-            "--five": offset(5),
-            "--ten": offset(10),
+            width: (max - min) * px + 1,
+            transform: origin,
+            "--five": offset(five),
+            "--ten": offset(ten),
           } as CSSProperties
         }
       >
         {labels.map((n) => (
-          <span key={n} style={{ left: (n - min) * TAPE_PX }}>
+          <span key={n} style={{ left: (n - min) * px }}>
             {n}
           </span>
         ))}

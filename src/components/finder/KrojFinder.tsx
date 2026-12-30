@@ -1,87 +1,59 @@
-import { fitName } from "@/lib/fit-names";
-import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { BuyCard } from "@/components/BuyCard";
-import { BodyForm, OtherSize, SizeWhy } from "@/components/finder/measures";
+import { ProductCard } from "@/components/ProductCard";
+import { useKeptFit, usePrecise, useSteadyFit } from "@/components/finder/useSteadyFit";
+import { FitForm } from "@/components/fit/FitForm";
+import { FitResult } from "@/components/fit/FitResult";
 import { Button } from "@/components/ui/button";
-import { useFitSizes } from "@/hooks/useFitSizes";
 import { ecommerce } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { bundleShort } from "@/lib/bundle-pricing";
-import { adviseSize, type Body } from "@/lib/fit-advisor";
-import { START_BODY, finderFits, fitWhy, fitsInStock, readBody, saveBody } from "@/lib/kroj-finder";
+import { sizeLabel, zoneLine } from "@/lib/fit-lines";
+import { fitName } from "@/lib/fit-names";
+import { outOfStockText } from "@/lib/fit/text";
+import type { ProductAdvice } from "@/lib/fit/types";
+import { fitsInStock, modelsForHim, otherFeel, type ModelsForHim } from "@/lib/kroj-finder";
 import { productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 
-// Birač „Pronađite svoj broj“ (/moj-kroj; vlasnik, 15. 12. 2026): kupac upiše visinu i težinu i
-// dobije broj, krojeve i modele u tom broju, spremne za korpu jednim dodirom. Jedan ulaz, jedna
-// odluka (vlasnik, 16. 12.: put preko slikanja etikete je izbačen jer je bunio kupce). Izgled i
-// glas prate ostatak prodavnice: ista slova, dugmad, klizači i kartice modela kao na strani modela.
-// Mere ostaju na uređaju kupca (exit_fit_v1, exit_size_v1), pa strane modela same biraju njegov
-// broj. Broj po krojevima računa server po našim šablonima kad su dostupni (mere se nikad ne šalju
-// kupcu), inače važi javno pravilo vlasnika.
+// Birač „Pronađi svoj broj“ (/moj-kroj; vlasnik, 15. 12. 2026): kupac unese mere i dobije broj,
+// krojeve koji mu odgovaraju i modele, spremne za korpu jednim dodirom. Broj, objašnjenje, krojevi i
+// kartice čitaju isti završen odgovor motora (29. 12. 2026), a svaki model ima svoj broj: isti kroj
+// ne znači uvek isti broj. Mere ostaju na uređaju kupca.
 
-const inStockAny = (p: ProductWithStock) => Object.values(p.stock ?? {}).some((n) => n > 0);
-const isJeans = (p: ProductWithStock) => p.category === "jeans" && p.active !== false;
+const models = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "model" : "modela"}`;
 
 export function KrojFinder() {
   const { data: products = [] } = useSuspenseQuery(productsQuery());
-  const [body, setBody] = useState<Body>(START_BODY);
-  const [known, setKnown] = useState(false);
-  const [chosenFit, setChosenFit] = useState<string | null>(null);
-  const resultsRef = useRef<HTMLElement>(null);
-
-  // Mere koje je kupac već uneo (naslovna, savetnik na strani modela ili ranije ovde).
-  useEffect(() => {
-    const saved = readBody();
-    if (!saved) return;
-    setBody(saved);
-    setKnown(true);
-    if (window.location.hash === "#modeli") {
-      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: "start" }));
-    }
-  }, []);
-
-  /** `keep`: promena „uže/komotnije“ ne sme da prebaci kupca na drugi kroj. */
-  const update = (patch: Partial<Body>, keep: string | null = null) => {
-    const next = { ...body, ...patch, waistCm: null };
-    setBody(next);
-    setKnown(true);
-    setChosenFit(keep);
-    saveBody(next);
-  };
-
-  const jeans = useMemo(() => products.filter((p) => isJeans(p) && inStockAny(p)), [products]);
   const available = useMemo(() => fitsInStock(products), [products]);
-  const fits = finderFits(body, available);
-  const { byFit, pending } = useFitSizes(
-    body,
-    fits.map((f) => f.fit),
-    known,
+  const { update, known, pending, failed, retry, shown, fits, none, adviceFor } =
+    useSteadyFit(available);
+  const { openPrecise, precise } = usePrecise();
+
+  const [kept, keepFit] = useKeptFit();
+  const active = fits.find((f) => f.fit === kept) ?? fits[0] ?? null;
+
+  /** Jedna mera još odlučuje: glavni korak je merenje, a modeli su ispod bez njegovog broja. */
+  const provisional = active?.state === "NEEDS_MEASUREMENT";
+
+  const byFit = useMemo(
+    () => new Map(fits.map((f) => [f.fit, modelsForHim(products, f.fit, adviceFor)])),
+    [fits, products, adviceFor],
   );
+  const list = active ? byFit.get(active.fit)! : null;
 
-  const activeFit =
-    chosenFit && fits.some((f) => f.fit === chosenFit) ? chosenFit : (fits[0]?.fit ?? null);
-  const active = activeFit ? byFit[activeFit] : null;
-  const size = active?.size ?? adviseSize({ ...body, waistCm: null }).ideal;
-  // Modeli se menjaju tek kad je broj konačan, da metar ide glatko i lista ne treperi.
-  const settledSize = useRef(size);
-  if (!pending) settledSize.current = size;
-  const listSize = settledSize.current;
-
-  const shown = useMemo(() => {
-    if (!known || !activeFit) return [];
-    return jeans
-      .filter((p) => p.fit === activeFit && (p.stock?.[listSize] ?? 0) > 0)
-      .sort((a, b) => (a.bestseller ?? 9) - (b.bestseller ?? 9))
-      .slice(0, 8);
-  }, [known, activeFit, listSize, jeans]);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const modelsRef = useRef<HTMLElement>(null);
+  const resultSeen = useSeen(resultRef);
+  useOpenAtModels(modelsRef, Boolean(shown));
 
   const showModels = () => {
-    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    ecommerce.cta("finder_models", activeFit ?? "");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    modelsRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    ecommerce.cta("finder_models", active?.fit ?? "");
   };
 
   return (
@@ -94,78 +66,109 @@ export function KrojFinder() {
           <Link to="/" className="hover:text-foreground">
             Početna
           </Link>{" "}
-          / <span>Pronađite svoj broj</span>
+          / <span>Pronađi svoj broj</span>
         </nav>
         <h1 className="mt-3 md:mt-4 text-[clamp(2.25rem,6vw,4.5rem)] leading-none">
-          Pronađite svoj broj
+          Pronađi svoj broj
         </h1>
         <p className="mt-3 md:mt-4 max-w-2xl text-muted-foreground">
-          Prevucite metar na svoju visinu i težinu. Broj vidite odmah.
+          Podesi visinu i težinu. Odmah vidiš koji broj ti treba i koji krojevi ti odgovaraju.
         </p>
       </section>
 
-      <section className="container-x pb-10 md:pb-16" aria-label="Unos mera">
+      <section className="container-x pb-10 md:pb-16" aria-label="Tvoje mere">
         <div className="exit-finder-layout">
           <div className="exit-finder-panel">
-            <BodyForm body={body} update={update} />
+            <FitForm mode="puno" />
           </div>
 
-          <aside className="exit-finder-result">
-            {/* Na telefonu ovaj red stoji uz dno ekrana dok kupac podešava mere, pa broj uvek vidi. */}
-            <div className="exit-finder-answer" data-known={known} aria-live="polite">
-              <p
-                className="exit-finder-size"
-                data-known={known}
-                data-pending={pending || undefined}
-                aria-busy={pending}
+          <aside className="exit-finder-result" aria-label="Tvoja preporuka">
+            {/* Na telefonu ovaj red stoji uz dno ekrana dok kupac podešava mere, pa broj uvek vidi.
+                Čim se ispod pojavi cela preporuka, red se skloni. */}
+            {active && (
+              <div
+                className="exit-finder-answer exit-finder-peek"
+                data-away={resultSeen || undefined}
               >
-                <span key={known ? size : "-"}>{known ? size : "?"}</span>
-              </p>
-              <p className="exit-finder-label">
-                <b>Vaš broj</b>
-                <span>
-                  {known && activeFit
-                    ? `${fitName(activeFit)}, ${body.pref === "komotno" ? "komotno" : "uže"}`
-                    : "Podesite mere"}
-                </span>
-              </p>
-              {known && (
-                <Button type="button" onClick={showModels}>
+                <p
+                  className="exit-finder-size"
+                  data-known="true"
+                  data-two={active.between ? true : undefined}
+                  data-pending={pending || undefined}
+                >
+                  <span key={sizeLabel(active)}>{sizeLabel(active)}</span>
+                </p>
+                <p className="exit-finder-label">
+                  <b>{provisional ? "Okvirno" : "Tvoj broj"}</b>
+                  <span>{fitName(active.fit)}</span>
+                </p>
+                <Button type="button" disabled={pending} onClick={showModels}>
                   Modeli <ArrowDown />
                 </Button>
-              )}
+              </div>
+            )}
+            <div ref={resultRef} className="exit-finder-main">
+              <FitResult
+                size="veliko"
+                advice={active ?? none}
+                fit={active?.fit ?? null}
+                known={known}
+                pending={pending}
+                failed={failed}
+                onRetry={retry}
+                onOther={
+                  active?.other
+                    ? () => {
+                        keepFit(active.fit);
+                        update({ feel: otherFeel(active.other!) });
+                      }
+                    : undefined
+                }
+                onPrecise={openPrecise}
+                action={
+                  active && (
+                    <Button
+                      type="button"
+                      size="lg"
+                      variant={provisional ? "outline" : "default"}
+                      disabled={pending}
+                      onClick={showModels}
+                    >
+                      {provisional ? "Pogledaj modele" : "Pogledaj modele za mene"} <ArrowDown />
+                    </Button>
+                  )
+                }
+              />
             </div>
-            {known && (
-              <div className="exit-finder-rest">
-                {active && (
-                  <OtherSize
-                    komotno={active.komotno}
-                    usko={active.usko}
-                    pref={body.pref}
-                    onPref={(pref) => update({ pref }, activeFit)}
-                  />
-                )}
-                <SizeWhy body={body} by={active?.by ?? "struk"} />
-                <p className="mt-4 text-[14px] font-semibold">Krojevi za vas</p>
+            {fits.length > 0 && (
+              <div className="exit-finder-rest" data-stale={pending || undefined} inert={pending}>
+                <h2>Krojevi koji ti odgovaraju</h2>
                 <ul className="exit-finder-fits">
-                  {fits.map(({ fit, why }) => (
-                    <li key={fit}>
-                      <button
-                        type="button"
-                        aria-pressed={fit === activeFit}
-                        onClick={() => setChosenFit(fit)}
-                      >
-                        <span>
-                          <b>{fitName(fit)}</b>
-                          <small>{why || fitWhy(fit)}</small>
-                        </span>
-                        <strong>
-                          <span className="sr-only">broj </span>
-                          {byFit[fit].size}
-                        </strong>
-                      </button>
-                    </li>
-                  ))}
+                  {fits.map((f) => {
+                    const { ready, unsure } = byFit.get(f.fit)!;
+                    const count = ready.length || unsure.length;
+                    return (
+                      <li key={f.fit}>
+                        <button
+                          type="button"
+                          aria-pressed={f === active}
+                          onClick={() => keepFit(f.fit)}
+                        >
+                          <span>
+                            <b>{fitName(f.fit)}</b>
+                            <small>{zoneLine(f)}</small>
+                            <small>
+                              {count ? models(count) : "Tvoj broj trenutno nije na stanju"}
+                            </small>
+                          </span>
+                          <strong>
+                            <span className="sr-only">broj </span>
+                            {sizeLabel(f)}
+                          </strong>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
@@ -174,67 +177,192 @@ export function KrojFinder() {
       </section>
 
       <section
-        ref={resultsRef}
+        ref={modelsRef}
         id="modeli"
         className="exit-finder-results container-x pb-16"
-        aria-label="Modeli u vašem broju"
+        aria-label="Modeli za tebe"
+        aria-busy={pending}
       >
-        {known && activeFit ? (
-          <>
-            <h2 className="text-lg md:text-xl">
-              {fitName(activeFit)} u broju {listSize}
-            </h2>
-            {shown.length ? (
-              <ul className="exit-finder-grid exit-showroom-grid">
-                {shown.map((product) => (
-                  <FinderCard key={product.id} product={product} size={listSize} />
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-4 text-muted-foreground">
-                U kroju {fitName(activeFit)} broj {listSize} je trenutno rasprodat. Izaberite drugi
-                kroj iznad ili{" "}
-                <Link
-                  to="/katalog"
-                  search={{ q: listSize }}
-                  className="text-foreground underline underline-offset-4"
-                >
-                  pogledajte sve modele u broju {listSize}
-                </Link>
-                .
-              </p>
-            )}
-            <ul className="mt-8 space-y-1 border-t border-border pt-5 text-[13px] text-muted-foreground">
-              <li>Ne odgovara broj? Zamena je besplatna u roku od {SIZE_EXCHANGE.days} dana.</li>
-              <li>EXIT DUO i TRIO: {bundleShort()}.</li>
-              <li>Besplatna dostava u Srbiji. Plaćate kada preuzmete paket.</li>
-            </ul>
-            <p className="mt-4 text-sm">
-              <Link
-                to="/katalog"
-                search={{ q: listSize }}
-                className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4"
-              >
-                Svi modeli u broju {listSize} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </p>
-          </>
-        ) : null}
+        {active && list && (
+          <div data-stale={pending || undefined} inert={pending}>
+            <Models
+              fit={active.fit}
+              size={active.size}
+              list={list}
+              onPrecise={openPrecise}
+              onOtherFit={
+                [...byFit].find(([fit, m]) => fit !== active.fit && m.ready.length)?.[0] ?? null
+              }
+              onPickFit={keepFit}
+            />
+          </div>
+        )}
       </section>
+      {precise}
     </div>
+  );
+}
+
+const SHOWN = 8;
+
+function Models({
+  fit,
+  size,
+  list: { ready, unsure, out },
+  onPrecise,
+  onOtherFit,
+  onPickFit,
+}: {
+  fit: string;
+  size: string | null;
+  list: ModelsForHim;
+  onPrecise: () => void;
+  /** Kroj koji mu odgovara i ima ga u njegovom broju, kad ga ovaj nema. */
+  onOtherFit: string | null;
+  onPickFit: (fit: string) => void;
+}) {
+  const name = fitName(fit);
+  // Svi u istom broju: kaže se jednom, u naslovu. Kad se razlikuju, broj piše uz svaki model.
+  const same = ready.every((m) => m.size === ready[0].size) ? ready[0]?.size : null;
+  return (
+    <>
+      <h2 className="text-lg md:text-xl">
+        {ready.length && same ? `${name} u broju ${same}` : `${name}: modeli`}
+      </h2>
+      {ready.length > 0 && (
+        <ul className="exit-finder-grid exit-showroom-grid">
+          {ready.slice(0, SHOWN).map((m) => (
+            <FinderCard
+              key={m.product.id}
+              product={m.product}
+              advice={m.advice}
+              size={m.size}
+              note={m.size === size ? null : `U ovom modelu tvoj broj je ${m.size}.`}
+            />
+          ))}
+        </ul>
+      )}
+      {!ready.length && unsure.length > 0 && (
+        <>
+          <p className="exit-finder-say">
+            Broj ispod svakog modela biraš sam. Kad preciziraš preporuku, ovde piše tvoj broj.{" "}
+            <button type="button" onClick={onPrecise}>
+              Preciziraj preporuku
+            </button>
+          </p>
+          <ul className="exit-finder-grid exit-showroom-grid">
+            {unsure.slice(0, SHOWN).map((m) => (
+              <FinderCard key={m.product.id} product={m.product} advice={m.advice} size={null} />
+            ))}
+          </ul>
+        </>
+      )}
+      {!ready.length && !unsure.length && (
+        <p className="exit-finder-say">
+          {size
+            ? `U kroju ${name} broj ${size} trenutno nije na stanju.`
+            : `${name} trenutno nemamo.`}{" "}
+          {onOtherFit && (
+            <button type="button" onClick={() => onPickFit(onOtherFit)}>
+              Pogledaj {fitName(onOtherFit)}
+            </button>
+          )}
+        </p>
+      )}
+      {out.length > 0 && (
+        <>
+          <h3 className="exit-finder-out-title">Trenutno ih nema u tvom broju</h3>
+          <ul className="exit-finder-grid exit-showroom-grid exit-finder-out">
+            {out.slice(0, 4).map(({ product, advice }) => (
+              <li key={product.id} className="exit-finder-card">
+                <ProductCard product={product} />
+                <p className="exit-finder-note">{outOfStockText(advice.size!)}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <ul className="mt-8 space-y-1 border-t border-border pt-5 text-[13px] text-muted-foreground">
+        <li>Ne odgovara broj? Zamena je besplatna u roku od {SIZE_EXCHANGE.days} dana.</li>
+        <li>EXIT DUO i TRIO: {bundleShort()}.</li>
+        <li>Besplatna dostava u Srbiji. Plaćaš kad preuzmeš paket.</li>
+      </ul>
+      {same && ready.length > SHOWN && (
+        <p className="mt-4 text-sm">
+          <Link
+            to="/katalog"
+            search={{ q: same, fit }}
+            className="inline-flex min-h-11 items-center gap-1.5 font-medium underline underline-offset-4"
+          >
+            Svi {name} modeli u broju {same} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </p>
+      )}
+    </>
   );
 }
 
 const FinderCard = memo(function FinderCard({
   product,
+  advice,
   size,
+  note,
 }: {
   product: ProductWithStock;
-  size: string;
+  advice: ProductAdvice;
+  size: string | null;
+  note?: string | null;
 }) {
   return (
     <li className="exit-finder-card">
-      <BuyCard product={product} size={size} source="finder_add" />
+      <BuyCard product={product} size={size} advice={advice} source="finder_add" />
+      {note && <p className="exit-finder-note">{note}</p>}
     </li>
   );
 });
+
+/** Da li se element vidi iznad donje ivice ekrana (red uz dno mu tada ustupa mesto). */
+function useSeen(ref: RefObject<HTMLElement | null>) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const watch = new IntersectionObserver(
+      ([e]) => setSeen(e.isIntersecting || e.boundingClientRect.top < 0),
+      { rootMargin: "0px 0px -120px" },
+    );
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [ref]);
+  return seen;
+}
+
+/**
+ * Link „Pogledaj modele za mene“ (#modeli) vodi pravo na modele. Sa naslovne je odgovor već tu, pa
+ * na mesto dovodi ruter; kad se strana otvori direktno, modeli stignu malo kasnije, i tada se strana
+ * pomeri jednom, samo ako kupac u međuvremenu nije ništa dodirnuo.
+ */
+function useOpenAtModels(ref: RefObject<HTMLElement | null>, ready: boolean) {
+  const waiting = useRef<boolean | null>(null);
+  waiting.current ??= !ready;
+  useEffect(() => {
+    if (!waiting.current) return;
+    const stop = () => (waiting.current = false);
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    for (const name of events) window.addEventListener(name, stop, { passive: true, once: true });
+    return () => {
+      for (const name of events) window.removeEventListener(name, stop);
+    };
+  }, []);
+  useEffect(() => {
+    if (!ready || !waiting.current || window.location.hash !== "#modeli") return;
+    const go = () =>
+      waiting.current && ref.current?.scrollIntoView({ behavior: "instant", block: "start" });
+    go();
+    // Pregledač još dovršava svoj blagi prelaz ka #modeli i prebaci cilj, pa se mesto potvrdi.
+    const again = setTimeout(() => {
+      go();
+      waiting.current = false;
+    }, 150);
+    return () => clearTimeout(again);
+  }, [ready, ref]);
+}

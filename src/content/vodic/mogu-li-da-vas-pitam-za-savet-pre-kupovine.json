@@ -48,6 +48,7 @@
       "p": [],
       "list": [
         "Link ili šifra modela koji ste gledali, da ne pogađamo.",
+        "Širina pojasa farmerki koje vam dobro stoje, izmerena ravno na stolu.",
         "Da li volite da farmerke stoje bliže nozi ili komotnije.",
         "Da li kaiš stežete do kraja ili ga skoro i ne koristite.",
         "Gde su vam se poslednje farmerke pocepale ili istanjile."
@@ -56,8 +57,8 @@
     {
       "h": "Kad vam ne treba da čekate odgovor",
       "p": [
-        "Isti posao radi i sajt. Na strani modela otvorite „Ne znam svoj broj“, a ako niste izabrali ni kroj, krenite od [Pronađi svoj kroj](/moj-kroj). Tamo dobijate broj i modele koji su u njemu na stanju.",
-        "Pišite nam kad se rezultat ne slaže sa brojem koji nosite, ili kad vam je jedna mera izrazita: veliki stomak uz tanke noge, jake butine uz uzak struk."
+        "Za farmerke isti posao radi i sajt. Na strani modela otvorite „Ne znam svoj broj“, a ako niste izabrali ni kroj, krenite od [Pronađi svoj kroj](/moj-kroj). Tamo dobijate broj i modele koji su u njemu na stanju.",
+        "Pišite nam kad birate chino, cargo ili Bootcut, jer njihove brojeve još nismo izmerili. Pišite i kad se rezultat ne slaže sa brojem koji nosite, ili kad vam je jedna mera izrazita: veliki stomak uz tanke noge, jake butine uz uzak struk."
       ]
     },
     {

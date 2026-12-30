@@ -35,7 +35,7 @@
     {
       "h": "Krojevi po redu",
       "p": [
-        "Krojevi pune dužine kod nas su krojeni duže, pa ćete ih ispod 185 cm verovatno skraćivati ili nositi sa naborima."
+        "Krojevi pune dužine kod nas su krojeni duže. Ako su vam farmerke i inače predugačke, i ove ćete verovatno skraćivati ili nositi sa naborima."
       ],
       "table": {
         "head": ["Kroj", "Za nižeg muškarca", "Na šta paziti"],
@@ -81,7 +81,7 @@
     },
     {
       "q": "Koji Cropped broj da uzmem ako sam nižeg rasta?",
-      "a": "Broj birate po struku, kao i uvek: isti kao na Levi's farmerkama. Visina utiče samo na dužinu. Ako broj ne znate, kalkulator na strani modela ga predlaže prema visini i težini."
+      "a": "Broj kreće od struka, kao i uvek, a kod Cropped kroja proverite i butinu. Dužina nogavice ne menja broj. Broj sa Levi's etikete je dobar orijentir, a sigurnije je da izmerite farmerke koje vam dobro stoje i unesete ih u kalkulator na strani modela."
     }
   ],
   "related": [

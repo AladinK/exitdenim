@@ -10,6 +10,8 @@ import {
   bundleCode,
   legacyBundleAmount,
 } from "@/lib/discounts";
+import { feedbackItems, isOrderOwner, type FeedbackItem } from "@/lib/fit/outcome";
+import { cleanTrace } from "@/lib/fit/trace";
 import { belgradeDate } from "@/lib/sale";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { secondPairCode, secondPairLeft, secondPairOpen } from "@/lib/second-pair";
@@ -19,6 +21,8 @@ const itemSchema = z.object({
   productId: z.string().uuid(),
   size: z.string().min(1).max(8),
   quantity: z.number().int().min(1).max(20),
+  // Trag preporuke broja; neispravan se odbacuje, a porudžbina ide dalje.
+  fit: z.unknown().transform(cleanTrace),
 });
 
 const contactSchema = z.object({
@@ -377,8 +381,15 @@ async function placeOrder(data: z.infer<typeof orderInput>, secondOf?: string) {
       { get?: () => { waitUntil?: (p: Promise<unknown>) => void } } | undefined
     >
   )[Symbol.for("@vercel/request-context")]?.get?.();
-  if (context?.waitUntil) context.waitUntil(work);
-  else await work;
+  // Preporučen i kupljen broj, za admin („Tačnost broja“). Kupac ne čeka ni na ovo, a greška (ili
+  // baza bez te tabele) ne menja ništa: porudžbina je već upisana.
+  const outcomes = import("@/lib/fit/outcome.server")
+    .then(({ logFitOutcomes }) => logFitOutcomes(supabaseAdmin, order.id, data.items))
+    .catch(() => false);
+  if (context?.waitUntil) {
+    context.waitUntil(work);
+    context.waitUntil(outcomes);
+  } else await work;
 
   return { orderNumber: order.order_number, id: order.id, subtotal, shipping_cost, total };
 }
@@ -396,6 +407,7 @@ export const addSecondPair = createServerFn({ method: "POST" })
         phone: z.string().trim().max(40).optional(),
         productId: z.string().uuid(),
         size: z.string().min(1).max(8),
+        fit: itemSchema.shape.fit,
         shownTotal: z.number().nonnegative(),
       })
       .parse(d),
@@ -425,7 +437,7 @@ export const addSecondPair = createServerFn({ method: "POST" })
     if (!secondPairOpen(first)) throw new Error("Ponuda je istekla.");
     const made = await placeOrder(
       orderInput.parse({
-        items: [{ productId: data.productId, size: data.size, quantity: 1 }],
+        items: [{ productId: data.productId, size: data.size, quantity: 1, fit: data.fit }],
         contact: {
           email: first.customer_email ?? "",
           name: first.customer_name,
@@ -475,6 +487,16 @@ export const lookupCustomerOrder = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data }) => {
+    // Broj porudžbine je datum i četiri cifre: ko zna nečiji telefon ne sme redom da ih isproba.
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    const ip =
+      (getRequestHeader("x-real-ip") ?? getRequestHeader("x-forwarded-for") ?? "")
+        .split(",")[0]
+        .trim() || "nepoznato";
+    const { allow } = await import("@/lib/rate-limit.server");
+    if (!allow(`porudzbina:${ip}`, 60, 10 * 60_000))
+      throw new Error("Previše pokušaja. Pokušajte ponovo za nekoliko minuta.");
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin
       .from("customer_orders")
@@ -484,12 +506,7 @@ export const lookupCustomerOrder = createServerFn({ method: "POST" })
       .eq("order_number", data.orderNumber)
       .limit(5);
     if (error) throw new Error(error.message);
-    const email = data.email?.toLowerCase();
-    const match = (rows ?? []).find((o) =>
-      email
-        ? (o.customer_email ?? "").trim().toLowerCase() === email
-        : samePhone(o.customer_phone ?? "", data.phone ?? ""),
-    );
+    const match = (rows ?? []).find((o) => isOrderOwner(o, data));
     if (!match) return null;
     // Email i telefon kupca se ne vraćaju u pregledač.
     const { customer_email: _e, customer_phone: _p, ...order } = match;
@@ -502,5 +519,13 @@ export const lookupCustomerOrder = createServerFn({ method: "POST" })
         .limit(1);
       if (tErr || taken?.length) secondPair = 0;
     }
-    return { ...order, secondPair };
+    // Pitanje „Kako ti odgovaraju farmerke?“ i dosadašnji odgovori, tek kad je paket isporučen;
+    // `null` znači da se pitanje ne postavlja (baza još nema gde da upiše odgovor).
+    let feedback: FeedbackItem[] | null = null;
+    if (match.status === "delivered") {
+      const { fitRpc } = await import("@/lib/fit/outcome.server");
+      const read = await fitRpc(supabaseAdmin, "get_fit_outcomes", { p_order: match.id });
+      feedback = read.ok ? feedbackItems(read.data) : null;
+    }
+    return { ...order, secondPair, feedback };
   });

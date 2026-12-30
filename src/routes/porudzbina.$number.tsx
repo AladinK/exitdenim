@@ -10,6 +10,7 @@ import { phoneHref, whatsappHref } from "@/lib/contact";
 import { discountLabel } from "@/lib/discounts";
 import { CheckoutSteps } from "@/components/CartPerks";
 import { SecondPairOffer } from "@/components/SecondPairOffer";
+import { FitFeedback } from "@/components/fit/FitFeedback";
 
 // Stari linkovi su nosili email u adresi; i dalje rade, ali kasa ga više tu ne stavlja.
 const search = (s: Record<string, unknown>): { email?: string } =>
@@ -106,6 +107,7 @@ function OrderPage() {
   };
 
   const discount = Number(order?.discount ?? 0);
+  const delivered = order?.status === "delivered";
 
   return (
     <Layout footer={order ? "compact" : "full"}>
@@ -122,14 +124,23 @@ function OrderPage() {
               </div>
               <div>
                 <p className="exit-order-kicker">Hvala na poverenju</p>
-                <h1 className="exit-order-title">Porudžbina je primljena</h1>
+                <h1 className="exit-order-title">{delivered ? "Porudžbina je isporučena" : "Porudžbina je primljena"}</h1>
                 <p className="mt-3 text-muted-foreground">
                   Broj porudžbine: <span className="mono font-semibold text-foreground">{order.order_number}</span> · Status:{" "}
                   <span className="font-semibold text-foreground">{STATUS_LABEL[order.status] || order.status}</span>
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">Porudžbina je odmah spremna za pakovanje i šalje se u roku od 1–2 radna dana. Plaćate kuriru kad stigne.</p>
+                {!delivered && <p className="mt-1 text-sm text-muted-foreground">Porudžbina je odmah spremna za pakovanje i šalje se u roku od 1–2 radna dana. Plaćate kuriru kad stigne.</p>}
               </div>
             </div>
+
+            {delivered && order.feedback && shown.current && (
+              <FitFeedback
+                key={order.order_number}
+                orderNumber={order.order_number}
+                who={shown.current}
+                items={order.feedback}
+              />
+            )}
 
             <div className="mt-10 grid md:grid-cols-2 gap-6">
               <div className="exit-order-card">
@@ -173,9 +184,9 @@ function OrderPage() {
             </div>
 
             <div className="mt-6 exit-order-card exit-order-help text-sm">
-              <div className="font-semibold">Treba da promenite veličinu ili adresu?</div>
+              <div className="font-semibold">{delivered ? "Treba da promenite veličinu?" : "Treba da promenite veličinu ili adresu?"}</div>
               <p className="mt-1 text-muted-foreground">
-                Javite se što pre, dok paket nije poslat. Zamena veličine je moguća u roku od {SIZE_EXCHANGE.days} dana, a troškove zamene snosi EXIT.
+                {!delivered && "Javite se što pre, dok paket nije poslat. "}Zamena veličine je moguća u roku od {SIZE_EXCHANGE.days} dana, a troškove zamene snosi EXIT.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a className="btn-outline" href={phoneHref}>{BRAND.phoneLabel}</a>

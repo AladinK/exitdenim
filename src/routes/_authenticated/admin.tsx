@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, X, ExternalLink, Plus, Trash2, Upload, Pencil } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { FitAccuracyTab } from "@/components/admin/FitAccuracyTab";
 import { supabase } from "@/integrations/supabase/client";
 import {
   listPartners, setPartnerStatus, listAllOrders, updateOrderStatus, adminStats,
@@ -15,6 +16,7 @@ import { parseInseamDraft } from "@/lib/inseam";
 import { warmImageVariants } from "@/lib/image-warm";
 import { INTRO_MAX_DAYS, MIN_PRICE, SALE_MAX_DAYS, dateLabel, priceFloorError, saleInfo } from "@/lib/sale";
 import { introInputError, introLastDay } from "@/lib/promotion-validator";
+import { MeasurementsTab } from "@/components/admin/MeasurementsTab";
 
 type CartEv = { event: string; product_name: string | null; size: string | null; device: string | null; session_id: string | null; created_at: string };
 
@@ -176,7 +178,7 @@ function Admin() {
   const saveSiteAsset = useServerFn(upsertSiteAsset);
   const removeSiteAsset = useServerFn(deleteSiteAsset);
 
-  const [tab, setTab] = useState<"products" | "home" | "partners" | "orders" | "kupci" | "stats" | "aktivnost">("products");
+  const [tab, setTab] = useState<"products" | "home" | "partners" | "orders" | "kupci" | "stats" | "aktivnost" | "mere" | "tacnost">("products");
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [partners, setPartners] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
@@ -222,6 +224,8 @@ function Admin() {
             ["kupci", "Kupci (retail)"],
             ["stats", "Statistika"],
             ["aktivnost", "Aktivnost"],
+            ["mere", "Mere"],
+            ["tacnost", "Tačnost broja"],
           ].map(([k, l]) => (
             <button
               key={k}
@@ -450,6 +454,8 @@ function Admin() {
             </div>
           )}
           {tab === "aktivnost" && <ActivityTab />}
+          {tab === "mere" && <MeasurementsTab />}
+          {tab === "tacnost" && <FitAccuracyTab />}
         </div>
       </section>
     </Layout>

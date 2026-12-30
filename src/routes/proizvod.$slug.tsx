@@ -267,8 +267,10 @@ function ProductDetail() {
                 <div>
                   <dt className="font-semibold">Koji broj da uzmem?</dt>
                   <dd className="mt-1 leading-relaxed text-foreground/80">
-                    {product.category === "jeans" && "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. "}
-                    U prvom koraku dodirnite „Ne znam svoj broj“ i podesite visinu i težinu.
+                    {/* Bootcut, chino i cargo još nemaju izmerene brojeve; kad se unesu, ovaj uslov se skida. */}
+                    {product.category === "jeans" && product.fit !== "Bootcut"
+                      ? "Naši brojevi prate Levi's broj struka (W), pa uz W32 kreni od 32. Za tačniji broj dodirni „Ne znam svoj broj“."
+                      : "Za ovaj model još nemamo izmerene brojeve, pa nas pitaj pre porudžbine."}
                   </dd>
                 </div>
                 <div>

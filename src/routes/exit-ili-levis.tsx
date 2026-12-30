@@ -118,7 +118,7 @@ function Comparison() {
           <h2 className="text-xl md:text-2xl">Ukratko</h2>
           <ul className="mt-4 space-y-2 text-muted-foreground leading-relaxed list-disc pl-5">
             <li>
-              <b className="text-foreground">Broj je isti.</b> Naši brojevi prate Levi's broj struka (W): ako nosite W32, kod nas uzmite 32.
+              <b className="text-foreground">Brojevi prate Levi's.</b> Ako nosite W32, kod nas krenite od 32, pa ga proverite za kroj koji birate.
             </li>
             <li>
               <b className="text-foreground">Cena.</b>{" "}
@@ -207,7 +207,7 @@ function Comparison() {
         <section id="brojevi" className="scroll-mt-28">
           <h2 className="text-2xl md:text-3xl">Levi's broj, EXIT broj</h2>
           <p className="mt-3 text-muted-foreground leading-relaxed">
-            Brojevi {EXIT_SIZES.slice(0, -1).join(", ")} i {EXIT_SIZES.at(-1)} isti su kao Levi's W brojevi: uzmite svoj broj. Za
+            Brojevi {EXIT_SIZES.slice(0, -1).join(", ")} i {EXIT_SIZES.at(-1)} prate Levi's W brojeve: krenite od svog broja. Za
             Levi's brojeve koje ne šijemo:
           </p>
           <table className="mt-5 w-full border border-border text-sm">
@@ -229,7 +229,7 @@ function Comparison() {
             </tbody>
           </table>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            Uži kroj traži prvi veći broj, a komotniji može i manji. Brojeve manje od {EXIT_SIZES.at(0)} i veće od {EXIT_SIZES.at(-1)}{" "}
+            Uži kroj traži prvi veći broj, a komotniji može i manji. To je orijentir: najsigurnije je da izmerite farmerke koje vam dobro stoje. Brojeve manje od {EXIT_SIZES.at(0)} i veće od {EXIT_SIZES.at(-1)}{" "}
             ne šijemo.
           </p>
         </section>

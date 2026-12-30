@@ -1,30 +1,42 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { CatalogUnavailable } from "@/components/CatalogUnavailable";
 import { FIT_NOTE, fitTiles } from "@/components/FitPicker";
 import { PriceTag } from "@/components/PriceTag";
 import { ProductBadge } from "@/components/ProductBadge";
 import { SmartImg } from "@/components/SmartImg";
-import { BodyForm, OtherSize, SizeWhy } from "@/components/finder/measures";
+import { Button } from "@/components/ui/button";
+import { usePrecise, useSteadyFit, type SteadyFit } from "@/components/finder/useSteadyFit";
+import { FitForm } from "@/components/fit/FitForm";
+import { FitResult } from "@/components/fit/FitResult";
 import { useBuy } from "@/hooks/useBuy";
 import { useCart } from "@/hooks/useCart";
-import { useFitSizes } from "@/hooks/useFitSizes";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { cardModel, cardName } from "@/lib/card-name";
-import type { Body } from "@/lib/fit-advisor";
+import { sizeLabel, zoneLine } from "@/lib/fit-lines";
 import { fitName } from "@/lib/fit-names";
 import { fitPhoto } from "@/lib/fit-photos";
-import { fitSlug, guideModels, guideStep, type GuideSearch, type GuideStep } from "@/lib/guide";
+import { needsText } from "@/lib/fit/text";
+import type { ProductAdvice } from "@/lib/fit/types";
+import { acceptable } from "@/lib/fit/resolve";
+import {
+  fitSlug,
+  guideModels,
+  guideStep,
+  nextPair,
+  type GuideSearch,
+  type GuideStep,
+} from "@/lib/guide";
 import { CARD_SIZES, CARD_WIDTHS, publicImageUrl } from "@/lib/image-urls";
-import { START_BODY, finderFits, readBody, saveBody } from "@/lib/kroj-finder";
+import { fitsInStock, otherFeel } from "@/lib/kroj-finder";
 import { catalogStateQuery, productsQuery } from "@/lib/product-queries";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { inBundleOffer } from "@/lib/promotion-validator";
 import { din, productBadge } from "@/lib/sale";
-import { rememberSize } from "@/lib/shopper-context";
+import { followAdviceFor, rememberSize, sizeFit } from "@/lib/shopper-context";
 
 const models = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "model" : "modela"}`;
 
@@ -38,22 +50,8 @@ export function OrderGuide({ search }: { search: GuideSearch }) {
   const { data: state } = useSuspenseQuery(catalogStateQuery());
   const { step, fit, model, size } = guideStep(search, products);
 
-  // Mere koje je kupac već uneo (naslovna, birač broja ili strana modela).
-  const [body, setBody] = useState<Body>(START_BODY);
-  const [known, setKnown] = useState(false);
-  useEffect(() => {
-    const saved = readBody();
-    if (!saved) return;
-    setBody(saved);
-    setKnown(true);
-  }, []);
-  const update = (part: Partial<Body>) => {
-    const next = { ...body, ...part, waistCm: null };
-    setBody(next);
-    setKnown(true);
-    saveBody(next);
-  };
-  const measures = { body, known, update };
+  const available = useMemo(() => fitsInStock(products), [products]);
+  const advice = useSteadyFit(available);
 
   if (state === "down" && products.length === 0) {
     return (
@@ -66,12 +64,14 @@ export function OrderGuide({ search }: { search: GuideSearch }) {
     <>
       <Progress step={step} search={search} fit={fit} model={model} size={size} />
       <div className="exit-guide container-x" key={step}>
-        {step === "kroj" && <FitStep products={products} />}
-        {step === "mere" && <MeasureStep products={products} {...measures} />}
-        {step === "model" && fit && <ModelStep products={products} fit={fit} search={search} />}
-        {step === "broj" && model && <SizeStep model={model} search={search} {...measures} />}
+        {step === "kroj" && <FitStep products={products} search={search} />}
+        {step === "mere" && <MeasureStep search={search} {...advice} />}
+        {step === "model" && fit && (
+          <ModelStep products={products} fit={fit} search={search} {...advice} />
+        )}
+        {step === "broj" && model && <SizeStep model={model} search={search} {...advice} />}
         {step === "narudzba" && model && size && (
-          <OrderStep model={model} size={size} search={search} />
+          <OrderStep model={model} size={size} search={search} {...advice} />
         )}
       </div>
     </>
@@ -94,8 +94,9 @@ function Progress({
 }) {
   const at = { kroj: 0, mere: 0, model: 1, broj: 2, narudzba: 3 }[step];
   const { kroj, broj, jos } = search;
+  // Broj je izabran za jedan kroj, pa se pri promeni kroja bira ponovo.
   const steps: { label: string; value: string | null; back: GuideSearch }[] = [
-    { label: "Kroj", value: fit && fitName(fit), back: { broj, jos } },
+    { label: "Kroj", value: fit && fitName(fit), back: { jos } },
     {
       label: "Model",
       value: model && (model.name?.match(/\bE-\d{4}\b/)?.[0] ?? "Izabran"),
@@ -153,7 +154,8 @@ function Head({ title, children }: { title: string; children?: ReactNode }) {
   );
 }
 
-function FitStep({ products }: { products: ProductWithStock[] }) {
+function FitStep({ products, search }: { products: ProductWithStock[]; search: GuideSearch }) {
+  const { jos } = search;
   return (
     <>
       <Head title="Koji kroj ti se sviđa?">Dodirni sliku. Posle biraš model i broj.</Head>
@@ -164,7 +166,7 @@ function FitStep({ products }: { products: ProductWithStock[] }) {
             <li key={fit}>
               <Link
                 to="/izaberi"
-                search={{ kroj: fitSlug(fit) }}
+                search={{ kroj: fitSlug(fit), jos }}
                 className="exit-fit-tile"
                 aria-label={`${fitName(fit)}: ${FIT_NOTE[fit]}. ${models(count)}`}
               >
@@ -199,7 +201,7 @@ function FitStep({ products }: { products: ProductWithStock[] }) {
           );
         })}
         <li>
-          <Link to="/izaberi" search={{ mere: true }} className="exit-guide-unsure">
+          <Link to="/izaberi" search={{ mere: true, jos }} className="exit-guide-unsure">
             <b>Nisam siguran</b>
             <span>Podesi visinu i težinu, pa ti preporučimo kroj i broj.</span>
             <em>
@@ -212,67 +214,77 @@ function FitStep({ products }: { products: ProductWithStock[] }) {
   );
 }
 
-type Measures = { body: Body; known: boolean; update: (part: Partial<Body>) => void };
-
-function Measuring({ body, update }: Omit<Measures, "known">) {
-  return (
-    <div className="exit-guide-measures">
-      <BodyForm body={body} update={update} ti />
-    </div>
-  );
-}
-
 function MeasureStep({
-  products,
-  body,
+  search,
   known,
-  update,
-}: Measures & { products: ProductWithStock[] }) {
-  const tiles = fitTiles(products);
-  const fits = finderFits(
-    body,
-    tiles.map((t) => t.fit),
-  ).map((f) => f.fit);
-  const { byFit, pending } = useFitSizes(body, fits, known);
+  pending,
+  failed,
+  retry,
+  fits,
+  none,
+}: SteadyFit & { search: GuideSearch }) {
+  const { openPrecise, precise } = usePrecise();
+  const { jos } = search;
+  const shown = fits.filter((f) => fitSlug(f.fit));
   return (
     <>
       <Head title="Preporučićemo ti kroj">
         Podesi visinu i težinu. Mere ostaju samo na tvom telefonu.
       </Head>
-      <Measuring body={body} update={update} />
-      <div aria-live="polite">
-        {known ? (
-          <>
+      <div className="exit-guide-measures">
+        <FitForm mode="puno" />
+      </div>
+      <div className="exit-guide-found">
+        {shown.length > 0 ? (
+          <div data-stale={pending || undefined} inert={pending} aria-live="polite">
             <h2 className="exit-guide-sub">Za tebe</h2>
-            {fits.map((fit, i) => (
+            {shown.map((f, i) => (
               <Link
-                key={fit}
+                key={f.fit}
                 to="/izaberi"
-                search={{ kroj: fitSlug(fit) }}
+                search={{ kroj: fitSlug(f.fit), jos }}
                 className="exit-option exit-guide-option"
               >
-                <img src={fitPhoto(fit)?.srcSet.split(" ")[0]} alt="" width={64} height={80} />
+                <img src={fitPhoto(f.fit)?.srcSet.split(" ")[0]} alt="" width={64} height={80} />
                 <span>
                   <b>
-                    {fitName(fit)}
+                    {fitName(f.fit)}
                     {i === 0 && <mark>Preporuka</mark>}
                   </b>
-                  <small>{FIT_NOTE[fit]}</small>
-                  <small data-pending={pending || undefined}>Broj {byFit[fit].size}</small>
+                  <small>{zoneLine(f)}</small>
+                  <small>
+                    {f.between ? "Između brojeva" : "Broj"} <strong>{sizeLabel(f)}</strong>
+                  </small>
                 </span>
                 <ArrowRight aria-hidden="true" />
               </Link>
             ))}
-          </>
+            {shown[0].state === "NEEDS_MEASUREMENT" && (
+              <p className="exit-finder-say">
+                {needsText(shown[0])}{" "}
+                <button type="button" onClick={openPrecise}>
+                  Preciziraj preporuku
+                </button>
+              </p>
+            )}
+          </div>
         ) : (
-          <p className="exit-guide-wait">
-            Prevuci metar ili upiši brojke, pa ti se ovde pokažu krojevi.
-          </p>
+          <FitResult
+            size="malo"
+            advice={none}
+            fit={null}
+            known={known}
+            pending={pending}
+            failed={failed}
+            onRetry={retry}
+            onPrecise={openPrecise}
+          />
         )}
       </div>
-      <Link to="/izaberi" className="exit-guide-back">
+      <Link to="/izaberi" search={{ jos }} className="exit-guide-back">
         Ipak ću sam da izaberem kroj
       </Link>
+      {precise}
     </>
   );
 }
@@ -281,17 +293,20 @@ function ModelStep({
   products,
   fit,
   search,
-}: {
-  products: ProductWithStock[];
-  fit: string;
-  search: GuideSearch;
-}) {
-  const { own, similar } = guideModels(products, fit, search.broj);
+  pending,
+  shown,
+  adviceFor,
+}: SteadyFit & { products: ProductWithStock[]; fit: string; search: GuideSearch }) {
+  const { own, similar } = useMemo(
+    () => guideModels(products, fit, search.broj, shown ? adviceFor : undefined),
+    [products, fit, search.broj, shown, adviceFor],
+  );
   const inSize = search.broj ? ` u broju ${search.broj}` : "";
   const list = (items: ProductWithStock[], first: number) => (
     <ul className="exit-guide-models">
       {items.map((p, i) => {
         const badge = productBadge(p, false, undefined, false);
+        const note = modelNote(adviceFor(p));
         return (
           <li key={p.id}>
             <Link
@@ -299,10 +314,12 @@ function ModelStep({
               search={{
                 kroj: fitSlug(String(p.fit)),
                 model: p.slug!,
-                broj: search.broj,
+                broj: p.fit === fit ? search.broj : undefined,
                 jos: search.jos,
               }}
-              aria-label={`Izaberi: ${p.name}, ${din(Number(p.retail))}`}
+              aria-label={[`Izaberi: ${p.name}`, din(Number(p.retail)), note]
+                .filter(Boolean)
+                .join(", ")}
             >
               <span className="exit-guide-photo">
                 <SmartImg
@@ -318,6 +335,7 @@ function ModelStep({
               <b>{cardName(p)}</b>
               <small>{cardModel(p)}</small>
               <PriceTag product={p} size="card" />
+              {note && <small className="exit-guide-fit-note">{note}</small>}
               <span className="exit-guide-pick">Izaberi</span>
             </Link>
           </li>
@@ -325,11 +343,7 @@ function ModelStep({
       })}
       {items === own && own.length % 2 === 1 && (
         <li>
-          <Link
-            to="/izaberi"
-            search={{ broj: search.broj, jos: search.jos }}
-            className="exit-guide-unsure"
-          >
+          <Link to="/izaberi" search={{ jos: search.jos }} className="exit-guide-unsure">
             <b>Nije to to?</b>
             <span>Vrati se i izaberi drugi kroj.</span>
             <em>
@@ -341,7 +355,7 @@ function ModelStep({
     </ul>
   );
   return (
-    <>
+    <div data-stale={pending || undefined}>
       <Head title="Izaberi model">
         {own.length
           ? `${fitName(fit)} farmerke${inSize}: ${models(own.length)}.`
@@ -354,22 +368,36 @@ function ModelStep({
           {list(similar, 0)}
         </>
       )}
-    </>
+    </div>
   );
+}
+
+/** Šta preporuka kaže za ovaj model, pre nego što ga kupac otvori. */
+function modelNote(advice: ProductAdvice | null): string | null {
+  if (!advice) return null;
+  const size = acceptable(advice);
+  if (size) return `Tvoj broj: ${size}`;
+  if (advice.state === "OUT_OF_STOCK") return `Broja ${advice.size} trenutno nema`;
+  return advice.state === "NO_FIT" ? "Verovatno ti ne odgovara" : null;
 }
 
 function SizeStep({
   model,
   search,
-  body,
   known,
+  pending,
+  failed,
+  retry,
   update,
-}: Measures & { model: ProductWithStock; search: GuideSearch }) {
+  fits,
+  adviceFor,
+}: SteadyFit & { model: ProductWithStock; search: GuideSearch }) {
   const navigate = useNavigate();
-  const fit = String(model.fit);
-  const { byFit, pending } = useFitSizes(body, [fit], known);
-  const sizing = byFit[fit];
-  const advised = known ? sizing.size : null;
+  const { openPrecise, precise } = usePrecise();
+  const advice = adviceFor(model);
+  const advised = acceptable(advice);
+  /** Model koji motor još ne poznaje nema preporuku: ostaje samo izbor broja. */
+  const hasAnswer = known && Boolean(advice || pending || failed);
   const [measuring, setMeasuring] = useState(false);
   const stock = model.stock ?? {};
   const sizes = Object.keys(stock).sort((a, b) => Number(a) - Number(b));
@@ -379,10 +407,15 @@ function SizeStep({
   const photos = [...new Set([model.image_url, ...gallery].map((url) => publicImageUrl(url, "p")))]
     .filter((url): url is string => Boolean(url))
     .slice(0, 4);
+  // Prihvaćena preporuka prati mere kupca; broj koji je izabrao sam pamti se za ovaj kroj.
   const pick = (s: string) => {
-    rememberSize(s);
+    const kroj = sizeFit(model);
+    if (s === advised) followAdviceFor(kroj);
+    rememberSize(s, s === advised ? null : kroj);
     navigate({ to: "/izaberi", search: { ...search, broj: Number(s) } });
   };
+  // Drugi krojevi se nude samo ako mu fizički odgovaraju.
+  const others = advice?.state === "NO_FIT" ? fits.filter((f) => fitSlug(f.fit)).slice(0, 3) : [];
   return (
     <div className="exit-guide-two">
       <div className="exit-guide-gallery" role="group" aria-label="Fotografije modela" tabIndex={0}>
@@ -402,52 +435,58 @@ function SizeStep({
           <b>{cardName(model)}</b> {cardModel(model)}
         </p>
         <Head title="Koji broj nosiš?" />
-        {advised && (
-          <p
-            className="exit-guide-advice"
-            role="status"
-            aria-busy={pending}
-            data-pending={pending || undefined}
-          >
-            {has(advised) ? (
-              <>
-                Za {body.height} cm i {body.weight} kg uzmi <b>broj {advised}</b>
-                {body.pref === "komotno" && ", malo komotniji"}.
-              </>
-            ) : (
-              <>
-                Tvoj broj je <b>{advised}</b>, ali ga u ovom modelu trenutno nema.{" "}
-                <Link
-                  to="/izaberi"
-                  search={{ kroj: search.kroj, broj: Number(advised), jos: search.jos }}
-                >
-                  Pogledaj modele u broju {advised}
-                </Link>
-              </>
-            )}
-          </p>
-        )}
-        {advised && (
-          <>
-            <OtherSize
-              komotno={sizing.komotno}
-              usko={sizing.usko}
-              pref={body.pref}
-              onPref={(pref) => update({ pref })}
-              ti
+        {hasAnswer && (
+          <div className="exit-guide-result">
+            <FitResult
+              size="malo"
+              advice={advice}
+              fit={model.fit ?? null}
+              known={known}
+              pending={pending}
+              failed={failed}
+              onRetry={retry}
+              onOther={advice?.other ? () => update({ feel: otherFeel(advice.other!) }) : undefined}
+              onPrecise={openPrecise}
+              alternatives={others.length > 0}
+              action={
+                advised && (
+                  <Button type="button" size="lg" disabled={pending} onClick={() => pick(advised)}>
+                    Uzmi broj {advised} <ArrowRight />
+                  </Button>
+                )
+              }
             />
-            <SizeWhy body={body} by={sizing.by} ti />
-          </>
+            {advice?.state === "OUT_OF_STOCK" && (
+              <Link
+                to="/izaberi"
+                search={{ kroj: search.kroj, jos: search.jos }}
+                className="exit-guide-instead"
+              >
+                Pogledaj druge modele u ovom kroju <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
+            {others.map((f) => (
+              <Link
+                key={f.fit}
+                to="/izaberi"
+                search={{ kroj: fitSlug(f.fit), jos: search.jos }}
+                className="exit-guide-instead"
+              >
+                {fitName(f.fit)}, broj {sizeLabel(f)} <ArrowRight aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         )}
+        <h2 className="exit-guide-own">{hasAnswer ? "Ili izaberi broj sam" : "Izaberi broj"}</h2>
         <div className="exit-size-grid">
           {sizes.map((s) => (
             <button
               key={s}
               type="button"
-              data-advised={s === advised || undefined}
+              data-advised={(s === advised && !pending) || undefined}
               disabled={!has(s)}
               onClick={() => pick(s)}
-              aria-label={s === advised ? `${s}, preporučen broj` : s}
+              aria-label={s === advised && !pending ? `${s}, preporučen broj` : s}
             >
               {s}
             </button>
@@ -461,11 +500,16 @@ function SizeStep({
         >
           {known ? "Promeni svoje mere" : "Ne znam svoj broj"} <ChevronDown aria-hidden="true" />
         </button>
-        {measuring && <Measuring body={body} update={update} />}
+        {measuring && (
+          <div className="exit-guide-measures">
+            <FitForm mode="puno" />
+          </div>
+        )}
         <p className="exit-guide-note">
           Ne odgovara? Zamena broja je besplatna u roku od {SIZE_EXCHANGE.days} dana.
         </p>
       </div>
+      {precise}
     </div>
   );
 }
@@ -474,11 +518,11 @@ function OrderStep({
   model,
   size,
   search,
-}: {
-  model: ProductWithStock;
-  size: string;
-  search: GuideSearch;
-}) {
+  known,
+  pending,
+  failed,
+  adviceFor,
+}: SteadyFit & { model: ProductWithStock; size: string; search: GuideSearch }) {
   const navigate = useNavigate();
   const buy = useBuy();
   const { items, count } = useCart();
@@ -489,16 +533,19 @@ function OrderStep({
       .filter((i) => i.productId === model.id && i.size === size)
       .reduce((n, i) => n + i.quantity, 0);
 
+  /** Trag uz par ide samo iz završenog računa za trenutne mere. */
+  const add = (source: string) => buy(model, size, source, pending ? null : adviceFor(model));
+
   // Povratak iz kase i ponovno „Naruči“ ne sme da udvostruči par; drugi par ide samo kroz „još jedan“.
   const order = async () => {
-    if (!already || search.jos) buy(model, size, "vodic_naruci");
+    if (!already || search.jos) add("vodic_naruci");
     if (search.jos)
       await navigate({ to: "/izaberi", search: { ...search, jos: undefined }, replace: true });
     navigate({ to: "/kasa" });
   };
   const another = () => {
-    if (!already || search.jos) buy(model, size, "vodic_jos_par");
-    navigate({ to: "/izaberi", search: { kroj: search.kroj, broj: Number(size), jos: true } });
+    if (!already || search.jos) add("vodic_jos_par");
+    navigate({ to: "/izaberi", search: nextPair(search, size, known && !failed) });
   };
   return (
     <>

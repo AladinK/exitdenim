@@ -49,22 +49,24 @@
     },
     {
       "h": "Kako prenosite broj na EXIT",
-      "p": ["Ako nosite Levi's, posao je završen: isti broj. Za ostale marke koristite tabelu."],
+      "p": [
+        "Ako nosite Levi's, krenite od istog broja. To je dobar orijentir, a ne garancija: proverite ga za svaki kroj posebno. Za ostale marke koristite tabelu."
+      ],
       "table": {
         "head": ["Dosad ste nosili", "Kako do EXIT broja"],
         "rows": [
-          ["Levi's W31–W34, W36, W38, W40", "uzmite isti broj"],
+          ["Levi's W31–W34, W36, W38, W40", "krenite od istog broja"],
           ["Levi's W35, W37, W39", "prvi veći za uži kroj, a kod komotnijeg može i prvi manji"],
           ["Drugu marku, znate i Levi's broj", "vodite se Levi's brojem"],
-          ["Samo drugu marku", "visina i težina u kalkulatoru"],
-          ["Slovnu veličinu, S do XXL", "visina i težina u kalkulatoru"]
+          ["Samo drugu marku", "izmerite taj par ravno na stolu i unesite mere u kalkulator"],
+          ["Slovnu veličinu, S do XXL", "visina i težina u kalkulatoru, kao procena"]
         ]
       }
     },
     {
       "h": "Kad poredite dve marke kod kuće",
       "p": [
-        "Stavite oba para jedan preko drugog, zakopčana i poravnata po pojasu. Odmah se vidi koji je širi u struku, a koji u butini. Pojas izmerite i metrom, od ivice do ivice, pa udvostručite. To je pouzdanije od etiketa. Naziv kroja uporedite na isti način, jer ni „slim“ nije svuda isti. Koji EXIT kroj je po opisu najbliži kom Levi's modelu, stoji na strani [EXIT ili Levi's](/exit-ili-levis)."
+        "Stavite oba para jedan preko drugog, zakopčana i poravnata po pojasu. Odmah se vidi koji je širi u struku, a koji u butini. Pojas izmerite i metrom, od ivice do ivice, bez rastezanja, i poredite širinu sa širinom. To je pouzdanije od etiketa. Naziv kroja uporedite na isti način, jer ni „slim“ nije svuda isti. Koji EXIT kroj je po opisu najbliži kom Levi's modelu, stoji na strani [EXIT ili Levi's](/exit-ili-levis)."
       ]
     }
   ],

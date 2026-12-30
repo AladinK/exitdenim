@@ -65,7 +65,7 @@ const en = {
   product: {
     about: "about",
     sizes: "Waist size",
-    sizesNote: "Same number as your Levi's. Crossed-out sizes are sold out.",
+    sizesNote: "Numbered like Levi's. Crossed-out sizes are sold out.",
     pick: "Choose a size to add it to your message.",
     order: "Order on WhatsApp",
     orderNote:
@@ -87,8 +87,9 @@ const en = {
     lead: "Two minutes here save you a parcel in the wrong size.",
     sizeTitle: "Your size",
     sizeText:
-      "EXIT numbers follow Levi's waist sizes. If your Levi's say W33, take 33. We make 31, 32, 33, 34, 36, 38 and 40. Not every model is in stock in every size; the model page shows what is left.",
-    sizeAsk: "Not sure? Send us your height, weight and usual size on WhatsApp.",
+      "EXIT numbers follow Levi's waist sizes. If your Levi's say W33, start with 33 and treat it as a guide, because the same number sits differently from fit to fit. We make 31, 32, 33, 34, 36, 38 and 40. Not every model is in stock in every size; the model page shows what is left.",
+    sizeAsk:
+      "Not sure? Lay a pair of jeans that fits you well flat on a table, measure the waistband from edge to edge without stretching it, and send us that number on WhatsApp with your height, weight and usual size. We have not measured our chinos, cargo trousers and bootcut jeans yet, so please ask us about those before you choose.",
     length:
       "Leg length differs by model and by height. Many customers have the hem taken up by a tailor. Try the jeans on first, because we cannot exchange a shortened pair for another size.",
     fitTitle: "The fits",
@@ -105,7 +106,7 @@ const en = {
     contactTitle: "Contact",
   },
   faq: [
-    { q: "Do EXIT sizes match Levi's?", a: "Yes. The waist number follows Levi's: if you wear W34 in Levi's, choose 34." },
+    { q: "Do EXIT sizes match Levi's?", a: "The waist number follows Levi's: if you wear W34, start with 34. It is a guide, not a guarantee, because the same number sits differently from fit to fit." },
     { q: "Which fit is best for strong thighs?", a: "Regular with a straight leg gives the most room. Regular Slim is the next step: room in the thigh and a light taper below the knee. Slim is narrower." },
     { q: "What are the jeans made of?", a: "Most models are 98% cotton and 2% elastane, in denim of around 12 oz. The exact composition is on each model page." },
     { q: "How much do they cost?", a: "Most jeans and chinos cost 5,990 RSD (about €51), models with distressed details 6,990 RSD (about €59) and cargo trousers 7,500 RSD (about €64). These are prices in the Serbian shop." },
@@ -197,7 +198,7 @@ const de: IntlText = {
   product: {
     about: "etwa",
     sizes: "Bundweite",
-    sizesNote: "Dieselbe Nummer wie bei Levi's. Durchgestrichene Größen sind ausverkauft.",
+    sizesNote: "Nummeriert wie bei Levi's. Durchgestrichene Größen sind ausverkauft.",
     pick: "Wähle eine Größe, dann steht sie gleich in deiner Nachricht.",
     order: "Per WhatsApp bestellen",
     orderNote:
@@ -219,8 +220,9 @@ const de: IntlText = {
     lead: "Zwei Minuten hier ersparen dir ein Paket in der falschen Größe.",
     sizeTitle: "Deine Größe",
     sizeText:
-      "Die Nummern bei EXIT folgen den Bundweiten von Levi's. Steht bei deiner Levi's W33, nimm 33. Es gibt 31, 32, 33, 34, 36, 38 und 40. Nicht jedes Modell ist in jeder Größe da; was noch auf Lager ist, siehst du beim Modell.",
-    sizeAsk: "Unsicher? Schick uns Körpergröße, Gewicht und deine übliche Größe per WhatsApp.",
+      "Die Nummern bei EXIT folgen den Bundweiten von Levi's. Steht bei deiner Levi's W33, fang mit 33 an. Das ist ein Richtwert, denn dieselbe Nummer sitzt nicht in jedem Schnitt gleich. Es gibt 31, 32, 33, 34, 36, 38 und 40. Nicht jedes Modell ist in jeder Größe da; was noch auf Lager ist, siehst du beim Modell.",
+    sizeAsk:
+      "Unsicher? Leg eine Jeans, die dir gut passt, flach auf den Tisch, miss den Bund von Kante zu Kante, ohne ihn zu dehnen, und schick uns das Maß per WhatsApp, dazu Körpergröße, Gewicht und deine übliche Größe. Chinos, Cargohosen und Bootcut haben wir noch nicht ausgemessen, frag uns dort bitte vor der Auswahl.",
     length:
       "Die Beinlänge hängt vom Modell und von deiner Körpergröße ab. Viele Kunden lassen den Saum beim Schneider kürzen. Probiere die Jeans vorher an, denn ein gekürztes Paar können wir nicht gegen eine andere Größe tauschen.",
     fitTitle: "Die Schnitte",
@@ -237,7 +239,7 @@ const de: IntlText = {
     contactTitle: "Kontakt",
   },
   faq: [
-    { q: "Entsprechen die Größen denen von Levi's?", a: "Ja. Die Bundweite folgt Levi's: Trägst du dort W34, nimm 34." },
+    { q: "Entsprechen die Größen denen von Levi's?", a: "Die Bundweite folgt Levi's: Trägst du dort W34, fang mit 34 an. Das ist ein Richtwert und keine Garantie, denn dieselbe Nummer sitzt nicht in jedem Schnitt gleich." },
     { q: "Welcher Schnitt passt bei kräftigen Oberschenkeln?", a: "Am meisten Platz bietet Regular mit geradem Bein. Danach kommt Regular Slim: Platz am Oberschenkel, ab dem Knie leicht schmaler. Slim ist enger." },
     { q: "Woraus bestehen die Jeans?", a: "Die meisten Modelle bestehen aus 98 % Baumwolle und 2 % Elasthan, der Denim wiegt etwa 12 oz. Die genaue Zusammensetzung steht bei jedem Modell." },
     { q: "Was kosten die Jeans?", a: "Die meisten Jeans und Chinos kosten 5.990 RSD (etwa 51 €), Modelle mit Destroyed-Details 6.990 RSD (etwa 59 €) und Cargohosen 7.500 RSD (etwa 64 €). Das sind die Preise im serbischen Shop." },

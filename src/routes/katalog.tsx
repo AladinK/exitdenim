@@ -11,6 +11,7 @@ import { FIT_NOTE, FitPicker, fitTiles } from "@/components/FitPicker";
 import { Layout } from "@/components/Layout";
 import { SizeGrid } from "@/components/SizeGrid";
 import { useAuth } from "@/hooks/useAuth";
+import { useMySizes } from "@/hooks/useMySizes";
 import { loadCatalog } from "@/lib/catalog-loader";
 import { keep, recall } from "@/lib/catalog-memory";
 import { fitName } from "@/lib/fit-names";
@@ -74,6 +75,8 @@ type Choice = {
   fit: string | null;
   wide: boolean;
   size: string | null;
+  /** „Moj broj“: svaki model u broju po merama kupca. Izabran jedan broj ga isključuje. */
+  mine: boolean;
   shade: string | null;
   query: string;
   sort: SortKey;
@@ -119,6 +122,7 @@ const fromSearch = (s: Search): Choice => {
     fit,
     wide: s.group === "wide",
     size,
+    mine: false,
     shade: null,
     query: size ? "" : q,
     sort: "featured",
@@ -158,6 +162,9 @@ function Katalog() {
   }, [link]); // eslint-disable-line
 
   const { cat, fit, wide, size, shade, query, sort } = choice;
+  const my = useMySizes(products);
+  const mine = choice.mine && my.available;
+  const sizeOf = (p: ProductWithStock) => (mine ? my.of(p) : size);
   const count = (part: Partial<Choice>) =>
     products.filter((p) => matches(p, { ...choice, ...part })).length;
   /** Nov izbor zadržava ostale dok ima modela; ako ih nema, prvo otpada boja, pa broj. */
@@ -179,7 +186,7 @@ function Katalog() {
     products.some((p) => inCat(p, cat) && shadeOf(p.color)?.key === s.key),
   );
   const sorts = SORTS.filter((s) => s.key !== "bestsellers" || products.some((p) => p.bestseller));
-  const chosen = [fit || wide, size, shade, query].filter(Boolean).length;
+  const chosen = [fit || wide, size || mine, shade, query].filter(Boolean).length;
 
   const pickCat = (key: Cat) =>
     choose(
@@ -322,7 +329,7 @@ function Katalog() {
               </button>
             )}
             <Pill
-              value={size && `Broj ${size}`}
+              value={mine ? "Moj broj" : size && `Broj ${size}`}
               label="Broj"
               open={panel?.key === "size"}
               onClick={open("size")}
@@ -391,7 +398,8 @@ function Katalog() {
                   <BuyCard
                     key={p.id}
                     product={p}
-                    size={size}
+                    size={sizeOf(p)}
+                    advice={my.forProduct(p)}
                     source="katalog"
                     first={i}
                     showB2B={approved}
@@ -409,7 +417,8 @@ function Katalog() {
                     <BuyCard
                       key={p.id}
                       product={p}
-                      size={size}
+                      size={sizeOf(p)}
+                      advice={my.forProduct(p)}
                       source="katalog_slicno"
                       showB2B={approved}
                     />
@@ -433,16 +442,28 @@ function Katalog() {
       >
         {which === "size" && (
           <>
+            {my.available && !approved && (
+              <Option
+                active={mine}
+                boxed
+                note="Po tvojim merama, za svaki model posebno"
+                onClick={() => done({ mine: !mine, size: null })}
+              >
+                Moj broj
+              </Option>
+            )}
             <SizeGrid
               sizes={SIZES}
               value={size}
               available={(s) => count({ size: s }) > 0}
               onPick={(s) => {
                 if (s !== size) rememberSize(s);
-                done({ size: s === size ? null : s });
+                done({ size: s === size ? null : s, mine: false });
               }}
             />
-            {size && <Option onClick={() => done({ size: null })}>Svi brojevi</Option>}
+            {(size || mine) && (
+              <Option onClick={() => done({ size: null, mine: false })}>Svi brojevi</Option>
+            )}
           </>
         )}
         {which === "fit" && (
@@ -542,6 +563,7 @@ function Pill({
 /** Red u prozoru sa izborom; bez modela se vidi, ali ne može da se izabere. */
 function Option({
   active,
+  boxed,
   count,
   note,
   visual,
@@ -549,6 +571,8 @@ function Option({
   children,
 }: {
   active?: boolean;
+  /** Kad nije u spisku nego sama iznad dugmadi, ima okvir da se vidi da se dodiruje. */
+  boxed?: boolean;
   count?: number;
   note?: string;
   visual?: ReactNode;
@@ -559,6 +583,7 @@ function Option({
     <button
       type="button"
       className="exit-option"
+      data-boxed={boxed || undefined}
       aria-pressed={active}
       disabled={count === 0 && !active}
       onClick={onClick}

@@ -3,6 +3,7 @@ import { ChevronDown, Minus, Plus } from "lucide-react";
 import { useCart, type CartItem } from "@/hooks/useCart";
 import { MAX_QTY_PER_LINE, din, type LineInfo } from "@/lib/cart-helpers";
 import { THUMB_WIDTHS } from "@/lib/image-urls";
+import { rememberSize } from "@/lib/shopper-context";
 import { rememberCard } from "@/lib/model-morph";
 import { SmartImg } from "@/components/SmartImg";
 
@@ -22,7 +23,11 @@ function SizeChoice({ item, info }: { item: CartItem; info: LineInfo | null }) {
       <span className="exit-cart-size-chip">
         <select
           value={item.size}
-          onChange={(e) => changeSize(item.productId, item.size, e.target.value)}
+          onChange={(e) => {
+            // Ručni izbor: preporuka ga ne menja i ne komentariše; važi i za ostale modele tog kroja.
+            changeSize(item.productId, item.size, e.target.value);
+            rememberSize(e.target.value, info?.fit);
+          }}
           aria-label={`Veličina za ${item.name}`}
         >
           {sizes.map((s) => (

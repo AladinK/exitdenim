@@ -97,7 +97,7 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
     title: "Farmerke za niže muškarce, cropped kroj | EXIT Denim",
     h1: "Cropped farmerke za niže muškarce",
     description: "Muške farmerke za niže muškarce: cropped kroj ima kraću nogavicu, pa se manje gužva na patici. Od 5.990 din, plaćanje pouzećem, dostava po Srbiji besplatna.",
-    intro: "Kad su ti sve farmerke predugačke, kreni od kroja koji je kraći u startu. Cropped ima skraćenu nogavicu, a naš savetnik ga prvi predlaže ispod 185 cm.",
+    intro: "Kad su ti sve farmerke predugačke, kreni od kroja koji je kraći u startu. Cropped ide do članka, a broj i dalje biraš po struku i butini.",
     faq: [
       { q: "Koji kroj je najbolji za niže muškarce?", a: "Onaj koji se ne gužva na patici. Zato prvo pogledaj Cropped. Koliko će ti se videti članak zavisi od visine i dužine nogu, pa pogledaj fotografije i dužinu nogavice gde je upisana. Ako imaš jače butine, uporedi i Regular Slim." },
       ...COMMON_FAQ,
@@ -145,7 +145,7 @@ export const LANDING_PAGES: LandingPage[] = [
     sections: [
       { h: "Zašto cargo", p: "Bočni džepovi nose telefon, ključeve i novčanik bez torbe. Kroj je širi i opušteniji od klasičnih farmerki, pa ide uz streetwear stil i veće patike." },
       { h: "Maslinasta, crna ili peščana", p: "Crna je najmirnija i ide uz sve tamno. Maslinasta je klasična boja za džeparke i lako se slaže sa belom, bež i crnom. Peščana je najsvetlija i najbolja za proleće i jesen." },
-      { h: "Kako da pogodiš broj", p: "Cargo je od čistog pamuka, bez elastina, pa se ne rasteže kao farmerke. Ako si između dva broja, uzmi veći. Gumica na dnu drži nogavicu iznad patike." },
+      { h: "Kako da pogodiš broj", p: "Cargo je od čistog pamuka, bez elastina, pa se ne rasteže kao farmerke i broj sa farmerki ne mora da važi i ovde. Ove brojeve još nismo izmerili, pa nam pre porudžbine pošalji koji broj nosiš. Gumica na dnu drži nogavicu iznad patike." },
       MADE,
     ],
     faq: COMMON_FAQ,
@@ -215,7 +215,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     faq: [
       { q: "Da uzmem veći broj ako me stežu u butini?", a: "Prvo promeni kroj. Veći broj daje mesta u butini, ali i u struku, pa farmerke padaju. Regular Slim ili ravna nogavica u tvom broju obično reše stvar." },
-      { q: "Kako da znam svoj broj?", a: "Na strani „Pronađi svoj kroj“ upiši visinu i težinu i označi da imaš jače butine. Dobićeš broj i krojeve za tu građu." },
+      { q: "Kako da znam svoj broj?", a: "Na strani „Pronađi svoj kroj“ upiši visinu i težinu i označi da imaš jače butine. Dobićeš procenu broja, a među krojevima prvo one koji u butini imaju prostora. Tačnije je kad izmeriš farmerke koje ti dobro stoje i uneseš njihove mere." },
       ...COMMON_FAQ,
     ],
   },
@@ -227,7 +227,7 @@ export const LANDING_PAGES: LandingPage[] = [
     intro: "Model na našim fotografijama visok je 195 cm. Na slikama vidiš kako farmerke padaju na visokom čoveku, a ne na proseku.",
     match: (p) => isJeans(p) && !fitIs("Cropped")(p), fitOrder: ["Relaxed", "Bootcut", "Regular Slim", "Slim"],
     sections: [
-      { h: "Koji kroj za visoke", p: "Ravna nogavica i Bootcut lepo padaju na dužoj nozi. Regular Slim je dobar ako si visok i vitak, a ne voliš široko. Cropped je skraćen, pa ga na ovoj strani nema. Naš savetnik za visinu od 190 cm naviše uzima u obzir sve krojeve." },
+      { h: "Koji kroj za visoke", p: "Ravna nogavica i Bootcut lepo padaju na dužoj nozi. Regular Slim je dobar ako si visok i vitak, a ne voliš široko. Cropped ide do članka, pa ga na ovoj strani nema. Naš savetnik svaki kroj proverava posebno: prvo struk, pa butine, sedište i dužinu." },
       { h: "Kako da proveriš dužinu", p: "Izmeri farmerke koje ti najbolje stoje: po unutrašnjem šavu, od međunožja do dna nogavice. Na modelima gde je dužina upisana, uporedi je sa tom merom ispod izbora broja. Gde nije upisana, pitaj nas pre porudžbine." },
       { h: "Struk i dužina nisu isto", p: "Veći broj daje širi struk, a ne sigurno i dužu nogavicu onoliko koliko ti treba. Zato biraj broj po struku, a dužinu proveri posebno." },
       MADE,
@@ -259,7 +259,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ["slim", "Slim", "Slim farmerke su uske celom dužinom nogavice i prate liniju noge. Najbolje stoje uz patike ili čizme i daju čist, moderan izgled."],
     ["regular-slim", "Regular Slim", "Regular Slim ima malo više mesta u butini od slim kroja, a nogavica se sužava ka dnu. Udoban kroj za svaki dan."],
     ["relaxed", "Relaxed", "Regular farmerke imaju ravnu nogavicu od butine do dna i dovoljno mesta u butini. Udobne za ceo dan, na poslu i za volanom."],
-    ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
+    ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, do članka. Patika se vidi cela, pa deluju lagano."],
   ] as const).map(([slug, fit, text]): LandingPage => ({
     path: `/${slug}-farmerke`, label: `${fitName(fit)} farmerke`,
     title: `Muške ${fit} farmerke — kroj i veličine | EXIT Denim`,

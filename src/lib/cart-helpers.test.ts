@@ -1,3 +1,4 @@
+import type { ProductAdvice } from "@/lib/fit/types";
 import { describe, expect, it } from "vitest";
 import {
   type CatalogProduct,
@@ -122,9 +123,8 @@ describe("pickUpsell", () => {
   it("farmerke uvek prve, pa ista veličina; chino i džeparke posle njih", () => {
     const picks = pickUpsell(products, [{ productId: "j1", size: "32", quantity: 1 }], 10);
     expect(picks.map((p) => p.product.id)).toEqual(["j2", "c1", "k1"]);
-    // j2 nema 32 na stanju: kupac bira veličinu sam; c1 ima 32, pa je dodavanje jednim dodirom.
-    expect(picks[0].size).toBeNull();
-    expect(picks[1].size).toBe("32");
+    // Broj iz korpe je sa drugog modela: utiče na redosled, ali se ne bira sam.
+    expect(picks.map((p) => p.size)).toEqual([null, null, null]);
   });
   it("među farmerkama prednost ima ista veličina, pa isti kroj", () => {
     const jeans: CatalogProduct[] = [
@@ -182,6 +182,40 @@ describe("pickUpsell", () => {
   });
 });
 
+/** Izmišljena preporuka: broj po kroju; null znači da kroj ne odgovara. */
+const adviser =
+  (byFit: Record<string, string | null>) =>
+  (p: { id: string; stock?: Record<string, number> | null }): ProductAdvice | null => {
+    const fit = FIT_OF[p.id] ?? "Slim";
+    if (!(fit in byFit)) return null;
+    const size = byFit[fit];
+    const inStock = !!size && (p.stock?.[size] ?? 0) > 0;
+    return {
+      state: !size ? "NO_FIT" : inStock ? "ESTIMATE" : "OUT_OF_STOCK",
+      size,
+      other: null,
+      between: null,
+      zones: null,
+      reasons: [],
+      noFit: size ? null : "butina-tesna",
+      verified: false,
+      basis: "visina-tezina",
+      conflict: false,
+      engine: "proba",
+      measurements: 1,
+      inStock,
+    };
+  };
+const FIT_OF: Record<string, string> = {
+  cropped: "Cropped",
+  "rs-crna": "Regular Slim",
+  "rs-ista-boja": "Regular Slim",
+  "rs-bez-33": "Regular Slim",
+  gleda: "Regular Slim",
+  cargo: "Cargo",
+  boot: "Bootcut",
+};
+
 describe("pickUpsell sa onim što znamo o kupcu", () => {
   const stock = (...sizes: string[]) => Object.fromEntries(sizes.map((s) => [s, 5]));
   const model = (id: string, extra: Partial<CatalogProduct> = {}): CatalogProduct => ({
@@ -213,10 +247,16 @@ describe("pickUpsell sa onim što znamo o kupcu", () => {
     expect(ids(picks).slice(0, 3)).toEqual(["rs-crna", "rs-bez-33", "rs-ista-boja"]);
     expect(ids(picks)).not.toContain("gleda");
   });
-  it("njegov broj: prvo modeli koji taj broj imaju, i odmah je izabran", () => {
-    const picks = pickUpsell(catalog, [], 10, { anchor, size: "33" });
+  it("njegov broj: prvo modeli koji taj broj imaju; izabran je samo u istom kroju", () => {
+    const picks = pickUpsell(catalog, [], 10, {
+      anchor,
+      size: "33",
+      manual: { "Regular Slim": "33" },
+    });
     expect(ids(picks).slice(0, 2)).toEqual(["rs-crna", "rs-ista-boja"]);
     expect(picks[0].size).toBe("33");
+    expect(picks.find((p) => p.product.id === "slim")?.size).toBeNull();
+    expect(picks.find((p) => p.product.id === "cropped")?.size).toBeNull();
     // Isti kroj bez njegovog broja ide iza drugih krojeva koji broj imaju.
     expect(ids(picks).indexOf("rs-bez-33")).toBeGreaterThan(ids(picks).indexOf("slim"));
     expect(picks.find((p) => p.product.id === "rs-bez-33")?.size).toBeNull();
@@ -236,11 +276,44 @@ describe("pickUpsell sa onim što znamo o kupcu", () => {
     ];
     expect(ids(pickUpsell(same, [], 3, { anchor, viewed: ["c"] }))).toEqual(["c", "b", "a"]);
   });
-  it("na stranici modela vodi broj izabran na strani, u korpi broj iz korpe", () => {
+  it("broj iz korpe važi za isti kroj, a poslednji broj bez kroja ne važi ni za jedan", () => {
     const inCart = [{ productId: "slim", size: "34", quantity: 1 }];
-    expect(pickUpsell(catalog, inCart, 1, { anchor, size: "32" })[0].size).toBe("32");
-    expect(pickUpsell(catalog, inCart, 1, { size: "32" })[0].size).toBe("34");
-    expect(pickUpsell(catalog, [], 1, { size: "32" })[0].size).toBe("32");
+    const more = [...catalog, model("slim-2")];
+    const picks = pickUpsell(more, inCart, 10, { size: "32" });
+    const size = (id: string) => picks.find((p) => p.product.id === id)?.size;
+    expect(size("slim-2")).toBe("34");
+    expect(size("cropped")).toBeNull();
+    expect(size("rs-crna")).toBeNull();
+    expect(pickUpsell(catalog, [], 10, { size: "32" }).every((p) => p.size === null)).toBe(true);
+  });
+  it("svaki model dobija svoj broj po merama, uz trag; ručni izbor vodi samo u svom kroju", () => {
+    const forProduct = adviser({ Cropped: "33", Slim: "32", "Regular Slim": "34" });
+    const picks = pickUpsell(catalog, [], 10, {
+      anchor,
+      forProduct,
+      manual: { Slim: "34" },
+    });
+    const pick = (id: string) => picks.find((p) => p.product.id === id)!;
+    expect(pick("cropped").size).toBe("33");
+    expect(pick("rs-crna").size).toBe("34");
+    expect(pick("slim").size).toBe("34");
+    expect(pick("slim").advice?.size).toBe("32");
+  });
+  it("broj iz korpe ne potiskuje preporuku, a model koji ne odgovara ide na kraj i bez broja", () => {
+    const forProduct = adviser({ Slim: "33", Cropped: null, "Regular Slim": "34" });
+    const inCart = [{ productId: "slim", size: "32", quantity: 1 }];
+    const more = [
+      ...catalog.filter((p) => p.category === "jeans"),
+      model("slim-2"),
+      model("boot", { fit: "Bootcut", stock: stock("34") }),
+    ];
+    const picks = pickUpsell(more, inCart, 10, { forProduct });
+    expect(picks.find((p) => p.product.id === "slim-2")?.size).toBe("33");
+    expect(picks[picks.length - 1]).toMatchObject({ product: { id: "cropped" }, size: null });
+    // Kupac je u tom kroju ipak sam uzeo broj: poštujemo ga.
+    const his = pickUpsell(more, inCart, 10, { forProduct, manual: { Cropped: "33" } });
+    expect(his.find((p) => p.product.id === "cropped")?.size).toBe("33");
+    expect(his[his.length - 1].product.id).toBe("boot");
   });
 });
 

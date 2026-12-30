@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { FIT_SLUGS, fitSlug, guideModels, guideStep, readGuide } from "@/lib/guide";
+import type { ProductAdvice } from "@/lib/fit/types";
+import { FIT_SLUGS, fitSlug, guideModels, guideStep, nextPair, readGuide } from "@/lib/guide";
 import { COMFORT_FIRST } from "@/lib/merchandising";
 import type { ProductWithStock } from "@/lib/products.functions";
 
@@ -46,6 +47,23 @@ describe("vođena kupovina", () => {
     expect(own.map((m) => m.slug).sort()).toEqual(["a", "b"]);
     expect(similar.map((m) => m.slug)).toEqual(["c"]);
     expect(guideModels(all, "Relaxed", 34).own.map((m) => m.slug)).toEqual(["b"]);
+  });
+  it("ručno izabran broj ne suzi modele drugog kroja", () => {
+    const { similar } = guideModels([...all, p("f", "Bootcut", { "32": 1 })], "Relaxed", 34);
+    expect(similar.map((m) => m.slug).sort()).toEqual(["c", "f"]);
+  });
+  it("sa preporukom prvo idu modeli koje ima u njegovom broju, pa ostali", () => {
+    const state: Record<string, ProductAdvice["state"]> = { a: "NO_FIT", b: "OUT_OF_STOCK" };
+    const models = [...all, p("g", "Relaxed", { "33": 1 })];
+    const adviceFor = (m: ProductWithStock) =>
+      ({ state: state[m.id] ?? "ESTIMATE" }) as ProductAdvice;
+    const { own } = guideModels(models, "Relaxed", undefined, adviceFor);
+    expect(own.map((m) => m.slug)).toEqual(["g", "b", "a"]);
+  });
+  it("drugi par: broj prvog se prenosi samo kad mere nisu poznate, i samo u istom kroju", () => {
+    const first = { kroj: "regular", model: "a", broj: 32 };
+    expect(nextPair(first, "32", true)).toEqual({ kroj: "regular", broj: undefined, jos: true });
+    expect(nextPair(first, "32", false)).toEqual({ kroj: "regular", broj: 32, jos: true });
   });
   it("adresa iz oglasa", () => {
     expect(readGuide({ kroj: "regular", broj: 34 })).toMatchObject({ kroj: "regular", broj: 34 });

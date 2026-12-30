@@ -4,9 +4,9 @@
   "q": "Šta ako sam između dve veličine?",
   "title": "Između dve veličine farmerki: manja ili veća",
   "description": "Između dve veličine farmerki uzmite veću kod Slim i Regular Slim kroja. Kod Regular i Bootcut može i manja, ako vam pojas ne steže kad sednete.",
-  "answer": "Kad ste između dve veličine farmerki, kod Slim i Regular Slim kroja uzmite veću. Kod Regular i Bootcut kroja, koji su komotniji, možete da uzmete i manju, ali samo ako vam pojas ne smeta dok sedite. Kad se dvoumite, veća je bezbednija.",
+  "answer": "Kad ste između dve veličine farmerki, izmerite pojas para koji vam već dobro stoji i neka on presudi. Bez te mere, kod Slim i Regular Slim kroja uzmite veću. Kod Regular i Bootcut kroja, koji su komotniji, može i manja, ali samo ako vam pojas ne smeta dok sedite.",
   "key": [
-    "Mali višak u struku sredi kaiš, a manjak ne sredi ništa",
+    "Izmeren pojas farmerki koje nosite presuđuje bolje od osećaja",
     "Za Levi's W35 uz uži kroj ide EXIT 36, uz komotniji 34 ili 36",
     "Ako steže samo butina, menja se kroj, ne broj"
   ],
@@ -19,7 +19,7 @@
     {
       "h": "Pravilo po kroju",
       "p": [
-        "Ovo je isto pravilo koje koristimo kad nas neko pita za Levi's brojeve kojih nema u EXIT nizu."
+        "Ovo je isto pravilo koje koristimo kad nas neko pita za Levi's brojeve kojih nema u EXIT nizu. Važi kao orijentir, dok ne izmerite par koji vam dobro stoji."
       ],
       "table": {
         "head": ["Nosite", "Slim, Regular Slim", "Regular, Bootcut"],
@@ -54,7 +54,7 @@
     {
       "h": "Kako da presečete bez pogađanja",
       "p": [
-        "Unesite visinu i težinu u [kalkulator](/moj-kroj) i pogledajte šta predlaže za „Uže“, a šta za „Komotnije“. Ako su to baš dva broja između kojih se dvoumite, odluka je kratka. Kod užeg kroja uzmite veći od njih, a kod komotnijeg odlučite po tome koliko sedite i koliko volite da pojas prianja.",
+        "Izmerite ravno na stolu farmerke koje vam dobro stoje i unesite ih u [kalkulator](/moj-kroj), pod „Uporedi sa farmerkama koje već imaš“. Kad visina i težina nisu dovoljne da razdvoje dva broja, kalkulator to otvoreno kaže i traži baš tu meru. Drugi broj, uži ili komotniji, nudi samo ako i on može da vam odgovara.",
         "{{ZAMENA}}",
         "Broj menjajte dok nogavice nisu skraćene, jer skraćen par više ne možemo da zamenimo."
       ]

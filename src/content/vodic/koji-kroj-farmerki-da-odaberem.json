@@ -45,7 +45,7 @@
       "h": "Zašto veći broj ne popravlja pogrešan kroj",
       "p": [
         "Veći broj širi i pojas i sedište, a ne samo butinu. Ako vam je struk dobar, zadržite broj i promenite kroj. Veći broj tražite tek kad steže i pojas.",
-        "EXIT brojevi prate Levi's oznaku W. Ako svoj broj ne znate, prođite kroz [Moj kroj](/moj-kroj) sa visinom i težinom."
+        "EXIT brojevi prate Levi's oznaku W. Ako svoj broj ne znate, prođite kroz [Moj kroj](/moj-kroj): za procenu su dovoljne visina i težina, a tačnije je kad izmerite farmerke koje već nosite."
       ]
     },
     {
@@ -68,7 +68,7 @@
     {
       "h": "Šta kroj ne može da reši",
       "p": [
-        "Dužina se rešava posebno. Isti kroj na dvojici muškaraca različite visine padne drugačije, pa višak na dnu nije dokaz da ste pogrešili model. Naše nogavice pune dužine krojene su duže, pa će ispod 185 cm visine verovatno praviti nabore. Tada birate između Cropped kroja i skraćivanja.",
+        "Dužina se rešava posebno. Isti kroj na dvojici muškaraca različite visine padne drugačije, pa višak na dnu nije dokaz da ste pogrešili model. Naše nogavice pune dužine krojene su duže, pa mnogima prave nabore na dnu. Ako su vam farmerke obično predugačke, birate između Cropped kroja, koji ide do članka, i skraćivanja.",
         "Ni boja ne menja prostor u nozi. Crne farmerke deluju uže od svetloplavih, a mogu da budu skrojene potpuno isto."
       ]
     }

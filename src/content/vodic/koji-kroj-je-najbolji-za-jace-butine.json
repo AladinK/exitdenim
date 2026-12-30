@@ -73,7 +73,7 @@
     },
     {
       "q": "Koje farmerke su dobre za one koji treniraju noge?",
-      "a": "Regular Slim ako želite uredno dno, Regular ako vam i listovi traže mesto. Broj uzmite prema struku. U kalkulatoru možete da označite da imate jače butine, pa predlog kroja to uzima u obzir."
+      "a": "Regular Slim ako želite uredno dno, Regular ako vam i listovi traže mesto. Broj kreće od struka. U kalkulatoru označite da imate jače butine, pa će prvo tražiti kroj sa više mesta, a ne automatski veći broj."
     }
   ],
   "related": [

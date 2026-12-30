@@ -1,5 +1,8 @@
 import { bestDiscount } from "@/lib/discounts";
 import type { BundleLine } from "@/lib/bundle-pricing";
+import type { StockedProduct } from "@/lib/fit/resolve";
+import type { ProductAdvice } from "@/lib/fit/types";
+import { knownSize, notMeasured, sizeFit, wontFit, type ManualSizes } from "@/lib/shopper-context";
 
 // Pomoćne funkcije korpe i kase: količine, stanje artikala prema katalogu,
 // provera telefona i okvirni datum isporuke. Bez zavisnosti od Reacta, da se lako testiraju.
@@ -57,6 +60,8 @@ export type LineInfo = {
   status: LineStatus;
   /** Veličine modela; inStock je null kada stanje nije poznato. */
   sizes: { size: string; inStock: boolean | null }[];
+  /** Kroj, za pamćenje broja koji kupac promeni u korpi (`sizeFit`). */
+  fit?: string | null;
 };
 
 /**
@@ -77,8 +82,9 @@ export function lineInfo(
     inStock: stockKnown ? (p.stock?.[size] ?? 0) > 0 : null,
   }));
   const own = sizes.find((s) => s.size === item.size);
-  if (!own) return { status: "soldOut", sizes };
-  return { status: own.inStock === false ? "soldOut" : "ok", sizes };
+  const fit = sizeFit(p);
+  if (!own) return { status: "soldOut", sizes, fit };
+  return { status: own.inStock === false ? "soldOut" : "ok", sizes, fit };
 }
 
 /** Telefon: samo cifre (i + na početku). Dozvoljeno 8 do 15 cifara. */
@@ -146,9 +152,11 @@ export function deliveryWindow(now: Date = new Date(), fromDays = 2, toDays = 5)
 
 export type UpsellPick = {
   product: CatalogProduct;
-  /** Veličina koju kupac već nosi, ako je ima na stanju u ovom modelu (jedan dodir za dodavanje). */
+  /** Broj baš za ovaj model, ako ga znamo i ima ga na stanju (jedan dodir za dodavanje). */
   size: string | null;
   sizes: { size: string; inStock: boolean | null }[];
+  /** Preporuka za ovaj model, kao trag uz stavku u korpi. */
+  advice: ProductAdvice | null;
 };
 
 const isJeans = (p: CatalogProduct) =>
@@ -163,8 +171,12 @@ export type UpsellContext = {
   anchor?: CatalogProduct | null;
   /** Slugovi modela koje je kupac otvarao, najskoriji prvi. */
   viewed?: string[];
-  /** Broj koji kupac nosi: izabran na ovoj strani, ranije, ili iz savetnika. */
+  /** Broj koji je poslednji uzeo, bilo gde: utiče samo na redosled, nikad se ne bira sam. */
   size?: string | null;
+  /** Brojevi koje je sam izabrao, po kroju. */
+  manual?: ManualSizes;
+  /** Preporuka za svaki model, iz istog završenog računanja kao na ostalim stranama. */
+  forProduct?: ((p: StockedProduct) => ProductAdvice | null) | null;
 };
 
 /**
@@ -172,13 +184,16 @@ export type UpsellContext = {
  * veličinu na stanju. Redosled, od najjačeg:
  * 1. farmerke (najbolja marža, vlasnik 30. 11. 2026); na stranici proizvoda umesto toga ista
  *    kategorija kao model koji kupac gleda (uz cargo ide cargo);
- * 2. model ima na stanju broj koji kupac nosi (dodaje se jednim dodirom);
+ * 2. za model znamo kupčev broj i ima ga (dodaje se jednim dodirom);
  * 3. isti kroj kao model koji gleda, odnosno kao u korpi (gleda Regular Slim: još jedan
  *    Regular Slim; gleda Cropped: Cropped);
  * 4. model koji je kupac već otvarao;
  * 5. najprodavaniji modeli (iz stvarnih porudžbina);
  * 6. druga boja od one koju već uzima (drugi par u drugoj boji);
- * inače redosled iz kataloga.
+ * inače redosled iz kataloga. Model koji mu po merama ne odgovara ide na kraj.
+ *
+ * Svaki model dobija SVOJ broj (`knownSize`); broj iz korpe se prenosi samo na isti kroj. Kad broj
+ * ne znamo, kupac ga bira.
  */
 export function pickUpsell(
   products: CatalogProduct[],
@@ -191,8 +206,14 @@ export function pickUpsell(
   const sizeWeight = new Map<string, number>();
   for (const i of items) sizeWeight.set(i.size, (sizeWeight.get(i.size) ?? 0) + (i.quantity ?? 1));
   const cartSize = [...sizeWeight.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  // Na stranici proizvoda vodi broj izabran na toj strani; u korpi broj koji je već u njoj.
-  const preferred = (anchor ? context.size || cartSize : cartSize || context.size) ?? null;
+  // Nagoveštaj za redosled: na strani modela broj sa te strane, u korpi broj koji je već u njoj.
+  const hint = (anchor ? context.size || cartSize : cartSize || context.size) ?? null;
+  // Broj iz korpe važi za isti kroj samo kad ne znamo ništa bolje.
+  const cartByFit = new Map<string, string>();
+  for (const i of items) {
+    const fit = sizeFit(products.find((p) => p.id === i.productId) ?? {});
+    if (fit && !cartByFit.has(fit)) cartByFit.set(fit, i.size);
+  }
   const mine = products.filter((p) => p.id && (inCart.has(p.id) || p.id === anchor?.id));
   const fits = new Set(
     (anchor?.fit ? [anchor] : mine).filter((p) => p.fit).map((p) => p.fit as string),
@@ -209,15 +230,26 @@ export function pickUpsell(
       inStock: stockKnown ? (p.stock?.[size] ?? 0) > 0 : null,
     }));
     if (!sizes.some((s) => s.inStock !== false)) return;
-    const sameSize = !!preferred && sizes.some((s) => s.size === preferred && s.inStock !== false);
+    const inStock = (size: string | null | undefined) =>
+      !!size && sizes.some((s) => s.size === size && s.inStock !== false);
+    const known = knownSize(p, context.manual ?? {}, context.forProduct);
+    const fit = sizeFit(p) ?? "";
+    // Bez ručnog izbora i bez preporuke za ovaj model: broj iz korpe za isti kroj, a redosled
+    // prati broj koji inače uzima.
+    const unknown = !context.manual?.[fit] && (!known.advice || notMeasured(known.advice));
+    const fromCart = unknown && inStock(cartByFit.get(fit)) ? cartByFit.get(fit)! : null;
+    const own = known.size ?? fromCart;
+    const sameSize = !!own || (unknown && inStock(hint));
     const sameFit = !!p.fit && fits.has(p.fit);
     const first = anchor ? p.category === anchor.category : isJeans(p);
     const otherColor = colors.size > 0 && !!p.color && !colors.has(String(p.color).toLowerCase());
     scored.push({
       product: p,
-      size: sameSize ? preferred : null,
+      size: own,
       sizes,
+      advice: known.advice,
       score:
+        (!own && wontFit(known.advice) ? -64 : 0) +
         (first ? 32 : 0) +
         (sameSize ? 16 : 0) +
         (sameFit ? 8 : 0) +
@@ -228,7 +260,9 @@ export function pickUpsell(
     });
   });
   scored.sort((a, b) => b.score - a.score || a.order - b.order);
-  return scored.slice(0, n).map(({ product, size, sizes }) => ({ product, size, sizes }));
+  return scored
+    .slice(0, n)
+    .map(({ product, size, sizes, advice }) => ({ product, size, sizes, advice }));
 }
 
 /** Stavke korpe u obliku koji traži obračun paketa. */

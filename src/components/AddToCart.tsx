@@ -17,7 +17,21 @@ import { BundlePartners } from "@/components/BundlePartners";
 import { useBundlePartners } from "@/hooks/useBundlePartners";
 import { bestDiscount } from "@/lib/discounts";
 import { bundleLines, din } from "@/lib/cart-helpers";
-import { readSize, rememberSize } from "@/lib/shopper-context";
+import { useFitAdvice } from "@/hooks/useFit";
+import { acceptable } from "@/lib/fit/resolve";
+import { traceOf, type ProductAdvice } from "@/lib/fit/types";
+import {
+  NO_PICK,
+  byMeasuresText,
+  firstPick,
+  followAdvice,
+  followAdviceFor,
+  offeredSize,
+  readShopperContext,
+  rememberSize,
+  sizeFit,
+  type SizePick,
+} from "@/lib/shopper-context";
 import { inBundleOffer } from "@/lib/promotion-validator";
 import { fewSizesLeft } from "@/lib/sale";
 import { track } from "@/lib/analytics";
@@ -35,16 +49,19 @@ const PAIRS: Record<BundleGoal, string> = { 1: "1 par", 2: "2 para", 3: "3 para"
  */
 export function AddToCart({ product }: { product: ProductWithStock }) {
   const { add, setOpen, items, promo, total: cartTotal } = useCart();
-  const [size, setSize] = useState<string | null>(null);
-  // Broj koji je stranica sama izabrala: po savetniku ili po ranijem izboru kupca.
-  const [auto, setAuto] = useState<"advisor" | "memory" | null>(null);
-  const manual = useRef(false);
+  // Izabran broj i ko ga je izabrao: kupac, ili strana po njegovim merama (shopper-context.ts).
+  const [pick, setPick] = useState<SizePick>(NO_PICK);
+  const { size } = pick;
+  const fit = useFitAdvice();
+  const advice = fit.forProduct(product);
   const [missingPartner, setMissingPartner] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
   const [needSize, setNeedSize] = useState(false);
   const [step, setStep] = useState<StepKey>("size");
   /** „Ne znam svoj broj“: savetnik je otvoren unutar prvog koraka. */
   const [advisor, setAdvisor] = useState(false);
+  /** Kupac je otvarao savetnik: broj uzima dugmetom, ne biramo ga umesto njega. */
+  const [asked, setAsked] = useState(false);
   // Koliko pari kupac namerava da uzme (1, EXIT DUO ili EXIT TRIO). U korpu ništa ne ide dok ne pritisne dugme.
   const [goal, setGoal] = useState<BundleGoal>(1);
   const inOffer = inBundleOffer(product);
@@ -96,39 +113,50 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
   }, [step]);
   const afterSize: StepKey = inOffer ? "pairs" : "order";
 
-  const sizeInStock = (s: string) => product.sizes.includes(s) && (product.stock?.[s] ?? 0) > 0;
-
-  // Kupac je broj već birao na drugom modelu: ovde je izabran odmah, ako ga ima na stanju.
+  // Kupac je u istom kroju već sam birao broj: ovde je izabran odmah, ako ga ima na stanju.
   useEffect(() => {
-    const remembered = readSize();
-    if (remembered && sizeInStock(remembered) && !manual.current) {
-      setSize((current) => current ?? remembered);
-      setAuto((current) => current ?? "memory");
-      setStep((current) => (current === "size" ? afterSize : current));
-    }
+    const first = firstPick(product, readShopperContext().manual);
+    if (!first.by) return;
+    setPick((current) => (current.by === "rucno" ? current : first));
+    if (first.size) setStep((current) => (current === "size" ? afterSize : current));
     // Samo pri otvaranju modela (komponenta se pravi iznova za svaki model).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Kupac je popunio savetnik: bira se broj koji savetnik preporučuje za ovaj kroj.
-  const onAdvice = (advised: string | null) => {
-    // Dok kupac podešava mere u otvorenom savetniku, ništa se ne bira i ne pomera umesto njega.
-    if (advisor || manual.current || !advised || !sizeInStock(advised)) return;
-    setSize(advised);
-    setAuto("advisor");
-    setNeedSize(false);
-    setStep((current) => (current === "size" ? afterSize : current));
-  };
+  // Preporuka bira broj samo iz završenog računanja za trenutne mere, i nikad preko ručnog izbora.
+  // Računa se pri crtanju, pa se stari broj uz nove mere ne vidi ni na trenutak.
+  const advised = !fit.ready || fit.pending ? undefined : acceptable(advice);
+  const next = followAdvice(pick, advised, asked);
+  if (next !== pick) {
+    setPick(next);
+    if (!next.size) setStep("size");
+    else {
+      setNeedSize(false);
+      if (!asked && step === "size") setStep(afterSize);
+    }
+  }
+  const offered = offeredSize(pick, advised);
+  // Mere se upravo menjaju, a izabran broj je po starim merama: poručivanje čeka.
+  const recounting = pick.by === "mere" && fit.pending;
 
-  const pickSize = (s: string) => {
-    manual.current = true;
-    setAuto(null);
-    setSize(s);
+  const picked = (s: string, by: "rucno" | "mere") => {
+    setPick({ size: s, by });
     setNeedSize(false);
-    rememberSize(s);
     ecommerce.selectSize(itemFromProduct(product), s);
     setAdvisor(false);
     goTo(afterSize);
+  };
+  const pickSize = (s: string) => {
+    rememberSize(s, sizeFit(product));
+    picked(s, "rucno");
+  };
+  /** „Uzmi broj 34“: broj prati preporuku, osim kad je samo privremen (fali jedna mera). */
+  const takeAdvised = (a: ProductAdvice) => {
+    if (!a.size) return;
+    if (!acceptable(a)) return pickSize(a.size);
+    followAdviceFor(sizeFit(product));
+    rememberSize(a.size);
+    picked(a.size, "mere");
   };
 
   const pickGoal = (g: BundleGoal) => {
@@ -139,11 +167,12 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     if (g === 1) goTo("order");
   };
 
-  // Paket: ostale parove predlaže sistem (kroj koji kupac gleda, njegov broj).
+  // Paket: ostale parove predlaže sistem (kroj koji kupac gleda), svaki sa svojim brojem.
   const { partners, complete, canSwap, swap, setPartnerSize } = useBundlePartners(
     product,
     inOffer ? goal : 1,
-    size,
+    pick,
+    fit,
   );
   const withPartners = goal > 1 && complete;
   // Koliko se stvarno doplaćuje za ceo paket, po istom obračunu kao korpa i server.
@@ -187,6 +216,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
         unitPrice: Number(product.retail),
         image: product.image_url,
         bundle: inOffer,
+        fit: advice ? traceOf(advice) : undefined,
       },
       1,
     );
@@ -202,6 +232,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
           unitPrice: Number(p.product.retail),
           image: p.product.image_url,
           bundle: true,
+          fit: p.advice ? traceOf(p.advice) : undefined,
         },
         1,
       );
@@ -245,7 +276,13 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
           done={at > 0 && !!size}
           value={size ? `Broj ${size}` : null}
           note={
-            auto === "advisor" ? "po vašim merama" : auto === "memory" ? "kao prošli put" : null
+            pick.by === "mere"
+              ? "po tvojim merama"
+              : offered
+                ? byMeasuresText(offered).toLowerCase()
+                : pick.by === "proslo"
+                  ? "kao prošli put"
+                  : null
           }
           onOpen={() => goTo("size")}
         >
@@ -278,19 +315,29 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
                 : `Na stanju su još samo brojevi ${left.join(" i ")}.`}
             </p>
           )}
+          {offered && !advisor && advice && (
+            <p className="exit-size-offer">
+              {byMeasuresText(offered)}.
+              <button type="button" onClick={() => takeAdvised(advice)}>
+                Uzmi {offered}
+              </button>
+            </p>
+          )}
           <InseamInfo inseam={product.inseam_cm} sizes={product.sizes} selected={size} />
           <button
             type="button"
             className="exit-buy-help"
             aria-expanded={advisor}
-            onClick={() => setAdvisor((v) => !v)}
+            onClick={() => {
+              setAsked(true);
+              setAdvisor((v) => !v);
+            }}
           >
             {advisor ? "Zatvori savetnik" : "Ne znam svoj broj"}
           </button>
-          {/* Savetnik radi i dok je sklopljen: kupcu koji je mere već uneo sam bira broj. */}
-          <div hidden={!advisor}>
-            <FitAdvisor product={product} picked={size} onPick={pickSize} onAdvice={onAdvice} />
-          </div>
+          {advisor && (
+            <FitAdvisor product={product} fit={fit} advice={advice} onTake={takeAdvised} />
+          )}
         </Step>
 
         {inOffer && (
@@ -330,8 +377,8 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
                   canSwap={canSwap}
                   missingId={missingPartner}
                   onSwap={swap}
-                  onSize={(id, value) => {
-                    setPartnerSize(id, value);
+                  onSize={(partner, value) => {
+                    setPartnerSize(partner, value);
                     setMissingPartner(null);
                   }}
                 />
@@ -390,7 +437,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
           <Button
             className="exit-buy-main"
             onClick={() => onAdd(true, withPartners)}
-            disabled={goal > 1 && (!complete || partnerNoSize)}
+            disabled={recounting || (goal > 1 && (!complete || partnerNoSize))}
           >
             Naruči odmah
           </Button>
@@ -398,7 +445,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
             variant="outline"
             className="exit-buy-second"
             onClick={() => onAdd(false, withPartners)}
-            disabled={goal > 1 && (!complete || partnerNoSize)}
+            disabled={recounting || (goal > 1 && (!complete || partnerNoSize))}
           >
             {added ? (
               <>
@@ -481,7 +528,7 @@ function Step({
           </h2>
         </div>
       )}
-      {/* Sklopljen korak ostaje u strani (savetnik u njemu i dalje sam bira broj). */}
+      {/* Sklopljen korak ostaje u strani, sa svime što je kupac u njemu izabrao. */}
       <div className="exit-buy-panel" hidden={!open}>
         {children}
       </div>

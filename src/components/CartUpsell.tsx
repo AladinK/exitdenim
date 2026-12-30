@@ -4,44 +4,76 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Plus } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { useFitAdvice } from "@/hooks/useFit";
 import { catalogQuery } from "@/lib/product-queries";
 import { addOneEffect, bundleLines, din, pickUpsell, type UpsellPick } from "@/lib/cart-helpers";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { ecommerce, track } from "@/lib/analytics";
-import { readShopperContext, type ShopperContext } from "@/lib/shopper-context";
+import { traceOf } from "@/lib/fit/types";
+import {
+  NO_CONTEXT,
+  readShopperContext,
+  rememberSize,
+  sizeFit,
+  type ShopperContext,
+} from "@/lib/shopper-context";
 import { CartThumb } from "@/components/CartLine";
 
 const PAIRS_WORD = ["", "jedan par", "2 para", "3 para"];
 
 /**
- * CartUpsell: preporuka u korpi. Farmerke prve (najbolja marža), sa veličinom koju kupac već
- * nosi, tako da se dodaju jednim dodirom. Iznad preporuka stoji sledeći korak paketa sa stvarnim
+ * CartUpsell: preporuka u korpi. Farmerke prve (najbolja marža). Svaki model ima svoj broj: po
+ * merama kupca baš za taj model, ili onaj koji je u istom kroju već uzeo; tada se dodaje jednim
+ * dodirom, inače kupac bira broj. Iznad preporuka stoji sledeći korak paketa sa stvarnim
  * iznosom doplate, po istom obračunu kao korpa i server: uz jedan par „Dodajte još jedan par za
  * samo 5.000 din“ (EXIT DUO), uz dva „Dodajte treći par za samo 4.000 din“ (EXIT TRIO). Kad je
  * točak sreće povoljniji od paketa, ponuda paketa se ne prikazuje. Dugmad su tiha: glavna radnja
  * korpe je „Završi kupovinu“. Koristi isti keš kataloga kao prodavnica.
  */
 export function CartUpsell({
-  variant,
   enabled = true,
-  onNavigate,
+  ...props
 }: {
   variant: "drawer" | "page";
   enabled?: boolean;
   onNavigate?: () => void;
 }) {
+  // Fioka postoji na svakoj strani: katalog i preporuku tražimo tek kad se prvi put otvori.
+  const [seen, setSeen] = useState(enabled);
+  useEffect(() => {
+    if (enabled) setSeen(true);
+  }, [enabled]);
+  return seen ? <Upsell enabled={enabled} {...props} /> : null;
+}
+
+function Upsell({
+  variant,
+  enabled,
+  onNavigate,
+}: {
+  variant: "drawer" | "page";
+  enabled: boolean;
+  onNavigate?: () => void;
+}) {
   const { items, promo, discount, discountSource, bundle } = useCart();
+  const { forProduct, pending, ready } = useFitAdvice();
   const { data } = useQuery({ ...catalogQuery(), enabled: enabled && items.length > 0 });
   const products = data?.products;
   // Šta je kupac gledao i koji broj nosi (samo sa ovog uređaja): preporuke prate to.
-  const [shopper, setShopper] = useState<ShopperContext>({ viewed: [], size: null });
+  const [shopper, setShopper] = useState<ShopperContext>(NO_CONTEXT);
   useEffect(() => {
     if (enabled) setShopper(readShopperContext());
   }, [enabled, items.length]);
-  const picks = useMemo(
-    () => (products ? pickUpsell(products, items, variant === "drawer" ? 6 : 4, shopper) : []),
-    [products, items, variant, shopper],
-  );
+  // Dok se broj računa, ostaje prethodni predlog: kartice i brojevi se ne smenjuju pred kupcem.
+  const last = useRef<UpsellPick[]>([]);
+  const picks = useMemo(() => {
+    if (!products || !ready) return [];
+    if (pending) return last.current;
+    return (last.current = pickUpsell(products, items, variant === "drawer" ? 6 : 4, {
+      ...shopper,
+      forProduct,
+    }));
+  }, [products, items, variant, shopper, forProduct, pending, ready]);
   const titleId = useId();
   const wheelPct = promo?.pct ?? 0;
   const lines = useMemo(() => bundleLines(items), [items]);
@@ -141,6 +173,7 @@ export function CartUpsell({
             pick={pick}
             index={i}
             variant={variant}
+            pending={pending}
             inBundle={
               effects[i]?.bundleAfter && effects[i].saving > 0 ? effects[i].totalIncrease : null
             }
@@ -156,23 +189,25 @@ function UpsellCard({
   pick,
   index,
   variant,
+  pending,
   inBundle,
   onNavigate,
 }: {
   pick: UpsellPick;
   index: number;
   variant: "drawer" | "page";
+  /** Broj po merama se upravo računa: tada se može dodati samo broj koji je kupac izabrao. */
+  pending: boolean;
   /** Stvarna doplata za ovaj model kad se doda u paket, ili null kad paket ne donosi uštedu. */
   inBundle: number | null;
   onNavigate?: () => void;
 }) {
   const { add } = useCart();
   const p = pick.product;
-  const available = pick.sizes.filter((s) => s.inStock !== false);
-  const [size, setSize] = useState<string>(
-    pick.size ?? (available.length === 1 ? available[0].size : ""),
-  );
-  const [choosing, setChoosing] = useState(!pick.size);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [other, setOther] = useState(false);
+  const size = chosen ?? pick.size ?? "";
+  const choosing = other || chosen !== null || !pick.size;
   const [added, setAdded] = useState(false);
   const price = Number(p.retail);
 
@@ -187,7 +222,9 @@ function UpsellCard({
       unitPrice: price,
       image: p.image_url ?? null,
       bundle: p.bundle_offer !== false,
+      fit: pick.advice ? traceOf(pick.advice) : undefined,
     });
+    if (chosen) rememberSize(chosen, sizeFit(p));
     ecommerce.addToCart({
       item_id: p.sku || p.id,
       item_name: p.name ?? "",
@@ -234,7 +271,7 @@ function UpsellCard({
         {choosing && !added && (
           <select
             value={size}
-            onChange={(e) => setSize(e.target.value)}
+            onChange={(e) => setChosen(e.target.value)}
             aria-label={`Veličina za ${p.name}`}
             className="exit-upsell-size"
           >
@@ -250,7 +287,7 @@ function UpsellCard({
         <button
           type="button"
           onClick={onAdd}
-          disabled={!size || added}
+          disabled={!size || added || (pending && !chosen)}
           className="exit-upsell-add"
           data-done={added || undefined}
           aria-label={
@@ -270,7 +307,7 @@ function UpsellCard({
           )}
         </button>
         {!choosing && !added && (
-          <button type="button" onClick={() => setChoosing(true)} className="exit-upsell-other">
+          <button type="button" onClick={() => setOther(true)} className="exit-upsell-other">
             Druga veličina
           </button>
         )}

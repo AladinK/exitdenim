@@ -364,7 +364,13 @@ function CheckoutPage() {
     try {
       const res = await submit({
         data: {
-          items: items.map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity })),
+          items: items.map((i) => ({
+            productId: i.productId,
+            size: i.size,
+            quantity: i.quantity,
+            // Šta je savetnik preporučio za ovaj par (bez mera tela), da vlasnik vidi tačnost.
+            fit: i.fit,
+          })),
           contact: { email, name: parsed.data.name, phone: parsed.data.phone },
           shipping: {
             address: parsed.data.address,

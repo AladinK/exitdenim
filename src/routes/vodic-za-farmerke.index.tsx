@@ -223,7 +223,7 @@ function Guide() {
 
         <section className="vodic-cta">
           <div className="vodic-wrap">
-            <h2>Znate visinu i težinu? To je dovoljno za broj.</h2>
+            <h2>Znate visinu i težinu? To je dovoljno za procenu broja.</h2>
             <div>
               <Link to="/moj-kroj" className="vodic-button">
                 Pronađite svoj broj <ArrowRight aria-hidden="true" />

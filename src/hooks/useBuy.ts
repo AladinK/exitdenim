@@ -1,12 +1,18 @@
 import { useCart } from "@/hooks/useCart";
 import { ecommerce, itemFromProduct } from "@/lib/analytics";
+import { traceOf, type ProductAdvice } from "@/lib/fit/types";
 import type { ProductWithStock } from "@/lib/products.functions";
 import { rememberSize } from "@/lib/shopper-context";
 
 /** Jedan par u korpu: isti podaci, pamćenje broja i merenje, ma odakle kupac dodao. */
 export function useBuy() {
   const { add } = useCart();
-  return (product: ProductWithStock, size: string, source: string) => {
+  return (
+    product: ProductWithStock,
+    size: string,
+    source: string,
+    advice?: ProductAdvice | null,
+  ) => {
     add(
       {
         productId: product.id!,
@@ -17,6 +23,7 @@ export function useBuy() {
         unitPrice: Number(product.retail),
         image: product.image_url,
         bundle: product.bundle_offer !== false,
+        fit: advice ? traceOf(advice) : undefined,
       },
       1,
     );

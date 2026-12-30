@@ -4,7 +4,7 @@
   "q": "Da li da biram broj po obimu struka u centimetrima?",
   "title": "Broj farmerki po obimu struka u cm: da ili ne",
   "description": "Broj farmerki ne birajte deljenjem obima struka sa 2,54. Metar oko stomaka obično daje prevelik broj. Sigurniji je broj sa farmerki koje nosite.",
-  "answer": "Broj farmerki ne birajte tako što obim struka u centimetrima podelite sa 2,54. Struk se obično meri u visini pupka, a farmerke stoje niže, pa račun najčešće ispadne prevelik. Pouzdaniji su broj sa para koji vam dobro stoji ili kalkulator po visini i težini.",
+  "answer": "Broj farmerki ne birajte tako što obim struka u centimetrima podelite sa 2,54. Struk se obično meri u visini pupka, a farmerke stoje niže, pa račun najčešće ispadne prevelik. Pouzdanije su mere para koji vam dobro stoji, izmerenog ravno na stolu.",
   "key": [
     "Primer: 94 cm oko stomaka daje „37“, a čovek možda godinama nosi 34",
     "Metar koristi kad merite farmerke na stolu, ne telo",
@@ -43,21 +43,21 @@
     {
       "h": "Kada metar ipak pomaže",
       "p": [
-        "Metar je odličan kad meri pantalone. Zakopčajte par koji volite, položite ga ravno, izmerite pojas od ivice do ivice i udvostručite. Taj broj možete da uporedite sa drugim parom ako prodavac objavljuje mere gotovog proizvoda. Isti postupak važi i za [dužinu nogavice](/vodic-za-farmerke/kako-da-izmerim-duzinu-nogavice).",
+        "Metar je odličan kad meri pantalone. Zakopčajte par koji volite, položite ga ravno i izmerite pojas od jednog do drugog kraja, bez rastezanja. Tu širinu ne množite sa dva i ne pretvarajte u obim struka: poredi se samo ravno sa ravnim. U našem savetniku za to služi „Uporedi sa farmerkama koje već imaš“. Isti postupak važi i za [dužinu nogavice](/vodic-za-farmerke/kako-da-izmerim-duzinu-nogavice).",
         "Pazite da poredite isto sa istim. Pojas nošenog para je već popustio, pa će izmeriti nešto više nego kad je bio nov."
       ]
     },
     {
       "h": "A polje za struk u našem kalkulatoru",
       "p": [
-        "Kalkulator na strani modela traži samo visinu i težinu. Pod „Preciznije“ postoji i dugme „Znam obim struka“, za one koji su već merili. Ako ga koristite, metar držite na mestu gde nosite farmerke, ne preko pupka. Kad se taj predlog razlikuje od broja koji inače nosite, verujte broju koji nosite ili nam pošaljite poruku na [WhatsApp ili Viber](/kontakt) pre porudžbine."
+        "Kalkulator prima i obim struka, za one koji su već merili. Metar tada držite na mestu gde nosite farmerke, ne preko pupka. Taj podatak se ne deli ni sa čim, nego se poredi sa svakim krojem posebno. Jači je od same visine i težine, koje daju samo procenu, a slabiji od izmerenih farmerki. Kad se predlog razlikuje od broja koji inače nosite, izmerite te farmerke ili nam pošaljite poruku na [WhatsApp ili Viber](/kontakt) pre porudžbine."
       ]
     }
   ],
   "faq": [
     {
       "q": "Imam 90 cm struka, koji broj farmerki nosim?",
-      "a": "Samo iz tog podatka se ne može reći pouzdano. Po oznaci bi to bilo oko 35, ali mnogi sa tim obimom nose 33 ili 34, jer pojas stoji ispod mesta merenja. Pogledajte etiketu ili unesite visinu i težinu u kalkulator."
+      "a": "Samo iz tog podatka se ne može reći pouzdano. Račun po oznaci daje oko 35, ali pojas farmerki stoji ispod mesta merenja, pa pravi broj često bude manji. Unesite obim u kalkulator, a još bolje izmerite farmerke koje vam dobro stoje."
     },
     {
       "q": "Kako se meri obim struka za pantalone?",
@@ -65,7 +65,7 @@
     },
     {
       "q": "Šta ako nemam nijedne farmerke sa brojem?",
-      "a": "Koristite visinu i težinu. Ako ste blizu granice između dva broja, napišite nam i kakve su vam butine i da li nosite košulju u pantalonama, jer i to utiče na izbor."
+      "a": "Broj na etiketi vam i ne treba: izmerite ravno na stolu par koji vam dobro stoji. Ako ni takav nemate, unesite visinu, težinu i građu i dobićete procenu. Kad ste blizu granice između dva broja, napišite nam i kakve su vam butine i da li nosite košulju u pantalonama, jer i to utiče na izbor."
     }
   ],
   "related": [

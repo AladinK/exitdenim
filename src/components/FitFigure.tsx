@@ -1,4 +1,4 @@
-import type { Thighs, Tummy } from "@/lib/fit-advisor";
+import type { Thighs, Tummy } from "@/lib/fit/types";
 
 // Crtež za savetnik: figura kupca u farmerkama ovog modela, ispred isprekidane figure modela
 // sa fotografija (195 cm). Visina, težina i građa menjaju figuru dok kupac pomera klizače, a

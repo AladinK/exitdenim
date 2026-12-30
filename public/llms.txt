@@ -6,7 +6,7 @@ EXIT Denim je srpski brend farmerki osnovan 1991. godine u Novom Pazaru. Adresa:
 
 Podaci firme: PIB 101792816, matični broj 07717741, poslovni e-mail office@bennelijeans.com. Zamena veličine je moguća u roku od 7 dana; troškove zamene snosi EXIT. Za dogovor kontaktirajte EXIT. Ova pogodnost ne ograničava zakonska prava potrošača.
 
-Dostava je besplatna na teritoriji Srbije, a plaćanje pouzećem. U ponudi su veličine 31, 32, 33, 34, 36, 38 i 40; dostupnost zavisi od modela. Brojevi prate Levi's veličine (ako kupac nosi Levi's, uzima isti broj), a na strani svakog modela je kalkulator koji preporučuje broj po visini i težini. Većina modela ima 98% pamuka i 2% elastina, oko 12 oz; tačan sastav i težinu proverite na proizvodu. Kontakt: +381 65 371 6716.
+Dostava je besplatna na teritoriji Srbije, a plaćanje pouzećem. U ponudi su veličine 31, 32, 33, 34, 36, 38 i 40; dostupnost zavisi od modela. Brojevi prate Levi's veličine (ako kupac nosi Levi's, kreće od istog broja; to je orijentir, a ne garancija). Kalkulator na strani farmerki računa broj za svaki kroj i model posebno: kreće od struka, pa proverava butine, sedište i dužinu. Najtačniji je kad kupac izmeri ravno na stolu farmerke koje mu dobro stoje; po visini i težini daje procenu, a kad nijedan broj ne odgovara, to i kaže. Za chino, cargo i bootcut brojevi još nisu izmereni, pa kupac za broj pita EXIT. Cropped ide do članka i nema granicu po visini. Većina modela ima 98% pamuka i 2% elastina, oko 12 oz; tačan sastav i težinu proverite na proizvodu. Kontakt: +381 65 371 6716.
 
 EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia kao deo ekološkog pristupa. To nije potvrda da svaki model prolazi istu obradu niti tvrdnja o sertifikatima ili izmerenim uštedama. Private-label minimalne količine, personalizacija, cene i rokovi potvrđuju se direktnim dogovorom; maloprodajni uslovi ne važe automatski za B2B proizvodnju.
 
@@ -35,7 +35,7 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 - [Slim farmerke](/slim-farmerke): Uža nogavica.
 - [Regular Slim farmerke](/regular-slim-farmerke): Više prostora u butini i suženje prema dnu.
 - [Regular fit farmerke ravnog kroja](/relaxed-farmerke): Ravna nogavica i mesta u butini.
-- [Cropped farmerke za niže muškarce](/cropped-farmerke): Skraćena nogavica.
+- [Cropped farmerke za niže muškarce](/cropped-farmerke): Nogavica do članka.
 - [Crne farmerke](/crne-farmerke): Svi crni modeli i održavanje boje.
 - [Tamnoplave farmerke](/tamnoplave-farmerke): Tamnoplavi modeli za posao i svaki dan.
 - [Farmerke za jače butine](/farmerke-za-jace-butine): Regular Slim, ravna nogavica i Bootcut; test čučnja.
@@ -44,10 +44,10 @@ EXIT u proizvodnji koristi lasersku tehnologiju španske kompanije Jeanologia ka
 
 ## Pomoć pri kupovini
 - [Uslovi kupovine](/uslovi-kupovine): Prodavac, cene i paketi EXIT DUO (2 para) i EXIT TRIO (3 para), plaćanje pouzećem, besplatna dostava, zamena veličine, odustanak u roku od 14 dana i reklamacije.
-- [Pronađite svoj broj](/moj-kroj): Broj i kroj farmerki po visini i težini, sa modelima u tom broju.
+- [Pronađite svoj broj](/moj-kroj): Broj i kroj farmerki po merama para koji kupac već nosi ili, kao procena, po visini i težini, sa modelima u tom broju.
 - [Vodič za farmerke](/vodic-za-farmerke): 96 pitanja o muškim farmerkama, svako sa svojom stranicom: krojevi, veličine, materijal, pranje, stil i kupovina.
 - [Ceo vodič kao tekst](/llms-full.txt): sva pitanja i odgovori u jednom Markdown fajlu.
-- [EXIT ili Levi's](/exit-ili-levis): Isti broj struka kao Levi's, najbliži EXIT kroj za Levi's modele, cene sa datumom i izvorom.
+- [EXIT ili Levi's](/exit-ili-levis): Broj struka prati Levi's, najbliži EXIT kroj za Levi's modele, cene sa datumom i izvorom.
 - [Prodajna mesta](/prodajna-mesta): Gradovi u Srbiji, Bosni i Hercegovini i Crnoj Gori u kojima EXIT farmerke prodaju butici i predstavnici.
 
 ## Muške farmerke po gradu

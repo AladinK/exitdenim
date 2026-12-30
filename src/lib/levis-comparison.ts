@@ -152,7 +152,7 @@ export function comparisonRows(products: Item[]): ComparisonRow[] {
     },
     {
       label: "Veličine",
-      exit: "Broj struka 31–40, isti broj kao na Levi's",
+      exit: "Broj struka 31–40, brojevi prate Levi's",
       levis: "Broj struka (W) i dužina nogavice (L)",
     },
     {
@@ -195,7 +195,7 @@ export function comparisonQuestions(products: Item[]): Question[] {
   return [
     {
       q: "Da li su EXIT veličine iste kao Levi's?",
-      a: "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas uzmite 32. Šijemo brojeve 31, 32, 33, 34, 36, 38 i 40. Dužinu nogavice ne birate posebno; ako vam je duga, krojač je može skratiti uz originalni porub.",
+      a: "Naši brojevi prate Levi's broj struka (W): ako nosite Levi's W32, kod nas krenite od 32. To je orijentir, a ne garancija, jer isti broj ne stoji jednako u svakom kroju. Šijemo brojeve 31, 32, 33, 34, 36, 38 i 40. Dužinu nogavice ne birate posebno; ako vam je duga, krojač je može skratiti uz originalni porub.",
     },
     {
       q: "Nosim Levi's W35, W37 ili W39. Koji EXIT broj da uzmem?",

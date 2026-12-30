@@ -91,7 +91,7 @@ function faqFor(c: CityPage) {
   const list = [
     where,
     { q: "Koliko koštaju EXIT muške farmerke?", a: c.country === "BA" ? BA_PRICE_TEXT : `${PRICE_LIST_TEXT} ${bundleSentence()}` },
-    { q: "Koje veličine postoje?", a: "31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, uzmite isti broj." },
+    { q: "Koje veličine postoje?", a: "31, 32, 33, 34, 36, 38 i 40. Brojevi prate Levi's veličine: ako nosite Levi's, krenite od istog broja." },
   ];
   if (c.slug === "novi-pazar")
     list.push({

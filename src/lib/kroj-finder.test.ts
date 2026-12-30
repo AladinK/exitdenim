@@ -1,55 +1,122 @@
 import { describe, expect, it } from "vitest";
-import { finderFits } from "./kroj-finder";
+import { resolveProduct } from "./fit/resolve";
+import type { SizeAdvice } from "./fit/types";
+import {
+  fitsForHim,
+  fitsInStock,
+  modelsForHim,
+  noneFits,
+  otherFeel,
+  type DoneAdvice,
+} from "./kroj-finder";
+import type { ProductWithStock } from "./products.functions";
 
-const ALL = ["Slim", "Regular Slim", "Relaxed", "Bootcut", "Cropped"];
+// Svi podaci su izmišljeni.
+const advice = (part: Partial<SizeAdvice>): SizeAdvice => ({
+  state: "ESTIMATE",
+  size: "34",
+  other: null,
+  between: null,
+  zones: null,
+  reasons: [],
+  noFit: null,
+  verified: false,
+  ...part,
+});
+const NO = advice({ state: "NO_FIT", size: null, noFit: "pojas-tesan" });
+const results = [
+  advice({}),
+  advice({ size: "36" }),
+  advice({ state: "NEEDS_MEASUREMENT", between: ["33", "34"] }),
+  NO,
+  advice({ size: null, noFit: "nema-mera" }),
+];
+const done = (part: Partial<DoneAdvice> = {}): DoneAdvice => ({
+  ok: true,
+  engine: "proba",
+  measurements: 1,
+  basis: "visina-tezina",
+  conflict: false,
+  results,
+  byProduct: { a: 0, drugi: 1, granica: 2, ne: 3, bezmera: 4, rasprodat: 0 },
+  fits: [
+    { fit: "Relaxed", result: 0 },
+    { fit: "Slim", result: 1 },
+  ],
+  ...part,
+});
+const p = (id: string, stock: Record<string, number>, extra = {}) =>
+  ({
+    id,
+    fit: "Relaxed",
+    category: "jeans",
+    active: true,
+    stock,
+    ...extra,
+  }) as unknown as ProductWithStock;
+const all = [
+  p("rasprodat", { "33": 2, "34": 0 }),
+  p("drugi", { "34": 1, "36": 1 }),
+  p("a", { "34": 1 }, { bestseller: 1 }),
+  p("granica", { "34": 1 }),
+  p("ne", { "34": 1 }),
+  p("bezmera", { "34": 1 }),
+  p("drugi-kroj", { "34": 1 }, { fit: "Slim" }),
+];
+const ids = (list: { product: ProductWithStock }[]) => list.map((m) => m.product.id);
 
-describe("krojevi u biraču", () => {
-  it("ne gura uske krojeve: prosečna građa dobija krojeve sa mestom u butini", () => {
-    const fits = finderFits({ height: 190, thighs: "prosecne", pref: "usko" }, ALL).map(
-      (f) => f.fit,
-    );
-    expect(fits[0]).toBe("Regular Slim");
-    expect(fits[1]).toBe("Relaxed");
+describe("krojevi za kupca", () => {
+  it("redosled je od motora, a krojeve koje nemamo ne nudi", () => {
+    expect(fitsForHim(done(), ["Slim", "Relaxed"]).map((f) => f.fit)).toEqual(["Relaxed", "Slim"]);
+    expect(fitsForHim(done(), ["Slim"]).map((f) => f.fit)).toEqual(["Slim"]);
+    expect(fitsForHim(null, ["Slim"])).toEqual([]);
   });
 
-  it("jače butine nikad ne dobijaju Slim", () => {
-    for (const pref of ["usko", "komotno"] as const) {
-      const fits = finderFits({ height: 192, thighs: "jace", pref }, ALL).map((f) => f.fit);
-      expect(fits).not.toContain("Slim");
-      expect(fits[0]).toBe("Regular Slim");
-    }
+  it("kad nijedan ne odgovara, nema kroja, ali ima pravi razlog", () => {
+    const none = done({ fits: [], results: [results[4], NO] });
+    expect(fitsForHim(none, ["Slim"])).toEqual([]);
+    expect(noneFits(none)).toMatchObject({ state: "NO_FIT", noFit: "pojas-tesan" });
+    expect(noneFits(done())).toBeNull();
+    expect(noneFits(null)).toBeNull();
   });
 
-  it("Slim je prvi samo kome su butine uže i voli uže", () => {
-    expect(finderFits({ height: 190, thighs: "uze", pref: "usko" }, ALL)[0].fit).toBe("Slim");
-    expect(finderFits({ height: 190, thighs: "uze", pref: "komotno" }, ALL)[0].fit).toBe(
-      "Regular Slim",
-    );
-  });
-
-  it("ispod 185 cm prvi je Cropped (pravilo vlasnika o dužini), od 185 nije", () => {
-    expect(finderFits({ height: 178, thighs: "prosecne", pref: "usko" }, ALL)[0].fit).toBe(
-      "Cropped",
-    );
+  it("na stanju su samo aktivne farmerke", () => {
     expect(
-      finderFits({ height: 185, thighs: "prosecne", pref: "usko" }, ALL).map((f) => f.fit),
-    ).not.toContain("Cropped");
+      fitsInStock([
+        p("1", { "34": 1 }),
+        p("2", { "34": 0 }, { fit: "Slim" }),
+        p("3", { "34": 1 }, { fit: "Bootcut", active: false }),
+        p("4", { "34": 1 }, { fit: "Cropped", category: "chino" }),
+      ]),
+    ).toEqual(["Relaxed"]);
   });
+});
 
-  it("nudi samo krojeve koje imamo, najviše tri, svaki sa opisom", () => {
-    const fits = finderFits({ height: 170, thighs: "prosecne", pref: "komotno" }, [
-      "Relaxed",
-      "Slim",
+describe("modeli za kupca", () => {
+  const models = modelsForHim(all, "Relaxed", (x) => resolveProduct(done(), x));
+
+  it("svaki model ima svoj broj, najprodavaniji je prvi", () => {
+    expect(models.ready.map((m) => [m.product.id, m.size])).toEqual([
+      ["a", "34"],
+      ["drugi", "36"],
     ]);
-    expect(fits.map((f) => f.fit)).toEqual(["Relaxed"]);
-    const three = finderFits({ height: 170, thighs: "prosecne", pref: "usko" }, ALL);
-    expect(three).toHaveLength(3);
-    for (const f of three) expect(f.why.length).toBeGreaterThan(5);
   });
 
-  it("opisi krojeva ne obećavaju dužinu svima i ne pominju centimetre nogavice", () => {
-    for (const f of finderFits({ height: 170, thighs: "prosecne", pref: "usko" }, ALL)) {
-      expect(f.why).not.toMatch(/svima|svakom|uvek/i);
-    }
+  it("rasprodat broj i broj na granici nisu „za tebe“", () => {
+    expect(ids(models.out)).toEqual(["rasprodat"]);
+    expect(models.out[0].advice.size).toBe("34");
+    expect(ids(models.unsure)).toEqual(["granica"]);
   });
+
+  it("model koji ne odgovara i model bez mera se ne prikazuju", () => {
+    const shown = [...ids(models.ready), ...ids(models.unsure), ...ids(models.out)];
+    expect(shown).not.toContain("ne");
+    expect(shown).not.toContain("bezmera");
+    expect(shown).not.toContain("drugi-kroj");
+  });
+});
+
+it("„uže / komotnije“ menja samo želju", () => {
+  expect(otherFeel({ size: "33", feel: "uze" })).toBe("uze");
+  expect(otherFeel({ size: "36", feel: "komotnije" })).toBe("komotno");
 });

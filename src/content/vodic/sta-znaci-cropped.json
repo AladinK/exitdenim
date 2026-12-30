@@ -8,7 +8,7 @@
   "key": [
     "Isti Cropped par izgleda drugačije na 172 i na 190 cm visine",
     "Kraća dužina je deo kroja, a ne naknadna prepravka",
-    "EXIT savetnik ga prvi predlaže ispod 185 cm visine"
+    "EXIT Cropped ide do članka i nema granicu po visini"
   ],
   "visual": {
     "kind": "facts",
@@ -18,12 +18,12 @@
         "small": "jedino što reč Cropped opisuje"
       },
       {
-        "big": "< 185 cm",
-        "small": "visina za koju ga EXIT savetnik predlaže prvi"
+        "big": "Bilo koja visina",
+        "small": "važno je kako vam farmerke inače stoje"
       },
       {
         "big": "Članak",
-        "small": "iznad njega staje kod viših muškaraca"
+        "small": "dotle ide EXIT Cropped nogavica"
       }
     ]
   },
@@ -37,14 +37,14 @@
     {
       "h": "Kako će vama stajati",
       "p": [
-        "Gde porub završi zavisi od dužine nogu, a ona se razlikuje i kod dvojice iste visine. Tabela je zato okvirna."
+        "Gde porub završi zavisi od dužine nogu, a ona se razlikuje i kod dvojice iste visine. Zato krenite od toga kako vam obične farmerke stoje po dužini, a ne od visine. Tabela je okvirna."
       ],
       "table": {
-        "head": ["Vaša visina", "Šta da očekujete od Cropped nogavice"],
+        "head": ["Obične farmerke su vam", "Šta da očekujete od Cropped nogavice"],
         "rows": [
-          ["ispod 185 cm", "blizu obične dužine, malo ili nimalo nabora"],
-          ["185–189 cm", "kraće, dno oko članka ili iznad njega"],
-          ["od 190 cm", "kod članka, vidno kraće od obične"]
+          ["uglavnom predugačke", "blizu obične dužine, malo ili nimalo nabora"],
+          ["uglavnom taman", "dno oko članka, patika se vidi cela"],
+          ["uglavnom kratke", "vidno kraće od obične, birajte ga samo ako volite taj izgled"]
         ]
       }
     },
@@ -78,7 +78,7 @@
   "faq": [
     {
       "q": "Da li se kod Cropped farmerki uzima manji broj?",
-      "a": "Ne. Broj prati struk, a Cropped menja samo dužinu nogavice. Ko nosi 34 u običnim farmerkama, uzima 34 i ovde. Manji broj bi vas stezao u pojasu, a nogavicu ne bi primetno skratio."
+      "a": "Ne. Kraća nogavica ne menja broj, a manji broj bi vas stezao u pojasu i ne bi primetno skratio nogavicu. Cropped ipak proverite posebno, i u struku i u butini, jer isti broj ne stoji jednako u svakom kroju."
     },
     {
       "q": "Koja je razlika između Cropped farmerki i bermuda?",
@@ -98,7 +98,7 @@
     },
     {
       "to": "/moj-kroj",
-      "label": "Proverite koji kroj ide uz vašu visinu"
+      "label": "Proverite koji kroj vam odgovara"
     }
   ],
   "models": "/cropped-farmerke",
