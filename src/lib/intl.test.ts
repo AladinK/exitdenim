@@ -36,7 +36,7 @@ describe("engleska i nemačka prodavnica", () => {
 
   it("cene u tekstu odgovaraju kursu, a tekst nema srpskih slova", () => {
     const all = JSON.stringify([INTL_TEXT, LOOKS, FIT_TEXT]).replaceAll("Kovačevića", "");
-    for (const rsd of [5990, 6990, 7500]) expect(all).toContain(`€${euroHint(rsd)}`);
+    for (const rsd of [6950, 7990, 8750]) expect(all).toContain(`€${euroHint(rsd)}`);
     expect(all).not.toMatch(/[čćžšđ]/i);
   });
 });

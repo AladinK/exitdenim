@@ -60,12 +60,12 @@ function introFor(c: CityPage) {
 
 /** Cene u BiH: preračun u KM; paketi i dostava važe samo za porudžbine u Srbiji, pa se ne pominju. */
 const BA_PRICES = [
-  { label: "Farmerke i chino", rsd: 5990 },
-  { label: "Pojedini modeli sa cijepanjem", rsd: 6990 },
-  { label: "Cargo džeparke", rsd: 7500 },
+  { label: "Slim farmerke i chino", rsd: 6950 },
+  { label: "Ostali krojevi i cargo džeparke", rsd: 7990 },
+  { label: "Pojedini modeli sa cijepanjem", rsd: 8750 },
 ];
 const BA_NOTE = "Iznos je preračunat iz dinara. Tačnu cijenu vam kaže radnja.";
-const BA_PRICE_TEXT = `Većina farmerki i chino pantalona je oko ${km(5990)}, pojedini modeli sa cijepanjem oko ${km(6990)}, a cargo džeparke oko ${km(7500)}. ${BA_NOTE}`;
+const BA_PRICE_TEXT = `Slim farmerke i chino pantalone su oko ${km(6950)}, farmerke ostalih krojeva i cargo džeparke oko ${km(7990)}, a pojedini modeli sa cijepanjem oko ${km(8750)}. ${BA_NOTE}`;
 
 function faqFor(c: CityPage) {
   const rs = c.country === "RS";

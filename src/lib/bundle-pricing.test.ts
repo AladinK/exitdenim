@@ -128,7 +128,7 @@ describe("bundleOptions", () => {
       step: 4000,
       perPair: 4997,
     });
-    expect(BUNDLE_BASE_TOTALS).toEqual({ duo: 10990, trio: 14990 });
+    expect(BUNDLE_BASE_TOTALS).toEqual({ duo: 12910, trio: 17870 });
   });
   it("ista ušteda i za skuplji model", () => {
     const [, duo, trio] = bundleOptions(7500);
@@ -139,6 +139,6 @@ describe("bundleOptions", () => {
 
 it("tekstovi nose iznose iz pravila", () => {
   expect(bundleSentence()).toContain("990 din manje");
-  expect(bundleSentence()).toContain("10.990 din, odnosno 14.990 din");
+  expect(bundleSentence()).toContain("12.910 din, odnosno 17.870 din");
   expect(bundleShort()).toBe("2 para po izboru 990 din manje, 3 para 2.980 din manje");
 });

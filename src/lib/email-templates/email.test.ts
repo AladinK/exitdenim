@@ -133,7 +133,7 @@ describe("izgled e-mailova", () => {
     expect(html).toContain(
       "https://wa.me/381653716716?text=Zdravo%2C%20pi%C5%A1em%20u%20vezi%20porud%C5%BEbine%20EXR-261127-0042.",
     );
-    expect(html).toContain("EXIT DUO: 2 para po izboru za 10.990 din, EXIT TRIO: 3 para za 14.990 din");
+    expect(html).toContain("EXIT DUO: 2 para po izboru za 12.910 din, EXIT TRIO: 3 para za 17.870 din");
     expect(html).toContain("Besplatna zamena veličine u roku od 7 dana");
     expect(html).toContain("EX-301 Cargo Black");
     expect(html).toContain("TRI-B DOO");

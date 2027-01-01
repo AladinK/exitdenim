@@ -1,20 +1,23 @@
 // BundlePricingEngine: paketi EXIT DUO i EXIT TRIO (vlasnik, 15. 12. 2026).
 //
-// Ponuda vlasnika, za parove od 5.990 din:
-//   1 par            5.990 din
-//   EXIT DUO, 2 para 10.990 din (990 din manje nego dva para zasebno)
-//   EXIT TRIO, 3 para 14.990 din (2.980 din manje nego tri para zasebno)
+// Ponuda vlasnika (zadata 15. 12. 2026. za parove od 5.990 din: 10.990 i 14.990 din):
+//   EXIT DUO, 2 para   990 din manje nego dva para zasebno
+//   EXIT TRIO, 3 para  2.980 din manje nego tri para zasebno
+// Od 31. 12. 2026. najjeftiniji par košta 6.950 din, pa dva takva para koštaju 12.910, a tri 17.870 din.
 // Modeli, boje, krojevi i brojevi u paketu mogu biti različiti.
 //
 // Pravilo: paket je uvek isti iznos uštede u odnosu na cene pojedinačnih parova (DUO 990 din,
-// TRIO 2.980 din). Za parove od 5.990 din to daje tačno 10.990 i 14.990 din, a ostaje tačno
-// i kad parovi u paketu nemaju istu cenu (npr. 6.990 + 5.990 = 12.980, u paketu 11.990 din).
+// TRIO 2.980 din), pa je tačno i kad parovi u paketu nemaju istu cenu
+// (npr. 7.990 + 6.950 = 14.940, u paketu 13.950 din).
 // Više od tri para: što više TRIO paketa, pa DUO za preostala dva para; to je uvek najveća
 // ušteda. Isto pravilo koriste stranica proizvoda, korpa, kasa i server (naplata), pa se
 // iznosi uvek slažu. Zamenilo je „10% za 2+ komada“ (27. 11. 2026).
 
-/** Cena jednog para na koju se odnose cene paketa koje je vlasnik zadao. */
-export const BUNDLE_BASE_PRICE = 5990;
+/**
+ * Cena para za koju tekstovi i početna navode cene paketa: najniža cena u katalogu. Menja se
+ * zajedno sa PRICE_LIST_TEXT (brand.ts) kad se promene cene; naplata uvek ide iz cena modela.
+ */
+export const BUNDLE_BASE_PRICE = 6950;
 
 export const BUNDLE_OFFERS = {
   duo: { key: "duo", name: "EXIT DUO", pairs: 2, saving: 990 },
@@ -126,7 +129,7 @@ export function bundleOptions(price: number): BundleOption[] {
 
 const fmt = (n: number) => `${Math.round(n).toLocaleString("sr-RS")} din`;
 
-/** Cene paketa za parove od 5.990 din, za tekstove: { duo: 10.990, trio: 14.990 }. */
+/** Cene paketa za parove od BUNDLE_BASE_PRICE, za tekstove: { duo: 12.910, trio: 17.870 }. */
 export const BUNDLE_BASE_TOTALS = {
   duo: BUNDLE_BASE_PRICE * BUNDLE_OFFERS.duo.pairs - BUNDLE_OFFERS.duo.saving,
   trio: BUNDLE_BASE_PRICE * BUNDLE_OFFERS.trio.pairs - BUNDLE_OFFERS.trio.saving,
@@ -135,7 +138,7 @@ export const BUNDLE_BASE_TOTALS = {
 /**
  * Rečenica o paketima za tekstove (pitanja, uslovi, e-mail), sa iznosima iz pravila:
  * „Dva para po izboru koštaju 990 din manje nego zasebno (EXIT DUO), a tri para 2.980 din
- * manje (EXIT TRIO): parovi od 5.990 din tako koštaju 10.990, odnosno 14.990 din.“
+ * manje (EXIT TRIO): parovi od 6.950 din tako koštaju 12.910 din, odnosno 17.870 din.“
  */
 export function bundleSentence(): string {
   const { duo, trio } = BUNDLE_OFFERS;

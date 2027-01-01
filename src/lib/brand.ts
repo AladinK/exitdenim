@@ -29,12 +29,12 @@ export const SIZE_EXCHANGE_TEXT = `Zamena veličine je moguća u roku od ${SIZE_
 
 /**
  * Cene u odgovorima na česta pitanja (kategorije, vodič, /faq; isto piše u public/llms.txt).
- * Jedna rečenica svuda, da pretraživači i AI ne citiraju različite cene: 5.990 je najniža
- * dozvoljena cena (MIN_PRICE), 6.990 imaju modeli sa cepanjem ili pohabanom obradom
- * (E-3014, E-3016, E-3017, E-3018, E-5012 na dan 16. 12. 2026), cargo džeparke 7.500.
+ * Jedna rečenica svuda, da pretraživači i AI ne citiraju različite cene. Cene od 31. 12. 2026:
+ * 6.950 slim i chino, 7.990 ostali krojevi i cargo džeparke, 8.750 modeli sa cepanjem ili
+ * pohabanom obradom (E-3014, E-3016, E-3017, E-3018, E-5012).
  */
 export const PRICE_LIST_TEXT =
-  "Većina farmerki i chino pantalona košta 5.990 din, pojedini modeli sa cepanjem ili pohabanom obradom 6.990 din, a cargo džeparke 7.500 din. Tačna cena piše uz svaki model.";
+  "Slim farmerke i chino pantalone koštaju 6.950 din, farmerke ostalih krojeva i cargo džeparke 7.990 din, a pojedini modeli sa cepanjem ili pohabanom obradom 8.750 din. Tačna cena piše uz svaki model.";
 
 /**
  * Zakonski odustanak kako ga navode Uslovi kupovine (tačka 7, /uslovi-kupovine#odustanak):

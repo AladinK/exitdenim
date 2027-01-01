@@ -32,14 +32,14 @@
     {
       "h": "Šta je povoljnije u vašem slučaju",
       "p": [
-        "Ovo važi kad svaki par košta 5.990 din. Sa skupljim modelima procenat vredi nešto više."
+        "Ovo važi kad svi parovi imaju istu cenu, od 6.950 do 8.750 din po paru."
       ],
       "table": {
         "head": ["Točak", "1 par", "2 para", "3 para"],
         "rows": [
           ["5%", "točak", "paket", "paket"],
           ["10%", "točak", "točak", "paket"],
-          ["15%", "točak", "točak", "paket"]
+          ["15%", "točak", "točak", "točak"]
         ]
       }
     },

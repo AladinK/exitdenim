@@ -33,7 +33,7 @@ export const Route = createFileRoute("/katalog")({
       {
         name: "description",
         content:
-          "Muški jeans, chino i cargo pantalone iz domaće proizvodnje, svi modeli na jednom mestu. Cene od 5.990 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
+          "Muški jeans, chino i cargo pantalone iz domaće proizvodnje, svi modeli na jednom mestu. Cene od 6.950 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
       },
       {
         property: "og:title",
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/katalog")({
       {
         property: "og:description",
         content:
-          "Muški jeans, chino i cargo pantalone iz domaće proizvodnje, svi modeli na jednom mestu. Cene od 5.990 din, besplatna dostava po Srbiji.",
+          "Muški jeans, chino i cargo pantalone iz domaće proizvodnje, svi modeli na jednom mestu. Cene od 6.950 din, besplatna dostava po Srbiji.",
       },
       { property: "og:url", content: "https://www.exit.fashion/katalog" },
     ],

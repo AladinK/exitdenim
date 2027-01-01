@@ -78,7 +78,7 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
   Slim: {
     title: "Muške slim fit farmerke — kroj i veličine | EXIT Denim",
     h1: "Slim fit farmerke",
-    description: "Muške slim fit farmerke uz liniju noge, 98% pamuk i 2% elastin. Od 5.990 din, plaćanje pouzećem. Imaš jače butine? Uporedi ih sa regular slim krojem.",
+    description: "Muške slim fit farmerke uz liniju noge, 98% pamuk i 2% elastin. Od 6.950 din, plaćanje pouzećem. Imaš jače butine? Uporedi ih sa regular slim krojem.",
     sections: [
       { h: "Kome odgovara ovaj kroj", p: fitGuidance("Slim") ?? "" },
       { h: "Slim nije skinny", p: "Slim prati liniju noge, ali ne sme da steže kao helanke. Kad sedneš, tkanina treba da popusti, a ne da te seče u preponi ili ispod kolena. Ako vidiš vodoravne nabore preko butine, uzmi Regular Slim." },
@@ -90,13 +90,13 @@ const FIT_TEXTS: Partial<Record<string, Partial<LandingPage>>> = {
   Relaxed: {
     title: "Muške regular fit farmerke ravnog kroja | EXIT Denim",
     h1: "Regular fit farmerke ravnog kroja",
-    description: "Muške regular fit farmerke ravnog kroja: mesta u butini i nogavica koja se ne sužava. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Muške regular fit farmerke ravnog kroja: mesta u butini i nogavica koja se ne sužava. Od 7.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     intro: "Opušteniji i širi od Regular Slim kroja: ravna nogavica do dna i više mesta u butini.",
   },
   Cropped: {
     title: "Farmerke za niže muškarce, cropped kroj | EXIT Denim",
     h1: "Cropped farmerke za niže muškarce",
-    description: "Muške farmerke za niže muškarce: cropped kroj ima kraću nogavicu, pa se manje gužva na patici. Od 5.990 din, plaćanje pouzećem, dostava po Srbiji besplatna.",
+    description: "Muške farmerke za niže muškarce: cropped kroj ima kraću nogavicu, pa se manje gužva na patici. Od 7.990 din, plaćanje pouzećem, dostava po Srbiji besplatna.",
     intro: "Kad su ti sve farmerke predugačke, kreni od kroja koji je kraći u startu. Cropped ima skraćenu nogavicu, a naš savetnik ga prvi predlaže ispod 185 cm.",
     faq: [
       { q: "Koji kroj je najbolji za niže muškarce?", a: "Onaj koji se ne gužva na patici. Zato prvo pogledaj Cropped. Koliko će ti se videti članak zavisi od visine i dužine nogu, pa pogledaj fotografije i dužinu nogavice gde je upisana. Ako imaš jače butine, uporedi i Regular Slim." },
@@ -109,7 +109,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/jeans", label: "Muške farmerke",
     title: "Muške farmerke online — slim, regular i široke | EXIT Denim",
-    description: "Muške farmerke od teksasa sa 98% pamuka, u regular, regular slim, bootcut, cropped i slim kroju. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Muške farmerke od teksasa sa 98% pamuka, u regular, regular slim, bootcut, cropped i slim kroju. Od 6.950 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Muške farmerke",
     intro: "Muške farmerke (ili farmerice, kako ih zove pola Srbije) iz naše radionice u Novom Pazaru. Naruči online, a platiš kuriru kad stignu.",
     match: catIs("jeans"),
@@ -123,7 +123,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/chino", label: "Chino pantalone",
     title: "Muške chino pantalone za posao i svaki dan | EXIT Denim",
-    description: "Muške chino pantalone urednog izgleda, za posao, izlazak i vikend. Domaća proizvodnja, 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Muške chino pantalone urednog izgleda, za posao, izlazak i vikend. Domaća proizvodnja, 6.950 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Muške chino pantalone",
     intro: "Chino je mirnija alternativa farmerkama: uredan izgled za posao, a udobnost za ceo dan.",
     match: catIs("chino"),
@@ -138,7 +138,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/cargo", label: "Cargo pantalone",
     title: "Muške cargo pantalone (džeparke) | EXIT Denim",
-    description: "Muške cargo pantalone (kargo, džeparke) od 100% pamuka, sa bočnim džepovima i gumicom na dnu. 7.500 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
+    description: "Muške cargo pantalone (kargo, džeparke) od 100% pamuka, sa bočnim džepovima i gumicom na dnu. 7.990 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
     h1: "Muške cargo pantalone",
     intro: "Džeparke od 100% pamuka: bočni džepovi sa preklopom, gumica na dnu nogavice i tri mirne boje.",
     match: (p) => catIs("cargo")(p) || fitIs("Cargo")(p),
@@ -153,7 +153,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/wide-flare", label: "Široke farmerke",
     title: "Široke muške farmerke — regular i bootcut | EXIT Denim",
-    description: "Široke muške farmerke u regular i bootcut kroju, od teksasa sa 98% pamuka. Od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
+    description: "Široke muške farmerke u regular i bootcut kroju, od teksasa sa 98% pamuka. Od 7.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.",
     h1: "Široke muške farmerke",
     intro: "Regular i Bootcut: dva načina da nogavica bude šira.",
     match: fitIs("Relaxed", "Bootcut", "Flare"),
@@ -166,7 +166,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/crne-farmerke", label: "Crne farmerke",
     title: "Crne muške farmerke — regular slim, ravne i slim | EXIT Denim",
-    description: "Crne muške farmerke od teksasa sa 98% pamuka: regular slim, ravna nogavica, slim i cropped. Od 5.990 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
+    description: "Crne muške farmerke od teksasa sa 98% pamuka: regular slim, ravna nogavica, slim i cropped. Od 6.950 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
     h1: "Crne muške farmerke",
     intro: "Jedan par koji ide uz sve: majicu i patike preko dana, košulju i čizme uveče.",
     match: colorIs("crna"), fitOrder: COMFORT_FIRST,
@@ -184,7 +184,7 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     path: "/tamnoplave-farmerke", label: "Tamnoplave farmerke",
-    title: "Tamnoplave muške farmerke, od 5.990 din | EXIT Denim",
+    title: "Tamnoplave muške farmerke, od 6.950 din | EXIT Denim",
     description: "Tamnoplave muške farmerke za posao i svaki dan: regular slim, ravna nogavica, bootcut i slim. 98% pamuk, plaćanje pouzećem, besplatna dostava po Srbiji.",
     h1: "Tamnoplave muške farmerke",
     intro: "Boja zbog koje farmerke mogu i na posao. Uredna, tamna i laka za kombinovanje.",
@@ -203,7 +203,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/farmerke-za-jace-butine", label: "Za jače butine",
     title: "Farmerke za muškarce sa jačim butinama | EXIT Denim",
-    description: "Muške farmerke koje imaju mesta u butini: regular slim, ravna nogavica i bootcut, sa 2% elastina. Od 5.990 din, plaćanje pouzećem, zamena veličine 7 dana.",
+    description: "Muške farmerke koje imaju mesta u butini: regular slim, ravna nogavica i bootcut, sa 2% elastina. Od 7.990 din, plaćanje pouzećem, zamena veličine 7 dana.",
     h1: "Farmerke za jače butine",
     intro: "Ako te farmerke stežu u butini, a zjape u struku, problem je kroj, ne ti. Ovde su samo krojevi koji ostavljaju mesta.",
     match: (p) => isJeans(p) && fitIs("Regular Slim", "Relaxed", "Bootcut")(p), fitOrder: COMFORT_FIRST,
@@ -240,7 +240,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/farmerke-bez-cepanja", label: "Bez cepanja",
     title: "Muške farmerke bez cepanja, čiste i jednostavne | EXIT Denim",
-    description: "Muške farmerke bez cepanja, rupa i zakrpa: crne, sive i plave, u komotnijim i užim krojevima. Od 5.990 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
+    description: "Muške farmerke bez cepanja, rupa i zakrpa: crne, sive i plave, u komotnijim i užim krojevima. Od 6.950 din, plaćanje pouzećem, besplatna dostava po Srbiji.",
     h1: "Muške farmerke bez cepanja",
     intro: "Bez rupa, zakrpa i cirkusa po nogavicama. Samo dobar teksas i kroj.",
     match: isClean, fitOrder: COMFORT_FIRST,
@@ -256,14 +256,14 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
   },
   ...([
-    ["slim", "Slim", "Slim farmerke su uske celom dužinom nogavice i prate liniju noge. Najbolje stoje uz patike ili čizme i daju čist, moderan izgled."],
-    ["regular-slim", "Regular Slim", "Regular Slim ima malo više mesta u butini od slim kroja, a nogavica se sužava ka dnu. Udoban kroj za svaki dan."],
-    ["relaxed", "Relaxed", "Regular farmerke imaju ravnu nogavicu od butine do dna i dovoljno mesta u butini. Udobne za ceo dan, na poslu i za volanom."],
-    ["cropped", "Cropped", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
-  ] as const).map(([slug, fit, text]): LandingPage => ({
+    ["slim", "Slim", "6.950", "Slim farmerke su uske celom dužinom nogavice i prate liniju noge. Najbolje stoje uz patike ili čizme i daju čist, moderan izgled."],
+    ["regular-slim", "Regular Slim", "7.990", "Regular Slim ima malo više mesta u butini od slim kroja, a nogavica se sužava ka dnu. Udoban kroj za svaki dan."],
+    ["relaxed", "Relaxed", "7.990", "Regular farmerke imaju ravnu nogavicu od butine do dna i dovoljno mesta u butini. Udobne za ceo dan, na poslu i za volanom."],
+    ["cropped", "Cropped", "7.990", "Cropped farmerke imaju skraćenu nogavicu, iznad članka. Pokazuju patike i čarape i deluju lagano."],
+  ] as const).map(([slug, fit, from, text]): LandingPage => ({
     path: `/${slug}-farmerke`, label: `${fitName(fit)} farmerke`,
     title: `Muške ${fit} farmerke — kroj i veličine | EXIT Denim`,
-    description: `${text.split(". ")[0]}. Teksas sa 98% pamuka, od 5.990 din, plaćanje pouzećem i besplatna dostava po Srbiji.`.slice(0, 160),
+    description: `${text.split(". ")[0]}. Teksas sa 98% pamuka, od ${from} din, plaćanje pouzećem i besplatna dostava po Srbiji.`.slice(0, 160),
     h1: `${fit} farmerke`,
     intro: text,
     // Samo farmerke: i chino ima Slim kroj, ali ne spada na stranu farmerki.

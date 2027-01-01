@@ -25,10 +25,12 @@ describe("stranice kroja bez modela", () => {
 });
 
 describe("cene u čestim pitanjima kategorija", () => {
-  it("ne kaže da sve farmerke koštaju 5.990 din", () => {
+  it("navodi sve tri cene, bez starih", () => {
     const answer = landingByPath("/jeans").faq.find((f) => f.q.startsWith("Koliko košta"))?.a ?? "";
-    expect(answer).toContain("6.990 din");
-    expect(answer).not.toContain("Farmerke i chino koštaju 5.990");
+    expect(answer).toContain("6.950 din");
+    expect(answer).toContain("7.990 din");
+    expect(answer).toContain("8.750 din");
+    expect(JSON.stringify(LANDING_PAGES)).not.toMatch(/5\.990|6\.990|7\.500/);
   });
 });
 

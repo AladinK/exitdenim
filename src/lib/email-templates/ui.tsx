@@ -2,7 +2,7 @@ import * as React from "react";
 import { Head, Html, Preview } from "@react-email/components";
 import { BRAND, SIZE_EXCHANGE } from "@/lib/brand";
 import { discountLabel } from "@/lib/discounts";
-import { BUNDLE_BASE_TOTALS, BUNDLE_OFFERS } from "@/lib/bundle-pricing";
+import { BUNDLE_BASE_PRICE, BUNDLE_BASE_TOTALS, BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import {
   din,
   LOGO_URL,
@@ -939,7 +939,7 @@ export function HelpCard({
 /** Podsetnik na pogodnosti koje važe uz svaku porudžbinu. */
 export function Perks() {
   const perks = [
-    `${BUNDLE_OFFERS.duo.name}: 2 para po izboru za ${din(BUNDLE_BASE_TOTALS.duo)}, ${BUNDLE_OFFERS.trio.name}: 3 para za ${din(BUNDLE_BASE_TOTALS.trio)} (za parove od 5.990 din)`,
+    `${BUNDLE_OFFERS.duo.name}: 2 para po izboru za ${din(BUNDLE_BASE_TOTALS.duo)}, ${BUNDLE_OFFERS.trio.name}: 3 para za ${din(BUNDLE_BASE_TOTALS.trio)} (za parove od ${din(BUNDLE_BASE_PRICE)})`,
     `Besplatna zamena veličine u roku od ${SIZE_EXCHANGE.days} dana`,
     "Besplatna dostava i plaćanje pouzećem",
   ];

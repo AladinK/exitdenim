@@ -8,17 +8,17 @@ import {
   organizationSchema,
   returnPolicySchema,
 } from "./brand";
-import { MIN_PRICE } from "./sale";
+import { BUNDLE_BASE_PRICE } from "./bundle-pricing";
 
 it("names the store-wide return policy the terms of sale state", () => {
   expect(WITHDRAWAL.days).toBe(14);
   expect(organizationSchema.hasMerchantReturnPolicy).toBe(returnPolicySchema);
   expect(returnPolicySchema.returnPolicyCategory).toBe("https://schema.org/MerchantReturnFiniteReturnWindow");
 });
-it("gives one price sentence that starts at the lowest allowed price", () => {
-  expect(PRICE_LIST_TEXT).toContain(`${MIN_PRICE.toLocaleString("sr-RS")} din`);
-  expect(PRICE_LIST_TEXT).toContain("6.990 din");
-  expect(PRICE_LIST_TEXT).toContain("7.500 din");
+it("gives one price sentence that starts at the lowest catalog price", () => {
+  expect(PRICE_LIST_TEXT).toContain(`${BUNDLE_BASE_PRICE.toLocaleString("sr-RS")} din`);
+  expect(PRICE_LIST_TEXT).toContain("7.990 din");
+  expect(PRICE_LIST_TEXT).toContain("8.750 din");
   expect(PRICE_LIST_TEXT).not.toMatch(/E-\d{4}/);
 });
 

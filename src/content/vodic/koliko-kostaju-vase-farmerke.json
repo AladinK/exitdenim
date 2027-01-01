@@ -3,8 +3,8 @@
   "section": "kupovina",
   "q": "Koliko koštaju vaše farmerke?",
   "title": "Cena muških farmerki EXIT Denim",
-  "description": "EXIT farmerke koštaju od 5.990 din, sa besplatnom dostavom u Srbiji. Pogledajte šta menja cenu, kada se isplati paket i kako da uporedite dva para.",
-  "answer": "EXIT farmerke koštaju od 5.990 din. {{CENE}} Dostava se ne doplaćuje, pa je cena uz model ujedno i iznos koji dajete kuriru kad uzmete jedan par.",
+  "description": "EXIT farmerke koštaju od 6.950 din, sa besplatnom dostavom u Srbiji. Pogledajte šta menja cenu, kada se isplati paket i kako da uporedite dva para.",
+  "answer": "EXIT farmerke koštaju od 6.950 din. {{CENE}} Dostava se ne doplaćuje, pa je cena uz model ujedno i iznos koji dajete kuriru kad uzmete jedan par.",
   "key": [
     "Cena je ista za sve brojeve jednog modela, od 31 do 40",
     "Dva ili tri para zajedno koštaju manje nego zasebno",
@@ -14,7 +14,7 @@
     "kind": "facts",
     "items": [
       {
-        "big": "od 5.990 din",
+        "big": "od 6.950 din",
         "small": "jedan par farmerki"
       },
       {
