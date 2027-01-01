@@ -30,13 +30,20 @@ function sessionId() {
 }
 
 /**
- * Koraci kase u bazi (checkout_form, checkout_error, order_sent) čekaju pravilo iz
+ * Koraci kase i prozori u bazi (checkout_form, checkout_error, order_sent, prompt_*) čekaju pravilo iz
  * supabase/na-cekanju/20261229150000_levak_kase.sql; bez njega baza odbija te redove.
  */
 const FUNNEL_LOG = false;
 
+/** Prozor koji se sam otvorio: prikazan, prihvaćen ili zatvoren. Bez ičega o kupcu. */
+export function promptEvent(kind: string, step: "shown" | "yes" | "no") {
+  track("popap", { popap: kind, korak: step });
+  logEvent(`prompt_${step}`, [], 0, kind);
+}
+
 /** Persist key funnel events so the admin can see them. */
-type LoggedEvent = "add_to_cart" | "begin_checkout" | "checkout_form" | "checkout_error" | "order_sent";
+type LoggedEvent = "add_to_cart" | "begin_checkout" | "checkout_form" | "checkout_error" | "order_sent"
+  | "prompt_shown" | "prompt_yes" | "prompt_no";
 function logEvent(event: LoggedEvent, items: TrackedItem[], value: number, reason?: string) {
   if (typeof window === "undefined") return;
   if (!FUNNEL_LOG && event !== "add_to_cart" && event !== "begin_checkout") return;

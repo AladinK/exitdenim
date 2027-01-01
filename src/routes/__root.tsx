@@ -17,6 +17,7 @@ import { CartProvider } from "@/hooks/useCart";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SpinWheel } from "@/components/SpinWheel";
 import { CookieBanner } from "@/components/CookieBanner";
+import { Prompts } from "@/components/Prompts";
 import { hreflangLinks, langOf } from "@/lib/intl";
 import { BRAND } from "@/lib/brand";
 import { Layout } from "@/components/Layout";
@@ -183,6 +184,7 @@ function RootComponent() {
           <Outlet />
           <CartDrawer />
           <SpinWheel />
+          <Prompts />
           <CookieBanner />
         </CartProvider>
       </AuthProvider>

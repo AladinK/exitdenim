@@ -2,7 +2,8 @@ import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ChoiceSheet } from "@/components/ChoiceSheet";
 import { useCart } from "@/hooks/useCart";
-import { track } from "@/lib/analytics";
+import { promptEvent, track } from "@/lib/analytics";
+import { markPrompt, mayPrompt, onEngaged, screenBusy } from "@/lib/prompts";
 import {
   discountFor,
   declineOffer,
@@ -14,11 +15,15 @@ import {
 import { din } from "@/lib/sale";
 
 const PCT = 10;
-const AFTER = 15;
+/** Toliko sekundi na jednom modelu, ili ukupno na više modela u istoj poseti. */
+const ON_ONE = 8;
+const ON_ALL = 15;
+let watched = 0;
 
 /**
- * Ko isti model gleda duže od 15 sekundi, dobija ponudu od 10% (vlasnik, 29. 12. 2026). Popust važi
- * samo ako ga prihvati; ko zatvori prozor, ne dobija ga i ponuda se ne ponavlja. Računa se vreme
+ * Ko jedan model gleda 8 sekundi, ili više modela ukupno 15, dobija ponudu od 10% (vlasnik,
+ * 29. 12. 2026. posle 15 s na jednom modelu; 1. 1. 2027: „Ubrzaj popape“). Popust važi samo ako ga
+ * prihvati; ko zatvori prozor, ne dobija ga i ponuda se ne ponavlja. Računa se vreme
  * dok je strana na ekranu i ništa drugo nije otvoreno preko nje.
  */
 export function ViewOffer({ price }: { price: number }) {
@@ -27,24 +32,34 @@ export function ViewOffer({ price }: { price: number }) {
   useEffect(() => {
     if (readPromo() || offerDeclined()) return;
     let seen = 0;
+    let touched = false;
+    const offTouch = onEngaged(() => {
+      touched = true;
+    });
     const t = window.setInterval(() => {
-      const busy = document.querySelector(
-        '.exit-window, [role="dialog"][data-state="open"], .exit-cart-drawer[aria-hidden="false"]',
-      );
-      if (document.visibilityState !== "visible" || busy) return;
+      if (screenBusy()) return;
       seen += 1;
-      if (seen < AFTER) return;
+      watched += 1;
+      // Pre 15 s samo ako je kupac dodirnuo stranu: pretraživaču se ništa ne otvara preko sadržaja.
+      if (watched < ON_ALL && (seen < ON_ONE || !touched)) return;
+      if (readPromo() || offerDeclined()) return window.clearInterval(t);
+      if (!mayPrompt("popust")) return;
       window.clearInterval(t);
-      if (readPromo() || offerDeclined()) return;
+      markPrompt("popust");
       setOpen(true);
       track("popust_ponuda");
+      promptEvent("popust", "shown");
     }, 1000);
-    return () => window.clearInterval(t);
+    return () => {
+      window.clearInterval(t);
+      offTouch();
+    };
   }, []);
   const decline = () => {
     declineOffer();
     setOpen(false);
     track("popust_odbijen");
+    promptEvent("popust", "no");
   };
   const accept = () => {
     const won = { pct: PCT, code: makeCode(PCT, "POPUST"), wonAt: Date.now() };
@@ -52,6 +67,7 @@ export function ViewOffer({ price }: { price: number }) {
     applyPromo(won);
     setOpen(false);
     track("popust_prihvacen");
+    promptEvent("popust", "yes");
   };
   return (
     <>

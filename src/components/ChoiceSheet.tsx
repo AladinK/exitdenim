@@ -24,6 +24,8 @@ export function ChoiceSheet({
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  const anchored = useRef(!!anchor);
+  anchored.current = !!anchor;
 
   useEffect(() => {
     if (!open) return;
@@ -48,10 +50,11 @@ export function ChoiceSheet({
         (e.shiftKey ? last : all[0])?.focus();
       }
     };
-    // Na računaru prozor stoji ispod dugmeta, pa se pri skrolu zatvara umesto da ostane u vazduhu.
+    // Na računaru prozor ispod dugmeta se pri skrolu zatvara umesto da ostane u vazduhu. Prozor na
+    // sredini ostaje: ponuda koja se sama otvori dok kupac skroluje nestajala je istog trenutka.
     const onScroll = () => close.current();
     document.addEventListener("keydown", onKey);
-    if (!phone) window.addEventListener("scroll", onScroll, { passive: true });
+    if (!phone && anchored.current) window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", onScroll);

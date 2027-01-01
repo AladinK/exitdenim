@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
@@ -26,6 +26,8 @@ import {
 } from "@/lib/cart-helpers";
 import { CartTotals, CheckoutSteps, DeliveryRoute, HelpLine } from "@/components/CartPerks";
 import { CartThumb } from "@/components/CartLine";
+
+const CheckoutHelp = lazy(() => import("@/components/CheckoutHelp"));
 
 export const Route = createFileRoute("/kasa")({
   head: () => ({
@@ -181,6 +183,8 @@ function CheckoutPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   // Tehnički neuspeh upisa (ne greška kupca): nudi se slanje iste porudžbine porukom.
   const [orderFailed, setOrderFailed] = useState(false);
+  // Koliko puta obrazac nije prošao proveru (CheckoutHelp tada nudi pomoć).
+  const [fails, setFails] = useState(0);
   const [remember, setRemember] = useState(true);
   const [eta, setEta] = useState<string | null>(null);
   const [countryOpen, setCountryOpen] = useState(false);
@@ -344,6 +348,7 @@ function CheckoutPage() {
         if (k && !fe[k]) fe[k] = iss.message;
       });
       setErrors(fe);
+      setFails((n) => n + 1);
       ecommerce.checkoutError(`polja: ${Object.keys(fe).join(", ")}`, total);
       setTouched(Object.fromEntries(FIELD_ORDER.map((k) => [k, true])));
       focusFirstError(fe);
@@ -469,6 +474,26 @@ function CheckoutPage() {
       }
     },
   });
+
+  // Ista porudžbina kao poruka: kad upis ne uspe i kad je kupcu lakše da piše ili pozove.
+  const byMessage = orderMessage(
+    items.map((i) => ({
+      name: i.name,
+      sku: i.sku,
+      size: i.size,
+      quantity: i.quantity,
+      unitPrice: i.unitPrice,
+    })),
+    total,
+    {
+      name: form.name,
+      phone: form.phone,
+      address: form.address,
+      city: form.city,
+      postal: form.postal,
+      note: form.note,
+    },
+  );
 
   const payLabel = "Poruči — plaćam pouzećem";
   const isField = (el: EventTarget) =>
@@ -729,26 +754,7 @@ function CheckoutPage() {
                   <div className="exit-co-fallback-actions">
                     <a
                       className="btn-primary"
-                      href={whatsappHref(
-                        orderMessage(
-                          items.map((i) => ({
-                            name: i.name,
-                            sku: i.sku,
-                            size: i.size,
-                            quantity: i.quantity,
-                            unitPrice: i.unitPrice,
-                          })),
-                          total,
-                          {
-                            name: form.name,
-                            phone: form.phone,
-                            address: form.address,
-                            city: form.city,
-                            postal: form.postal,
-                            note: form.note,
-                          },
-                        ),
-                      )}
+                      href={whatsappHref(byMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -807,6 +813,13 @@ function CheckoutPage() {
           </div>
         </form>
       </section>
+      <Suspense fallback={null}>
+        <CheckoutHelp
+          message={byMessage}
+          fails={fails}
+          paused={submitting || orderFailed || blocking}
+        />
+      </Suspense>
     </Layout>
   );
 }

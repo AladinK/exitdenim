@@ -120,6 +120,17 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
     setStep((current) => (current === "size" ? afterSize : current));
   };
 
+  // Prozor „Ne znaš koji broj“ (PromptsWindow) otvara savetnik u prvom koraku.
+  useEffect(() => {
+    const onOpen = () => {
+      setAdvisor(true);
+      goTo("size");
+      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener("exit:open-advisor", onOpen);
+    return () => window.removeEventListener("exit:open-advisor", onOpen);
+  }, []);
+
   const pickSize = (s: string) => {
     manual.current = true;
     setAuto(null);
