@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ChoiceSheet } from "@/components/ChoiceSheet";
 import { useCart } from "@/hooks/useCart";
 import { promptEvent, track } from "@/lib/analytics";
-import { markPrompt, mayPrompt, onEngaged, screenBusy } from "@/lib/prompts";
+import { closePrompt, markPrompt, mayPrompt, onEngaged, screenBusy } from "@/lib/prompts";
 import {
   discountFor,
   declineOffer,
@@ -58,6 +58,7 @@ export function ViewOffer({ price }: { price: number }) {
   const decline = () => {
     declineOffer();
     setOpen(false);
+    closePrompt();
     track("popust_odbijen");
     promptEvent("popust", "no");
   };
@@ -66,6 +67,7 @@ export function ViewOffer({ price }: { price: number }) {
     savePromo(won);
     applyPromo(won);
     setOpen(false);
+    closePrompt();
     track("popust_prihvacen");
     promptEvent("popust", "yes");
   };

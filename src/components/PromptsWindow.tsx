@@ -9,6 +9,7 @@ import { promptEvent } from "@/lib/analytics";
 import { SIZE_EXCHANGE } from "@/lib/brand";
 import { din, lineKey } from "@/lib/cart-helpers";
 import {
+  closePrompt,
   isReturnVisit,
   markActive,
   markPrompt,
@@ -127,10 +128,12 @@ export default function PromptsWindow() {
 
   const no = () => {
     setOpen(false);
+    closePrompt();
     promptEvent(kind, "no");
   };
   const yes = () => {
     setOpen(false);
+    closePrompt();
     promptEvent(kind, "yes");
   };
   const more = items.length - SHOWN_LINES;

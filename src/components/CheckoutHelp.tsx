@@ -4,7 +4,7 @@ import { ChoiceSheet } from "@/components/ChoiceSheet";
 import { promptEvent } from "@/lib/analytics";
 import { BRAND } from "@/lib/brand";
 import { phoneHref, whatsappHref } from "@/lib/contact";
-import { markPrompt, mayPrompt, onLeaving } from "@/lib/prompts";
+import { closePrompt, markPrompt, mayPrompt, onLeaving } from "@/lib/prompts";
 
 /** Bez dodira, kucanja i skrola: kupac je stao. */
 const IDLE_MS = 45_000;
@@ -65,10 +65,12 @@ export default function CheckoutHelp({
 
   const close = () => {
     setOpen(false);
+    closePrompt();
     promptEvent("kasa", "no");
   };
   const use = () => {
     setOpen(false);
+    closePrompt();
     promptEvent("kasa", "yes");
   };
   return (

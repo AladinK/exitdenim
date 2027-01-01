@@ -6,8 +6,8 @@
 
 export type PromptKind = "popust" | "korpa" | "broj" | "izbor" | "kasa";
 
-/** Najmanji razmak između dva prozora. */
-export const GAP_MS = 20_000;
+/** Najmanji razmak između dva prozora, od zatvaranja prethodnog. */
+export const GAP_MS = 30_000;
 export const MAX_PER_VISIT = 3;
 /** Posle ovolike pauze dolazak je nova poseta. */
 export const VISIT_MS = 30 * 60_000;
@@ -82,6 +82,8 @@ export function markPrompt(kind: PromptKind) {
   write(session, VISIT_KEY, { last: now, kinds: [...readVisit().kinds, kind] });
   write(local, SEEN_KEY, { ...read<Seen>(local, SEEN_KEY, {}), [kind]: now });
 }
+/** Zatvoren: razmak do sledećeg teče od ovog trenutka. */
+export const closePrompt = () => write(session, VISIT_KEY, { ...readVisit(), last: Date.now() });
 
 /** Da li je kupac bio ovde ranije, a ne u poslednjih pola sata. */
 export const isReturnVisit = () => Date.now() - read<number>(local, ACTIVE_KEY, 0) > VISIT_MS;
