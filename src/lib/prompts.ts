@@ -10,7 +10,7 @@ export type PromptKind = "popust" | "korpa" | "broj" | "izbor" | "kasa";
 export const GAP_MS = 30_000;
 export const MAX_PER_VISIT = 3;
 /** Posle ovolike pauze dolazak je nova poseta. */
-export const VISIT_MS = 30 * 60_000;
+export const VISIT_MS = 5_000;
 const HOUR = 3600_000;
 /** Koliko se isti prozor ne ponavlja na istom uređaju. Popust ima svoje pravilo (promo.ts). */
 const REST_MS: Record<PromptKind, number> = {
