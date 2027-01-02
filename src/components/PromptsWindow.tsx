@@ -223,11 +223,11 @@ export default function PromptsWindow() {
   const off = (sum: number, p: number) =>
     p === MEMBER_PCT ? memberAmount(sum, p) : discountFor(sum, p);
   /** Šta kupac već plaća: uz nalog se poredi sa tim (paket, 10%), ne sa punom cenom. */
-  const now =
+  const paid =
     kind !== "nalog"
       ? base
       : base - (items.length > 0 ? cart.discount : discountFor(base, promo?.pct ?? 0));
-  const saved = off(base, pct) - (base - now);
+  const saved = off(base, pct) - (base - paid);
   const foreign = langOf(path) === "de" ? FOREIGN.de : FOREIGN.en;
   const partner = PARTNER[/private-label/.test(path) ? "/private-label" : "/postani-partner"];
   const titles: Record<Kind, string> = {
@@ -249,7 +249,7 @@ export default function PromptsWindow() {
   };
   const price = base > 0 && (
     <p className="exit-deal-price">
-      {din(now - saved)} <span>umesto {din(now)}</span>
+      {din(paid - saved)} <span>umesto {din(paid)}</span>
     </p>
   );
   const cheapest = `Na farmerke od ${din(BUNDLE_BASE_PRICE)} to je ${din(off(BUNDLE_BASE_PRICE, pct))} manje.`;
