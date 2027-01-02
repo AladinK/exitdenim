@@ -253,9 +253,10 @@ export function addOneEffect(
   wheelPct: number,
   price: number,
   eligible: boolean = true,
+  memberPct = 0,
 ) {
-  const before = bestDiscount(lines, wheelPct);
-  const after = bestDiscount([...lines, { price, quantity: 1, eligible }], wheelPct);
+  const before = bestDiscount(lines, wheelPct, memberPct);
+  const after = bestDiscount([...lines, { price, quantity: 1, eligible }], wheelPct, memberPct);
   const saving = Math.max(0, after.amount - before.amount);
   return {
     /** Koliko dodatni par štedi u odnosu na njegovu pojedinačnu cenu. */
@@ -264,7 +265,7 @@ export function addOneEffect(
     totalIncrease: price - saving,
     /** Popust na celu porudžbinu posle dodavanja. */
     discountAfter: after.amount,
-    /** Paket koji tada važi („EXIT DUO“…), kad je paket povoljniji od točka. */
+    /** Paket koji tada važi („EXIT DUO“…), kad je paket najpovoljniji popust. */
     bundleAfter: after.source === "bundle" ? after.bundle.label : null,
   };
 }

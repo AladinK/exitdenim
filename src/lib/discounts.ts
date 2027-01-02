@@ -1,7 +1,9 @@
-// Popusti u korpi: paketi EXIT DUO / EXIT TRIO i točak sreće. Ne sabiraju se: važi veći iznos.
+// Popusti u korpi: paketi EXIT DUO / EXIT TRIO, točak sreće (i kod od 10%) i 20% uz nalog kupca.
+// Ne sabiraju se: važi najveći iznos.
 // Isto pravilo koriste korpa (prikaz) i server (naplata), pa se iznosi uvek slažu.
 // Kupac ne unosi nikakav kod: paket se obračunava sam.
 import { ALLOWED_PCT } from "@/lib/promo";
+import { MEMBER_PCT, isMemberCode, memberCode, type Member } from "@/lib/member";
 import { isSecondPair } from "@/lib/second-pair";
 import { bundleForLines, bundlePlan, type BundleLine, type BundlePlan } from "@/lib/bundle-pricing";
 
@@ -21,14 +23,14 @@ export function legacyBundleAmount(subtotal: number, pieces: number): number {
   return pieces >= 2 && subtotal > 0 ? Math.round((subtotal * 10) / 100 / 10) * 10 : 0;
 }
 
-export type DiscountSource = "bundle" | "wheel";
+export type DiscountSource = "bundle" | "wheel" | "member";
 export type Discount = {
   /** Iznos popusta u dinarima. */
   amount: number;
   source: DiscountSource | null;
-  /** Procenat sa točka sreće kad on važi, inače 0. */
+  /** Procenat sa točka sreće ili uz nalog kad on važi, inače 0. */
   pct: number;
-  /** Paket koji stavke čine (i kad je točak povoljniji, da korpa zna dokle je kupac stigao). */
+  /** Paket koji stavke čine (i kad je drugi popust povoljniji, da korpa zna dokle je kupac stigao). */
   bundle: BundlePlan;
 };
 
@@ -40,11 +42,17 @@ export function wheelAmount(subtotal: number, wheelPct: number): number {
   return roundTo10((subtotal * wheelPct) / 100);
 }
 
+/** Popust uz nalog kupca na zbir `subtotal` (samo 20%), zaokružen na 10 din. */
+export function memberAmount(subtotal: number, memberPct: number): number {
+  return memberPct === MEMBER_PCT && subtotal > 0 ? roundTo10((subtotal * memberPct) / 100) : 0;
+}
+
 /**
- * Najpovoljniji popust za porudžbinu: paket (DUO/TRIO) ili točak sreće, onaj koji daje veći
- * iznos; pri jednakom iznosu važi paket, a kod sa točka ostaje neiskorišćen.
+ * Najpovoljniji popust za porudžbinu: paket (DUO/TRIO), točak sreće ili 20% uz nalog, onaj koji
+ * daje najveći iznos. Pri jednakom iznosu važi paket (ostali ostaju neiskorišćeni), pa nalog, pa
+ * točak. `memberPct` je 20 samo kad ga je server priznao (member.functions.ts).
  */
-export function bestDiscount(lines: BundleLine[], wheelPct: number): Discount {
+export function bestDiscount(lines: BundleLine[], wheelPct: number, memberPct = 0): Discount {
   const subtotal = lines.reduce(
     (s, l) =>
       s + Math.max(0, Number(l.price) || 0) * Math.max(0, Math.floor(Number(l.quantity) || 0)),
@@ -52,8 +60,12 @@ export function bestDiscount(lines: BundleLine[], wheelPct: number): Discount {
   );
   const bundle = bundleForLines(lines);
   const wheel = wheelAmount(subtotal, wheelPct);
-  if (subtotal <= 0 || (bundle.saving <= 0 && wheel <= 0)) {
+  const member = memberAmount(subtotal, memberPct);
+  if (subtotal <= 0 || (bundle.saving <= 0 && wheel <= 0 && member <= 0)) {
     return { amount: 0, source: null, pct: 0, bundle };
+  }
+  if (member > bundle.saving && member >= wheel) {
+    return { amount: member, source: "member", pct: MEMBER_PCT, bundle };
   }
   if (wheel > bundle.saving) return { amount: wheel, source: "wheel", pct: wheelPct, bundle };
   return { amount: bundle.saving, source: "bundle", pct: 0, bundle };
@@ -64,10 +76,33 @@ export function bundleCode(plan: BundlePlan): string | null {
   return plan.label;
 }
 
+/**
+ * Popust koji server upisuje uz porudžbinu. `member` je stanje naloga koje je pročitao server
+ * (null za gosta). Kod naloga poslat iz pregledača se ne priznaje: njega daje samo server.
+ */
+export function orderDiscount(
+  lines: BundleLine[],
+  promo: { code: string; pct: number } | null | undefined,
+  member: Member | null,
+): { amount: number; pct: number; code: string | null } {
+  const wheelPct = promo && !isMemberCode(promo.code) ? promo.pct : 0;
+  const best = bestDiscount(lines, wheelPct, member?.pct ?? 0);
+  const code =
+    best.source === "member"
+      ? memberCode(member!.cycle)
+      : best.source === "wheel"
+        ? promo!.code
+        : best.source === "bundle"
+          ? bundleCode(best.bundle)
+          : null;
+  return { amount: best.amount, pct: best.pct, code };
+}
+
 /** Naziv popusta za obaveštenja i potvrde, prema sačuvanom kodu. */
 export function discountLabel(code: string | null | undefined): string {
   if (code === LEGACY_BUNDLE_CODE) return "Popust za 2+ komada";
   if (code?.includes("EXIT DUO") || code?.includes("EXIT TRIO")) return `Paket ${code}`;
+  if (isMemberCode(code)) return `${MEMBER_PCT}% uz nalog`;
   if (isSecondPair(code)) return `Drugi par uz porudžbinu ${code!.split(" ").pop()}`;
   if (code?.startsWith("POPUST-")) return `Popust ${code.split("-")[1]}% (${code})`;
   if (code?.startsWith("TOCAK-")) return `Točak sreće (${code})`;

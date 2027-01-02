@@ -105,6 +105,11 @@ function TermsPage() {
             donosi veću uštedu. Cena paketa se obračunava sama, bez koda, i vidi se u korpi i na kasi pre slanja
             porudžbine.
           </p>
+          <p>
+            Kupac koji ima nalog sa potvrđenim e-mailom i poručuje prijavljen dobija 20% popusta na celu korpu, za jednu
+            kupovinu u svakih 30 dana, računato od dana pravljenja naloga. Popust se ne sabira sa paketima i drugim
+            popustima: važi onaj koji vam je povoljniji. Ne važi za veleprodajne naloge. Otkazana porudžbina ga ne troši.
+          </p>
         </Section>
 
         <Section id="placanje" title="4. Plaćanje">

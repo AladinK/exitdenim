@@ -80,6 +80,8 @@ function redirectToCanonicalHost(request: Request): Response | undefined {
   if (process.env.VERCEL_ENV !== "production") return undefined;
   if (request.method !== "GET" && request.method !== "HEAD") return undefined;
   const url = new URL(request.url);
+  // Vercel cron zove *.vercel.app adresu i ne prati preusmerenja (mejl podsetnik).
+  if (url.pathname === "/api/podsetnik") return undefined;
   const host = (request.headers.get("x-forwarded-host") || url.host).toLowerCase().split(":")[0];
   if (host === CANONICAL_HOST) return undefined;
   if (!ALIAS_HOSTS.has(host) && !host.endsWith(".vercel.app")) return undefined;

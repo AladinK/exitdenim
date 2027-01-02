@@ -64,6 +64,9 @@ export default defineConfig(({ mode }) => {
         // (Supabase, eu-central-1). Ostali hostinzi ovo zanemaruju.
         vercel: {
           functions: { regions: ["fra1"] },
+          // Mejl podsetnik za 20% uz nalog, jednom dnevno u 07:10 UTC. Ne šalje ništa dok ga
+          // vlasnik ne uključi u administraciji (src/routes/api/podsetnik.ts).
+          config: { version: 3, crons: [{ path: "/api/podsetnik", schedule: "10 7 * * *" }] },
           // Smanjene kopije fotografija pravi naša ruta /img/w<širina>/... (sharp) i čuva ih u
           // skladištu, pa Vercel Image Optimization i njegov mesečni limit nisu potrebni.
         },

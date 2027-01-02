@@ -1,9 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readPromo, clearStoredPromo, type Promo } from "@/lib/promo";
 import { bestDiscount, type DiscountSource } from "@/lib/discounts";
 import { bundleLines, clampQty, lineKey, type CatalogProduct } from "@/lib/cart-helpers";
 import type { BundlePlan } from "@/lib/bundle-pricing";
 import { track } from "@/lib/analytics";
+import type { Member } from "@/lib/member";
+import { useAuth } from "@/hooks/useAuth";
 
 export type CartItem = {
   productId: string;
@@ -30,12 +32,16 @@ type CartCtx = {
   subtotal: number;
   shipping: number;
   promo: Promo | null;
-  /** Iznos popusta: veći od paketa (EXIT DUO / EXIT TRIO) i točka sreće; ne sabiraju se. */
+  /** Popust uz nalog kupca; null kad niko nije prijavljen ili stanje još nije pročitano. */
+  member: Member | null;
+  /** Ponovo čita popust uz nalog (kad server na kasi javi drugačiji iznos). */
+  refreshMember: () => void;
+  /** Iznos popusta: najveći od paketa (EXIT DUO / EXIT TRIO), točka sreće i 20% uz nalog. */
   discount: number;
-  /** Procenat sa točka sreće kad on važi, inače 0. */
+  /** Procenat sa točka sreće ili uz nalog kad on važi, inače 0. */
   discountPct: number;
   discountSource: DiscountSource | null;
-  /** Paket koji stavke korpe čine (i kad je točak povoljniji). */
+  /** Paket koji stavke korpe čine (i kad je drugi popust povoljniji). */
   bundle: BundlePlan;
   total: number;
   open: boolean;
@@ -109,11 +115,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => () => { if (undoTimer.current) clearTimeout(undoTimer.current); }, []);
 
+  // Popust uz nalog: čita se tek kad je kupac prijavljen, pa gost nema ni zahtev ni dodatni kod.
+  const { user } = useAuth();
+  const userId = user?.id;
+  const [member, setMember] = useState<Member | null>(null);
+  const memberRead = useRef(0);
+  const refreshMember = useCallback(() => {
+    // Važi samo poslednje čitanje: odgovor za prethodni nalog ili pre porudžbine se odbacuje.
+    const n = ++memberRead.current;
+    if (!userId) return;
+    import("@/lib/member.functions")
+      .then(({ getMember }) => getMember())
+      .catch((error: unknown) => {
+        console.error("[korpa] popust uz nalog nije pročitan:", error);
+        return null;
+      })
+      .then((m) => {
+        if (n === memberRead.current) setMember(m);
+      });
+  }, [userId]);
+  useEffect(() => {
+    setMember(null);
+    refreshMember();
+  }, [refreshMember]);
+
   const value = useMemo<CartCtx>(() => {
     const subtotal = items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
     const count = items.reduce((s, i) => s + i.quantity, 0);
     const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-    const d = bestDiscount(bundleLines(items), promo?.pct ?? 0);
+    const d = bestDiscount(bundleLines(items), promo?.pct ?? 0, member?.pct ?? 0);
     const same = (x: CartItem, productId: string, size: string) => x.productId === productId && x.size === size;
     return {
       items,
@@ -122,6 +152,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       shipping,
       promo,
+      member,
+      refreshMember,
       discount: d.amount,
       discountPct: d.pct,
       discountSource: d.source,
@@ -216,14 +248,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
           return changed ? next : cur;
         });
       },
-      clear: () => setItems([]),
+      clear: () => {
+        setItems([]);
+        // Porudžbina je možda iskoristila popust uz nalog.
+        refreshMember();
+      },
       applyPromo: (p) => setPromo(p),
       clearPromo: () => {
         setPromo(null);
         clearStoredPromo();
       },
     };
-  }, [items, open, promo, hydrated, lastRemoved, lastAdded]);
+  }, [items, open, promo, member, refreshMember, hydrated, lastRemoved, lastAdded]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

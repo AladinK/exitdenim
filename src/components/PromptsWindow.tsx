@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CartThumb } from "@/components/CartLine";
 import { ChoiceSheet } from "@/components/ChoiceSheet";
+import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { useCartCatalog } from "@/hooks/useCartCatalog";
 import { promptEvent, track } from "@/lib/analytics";
@@ -11,6 +12,7 @@ import { BUNDLE_BASE_PRICE } from "@/lib/bundle-pricing";
 import { din, lineKey } from "@/lib/cart-helpers";
 import { whatsappHref } from "@/lib/contact";
 import { langOf } from "@/lib/intl";
+import { MEMBER_CYCLE_DAYS, MEMBER_PCT } from "@/lib/member";
 import { declineOffer, discountFor, makeCode, offerDeclined, savePromo } from "@/lib/promo";
 import {
   candidates,
@@ -74,7 +76,10 @@ const FOREIGN = {
 export default function PromptsWindow() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const cart = useCart();
-  const { items, ready, subtotal, total, discount, promo, lastAdded } = cart;
+  const { items, ready, subtotal, total, discount, promo, member, lastAdded } = cart;
+  const { user, loading } = useAuth();
+  /** 20% uz nalog koje prijavljenom kupcu sada važi, inače 0. */
+  const memberPct = member?.pct ?? 0;
   const [kind, setKind] = useState<Kind>("korpa");
   const [open, setOpen] = useState(false);
   /** Popust je upravo prihvaćen na strani gde se to inače ne vidi. */
@@ -84,14 +89,16 @@ export default function PromptsWindow() {
   const sawModel = useRef(false);
   if (place === "model") sawModel.current = true;
 
-  const now = useRef({ place, ready, inCart: 0, lastAdded, hasPromo: false, bundled: false });
+  const now = useRef({ place, ready, inCart: 0, lastAdded, hasPromo: false, guest: false, canOffer: false });
   now.current = {
     place,
     ready,
     inCart: items.length,
     lastAdded,
-    hasPromo: !!promo,
-    bundled: cart.discountSource === "bundle",
+    hasPromo: !!promo || memberPct > 0,
+    guest: !loading && !user,
+    // Dok se ne zna da li prijavljenom važi 20%, manji popust se ne nudi; ni kad je paket povoljniji.
+    canOffer: !loading && (!user || (!!member && !memberPct)) && cart.discountSource !== "bundle",
   };
   const [returned] = useState(isReturnVisit);
 
@@ -128,7 +135,8 @@ export default function PromptsWindow() {
         place: now.current.place,
         inCart: now.current.inCart,
         hasPromo: now.current.hasPromo,
-        canOffer: !now.current.bundled && !offerDeclined(),
+        guest: now.current.guest,
+        canOffer: now.current.canOffer && !offerDeclined(),
         knowsSize: readSize() !== null,
         sawModel: sawModel.current,
       });
@@ -208,7 +216,7 @@ export default function PromptsWindow() {
   };
   const more = items.length - SHOWN_LINES;
 
-  const pct = promo?.pct ?? PCT;
+  const pct = kind === "nalog" ? MEMBER_PCT : kind === "popust" ? PCT : memberPct || (promo?.pct ?? PCT);
   /** Cena na koju se popust računa: korpa, otvoreni model ili najjeftiniji par. */
   const base = items.length > 0 ? subtotal : currentModelPrice();
   const saved = discountFor(base, pct);
@@ -222,6 +230,8 @@ export default function PromptsWindow() {
         : base > 0
           ? `Uštedi ${din(saved)} na ovom modelu`
           : `${PCT}% popusta na celu porudžbinu`,
+    nalog:
+      base > 0 ? `Uz nalog plaćaš ${din(saved)} manje` : `${MEMBER_PCT}% popusta uz nalog`,
     podseti: `Tvoj popust od ${pct}% još nije iskorišćen`,
     korpa: place === "korpa" ? "Još jedan korak do porudžbine" : "Tvoja korpa te čeka",
     broj: "Ne znaš koji broj da uzmeš?",
@@ -272,6 +282,21 @@ export default function PromptsWindow() {
                 Izaberi farmerke <ArrowRight aria-hidden="true" />
               </Link>
             )}
+          </>
+        )}
+        {kind === "nalog" && (
+          <>
+            {price}
+            <p className="exit-choice-lead">
+              {base > 0 ? "" : `${cheapest} `}Napravi nalog i uzmi {MEMBER_PCT}% na celu korpu, za
+              jednu kupovinu u svakih {MEMBER_CYCLE_DAYS} dana. Popusti se ne sabiraju: važi najveći.
+            </p>
+            <Link to="/nalog" search={{ nazad: path }} className="exit-cta" onClick={yes}>
+              Napravi nalog, uzmi {MEMBER_PCT}%
+            </Link>
+            <button type="button" className="exit-deal-no" onClick={no}>
+              Ne sada
+            </button>
           </>
         )}
         {kind === "podseti" && (

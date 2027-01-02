@@ -272,4 +272,18 @@ describe("izgled e-mailova", () => {
     expect(html).toContain("EX-JE-2027-CRN");
     expect(html).toContain("27.11. u 20:41");
   });
+
+  it("podsetnik za 20%: ušteda, rok, dugme i odjava, bez reči o porudžbini", async () => {
+    const { html, text, subject } = await renderTemplate(
+      "podsetnik-20",
+      TEMPLATES["podsetnik-20"].previewData!,
+    );
+    expect(subject).toBe("Tvojih 20% ponovo važi");
+    expect(html).toContain("1.750 din manje po paru");
+    expect(html).toContain("do 3.3. Ne sabira se sa paketima");
+    expect(html).toContain('href="https://www.exit.fashion/nalog?nazad=/katalog"');
+    expect(html).toContain("https://www.exit.fashion/odjava?u=pregled&amp;k=pregled");
+    expect(text).toContain("uključen podsetnik za 20%");
+    expect(text).not.toContain("povodom tvoje porudžbine");
+  });
 });

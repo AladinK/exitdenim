@@ -18,7 +18,7 @@ const PAIRS_WORD = ["", "jedan par", "2 para", "3 para"];
  * nosi, tako da se dodaju jednim dodirom. Iznad preporuka stoji sledeći korak paketa sa stvarnim
  * iznosom doplate, po istom obračunu kao korpa i server: uz jedan par „Dodajte još jedan par za
  * samo 5.000 din“ (EXIT DUO), uz dva „Dodajte treći par za samo 4.000 din“ (EXIT TRIO). Kad je
- * točak sreće povoljniji od paketa, ponuda paketa se ne prikazuje. Dugmad su tiha: glavna radnja
+ * točak sreće ili 20% uz nalog povoljniji od paketa, ponuda paketa se ne prikazuje. Dugmad su tiha: glavna radnja
  * korpe je „Završi kupovinu“. Koristi isti keš kataloga kao prodavnica.
  */
 export function CartUpsell({
@@ -30,7 +30,7 @@ export function CartUpsell({
   enabled?: boolean;
   onNavigate?: () => void;
 }) {
-  const { items, promo, discount, discountSource, bundle } = useCart();
+  const { items, promo, member, discount, discountSource, bundle } = useCart();
   const { data } = useQuery({ ...catalogQuery(), enabled: enabled && items.length > 0 });
   const products = data?.products;
   // Šta je kupac gledao i koji broj nosi (samo sa ovog uređaja): preporuke prate to.
@@ -44,6 +44,7 @@ export function CartUpsell({
   );
   const titleId = useId();
   const wheelPct = promo?.pct ?? 0;
+  const memberPct = member?.pct ?? 0;
   const lines = useMemo(() => bundleLines(items), [items]);
   // Šta bi svaki preporučeni model uradio porudžbini da se doda.
   const effects = useMemo(
@@ -54,9 +55,10 @@ export function CartUpsell({
           wheelPct,
           Number(pick.product.retail),
           pick.product.bundle_offer !== false,
+          memberPct,
         ),
       ),
-    [picks, lines, wheelPct],
+    [picks, lines, wheelPct, memberPct],
   );
   const bundleOn = discountSource === "bundle" && discount > 0;
 

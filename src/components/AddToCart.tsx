@@ -34,7 +34,7 @@ const PAIRS: Record<BundleGoal, string> = { 1: "1 par", 2: "2 para", 3: "3 para"
  * ostaje jedan red sa izborom i „Promeni“. Model van ponude paketa ima dva koraka.
  */
 export function AddToCart({ product }: { product: ProductWithStock }) {
-  const { add, setOpen, items, promo, total: cartTotal } = useCart();
+  const { add, setOpen, items, promo, member, total: cartTotal } = useCart();
   const [size, setSize] = useState<string | null>(null);
   // Broj koji je stranica sama izabrala: po savetniku ili po ranijem izboru kupca.
   const [auto, setAuto] = useState<"advisor" | "memory" | null>(null);
@@ -165,7 +165,7 @@ export function AddToCart({ product }: { product: ProductWithStock }) {
   const allLines = [...bundleLines(items), ...packLines];
   const packCost =
     allLines.reduce((sum, l) => sum + l.price * l.quantity, 0) -
-    bestDiscount(allLines, promo?.pct ?? 0).amount -
+    bestDiscount(allLines, promo?.pct ?? 0, member?.pct ?? 0).amount -
     cartTotal;
   const packSaved = packLines.reduce((sum, l) => sum + l.price, 0) - packCost;
   const inCart = items.reduce((sum, i) => sum + i.quantity, 0);

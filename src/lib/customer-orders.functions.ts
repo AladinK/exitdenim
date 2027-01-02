@@ -6,14 +6,15 @@ import { isValidPhone, samePhone } from "@/lib/cart-helpers";
 import {
   LEGACY_BUNDLE_CODE,
   LEGACY_RULE_UNTIL,
-  bestDiscount,
-  bundleCode,
   legacyBundleAmount,
+  orderDiscount,
 } from "@/lib/discounts";
 import { belgradeDate } from "@/lib/sale";
 import { BUNDLE_OFFERS } from "@/lib/bundle-pricing";
 import { secondPairCode, secondPairLeft, secondPairOpen } from "@/lib/second-pair";
-import { inBundleOffer, wheelPct } from "@/lib/promotion-validator";
+import { isMemberCode } from "@/lib/member";
+import type { MemberUser } from "@/lib/member.functions";
+import { inBundleOffer } from "@/lib/promotion-validator";
 
 const itemSchema = z.object({
   productId: z.string().uuid(),
@@ -116,39 +117,48 @@ async function placeOrder(data: z.infer<typeof orderInput>, secondOf?: string) {
   }
 
   // Try to read authenticated user from bearer, if any
-  let userId: string | null = null;
+  let user: MemberUser | null = null;
   try {
     const { getRequestHeader } = await import("@tanstack/react-start/server");
     const auth = getRequestHeader("authorization");
     if (auth?.startsWith("Bearer ")) {
       const token = auth.slice(7);
       const { data: u } = await sb.auth.getUser(token);
-      userId = u.user?.id ?? null;
+      user = u.user ?? null;
     }
   } catch {}
+  const account = user;
 
   const ids = Array.from(new Set(data.items.map((i) => i.productId)));
   // Katalog za preporuke u potvrdi kupcu čita se uporedo sa proverom, da porudžbina
   // ne čeka duže; potreban je samo kad kupac ima e-mail.
   const { EMAIL_PRODUCT_FIELDS } = await import("@/lib/email-templates/format");
-  const [{ data: products, error: pErr }, { data: availability, error: sErr }, catalogRead] =
-    await Promise.all([
-      sb
-        .from("products_public")
-        .select("id, sku, name, retail, sizes, active, slug, image_url, category, bundle_offer")
-        .in("id", ids),
-      sb.rpc("get_stock_availability"),
-      // Greška ovde nikad ne obara porudžbinu: potvrda tada ide bez preporuka.
-      data.contact.email
-        ? Promise.resolve(
-            sb
-              .from("products_public")
-              .select(EMAIL_PRODUCT_FIELDS)
-              .eq("active", true)
-              .order("sort_order", { ascending: true }),
-          ).catch((error: unknown) => ({ data: null, error: { message: String(error) } }))
-        : Promise.resolve(null),
-    ]);
+  const [
+    { data: products, error: pErr },
+    { data: availability, error: sErr },
+    catalogRead,
+    member,
+  ] = await Promise.all([
+    sb
+      .from("products_public")
+      .select("id, sku, name, retail, sizes, active, slug, image_url, category, bundle_offer")
+      .in("id", ids),
+    sb.rpc("get_stock_availability"),
+    // Greška ovde nikad ne obara porudžbinu: potvrda tada ide bez preporuka.
+    data.contact.email
+      ? Promise.resolve(
+          sb
+            .from("products_public")
+            .select(EMAIL_PRODUCT_FIELDS)
+            .eq("active", true)
+            .order("sort_order", { ascending: true }),
+        ).catch((error: unknown) => ({ data: null, error: { message: String(error) } }))
+      : Promise.resolve(null),
+    // 20% uz nalog čita server iz baze; gost i drugi par ga nemaju.
+    account && !secondOf
+      ? import("@/lib/member.functions").then((m) => m.loadMember(supabaseAdmin, account))
+      : null,
+  ]);
   if (pErr) throw new Error(pErr.message);
   // Stanje se proverava i na serveru: korpa na telefonu kupca može biti stara danima.
   // Ako sama provera stanja ne uspe, porudžbinu ne odbijamo zbog toga.
@@ -189,16 +199,11 @@ async function placeOrder(data: z.infer<typeof orderInput>, secondOf?: string) {
 
   const shipping_cost = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
   // Popust se računa ovde, ne veruje se korpi: paket EXIT DUO / EXIT TRIO (po cenama i
-  // učešću modela iz baze) ili točak sreće (samo 5/10/15%), onaj koji je veći; ne sabiraju se.
-  const best = bestDiscount(bundleLines, wheelPct(data.promo?.pct));
+  // učešću modela iz baze), točak sreće (samo 5/10/15%) ili 20% uz nalog, onaj koji je najveći.
+  const best = orderDiscount(bundleLines, data.promo, member);
   let pct = best.pct;
   let discount = best.amount;
-  let promoCode =
-    best.source === "wheel"
-      ? data.promo!.code
-      : best.source === "bundle"
-        ? bundleCode(best.bundle)
-        : null;
+  let promoCode = best.code;
   // Prelazni period (vidi LEGACY_RULE_UNTIL): korpa sa starim kodom u pregledaču prikazala je
   // „10% za 2+ komada“; ako je to za kupca povoljnije, naplaćuje se to što je video.
   if (data.shownTotal == null && belgradeDate() <= LEGACY_RULE_UNTIL) {
@@ -232,7 +237,7 @@ async function placeOrder(data: z.infer<typeof orderInput>, secondOf?: string) {
   const { data: order, error: oErr } = await insertClient
     .from("customer_orders")
     .insert({
-      user_id: userId,
+      user_id: account?.id ?? null,
       customer_email: data.contact.email,
       customer_name: data.contact.name,
       customer_phone: data.contact.phone,
@@ -253,6 +258,12 @@ async function placeOrder(data: z.infer<typeof orderInput>, secondOf?: string) {
     })
     .select("id, order_number")
     .single();
+  // Dve porudžbine poslate u isto vreme: baza prima samo jednu sa popustom u ovom ciklusu.
+  if (oErr?.code === "23505" && isMemberCode(promoCode) && /popust_uz_nalog/.test(oErr.message)) {
+    throw new Error(
+      "Popust od 20% je već iskorišćen u ovih 30 dana. Osvežite kasu i proverite novi iznos.",
+    );
+  }
   if (oErr || !order) throw new Error(oErr?.message || "Greška pri kreiranju porudžbine");
 
   const { error: iErr } = await insertClient

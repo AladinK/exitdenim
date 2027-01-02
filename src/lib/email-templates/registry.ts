@@ -3,6 +3,7 @@ import { template as orderConfirmation } from "./order-confirmation";
 import { template as orderStatus } from "./order-status";
 import { template as orderNotification } from "./order-notification";
 import { template as orderPaketomat } from "./order-paketomat";
+import { template as podsetnik20 } from "./podsetnik-20";
 
 export interface TemplateEntry {
   component: ComponentType<any>;
@@ -26,6 +27,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   "order-status": orderStatus,
   "order-notification": orderNotification,
   "order-paketomat": orderPaketomat,
+  "podsetnik-20": podsetnik20,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 };

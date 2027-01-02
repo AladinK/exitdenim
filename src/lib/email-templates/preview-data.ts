@@ -82,3 +82,11 @@ export const PREVIEW_ORDER = {
   total: 10990,
   recommendations: PREVIEW_RECOMMENDATIONS,
 };
+
+/** Podsetnik za 20% uz nalog: najskuplji model 8.750 din, izmišljen link za odjavu. */
+export const PREVIEW_REMINDER = {
+  price: 8750,
+  saving: 1750,
+  until: "2027-03-03T10:00:00Z",
+  unsubscribeUrl: siteUrl("/odjava?u=pregled&k=pregled"),
+};

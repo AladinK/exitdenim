@@ -137,6 +137,10 @@ function Auth() {
         <div className="flex items-center justify-center p-6 md:p-12 bg-background">
           <form onSubmit={submit} className="w-full max-w-md space-y-4">
             <h2 className="text-2xl lg:hidden">{mode === "login" ? "Prijava" : "Registracija butika"}</h2>
+            <p className="text-sm">
+              Kupuješ za sebe?{" "}
+              <Link to="/nalog" className="font-semibold underline underline-offset-4">Napravi nalog kupca i uzmi 20%</Link>
+            </p>
             <div className="flex gap-2 border border-border rounded-sm p-1">
               <button
                 type="button"

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, X, ExternalLink, Plus, Trash2, Upload, Pencil } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { AdminMailReminder } from "@/components/AdminMailReminder";
 import { supabase } from "@/integrations/supabase/client";
 import {
   listPartners, setPartnerStatus, listAllOrders, updateOrderStatus, adminStats,
@@ -363,6 +364,7 @@ function Admin() {
 
           {tab === "kupci" && (
             <div className="space-y-3">
+              <AdminMailReminder />
               {customerOrders.length === 0 && <div className="text-muted-foreground">Još nema retail porudžbina.</div>}
               {customerOrders.map((o) => (
                 <div key={o.id} className="border border-border rounded-sm bg-card">

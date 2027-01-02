@@ -34,6 +34,8 @@ import { Route as MediaKitRouteImport } from './routes/media-kit'
 import { Route as MerchantDotxmlRouteImport } from './routes/merchant[.]xml'
 import { Route as MojKrojRouteImport } from './routes/moj-kroj'
 import { Route as MuskeFarmerkeChar123gradChar125RouteImport } from './routes/muske-farmerke-{$grad}'
+import { Route as NalogRouteImport } from './routes/nalog'
+import { Route as OdjavaRouteImport } from './routes/odjava'
 import { Route as PazarskeFarmerkeRouteImport } from './routes/pazarske-farmerke'
 import { Route as PostaniPartnerRouteImport } from './routes/postani-partner'
 import { Route as PrivateLabelRouteImport } from './routes/private-label'
@@ -55,6 +57,7 @@ import { Route as AuthenticatedMojePorudzbineRouteImport } from './routes/_authe
 import { Route as AuthenticatedNarudzbaRouteImport } from './routes/_authenticated/narudzba'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiKatalogSnimakRouteImport } from './routes/api/katalog-snimak'
+import { Route as ApiPodsetnikRouteImport } from './routes/api/podsetnik'
 import { Route as ApiStatusObavestenjaRouteImport } from './routes/api/status-obavestenja'
 import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as DeGroessenUndBestellungRouteImport } from './routes/de.groessen-und-bestellung'
@@ -200,6 +203,16 @@ const MuskeFarmerkeChar123gradChar125Route =
     path: '/muske-farmerke-{$grad}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const NalogRoute = NalogRouteImport.update({
+  id: '/nalog',
+  path: '/nalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdjavaRoute = OdjavaRouteImport.update({
+  id: '/odjava',
+  path: '/odjava',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PazarskeFarmerkeRoute = PazarskeFarmerkeRouteImport.update({
   id: '/pazarske-farmerke',
   path: '/pazarske-farmerke',
@@ -304,6 +317,11 @@ const ApiGeoRoute = ApiGeoRouteImport.update({
 const ApiKatalogSnimakRoute = ApiKatalogSnimakRouteImport.update({
   id: '/api/katalog-snimak',
   path: '/api/katalog-snimak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPodsetnikRoute = ApiPodsetnikRouteImport.update({
+  id: '/api/podsetnik',
+  path: '/api/podsetnik',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStatusObavestenjaRoute = ApiStatusObavestenjaRouteImport.update({
@@ -422,6 +440,8 @@ export interface FileRoutesByFullPath {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/nalog': typeof NalogRoute
+  '/odjava': typeof OdjavaRoute
   '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
@@ -443,6 +463,7 @@ export interface FileRoutesByFullPath {
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
+  '/api/podsetnik': typeof ApiPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -487,6 +508,8 @@ export interface FileRoutesByTo {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/nalog': typeof NalogRoute
+  '/odjava': typeof OdjavaRoute
   '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
@@ -508,6 +531,7 @@ export interface FileRoutesByTo {
   '/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
+  '/api/podsetnik': typeof ApiPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -554,6 +578,8 @@ export interface FileRoutesById {
   '/merchant.xml': typeof MerchantDotxmlRoute
   '/moj-kroj': typeof MojKrojRoute
   '/muske-farmerke-{$grad}': typeof MuskeFarmerkeChar123gradChar125Route
+  '/nalog': typeof NalogRoute
+  '/odjava': typeof OdjavaRoute
   '/pazarske-farmerke': typeof PazarskeFarmerkeRoute
   '/postani-partner': typeof PostaniPartnerRoute
   '/private-label': typeof PrivateLabelRoute
@@ -575,6 +601,7 @@ export interface FileRoutesById {
   '/_authenticated/narudzba': typeof AuthenticatedNarudzbaRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/katalog-snimak': typeof ApiKatalogSnimakRoute
+  '/api/podsetnik': typeof ApiPodsetnikRoute
   '/api/status-obavestenja': typeof ApiStatusObavestenjaRoute
   '/de/groessen-und-bestellung': typeof DeGroessenUndBestellungRoute
   '/de/produktion': typeof DeProduktionRoute
@@ -621,6 +648,8 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/nalog'
+    | '/odjava'
     | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
@@ -642,6 +671,7 @@ export interface FileRouteTypes {
     | '/narudzba'
     | '/api/geo'
     | '/api/katalog-snimak'
+    | '/api/podsetnik'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -686,6 +716,8 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/nalog'
+    | '/odjava'
     | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
@@ -707,6 +739,7 @@ export interface FileRouteTypes {
     | '/narudzba'
     | '/api/geo'
     | '/api/katalog-snimak'
+    | '/api/podsetnik'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -752,6 +785,8 @@ export interface FileRouteTypes {
     | '/merchant.xml'
     | '/moj-kroj'
     | '/muske-farmerke-{$grad}'
+    | '/nalog'
+    | '/odjava'
     | '/pazarske-farmerke'
     | '/postani-partner'
     | '/private-label'
@@ -773,6 +808,7 @@ export interface FileRouteTypes {
     | '/_authenticated/narudzba'
     | '/api/geo'
     | '/api/katalog-snimak'
+    | '/api/podsetnik'
     | '/api/status-obavestenja'
     | '/de/groessen-und-bestellung'
     | '/de/produktion'
@@ -819,6 +855,8 @@ export interface RootRouteChildren {
   MerchantDotxmlRoute: typeof MerchantDotxmlRoute
   MojKrojRoute: typeof MojKrojRoute
   MuskeFarmerkeChar123gradChar125Route: typeof MuskeFarmerkeChar123gradChar125Route
+  NalogRoute: typeof NalogRoute
+  OdjavaRoute: typeof OdjavaRoute
   PazarskeFarmerkeRoute: typeof PazarskeFarmerkeRoute
   PostaniPartnerRoute: typeof PostaniPartnerRoute
   PrivateLabelRoute: typeof PrivateLabelRoute
@@ -836,6 +874,7 @@ export interface RootRouteChildren {
   WideFlareRoute: typeof WideFlareRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiKatalogSnimakRoute: typeof ApiKatalogSnimakRoute
+  ApiPodsetnikRoute: typeof ApiPodsetnikRoute
   ApiStatusObavestenjaRoute: typeof ApiStatusObavestenjaRoute
   DeGroessenUndBestellungRoute: typeof DeGroessenUndBestellungRoute
   DeProduktionRoute: typeof DeProduktionRoute
@@ -1033,6 +1072,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuskeFarmerkeChar123gradChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nalog': {
+      id: '/nalog'
+      path: '/nalog'
+      fullPath: '/nalog'
+      preLoaderRoute: typeof NalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odjava': {
+      id: '/odjava'
+      path: '/odjava'
+      fullPath: '/odjava'
+      preLoaderRoute: typeof OdjavaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pazarske-farmerke': {
       id: '/pazarske-farmerke'
       path: '/pazarske-farmerke'
@@ -1178,6 +1231,13 @@ declare module '@tanstack/react-router' {
       path: '/api/katalog-snimak'
       fullPath: '/api/katalog-snimak'
       preLoaderRoute: typeof ApiKatalogSnimakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/podsetnik': {
+      id: '/api/podsetnik'
+      path: '/api/podsetnik'
+      fullPath: '/api/podsetnik'
+      preLoaderRoute: typeof ApiPodsetnikRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/status-obavestenja': {
@@ -1352,6 +1412,8 @@ const rootRouteChildren: RootRouteChildren = {
   MerchantDotxmlRoute: MerchantDotxmlRoute,
   MojKrojRoute: MojKrojRoute,
   MuskeFarmerkeChar123gradChar125Route: MuskeFarmerkeChar123gradChar125Route,
+  NalogRoute: NalogRoute,
+  OdjavaRoute: OdjavaRoute,
   PazarskeFarmerkeRoute: PazarskeFarmerkeRoute,
   PostaniPartnerRoute: PostaniPartnerRoute,
   PrivateLabelRoute: PrivateLabelRoute,
@@ -1369,6 +1431,7 @@ const rootRouteChildren: RootRouteChildren = {
   WideFlareRoute: WideFlareRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiKatalogSnimakRoute: ApiKatalogSnimakRoute,
+  ApiPodsetnikRoute: ApiPodsetnikRoute,
   ApiStatusObavestenjaRoute: ApiStatusObavestenjaRoute,
   DeGroessenUndBestellungRoute: DeGroessenUndBestellungRoute,
   DeProduktionRoute: DeProduktionRoute,

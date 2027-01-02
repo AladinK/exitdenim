@@ -7,6 +7,7 @@
 
 export type PromptKind =
   | "popust"
+  | "nalog"
   | "podseti"
   | "korpa"
   | "broj"
@@ -24,6 +25,7 @@ const HOUR = 3600_000;
 /** Koliko se isti prozor ne ponavlja na istom uređaju. Odbijen popust ima svoj odmor (promo.ts). */
 const REST_MS: Record<PromptKind, number> = {
   popust: 0,
+  nalog: 24 * HOUR,
   podseti: 4 * HOUR,
   korpa: 4 * HOUR,
   broj: 24 * HOUR,
@@ -68,8 +70,10 @@ export function placeOf(path: string): Place {
 export type Shopper = {
   place: Place;
   inCart: number;
-  /** Popust je već uključen na ovom uređaju. */
+  /** Popust je već uključen na ovom uređaju, ili prijavljenom kupcu važi 20% uz nalog. */
   hasPromo: boolean;
+  /** Niko nije prijavljen, pa se može ponuditi 20% uz nalog. */
+  guest: boolean;
   /** Popust se sme ponuditi: nije nedavno odbijen i korpa nema povoljniji paket. */
   canOffer: boolean;
   knowsSize: boolean;
@@ -87,10 +91,16 @@ export function candidates(s: Shopper): Candidate[] {
   if (place === "radnje") return [["izbor", 15]];
   const offer: Candidate[] =
     !s.hasPromo && s.canOffer ? [["popust", place === "model" || place === "korpa" ? 6 : 8]] : [];
-  if (s.inCart > 0) return [...offer, ["korpa", place === "korpa" ? 20 : 40]];
+  const account: Candidate[] = s.guest ? [["nalog", 25]] : [];
+  // U korpi se prvo vidi koliko manje plaća uz nalog, a na ostalim stranama da korpa čeka.
+  if (s.inCart > 0) {
+    if (place === "korpa") return [...offer, ...account, ["korpa", 40]];
+    return [...offer, ["korpa", 40], ...(s.guest ? ([["nalog", 60]] as Candidate[]) : [])];
+  }
   const more: Candidate[] = [];
   if (place === "model" && !s.knowsSize) more.push(["broj", 20]);
   if (place !== "model" && place !== "korpa" && !s.sawModel) more.push(["izbor", 20]);
+  more.push(...account);
   if (s.hasPromo) more.push(["podseti", 30]);
   return [...offer, ...more];
 }

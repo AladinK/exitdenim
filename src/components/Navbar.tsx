@@ -102,10 +102,11 @@ export function Navbar() {
                 <div className="flex flex-wrap gap-2">
                   {profile?.isAdmin && <Button asChild variant="outline"><Link to="/admin" onClick={() => setOpen(false)}><Shield />Administracija</Link></Button>}
                   {isApproved && <Button asChild variant="outline"><Link to="/narudzba" onClick={() => setOpen(false)}>B2B porudžbina</Link></Button>}
+                  <Button asChild variant="outline"><Link to="/nalog" onClick={() => setOpen(false)}><UserIcon />Moj nalog</Link></Button>
                   <Button asChild variant="outline"><Link to="/moje-porudzbine" onClick={() => setOpen(false)}><Package />Moje porudžbine</Link></Button>
                   <Button variant="ghost" onClick={signOut}><LogOut />Odjava</Button>
                 </div>
-              </> : <Button asChild variant="outline" className="w-full"><Link to="/auth" onClick={() => setOpen(false)}><UserIcon />Prijava / registracija</Link></Button>}
+              </> : <Button asChild variant="outline" className="w-full"><Link to="/nalog" onClick={() => setOpen(false)}><UserIcon />Prijava / 20% uz nalog</Link></Button>}
               <p><Truck />Šaljemo za 1–2 radna dana · Plaćanje pouzećem</p>
             </div>
           </SheetContent>
@@ -129,11 +130,12 @@ export function Navbar() {
               <DropdownMenuSeparator />
               {profile?.isAdmin && <DropdownMenuItem asChild><Link to="/admin"><Shield />Administracija</Link></DropdownMenuItem>}
               {isApproved && <DropdownMenuItem asChild><Link to="/narudzba"><ShoppingBag />B2B porudžbina</Link></DropdownMenuItem>}
+              <DropdownMenuItem asChild><Link to="/nalog"><UserIcon />Moj nalog</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/moje-porudzbine"><Package />Moje porudžbine</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => { void signOut(); }}><LogOut />Odjava</DropdownMenuItem>
             </DropdownMenuContent>
-          </DropdownMenu> : <Button asChild variant="fashion" size="icon" className="exit-header-icon"><Link to="/auth" aria-label="Prijava" title="Prijava"><UserIcon /></Link></Button>}
+          </DropdownMenu> : <Button asChild variant="fashion" size="icon" className="exit-header-icon"><Link to="/nalog" aria-label="Nalog" title="Nalog"><UserIcon /></Link></Button>}
         </div>
       </div>
     </div>

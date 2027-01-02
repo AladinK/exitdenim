@@ -161,7 +161,8 @@ function postalFor(city: string): string | undefined {
  * vidi modele, veličine, količine i ukupan iznos.
  */
 function CheckoutPage() {
-  const { items, ready, count, total, shipping, promo, clear, clearPromo } = useCart();
+  const { items, ready, count, total, shipping, promo, clear, clearPromo, refreshMember } =
+    useCart();
   const { info, blocking } = useCartCatalog(true);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -378,7 +379,7 @@ function CheckoutPage() {
             country: parsed.data.country,
           },
           note: parsed.data.note || null,
-          // Server bira veći popust (paket EXIT DUO / EXIT TRIO ili točak sreće), isto kao korpa.
+          // Server bira veći popust (paket EXIT DUO / EXIT TRIO, točak sreće ili 20% uz nalog), isto kao korpa.
           promo: promo ? { code: promo.code, pct: promo.pct } : null,
           // Iznos koji kupac vidi na dugmetu i u zbiru; server ne naplaćuje više od toga.
           shownTotal: total,
@@ -404,7 +405,7 @@ function CheckoutPage() {
       const raw = (err as { message?: unknown } | null)?.message;
       const message = typeof raw === "string" ? raw : "";
       // Poruke o artiklu i podacima su namenjene kupcu; tehničke greške se ne prikazuju doslovno.
-      const forCustomer = /^(Veličina|Artikal|Telefon|Email|Iznos)/.test(message);
+      const forCustomer = /^(Veličina|Artikal|Telefon|Email|Iznos|Popust)/.test(message);
       setServerError(
         forCustomer
           ? message
@@ -416,6 +417,8 @@ function CheckoutPage() {
       if (forCustomer) {
         clearTry();
         void queryClient.invalidateQueries({ queryKey: productsQuery().queryKey });
+        // Popust uz nalog je možda iskorišćen u drugoj kartici: zbir odmah pokazuje novi iznos.
+        refreshMember();
       }
       sending.current = false;
       setSubmitting(false);

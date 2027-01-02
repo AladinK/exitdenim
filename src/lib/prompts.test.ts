@@ -54,6 +54,7 @@ describe("prozori koji se sami otvaraju", () => {
       place: "model",
       inCart: 0,
       hasPromo: false,
+      guest: false,
       canOffer: true,
       knowsSize: false,
       sawModel: true,
@@ -67,11 +68,14 @@ describe("prozori koji se sami otvaraju", () => {
     expect(kinds({ place: "korpa", inCart: 2, canOffer: false })).toEqual(["korpa"]);
     expect(kinds({ place: "spisak", sawModel: false })).toEqual(["popust", "izbor"]);
     expect(kinds({ place: "tekst" })).toEqual(["popust"]);
+    expect(kinds({ guest: true })).toEqual(["popust", "broj", "nalog"]);
+    expect(kinds({ guest: true, place: "korpa", inCart: 1 })).toEqual(["popust", "nalog", "korpa"]);
+    expect(kinds({ inCart: 1, hasPromo: true, guest: true })).toEqual(["korpa", "nalog"]);
   });
   it("popust za kupce se ne nudi buticima, na stranim jezicima i kod prodajnih mesta", () => {
     for (const place of ["partner", "strani", "radnje", null] as const)
       expect(
-        candidates({ place, inCart: 0, hasPromo: false, canOffer: true, knowsSize: false, sawModel: false })
+        candidates({ place, inCart: 0, hasPromo: false, guest: true, canOffer: true, knowsSize: false, sawModel: false })
           .map(([k]) => k),
       ).not.toContain("popust");
   });

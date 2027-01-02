@@ -1085,9 +1085,12 @@ export function Recommendations({
 export function Footer({
   audience = "customer",
   campaign,
+  reason = "Poruka je poslata povodom tvoje porudžbine na exit.fashion.",
 }: {
   audience?: "customer" | "owner";
   campaign?: string;
+  /** Zašto kupac dobija ovu poruku. */
+  reason?: React.ReactNode;
 }) {
   const small = { fontSize: "12px", lineHeight: "18px", color: C.mute };
   const link = { color: C.mute, textDecoration: "underline" };
@@ -1136,7 +1139,7 @@ export function Footer({
               </Text>
               {audience === "customer" ? (
                 <Text className="x-mute" style={{ ...small, marginTop: "8px" }}>
-                  Poruka je poslata povodom tvoje porudžbine na exit.fashion.
+                  {reason}
                 </Text>
               ) : null}
             </td>

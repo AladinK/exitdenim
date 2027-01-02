@@ -34,6 +34,8 @@ export interface SendTemplateEmailOptions {
   /** Isti ključ u roku od 24h ne šalje isti e-mail dvaput (ponovljeni pokušaji). */
   idempotencyKey?: string;
   replyTo?: string;
+  /** Dodatna zaglavlja poruke (npr. List-Unsubscribe). */
+  headers?: Record<string, string>;
 }
 
 export class EmailSendError extends Error {
@@ -96,6 +98,7 @@ export async function sendTemplateEmail(
       subject,
       html,
       text,
+      ...(options.headers ? { headers: options.headers } : {}),
       tags: [{ name: "template", value: templateName.replace(/[^A-Za-z0-9_-]/g, "_") }],
     }),
     signal: AbortSignal.timeout(10_000),
