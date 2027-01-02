@@ -38,18 +38,22 @@ export function makeCode(pct: number, kind: "TOCAK" | "POPUST" = "TOCAK"): strin
   return `${kind}-${pct}-${rand}`;
 }
 
-/** Ponuda od 10% na strani modela: odbijena jednom, ne nudi se ponovo na ovom uređaju. */
-const DECLINED_KEY = "exit_popust_odbijen_v1";
+/**
+ * Odbijena ponuda od 10% miruje 24 h na ovom uređaju, pa se nudi ponovo (vlasnik, 2. 1. 2027; ranije
+ * nikad više). Novi ključ: do 1. 1. 2027. ju je na računaru „odbijao“ i običan skrol.
+ */
+const DECLINED_KEY = "exit_popust_odbijen_v2";
+const DECLINED_MS = 24 * 3600_000;
 export function offerDeclined(): boolean {
   try {
-    return localStorage.getItem(DECLINED_KEY) === "1";
+    return Date.now() - Number(localStorage.getItem(DECLINED_KEY) || 0) < DECLINED_MS;
   } catch {
     return true;
   }
 }
 export function declineOffer() {
   try {
-    localStorage.setItem(DECLINED_KEY, "1");
+    localStorage.setItem(DECLINED_KEY, String(Date.now()));
   } catch {
     /* privatni režim: bez pamćenja */
   }

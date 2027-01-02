@@ -12,12 +12,14 @@ export function ChoiceSheet({
   title,
   anchor,
   onClose,
+  closeLabel = "Zatvori",
   children,
 }: {
   open: boolean;
   title: string;
   anchor?: DOMRect | null;
   onClose: () => void;
+  closeLabel?: string;
   children: ReactNode;
 }) {
   const { shown, closing } = useLeave(open);
@@ -91,7 +93,7 @@ export function ChoiceSheet({
       >
         <div className="exit-choice-head">
           <h2>{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Zatvori">
+          <button type="button" onClick={onClose} aria-label={closeLabel}>
             <X aria-hidden="true" />
           </button>
         </div>
