@@ -12,6 +12,7 @@ import { BUNDLE_BASE_PRICE } from "@/lib/bundle-pricing";
 import { din, lineKey } from "@/lib/cart-helpers";
 import { whatsappHref } from "@/lib/contact";
 import { langOf } from "@/lib/intl";
+import { memberAmount } from "@/lib/discounts";
 import { MEMBER_CYCLE_DAYS, MEMBER_PCT } from "@/lib/member";
 import { declineOffer, discountFor, makeCode, offerDeclined, savePromo } from "@/lib/promo";
 import {
@@ -219,7 +220,14 @@ export default function PromptsWindow() {
   const pct = kind === "nalog" ? MEMBER_PCT : kind === "popust" ? PCT : memberPct || (promo?.pct ?? PCT);
   /** Cena na koju se popust računa: korpa, otvoreni model ili najjeftiniji par. */
   const base = items.length > 0 ? subtotal : currentModelPrice();
-  const saved = discountFor(base, pct);
+  const off = (sum: number, p: number) =>
+    p === MEMBER_PCT ? memberAmount(sum, p) : discountFor(sum, p);
+  /** Šta kupac već plaća: uz nalog se poredi sa tim (paket, 10%), ne sa punom cenom. */
+  const now =
+    kind !== "nalog"
+      ? base
+      : base - (items.length > 0 ? cart.discount : discountFor(base, promo?.pct ?? 0));
+  const saved = off(base, pct) - (base - now);
   const foreign = langOf(path) === "de" ? FOREIGN.de : FOREIGN.en;
   const partner = PARTNER[/private-label/.test(path) ? "/private-label" : "/postani-partner"];
   const titles: Record<Kind, string> = {
@@ -241,10 +249,10 @@ export default function PromptsWindow() {
   };
   const price = base > 0 && (
     <p className="exit-deal-price">
-      {din(base - saved)} <span>umesto {din(base)}</span>
+      {din(now - saved)} <span>umesto {din(now)}</span>
     </p>
   );
-  const cheapest = `Na farmerke od ${din(BUNDLE_BASE_PRICE)} to je ${din(discountFor(BUNDLE_BASE_PRICE, pct))} manje.`;
+  const cheapest = `Na farmerke od ${din(BUNDLE_BASE_PRICE)} to je ${din(off(BUNDLE_BASE_PRICE, pct))} manje.`;
 
   return (
     <div className="storefront">
